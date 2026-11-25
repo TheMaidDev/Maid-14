@@ -52,6 +52,9 @@ public sealed class PathSoundTest
     /// <summary>Filter values below this are audibly clean; above the upper bounds the sound is dead.</summary>
     private const float AudibleMax = 40f;
 
+    /// <summary>Occlusion of a fully dead blend: every route's transmission underflows and the ceiling applies (an older -ln(1e-9) clamp leaked -18 dB of bass here).</summary>
+    private const float DeadBlendOccl = 400f;
+
     private sealed record Scene(
         TestPair Pair,
         RobustIntegrationTest.ServerIntegrationInstance Server,
@@ -65,8 +68,8 @@ public sealed class PathSoundTest
         float PerTile,
         float TileSize);
 
-    /// <summary>Round-joins a client, teleports the player to the test-map corridor start and builds a sealed one-tile-wide corridor east.</summary>
-    private static async Task<Scene> SetupScene(int corridorLength)
+    /// <summary>Round-joins a client, teleports the player to the test-map corridor start and builds a one-tile-wide corridor east; pass capMouths: false to leave both mouths open into space.</summary>
+    private static async Task<Scene> SetupScene(int corridorLength, bool capMouths = true)
     {
         var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, DummyTicker = false });
         var server = pair.Server;
@@ -113,8 +116,11 @@ public sealed class PathSoundTest
             }
 
             // End caps: the corridor mouths must not open into vacuum at 0%-transmission doors.
-            server.EntMan.SpawnEntity("WallSolid", new EntityCoordinates(grid, -1.5f, 0.5f));
-            server.EntMan.SpawnEntity("WallSolid", new EntityCoordinates(grid, corridorLength + 3.5f, 0.5f));
+            if (capMouths)
+            {
+                server.EntMan.SpawnEntity("WallSolid", new EntityCoordinates(grid, -1.5f, 0.5f));
+                server.EntMan.SpawnEntity("WallSolid", new EntityCoordinates(grid, corridorLength + 3.5f, 0.5f));
+            }
         });
 
         await pair.RunTicksSync(30);
@@ -611,12 +617,18 @@ public sealed class PathSoundTest
     }
 
 
-    /// <summary>Analytic filter value: route blockers minus the past-decay, folded, plus the per-tile distance fade. Only for audible routes — zero-transmission scenes assert silence bands instead.</summary>
+    /// <summary>Analytic filter value: route blockers minus the past-decay, folded, plus the per-tile distance fade. Only for audible routes — zero-transmission scenes assert the dead-blend ceiling instead.</summary>
     private float Expected(Scene scene, float blockersOccl, int sourceX, int lastBlockerX)
     {
         var past = lastBlockerX >= 0 ? sourceX - lastBlockerX : 0;
         var occlR = MathF.Max(0f, blockersOccl - scene.System.OcclusionDecayPerTile * past);
         return occlR * scene.Fold + sourceX * scene.PerTile;
+    }
+
+    /// <summary>Analytic filter of a dead route: the exact 400 ceiling plus the straight-line distance fade.</summary>
+    private static float DeadExpected(Scene scene, int sourceX)
+    {
+        return DeadBlendOccl + sourceX * scene.PerTile;
     }
 
     [Test]
@@ -643,7 +655,7 @@ public sealed class PathSoundTest
             Assert.That(
                 scene.System.TryGetModelOcclusion(scene.Listener, scene.Listener.Position + new Vector2(10f * scene.TileSize, 0f), out _, out _, out _, out var filter),
                 Is.True, "field read failed");
-            Assert.That(filter, Is.GreaterThan(30f), "one zero-transmission airlock must silence the route");
+            Assert.That(filter, Is.EqualTo(DeadExpected(scene, 10)).Within(2f), "one zero-transmission airlock must take the exact dead-blend ceiling");
         });
 
         await pair.CleanReturnAsync();
@@ -664,7 +676,7 @@ public sealed class PathSoundTest
             Assert.That(
                 scene.System.TryGetModelOcclusion(scene.Listener, scene.Listener.Position + new Vector2(12f * scene.TileSize, 0f), out _, out _, out _, out var filter),
                 Is.True);
-            Assert.That(filter, Is.GreaterThan(30f), "five airlocks must silence the route");
+            Assert.That(filter, Is.EqualTo(DeadExpected(scene, 12)).Within(2f), "five airlocks must take the exact dead-blend ceiling");
         });
 
         await pair.CleanReturnAsync();
@@ -695,7 +707,7 @@ public sealed class PathSoundTest
             Assert.That(
                 scene.System.TryGetModelOcclusion(scene.Listener, scene.Listener.Position + new Vector2(10f * scene.TileSize, 0f), out _, out _, out _, out var filterClosed),
                 Is.True, "field read failed");
-            Assert.That(filterClosed, Is.GreaterThan(30f), "closed airlock must silence the route");
+            Assert.That(filterClosed, Is.EqualTo(DeadExpected(scene, 10)).Within(2f), "closed airlock must take the exact dead-blend ceiling");
         });
 
         // Opening the airlock: the server's state becomes Open, but the engine does not flip the door's
@@ -715,7 +727,7 @@ public sealed class PathSoundTest
             Assert.That(
                 scene.System.TryGetModelOcclusion(scene.Listener, scene.Listener.Position + new Vector2(10f * scene.TileSize, 0f), out _, out _, out _, out var filterSolid),
                 Is.True, "field read failed");
-            Assert.That(filterSolid, Is.GreaterThan(30f), "the solid-on-client door must keep the route silenced");
+            Assert.That(filterSolid, Is.EqualTo(DeadExpected(scene, 10)).Within(2f), "the solid-on-client door must keep the dead-blend ceiling");
         });
 
         // Closing it again restores the muffled value.
@@ -725,7 +737,7 @@ public sealed class PathSoundTest
             Assert.That(
                 scene.System.TryGetModelOcclusion(scene.Listener, scene.Listener.Position + new Vector2(10f * scene.TileSize, 0f), out _, out _, out _, out var filterReclosed),
                 Is.True, "field read failed");
-            Assert.That(filterReclosed, Is.GreaterThan(30f), "reclosed airlock must silence the route again");
+            Assert.That(filterReclosed, Is.EqualTo(DeadExpected(scene, 10)).Within(2f), "reclosed airlock must take the dead-blend ceiling again");
         });
 
         await pair.CleanReturnAsync();
@@ -745,7 +757,7 @@ public sealed class PathSoundTest
             Assert.That(
                 scene.System.TryGetModelOcclusion(scene.Listener, scene.Listener.Position + new Vector2(10f * scene.TileSize, 0f), out _, out _, out _, out var filterVestibule),
                 Is.True, "field read failed");
-            Assert.That(filterVestibule, Is.GreaterThan(30f), "the vestibule must silence the route");
+            Assert.That(filterVestibule, Is.EqualTo(DeadExpected(scene, 10)).Within(2f), "the vestibule must take the exact dead-blend ceiling");
         });
 
         await pair.CleanReturnAsync();
@@ -787,13 +799,41 @@ public sealed class PathSoundTest
         await scene.Pair.RunTicksSync(30);
 
         // The source sits inside the sealed room: the route crosses its wall (120 occl units raw),
-        // every route transmits nothing, so the blend takes the dead-blend ceiling — a silence band.
+        // every route transmits nothing, so the blend takes the dead-blend ceiling — asserted exactly,
+        // since the old -ln(1e-9) clamp passed a > 30 band at ~38 while the ear heard -18 dB of bass.
         await scene.Client.WaitAssertion(() =>
         {
             Assert.That(
                 scene.System.TryGetModelOcclusion(scene.Listener, scene.Listener.Position + new Vector2(10f * scene.TileSize, 0f), out _, out _, out _, out var filter),
                 Is.True, "field read failed");
-            Assert.That(filter, Is.GreaterThan(30f), "the sealed room must silence the route");
+            Assert.That(filter, Is.EqualTo(DeadExpected(scene, 10)).Within(2f), "the sealed room must take the exact dead-blend ceiling");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>
+    /// A corridor with both mouths open into space and a closed solid airlock on the route: vacuum is
+    /// excluded from both passes, so every route to the source still crosses the 0% door (or a wall)
+    /// and the blend takes the exact ceiling plus the straight fade. Pins two regressions at once —
+    /// with vacuum hops allowed the primary leaked through space clean (~17), and with the old
+    /// -ln(1e-9) clamp the same scene sat at ~38.
+    /// </summary>
+    [Test]
+    public async Task OpenMouthVacuumLeakStaysDead()
+    {
+        var scene = await SetupScene(12, capMouths: false);
+        await using var pair = scene.Pair;
+
+        await Place(scene, 5, "Airlock");
+
+        await scene.Client.WaitAssertion(() =>
+        {
+            Assert.That(
+                scene.System.TryGetModelOcclusion(scene.Listener, scene.Listener.Position + new Vector2(10f * scene.TileSize, 0f), out _, out _, out _, out var filter),
+                Is.True, "field read failed");
+            Assert.That(filter, Is.EqualTo(DeadExpected(scene, 10)).Within(2f),
+                $"open mouths + a zero-transmission door: the vacuum leak must stay dead: filter {filter:0.00}");
         });
 
         await pair.CleanReturnAsync();

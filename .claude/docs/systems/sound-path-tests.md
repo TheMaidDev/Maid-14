@@ -4,7 +4,7 @@ Integration tests live in `Content.IntegrationTests/Tests/_Maid/PathSoundTest.cs
 
 ## Scenes
 
-- `SetupScene(corridorLength)` — a sealed one-tile corridor east of the listener: floor and flanking wall rows span x=−2..len+3, with end-cap walls on the last columns. The mouths are capped — belt and braces since vacuum tiles became unreachable on both passes (they predate that fix, when the primary's vacuum hops leaked clean through an open end into space). Every wall tile has floor under it — walls spawned on missing tiles are invisible to the field (`ComputeTileWeight` early-returns 0 for them).
+- `SetupScene(corridorLength, capMouths: true)` — a sealed one-tile corridor east of the listener: floor and flanking wall rows span x=−2..len+3, with end-cap walls on the last columns. The mouths are capped — belt and braces since vacuum tiles became unreachable on both passes (they predate that fix, when the primary's vacuum hops leaked clean through an open end into space); `capMouths: false` leaves both mouths open into space for the vacuum-leak test. Every wall tile has floor under it — walls spawned on missing tiles are invisible to the field (`ComputeTileWeight` early-returns 0 for them).
 - `SetupBankScene` — a glass-airlock bank (x=2..5) embedded in the north wall row; sounds are born on bank tiles. Perimeter wall probes (SumW > 50) guard against invisible walls.
 - `SetupColumnBankScene` — three glass-airlock columns (x=−3/−1/+1, y=0..5) floor-to-ceiling; the source is the sounding door itself at (−3,0), a closed glass door sits between it and the listener, and the middle column's door opens as a bypass.
 - Blockers are placed via `Place(scene, x, proto)`; door states are driven by `SetColumnDoorState`/`SetDoorState`, which set the state and flip collision on BOTH sides.
@@ -12,8 +12,9 @@ Integration tests live in `Content.IntegrationTests/Tests/_Maid/PathSoundTest.cs
 ## Contract matrix (defaults: loss 1.5/tile, decay 0.3/tile, detour weight 20)
 
 - Clean 10-tile corridor ≈ 17 occl units — the pure straight-distance fade.
-- One closed solid airlock, a solid+glass vestibule, or five solid airlocks in a row: silence band, filter > 30 — with 0%-transmission doors every route transmits nothing, so the exact path is irrelevant and only the band is asserted.
-- A wall in a sealed room ≈ 137 (raw wall occl 120 + straight fade).
+- One closed solid airlock, a solid+glass vestibule, or five solid airlocks in a row: the dead blend takes the exact 400 ceiling plus the straight fade (≈ 417 at 10 tiles, asserted ± 2) — with 0%-transmission doors every route transmits nothing, so the exact path is irrelevant; the exact value pins the ceiling where an older −ln(1e-9) clamp passed a `> 30` band at ≈ 38 while the ear heard −18 dB of bass.
+- A wall in a sealed room ≈ 417 (the 400 dead-blend ceiling + straight fade).
+- `OpenMouthVacuumLeakStaysDead`: both corridor mouths open into space plus one closed solid airlock on the route — the filter still equals 400 + straight fade. Vacuum is unreachable on both passes; with vacuum hops allowed the primary leaked through space clean (≈ 17), and the old clamp would have returned ≈ 38 — one test catches both regressions.
 - A 1% object (glass airlock or window, occl 4.605) with the source five tiles past: exact ≈ 20 — audible, and never bypassed: `DetourDoesNotBypassAudibleDirectRoute` asserts filter == primaryExpected with detours enabled and disabled.
 - A source born on a blocker tile is exempt from its own tile (past 0): pure distance fade (`SourceOwnTileExemption`).
 - Sources past the field edge: the source tile is clamped to the edge and the straight remainder folds in (`BeyondFieldRadius`).
@@ -22,7 +23,7 @@ Integration tests live in `Content.IntegrationTests/Tests/_Maid/PathSoundTest.cs
 - Glass column bank with an open bypass (`GlassColumnBankOpenBypass`): the door's own sound rides the clean bypass route (< 12); a foreign source = analytic blend of the bypass roots; the re-shut bypass muffles (> 8).
 - `EntitySoundAudioEntityIsParentedToSource`: a server-side `PlayPvs` on a door reaches the client as an audio entity whose `Transform.ParentUid` is the door — the contract the doorSource detection relies on.
 
-Rough hand bands (defaults): occl < 1 clean; 4.6 = 1% highs (−4 dB broadband); > 10 highs dead, bass following at −0.87 dB per unit; silence contracts assert > 30.
+Rough hand bands (defaults): occl < 1 clean; 4.6 = 1% highs (−4 dB broadband); > 10 highs dead, bass following at −0.87 dB per unit; silence contracts assert the exact 400 ceiling plus the straight fade.
 
 ## Design decisions (not bugs)
 
@@ -49,7 +50,7 @@ Rough hand bands (defaults): occl < 1 clean; 4.6 = 1% highs (−4 dB broadband);
 - Directed event handlers in this RT bind to `EntityEventRefHandler` — a `ref` signature is required even for by-value event payloads; one handler per (component, event) pair client-wide.
 - `MapCoordinates` carries no GridUid in this RT — resolve grids from a position via `_map.TryFindGridAt(coords, …)` + `CoordinatesToTile`. `Vector2i.Length` is a property, not a method.
 - NUnit truncates long assert messages (~90 chars in the console) — prefer short per-assert probes over one giant dump string; when two tests share an identical scene-setup header, bulk edits by that header hit both — anchor edits on test-unique lines.
-- `Expected()` is only for audible routes: 0%-transmission scenes (walls, solid airlocks, stacked glass) assert silence bands (> 30) instead of exact values, because the exact path the model picks through 0% walls is irrelevant and the dead blend returns the 400 ceiling (its exponential underflows to exact zero at the engine — never clamp the exponent at −ln(1e-9): that floors every dead route at −18 dB of broadband bass).
+- `Expected()` is only for audible routes: 0%-transmission scenes (walls, solid airlocks, stacked glass) assert the dead-blend ceiling exactly (`DeadExpected` = 400 + straight fade), because the exact path the model picks through 0% walls is irrelevant — every route transmits nothing and the blend returns the 400 ceiling (its exponential underflows to exact zero at the engine — never clamp the exponent at −ln(1e-9): that floors every dead route at −18 dB of broadband bass).
 - Analytic expectations must include the past-decay (`occlR = max(0, Σblockers − 0.3·past)`); a source born on a blocker tile has past 0.
 - `System.Text.Json` is banned in client content by the sandbox type-check (the snapshot dump uses a hand-rolled `JsonBuilder` with locale-safe float formatting).
 - `volatile` fields are rejected by the same sandbox — scratch-buffer flags are plain fields; the worker is the only writer after `PostBuild`, and the frame update is the only adopter.
