@@ -105,7 +105,8 @@ public sealed class MaidCVars
         CVarDef.Create("maidsound.path_cache_ttl", 2f, CVar.CLIENTONLY | CVar.ARCHIVE);
 
     /// <summary>
-    /// Fraction of the gap between current and target filter value closed per audio tick at 30 TPS; 1 disables smoothing.
+    /// Fraction of the gap between current and target filter value closed per call; at 1 the ramp up is instant,
+    /// while the step toward silence stays capped so a dying route still fades out.
     /// </summary>
     public static readonly CVarDef<float> SoundPathSmoothing =
         CVarDef.Create("maidsound.path_smoothing", 0.15f, CVar.CLIENTONLY | CVar.ARCHIVE);

@@ -33,9 +33,9 @@ namespace Content.Client._Maid.Audio.PathSound;
 
 /// <summary>
 ///     Replaces the engine's single-raycast occlusion — and its whole stream processing — with four
-///     weighted Dijkstra tile fields rooted around the local player's position. All loudness shaping
-///     (muffling, blocker loss, distance fade) is folded into one occlusion scalar that the engine
-///     lowpass carries, so a sound is born at its final loudness and stream volume is never touched.
+///     weighted Dijkstra tile fields rooted around the local player's position. Blockers ride the
+///     engine lowpass as one occlusion scalar, the distance fade rides the stream volume as plain
+///     dB, and a sound is born at its final loudness.
 /// </summary>
 public sealed class PathSoundSystem : EntitySystem
 {
@@ -1153,7 +1153,6 @@ public sealed class PathSoundSystem : EntitySystem
         _dirtyWeightTiles.Add(tile);
     }
 
-    /// <summary>Rebuilds the fields immediately on the main thread when a listener grid is available; the frame update handles the rest.</summary>
     /// <summary>Resolves the field center from the audio listener (the eye): for a Station AI the eye is the remote hologram, not the core the mob sits in.</summary>
     private bool TryGetListenerField(out EntityUid gridUid, out MapGridComponent grid, out Vector2i baseTile)
     {
@@ -1171,6 +1170,7 @@ public sealed class PathSoundSystem : EntitySystem
         return true;
     }
 
+    /// <summary>Rebuilds the fields immediately on the main thread when a listener grid is available; the frame update handles the rest.</summary>
     private void RebuildNow()
     {
         if (!TryGetListenerField(out var gridUid, out var grid, out var baseTile))
@@ -1221,11 +1221,19 @@ public sealed class PathSoundSystem : EntitySystem
             return;
         }
 
-        // Adopt a finished background build before anything reads the field this frame.
-        if (_buildInFlight && _pendingBuild is { } pending
-            && Interlocked.CompareExchange(ref pending.State, ScratchFree, ScratchReady) == ScratchReady)
+        // Adopt a finished background build before anything reads the field this frame; a failed
+        // build (its worker released the scratch without marking it ready) only clears the flight
+        // flags here, so the rebuild below can post again next frame.
+        if (_buildInFlight && _pendingBuild is { } pending)
         {
-            SwapBuild(pending);
+            var state = Interlocked.CompareExchange(ref pending.State, ScratchFree, ScratchReady);
+            if (state == ScratchReady)
+                SwapBuild(pending);
+            else if (state == ScratchFree)
+            {
+                _buildInFlight = false;
+                _pendingBuild = null;
+            }
         }
 
         if (_fieldGrid == null
@@ -1617,8 +1625,9 @@ public sealed class PathSoundSystem : EntitySystem
         // Smooth per stream: rebuild steps fade over a few ticks instead of snapping the filter.
         // The step toward silence is capped: loudness is exponential in occl, so the proportional
         // step at a route death (clean -> ~400) would drop ~50 dB of broadband in one call and
-        // click — the cap fades it out over half a second instead. The ramp back up keeps the
-        // proportional pace, so an opening door still turns audible within the usual dozen calls.
+        // click — the cap spreads the fade out over a couple dozen calls instead. The ramp back
+        // up keeps the proportional pace, so an opening door still turns audible within the usual
+        // dozen calls.
         var tick = Interlocked.Increment(ref _tickCounter);
         var smoothed = _smoothed.AddOrUpdate(entity,
             new SmoothEntry(engineOccl, distFadeDb, tick),
@@ -1764,12 +1773,12 @@ public sealed class PathSoundSystem : EntitySystem
                     else
                         weight = ComputeTileWeight(gridUid, grid, tile);
 
-                _tileWeightCache[tile] = weight;
-            }
+                    _tileWeightCache[tile] = weight;
+                }
 
-            _stagingWindow[(gx + radius + 1) + w * (gy + radius + 1)] = weight;
+                _stagingWindow[(gx + radius + 1) + w * (gy + radius + 1)] = weight;
+            }
         }
-    }
     }
 
     /// <summary>Posts a background field build into a free scratch buffer; the worker only touches arrays. Returns false when both scratches are busy.</summary>
@@ -1812,9 +1821,8 @@ public sealed class PathSoundSystem : EntitySystem
             catch
             {
                 // A failed build only frees the scratch: the pending/flight flags are main-thread
-                // state, and writing them from the pool raced the frame update into a lost scratch.
-                // Nothing adopts a non-ready build, so the stale flags are harmless until the next
-                // synchronous rebuild drops them.
+                // state, and writing them from the pool raced the frame update. The frame update
+                // sees the released scratch and clears the flags, and the next rebuild posts again.
                 Interlocked.Exchange(ref target.State, ScratchFree);
             }
         });

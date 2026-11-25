@@ -269,7 +269,7 @@ public sealed class PathSoundOverlay : Overlay
         handle.DrawString(
             _font,
             pos + new Vector2(0f, 20f),
-            "tiles, % and o:/f: broadband loudness (the lowpass highs cut steeper); source volume, rolloff and MaxDistance apply on top",
+            "tiles, % and markers: broadband loudness (the lowpass highs cut steeper); o:/f are raw occl; source volume, rolloff and MaxDistance apply on top",
             Color.DarkGray);
     }
 

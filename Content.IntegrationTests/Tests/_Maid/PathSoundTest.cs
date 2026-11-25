@@ -37,9 +37,6 @@ public sealed class PathSoundTest
     /// <summary>Broadband attenuation of the engine lowpass per occlusion unit: 20/ln(10) / 10 = 0.8686 dB.</summary>
     private const float OcclDbPerUnit = 0.8686f;
 
-    /// <summary>Muffle percent of the shipped Airlock prototype.</summary>
-    private const float AirlockMuffle = 100f;
-
     /// <summary>Muffle percent of the shipped GlassAirlock prototype.</summary>
     private const float GlassAirlockMuffle = 99f;
 
@@ -48,9 +45,6 @@ public sealed class PathSoundTest
 
     /// <summary>Occlusion units of one closed airlock on the route.</summary>
     private static float AirlockOccl(float muffle) => muffle >= 100f ? 400f : -MathF.Log(1f - muffle / 100f);
-
-    /// <summary>Filter values below this are audibly clean; above the upper bounds the sound is dead.</summary>
-    private const float AudibleMax = 40f;
 
     /// <summary>Occlusion of a fully dead blend: every route's transmission underflows and the ceiling applies (an older -ln(1e-9) clamp leaked -18 dB of bass here).</summary>
     private const float DeadBlendOccl = 400f;
@@ -670,7 +664,7 @@ public sealed class PathSoundTest
         for (var x = 5; x <= 9; x++)
             await Place(scene, x, "Airlock");
 
-        // Five closed airlocks on the route: far past the audible bound.
+        // Five closed airlocks on the route: every route transmits nothing — the blend takes the exact ceiling.
         await scene.Client.WaitAssertion(() =>
         {
             Assert.That(
@@ -770,7 +764,7 @@ public sealed class PathSoundTest
         await using var pair = scene.Pair;
 
         await Place(scene, 5, "ReinforcedWindow");
-        // Five tiles past the window the past-decay has fully eaten the mild muffle: pure distance fade remains.
+        // Five tiles past the window the past-decay has eaten most of the mild muffle: a small occl remainder plus the distance fade.
         await AssertFilter(scene, 10, Expected(scene, WindowOccl, 10, 5), 1.5f, "window");
 
         await pair.CleanReturnAsync();
@@ -824,6 +818,19 @@ public sealed class PathSoundTest
     {
         var scene = await SetupScene(12, capMouths: false);
         await using var pair = scene.Pair;
+
+        // Distinguishing precondition: both mouths must actually be open to space — with the caps
+        // back this scene silently duplicates SingleClosedAirlock and pins nothing.
+        await scene.Server.WaitAssertion(() =>
+        {
+            var maps = scene.Server.System<SharedMapSystem>();
+            var grid = scene.Server.EntMan.GetComponent<MapGridComponent>(scene.Grid);
+            foreach (var mouth in new[] { new Vector2i(-1, 0), new Vector2i(15, 0) })
+            {
+                var anchored = maps.GetAnchoredEntitiesEnumerator(scene.Grid, grid, mouth);
+                Assert.That(anchored.MoveNext(out _), Is.False, $"the mouth tile {mouth} must stay open into space");
+            }
+        });
 
         await Place(scene, 5, "Airlock");
 
