@@ -6,6 +6,7 @@ using Content.Shared.Physics;
 using Robust.Server.GameObjects;
 using Robust.Server.GameStates;
 using Robust.Shared.Audio;
+using Robust.Shared.Audio.Components;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Physics;
@@ -70,10 +71,10 @@ namespace Content.Server._Maid
                 return;
             _pvs.AddGlobalOverride(uid);
             var audio = _audio.PlayPvs(comp.HateEngine, uid, AudioParams.Default.WithMaxDistance(125f));
-            if (audio is { } music)
+            if (audio is { } played)
             {
-                music.Comp.Flags |= AudioFlags.NoOcclusion;
-                Dirty(music);
+                played.Component.Flags |= AudioFlags.NoOcclusion;
+                Dirty(played.Entity, played.Component);
             }
         }
 
