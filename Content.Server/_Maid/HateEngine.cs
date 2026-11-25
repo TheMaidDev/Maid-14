@@ -69,7 +69,7 @@ namespace Content.Server._Maid
             if (!comp.Acceleration)
                 return;
             _pvs.AddGlobalOverride(uid);
-            _audio.PlayPvs(comp.HateEngine, uid, AudioParams.Default.WithMaxDistance(125f));
+            _audio.PlayPvs(comp.HateEngine, uid, AudioParams.Default.WithMaxDistance(125f).WithNoOcclusion());
         }
 
         private void ThomasCrashEvent(EntityUid uid, HateEngineComponent comp, StartCollideEvent args)
