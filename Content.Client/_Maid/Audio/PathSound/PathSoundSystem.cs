@@ -66,6 +66,12 @@ public sealed class PathSoundSystem : EntitySystem
     /// <summary>Extra hops a detour must take past the direct route before it may lift a blocker's muffle; short bypasses never defeat closed doors.</summary>
     private const int MinDetourExtraHops = 4;
 
+    /// <summary>A detour longer than this multiple of the straight distance is a station-wide flight, not a local bypass: length kills loudness in reality, and an unbounded clean loop hijacked the verdict of sounds behind stacked glass.</summary>
+    private const float MaxDetourStretch = 2f;
+
+    /// <summary>Route-wiggle slack tiles on top of the stretch bound.</summary>
+    private const int DetourStretchSlack = 8;
+
     /// <summary>Residual weight of an open door's tile: marks the tile as a doorway so detour purity can tell an around-the-wall bypass from one crossing open doors.</summary>
     private const float OpenDoorTileWeight = 0.005f;
 
@@ -1440,8 +1446,13 @@ public sealed class PathSoundSystem : EntitySystem
                     : live.SumW2[idx] - srcWeight <= OpenDoorTileWeight * 0.5f;
                 var requiredExtra = doorSource ? 1 : (pure ? 1 : MinDetourExtraHops);
                 var detourShare = doorSource ? 1f : (pure ? PureDetourShare : DetourShare);
+                // The rescue is for LOCAL bypasses only: a clean route may not stretch beyond twice the
+                // straight distance (+ slack) — past that it is a flight around the block, loudness does
+                // not survive it, and an unbounded loop both faked clean audio behind stacked glass and
+                // flapped the verdict every time a door along the loop toggled.
                 if (f2 < f1 - 1e-3f
                     && occlR1 >= AudibleDirectCeiling
+                    && hopsR2 + pastR2 <= dTiles * MaxDetourStretch + DetourStretchSlack
                     && hopsR2 + pastR2 - (hopsR1 + pastR1) >= requiredExtra)
                     share = detourShare;
             }

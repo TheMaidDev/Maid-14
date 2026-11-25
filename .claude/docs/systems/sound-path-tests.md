@@ -37,6 +37,7 @@ Rough hand bands (defaults): occl < 1 clean; 4.6 = 1% highs (−4 dB broadband);
 
 - `AudibleDirectCeiling` 6.9 — the dead-direct threshold (−ln(0.001)).
 - `MinDetourExtraHops` 4 / `PureDetourShare` 0.7 / `DetourShare` 0.15 — the detour ladder: a pure detour takes 0.7 at 1 extra hop, an impure one 0.15 at 4 extra hops; both only behind a dead direct route.
+- `MaxDetourStretch` 2 (+8 slack) — the detour rescue is a local bypass only: `hopsR2 + pastR2 <= 2×dTiles + 8`; longer clean routes are excluded (they cannot carry loudness, fake clean audio behind stacked glass and flap the verdict when doors along the loop toggle).
 - `maidsound.path_purity_decay` — purity measured on past-decayed occlusion instead of raw closed tiles; instant toggle, shown in the overlay legend and snapshots.
 - `maidsound.path_detour_weight` 20 — blocker cost multiplier of the detour pass; 0 disables detours.
 - `maidsound.path_occlusion_loss_db` 15 — occlusion weight of the route-selection folds only; the filter does not read it.
