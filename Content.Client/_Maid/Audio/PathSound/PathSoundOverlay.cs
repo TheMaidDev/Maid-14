@@ -35,6 +35,9 @@ public sealed class PathSoundOverlay : Overlay
     private static readonly Color RoutePrimaryColor = new(1f, 0.55f, 0.1f);
     private static readonly Color RouteDetourColor = new(0.25f, 0.9f, 1f);
 
+    /// <summary>Divisor of the broadband leg of the engine lowpass (gain = cutoff^0.1 = e^(-occl/10)): the loudness the ear hears, not the HF cutoff.</summary>
+    private const float BroadbandScale = 10f;
+
     public override OverlaySpace Space => OverlaySpace.WorldSpace | OverlaySpace.ScreenSpace;
 
     public PathSoundOverlay(PathSoundSystem system)
@@ -62,13 +65,13 @@ public sealed class PathSoundOverlay : Overlay
         }
     }
 
-    /// <summary>Audibility score of a tile, mirroring the heard model: raw occl cutoff times the straight-distance volume fade, 0..1.</summary>
+    /// <summary>Audibility score of a tile, mirroring the heard loudness: the lowpass broadband leg (e^(-occl/10)) times the straight-distance volume fade, 0..1.</summary>
     private float Audibility(float sumOcclusion, int past, float distTiles)
     {
         var applied = MathF.Max(0f, sumOcclusion - _system.OcclusionDecayPerTile * past);
-        var cutoff = MathF.Exp(-applied);
+        var broadband = MathF.Exp(-applied / BroadbandScale);
         var fadeDb = distTiles * _system.LossDbPerTile;
-        return Math.Clamp(cutoff * MathF.Pow(10f, -fadeDb / 20f), 0f, 1f);
+        return Math.Clamp(broadband * MathF.Pow(10f, -fadeDb / 20f), 0f, 1f);
     }
 
     /// <summary>Highlights one reconstructed route: translucent tile rects plus a polyline through the tile centers.</summary>
@@ -178,7 +181,7 @@ public sealed class PathSoundOverlay : Overlay
             if (!args.WorldAABB.Enlarged(1f).Contains(pos))
                 continue;
 
-            var s = Math.Clamp(MathF.Exp(-entry.Smoothed), 0f, 1f);
+            var s = Math.Clamp(MathF.Exp(-entry.Smoothed / BroadbandScale), 0f, 1f);
             var clipped = entry.Mode == PathSoundSystem.PathSoundModelMode.MaxDistanceClip;
             worldHandle.DrawCircle(pos, 0.45f, (clipped ? Color.Red : AudibilityColor(s)).WithAlpha(0.9f), filled: false);
 
@@ -266,7 +269,7 @@ public sealed class PathSoundOverlay : Overlay
         handle.DrawString(
             _font,
             pos + new Vector2(0f, 20f),
-            "tiles, % and o:/f: show the model only; source volume, rolloff and MaxDistance apply on top",
+            "tiles, % and o:/f: broadband loudness (the lowpass highs cut steeper); source volume, rolloff and MaxDistance apply on top",
             Color.DarkGray);
     }
 
