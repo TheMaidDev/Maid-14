@@ -96,6 +96,9 @@ public sealed class PathSoundSystem : EntitySystem
     /// <summary>Occlusion ceiling of a fully dead blend: its exponential underflows to exact zero, like the 100%-muffle ceiling.</summary>
     private const float MaxBlendOcclusion = 400f;
 
+    /// <summary>Maximum occl units the smoothed filter may gain per call toward silence: loudness is exponential in occl, so the proportional step at a route death (~400) is a single-call drop that clicks.</summary>
+    private const float SilenceStepCap = 12f;
+
     [Dependency] private readonly IPlayerManager _player = default!;
     [Dependency] private readonly IEyeManager _eye = default!;
     [Dependency] private readonly IOverlayManager _overlayManager = default!;
@@ -1612,11 +1615,20 @@ public sealed class PathSoundSystem : EntitySystem
         var fold = engineOccl + distFadeDb / OcclDbPerUnit;
 
         // Smooth per stream: rebuild steps fade over a few ticks instead of snapping the filter.
+        // The step toward silence is capped: loudness is exponential in occl, so the proportional
+        // step at a route death (clean -> ~400) would drop ~50 dB of broadband in one call and
+        // click — the cap fades it out over half a second instead. The ramp back up keeps the
+        // proportional pace, so an opening door still turns audible within the usual dozen calls.
         var tick = Interlocked.Increment(ref _tickCounter);
         var smoothed = _smoothed.AddOrUpdate(entity,
             new SmoothEntry(engineOccl, distFadeDb, tick),
-            (_, old) => new SmoothEntry(old.Occl + (engineOccl - old.Occl) * _smoothing,
-                old.FadeDb + (distFadeDb - old.FadeDb) * _smoothing, tick));
+            (_, old) =>
+            {
+                var gap = engineOccl - old.Occl;
+                var step = gap > 0f ? MathF.Min(gap * _smoothing, SilenceStepCap) : gap * _smoothing;
+                return new SmoothEntry(old.Occl + step,
+                    old.FadeDb + (distFadeDb - old.FadeDb) * _smoothing, tick);
+            });
 
         var mode = modelled ? (clamped ? PathSoundModelMode.ClampedField : PathSoundModelMode.Field) : PathSoundModelMode.Raycast;
         _debug[entity] = new DebugEntry(sumW, len, occl, smoothed.Occl, past, detoured, fold, distance, component.MaxDistance,
