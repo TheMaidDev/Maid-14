@@ -68,3 +68,8 @@
   components:
   - type: SoundPathWeight
     muffle: 99
+- type: entity
+  id: Grille
+  components:
+  - type: SoundPathWeight
+    muffle: 0
