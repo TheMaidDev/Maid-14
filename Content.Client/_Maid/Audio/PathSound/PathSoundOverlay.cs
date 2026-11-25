@@ -65,10 +65,10 @@ public sealed class PathSoundOverlay : Overlay
         }
     }
 
-    /// <summary>Audibility score of a tile, mirroring the heard loudness: the lowpass broadband leg (e^(-occl/10)) times the straight-distance volume fade, 0..1.</summary>
+    /// <summary>Audibility score of a tile, mirroring the heard loudness: the lowpass broadband leg (e^(-write_scale*occl/10)) times the straight-distance volume fade, 0..1.</summary>
     private float Audibility(float sumOcclusion, int past, float distTiles)
     {
-        var applied = MathF.Max(0f, sumOcclusion - _system.OcclusionDecayPerTile * past);
+        var applied = MathF.Max(0f, sumOcclusion - _system.OcclusionDecayPerTile * past) * _system.WriteScale;
         var broadband = MathF.Exp(-applied / BroadbandScale);
         var fadeDb = distTiles * _system.LossDbPerTile;
         return Math.Clamp(broadband * MathF.Pow(10f, -fadeDb / 20f), 0f, 1f);
@@ -264,12 +264,12 @@ public sealed class PathSoundOverlay : Overlay
         handle.DrawString(
             _font,
             pos + new Vector2(0f, 4f),
-            $"wall occl x{_system.OcclusionPerWeight:0.0}  db/tile {_system.LossDbPerTile:0.0}  fade {_system.OcclusionDecayPerTile:0.0}/t  route occl x{_system.OcclusionLossDb / 0.8686f:0.#}  smooth {_system.Smoothing:0.00}  detour x{_system.DetourWeight:0.#}  purity {(_system.PurityDecay ? "decayed" : "raw")}  r {_system.Radius}",
+            $"wall occl x{_system.OcclusionPerWeight:0.0}  db/tile {_system.LossDbPerTile:0.0}  fade {_system.OcclusionDecayPerTile:0.0}/t  route occl x{_system.OcclusionLossDb / 0.8686f:0.#}  smooth {_system.Smoothing:0.00}  write x{_system.WriteScale:0.#}  detour x{_system.DetourWeight:0.#}  purity {(_system.PurityDecay ? "decayed" : "raw")}  r {_system.Radius}",
             Color.LightGray);
         handle.DrawString(
             _font,
             pos + new Vector2(0f, 20f),
-            "tiles, % and markers: broadband loudness (the lowpass highs cut steeper); o:/f are raw occl; source volume, rolloff and MaxDistance apply on top",
+            "tiles, % and markers: broadband loudness (the lowpass highs cut steeper); o: raw occl, f: engine filter (write-scaled); source volume, rolloff and MaxDistance apply on top",
             Color.DarkGray);
     }
 

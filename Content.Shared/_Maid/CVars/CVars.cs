@@ -112,6 +112,14 @@ public sealed class MaidCVars
         CVarDef.Create("maidsound.path_smoothing", 0.15f, CVar.CLIENTONLY | CVar.ARCHIVE);
 
     /// <summary>
+    /// Multiplier applied to the path occlusion when written into the engine lowpass, so stacked muffle
+    /// also sums in broadband loudness: at 3 one 1%-glass crossing costs -12 dB of bass and three ≈ silence.
+    /// The per-object high-frequency percent transmission of the table is unchanged.
+    /// </summary>
+    public static readonly CVarDef<float> SoundPathWriteScale =
+        CVarDef.Create("maidsound.write_scale", 3f, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
     /// How strongly detour routes prefer clean tiles over short ones: blocker occlusion is scaled by this on the detour pass; 0 disables detours.
     /// </summary>
     public static readonly CVarDef<float> SoundPathDetourWeight =

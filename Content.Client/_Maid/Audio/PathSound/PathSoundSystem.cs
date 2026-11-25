@@ -150,6 +150,9 @@ public sealed class PathSoundSystem : EntitySystem
     /// <summary>Fraction of the gap to the raw filter value closed per smoothing call.</summary>
     private float _smoothing;
 
+    /// <summary>Multiplier of the path occlusion written into the engine lowpass, so stacked muffle also sums in broadband.</summary>
+    private float _writeScale;
+
     /// <summary>Blocker occlusion multiplier of the detour pass; 0 disables detours.</summary>
     private float _detourWeight;
 
@@ -353,6 +356,7 @@ public sealed class PathSoundSystem : EntitySystem
         j.Key("weightGlass").Value(_weightGlass);
         j.Key("cacheTtl").Value(_ttl);
         j.Key("smoothing").Value(_smoothing);
+        j.Key("writeScale").Value(_writeScale);
         j.Key("detourWeight").Value(_detourWeight);
         j.Key("purityDecay").Value(_purityDecay);
         j.Key("zOffset").Value(zOffset);
@@ -869,6 +873,9 @@ public sealed class PathSoundSystem : EntitySystem
     /// <summary>Fraction of the target values applied per update.</summary>
     public float Smoothing => _smoothing;
 
+    /// <summary>Multiplier of the occlusion written into the engine lowpass.</summary>
+    public float WriteScale => _writeScale;
+
     /// <summary>Blocker occlusion multiplier of the detour pass; 0 disables detours.</summary>
     public float DetourWeight => _detourWeight;
 
@@ -1031,6 +1038,7 @@ public sealed class PathSoundSystem : EntitySystem
         Subs.CVar(_cfg, MaidCVars.SoundPathWeightGlass, v => _weightGlass = v, true);
         Subs.CVar(_cfg, MaidCVars.SoundPathCacheTtl, v => _ttl = MathF.Max(0.25f, v), true);
         Subs.CVar(_cfg, MaidCVars.SoundPathSmoothing, v => _smoothing = Math.Clamp(v, 0.01f, 1f), true);
+        Subs.CVar(_cfg, MaidCVars.SoundPathWriteScale, v => _writeScale = Math.Clamp(v, 1f, 10f), true);
         Subs.CVar(_cfg, MaidCVars.SoundPathDetourWeight, OnDetourWeight, true);
         Subs.CVar(_cfg, MaidCVars.SoundPathPurityDecay, v => _purityDecay = v, true);
         Subs.CVar(_cfg, CVars.AudioZOffset, v => _zOffset = v, true);
@@ -1610,11 +1618,16 @@ public sealed class PathSoundSystem : EntitySystem
         if (_fieldGrid is { } grid && TryComp(grid, out MapGridComponent? gridComp))
             tileSize = gridComp.TileSize;
 
-        // The filter carries the raw path occlusion — the per-object transmission table in
-        // sound-weights.partial.yml: walls and solid airlocks muffle 100% (absolute zero), glass
+        // The filter carries the path occlusion scaled by the write scale — the per-object transmission
+        // table in sound-weights.partial.yml: walls and solid airlocks muffle 100% (absolute zero), glass
         // airlocks and windows 99% (1% of the highs). Every crossing multiplies: the EFX cutoff is
-        // e^-occl and the route sum is the product of the crossed transmissions.
-        var engineOccl = occl;
+        // e^-occl and the route sum is the product of the crossed transmissions. The raw table alone
+        // sums only in the high band though — the engine's broadband leg falls a fixed 0.8686 dB per
+        // unit, so three stacked 1% glass crossings still left a -11 dB audible bass. The write scale
+        // multiplies the whole sum at the write (default 3: one 1% crossing = -12 dB broadband, three
+        // = silence) while the per-object high-frequency percent stays exactly the table's; smoothing
+        // sees the scaled value so the silence-step cap stays a cap on what the ear actually gets.
+        var engineOccl = MathF.Min(occl * _writeScale, MaxBlendOcclusion);
         // The fade tracks the straight-line distance only: route length and the walk-out past the
         // last blocker are already rewarded by the past-decay inside the occlusion (round-10: no
         // double-counting), and a clean detour must not punish loudness for hops taken to dodge

@@ -40,6 +40,7 @@ Rough hand bands (defaults): occl < 1 clean; 4.6 = 1% highs (−4 dB broadband);
 - `maidsound.path_purity_decay` — purity measured on past-decayed occlusion instead of raw closed tiles; instant toggle, shown in the overlay legend and snapshots.
 - `maidsound.path_detour_weight` 20 — blocker cost multiplier of the detour pass; 0 disables detours.
 - `maidsound.path_occlusion_loss_db` 15 — occlusion weight of the route-selection folds only; the filter does not read it.
+- `maidsound.write_scale` 3 — engine-write multiplier of the occlusion (stacks the muffle table in broadband loudness: one 1% crossing = −12 dB, three ≈ silence); the tests read the raw model via `TryGetModelOcclusion` and are unaffected.
 - Debug: `soundpathsnap [label]` writes a full JSON state dump to the client user data dir (cvars, listener, field, tile weights, per-root breakdowns, per-stream verdicts, a 1024-entry ring of recent decisions) — decode any "I hear / don't hear" report from it; dead streams linger ~10 s. `soundpathdebug` prints the last filter values per sound.
 
 ## Integration-test gotchas
