@@ -1811,12 +1811,11 @@ public sealed class PathSoundSystem : EntitySystem
             }
             catch
             {
+                // A failed build only frees the scratch: the pending/flight flags are main-thread
+                // state, and writing them from the pool raced the frame update into a lost scratch.
+                // Nothing adopts a non-ready build, so the stale flags are harmless until the next
+                // synchronous rebuild drops them.
                 Interlocked.Exchange(ref target.State, ScratchFree);
-                if (_pendingBuild == target)
-                {
-                    _buildInFlight = false;
-                    _pendingBuild = null;
-                }
             }
         });
 
