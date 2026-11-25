@@ -846,6 +846,61 @@ public sealed class PathSoundTest
         await pair.CleanReturnAsync();
     }
 
+    /// <summary>
+    /// A source ten tiles east with airlocks 2..8 sealing the whole corridor, and a ~49-tile clean
+    /// tunnel loop around the north: the shortest field path runs through the loop, but a route that
+    /// far beyond the straight distance cannot speak for the sound (the in-game leak: an 85-hop
+    /// tunnel walk carried a closet's sounds clean past the airlock right in front of the listener).
+    /// The implausible route reads as dead — the verdict stays at the exact ceiling.
+    /// </summary>
+    [Test]
+    public async Task LongCleanRouteReadsAsDead()
+    {
+        var scene = await SetupScene(12, capMouths: false);
+        await using var pair = scene.Pair;
+
+        // A detached loop corridor: floor strip y=2 spanning x=-14..14, entered from the west mouth
+        // at (-14,*) and descending back at (14,*) — ~49 hops from the listener to the source, well
+        // past the 3x+16 stretch bound at 10 tiles of straight distance.
+        await scene.Server.WaitPost(() =>
+        {
+            var maps = scene.Server.System<SharedMapSystem>();
+            var grid = scene.Server.EntMan.GetComponent<MapGridComponent>(scene.Grid);
+            var tiles = scene.Server.ResolveDependency<ITileDefinitionManager>();
+            var plating = new Tile(tiles["Plating"].TileId);
+
+            for (var x = -14; x <= -2; x++)
+                maps.SetTile(scene.Grid, grid, new Vector2i(x, 0), plating);
+            maps.SetTile(scene.Grid, grid, new Vector2i(-14, 1), plating);
+            maps.SetTile(scene.Grid, grid, new Vector2i(14, 1), plating);
+            for (var x = -14; x <= 14; x++)
+                maps.SetTile(scene.Grid, grid, new Vector2i(x, 2), plating);
+
+            // The east descent replaces the corridor's own wall tile at (14,1).
+            var toDelete = new List<EntityUid>();
+            var anchored = maps.GetAnchoredEntitiesEnumerator(scene.Grid, grid, new Vector2i(14, 1));
+            while (anchored.MoveNext(out var ent))
+                toDelete.Add(ent.Value);
+            foreach (var ent in toDelete)
+                scene.Server.EntMan.DeleteEntity(ent);
+        });
+        await scene.Pair.RunTicksSync(30);
+
+        for (var x = 2; x <= 8; x++)
+            await Place(scene, x, "Airlock");
+
+        await scene.Client.WaitAssertion(() =>
+        {
+            Assert.That(
+                scene.System.TryGetModelOcclusion(scene.Listener, scene.Listener.Position + new Vector2(10f * scene.TileSize, 0f), out _, out _, out _, out var filter),
+                Is.True, "field read failed");
+            Assert.That(filter, Is.EqualTo(DeadExpected(scene, 10)).Within(2f),
+                $"a 49-hop clean loop must not leak the sound past the airlock row: filter {filter:0.00}");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
     [Test]
     public async Task DetourDoesNotBypassAudibleDirectRoute()
     {

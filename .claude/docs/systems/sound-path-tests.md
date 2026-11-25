@@ -15,6 +15,7 @@ Integration tests live in `Content.IntegrationTests/Tests/_Maid/PathSoundTest.cs
 - One closed solid airlock, a solid+glass vestibule, or five solid airlocks in a row: the dead blend takes the exact 400 ceiling plus the straight fade (≈ 417 at 10 tiles, asserted ± 2) — with 0%-transmission doors every route transmits nothing, so the exact path is irrelevant; the exact value pins the ceiling where an older −ln(1e-9) clamp passed a `> 30` band at ≈ 38 while the ear heard −18 dB of bass.
 - A wall in a sealed room ≈ 417 (the 400 dead-blend ceiling + straight fade).
 - `OpenMouthVacuumLeakStaysDead`: both corridor mouths open into space plus one closed solid airlock on the route — the filter still equals 400 + straight fade. Vacuum is unreachable on both passes; with vacuum hops allowed the primary leaked through space clean (≈ 17), and the old clamp would have returned ≈ 38 — one test catches both regressions.
+- `LongCleanRouteReadsAsDead`: airlocks 2..8 seal the corridor and a ~49-hop clean tunnel loop wraps around the north — the primary route runs through the loop, but the 3×+16 stretch bound reads it as dead and the filter stays at 400 + straight fade (the in-game leak: an 85-hop tunnel walk carried a closet's sounds past the airlock in front of the listener).
 - A 1% object (glass airlock or window, occl 4.605) with the source five tiles past: exact ≈ 20 — audible, and never bypassed: `DetourDoesNotBypassAudibleDirectRoute` asserts filter == primaryExpected with detours enabled and disabled.
 - A source born on a blocker tile is exempt from its own tile (past 0): pure distance fade (`SourceOwnTileExemption`).
 - Sources past the field edge: the source tile is clamped to the edge and the straight remainder folds in (`BeyondFieldRadius`).
@@ -38,6 +39,7 @@ Rough hand bands (defaults): occl < 1 clean; 4.6 = 1% highs (−4 dB broadband);
 - `AudibleDirectCeiling` 6.9 — the dead-direct threshold (−ln(0.001)).
 - `MinDetourExtraHops` 4 / `PureDetourShare` 0.7 / `DetourShare` 0.15 — the detour ladder: a pure detour takes 0.7 at 1 extra hop, an impure one 0.15 at 4 extra hops; both only behind a dead direct route.
 - `MaxDetourStretch` 2 (+8 slack) — the detour rescue is a local bypass only: `hopsR2 + pastR2 <= 2×dTiles + 8`; longer clean routes are excluded (they cannot carry loudness, fake clean audio behind stacked glass and flap the verdict when doors along the loop toggle).
+- `MaxRouteStretch` 3 (+16 slack) — the same bound for the primary route: a shortest path far beyond the straight distance reads as dead (`LongCleanRouteReadsAsDead` pins a ~49-hop tunnel loop past an airlock row).
 - `maidsound.path_purity_decay` — purity measured on past-decayed occlusion instead of raw closed tiles; instant toggle, shown in the overlay legend and snapshots.
 - `maidsound.path_detour_weight` 20 — blocker cost multiplier of the detour pass; 0 disables detours.
 - `maidsound.path_occlusion_loss_db` 15 — occlusion weight of the route-selection folds only; the filter does not read it.

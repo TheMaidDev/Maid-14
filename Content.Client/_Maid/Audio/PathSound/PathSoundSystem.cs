@@ -72,6 +72,12 @@ public sealed class PathSoundSystem : EntitySystem
     /// <summary>Route-wiggle slack tiles on top of the stretch bound.</summary>
     private const int DetourStretchSlack = 8;
 
+    /// <summary>A primary route longer than this multiple of the straight distance is a station flight, not a path the sound takes: the primary Dijkstra happily walks 85 tiles of clean tunnels to dodge a 0%-transmission airlock standing 3 tiles from the listener, and the route's clean value then leaked the sound past that airlock.</summary>
+    private const float MaxRouteStretch = 3f;
+
+    /// <summary>Slack tiles on top of the primary route stretch bound (winding corridors are legitimate).</summary>
+    private const int RouteStretchSlack = 16;
+
     /// <summary>Residual weight of an open door's tile: marks the tile as a doorway so detour purity can tell an around-the-wall bypass from one crossing open doors.</summary>
     private const float OpenDoorTileWeight = 0.005f;
 
@@ -1414,6 +1420,13 @@ public sealed class PathSoundSystem : EntitySystem
             var occlR1 = MathF.Max(0f, live.SumW[idx] - srcWeight - _occlDecay * live.Past[idx]);
             var pastR1 = live.SumW[idx] > 0f ? live.Past[idx] : 0;
             var hopsR1 = live.Hops[idx];
+
+            // A route much longer than the straight line is a station flight, not a path the sound
+            // can take: its clean field value would leak audio past the blockers standing right on
+            // the straight line (an 85-hop tunnel walk was carrying a closet's sounds clean past the
+            // closed airlock in front of the listener). An implausible route reads as dead.
+            if (hopsR1 + pastR1 > dTiles * MaxRouteStretch + RouteStretchSlack)
+                occlR1 = MaxBlendOcclusion;
 
             var share = 0f;
             var occlR2 = 0f;
