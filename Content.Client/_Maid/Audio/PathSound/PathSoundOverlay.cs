@@ -91,6 +91,29 @@ public sealed class PathSoundOverlay : Overlay
         handle.DrawLine(from, listenerLocal, color);
     }
 
+    /// <summary>Full-chain loudness of a stream in dB: base volume, the engine lowpass broadband leg, the straight fade and the OpenAL rolloff — what the ear actually gets, unlike the path-only model values.</summary>
+    private float FullChainDb(PathSoundSystem.DebugEntry entry)
+    {
+        var occDb = -entry.Smoothed * 0.8686f;
+        var fadeDb = -entry.Distance * _system.LossDbPerTile;
+        var max = MathF.Max(entry.MaxDistance, entry.RefDistance + 0.01f);
+        var gain = Math.Clamp(1f - entry.Rolloff * (entry.Distance - entry.RefDistance) / (max - entry.RefDistance), 0f, 1f);
+        var rollDb = gain > 0f ? 20f * MathF.Log10(gain) : -100f;
+        return entry.BaseVolumeDb + occDb + fadeDb + rollDb;
+    }
+
+    /// <summary>Bucket color for a full-chain loudness: green clearly audible, yellow a whisper, red inaudible.</summary>
+    private static Color LoudnessColor(float db)
+    {
+        if (db >= -15f)
+            return new Color(0.2f, 1f, 0.2f);
+
+        if (db >= -30f)
+            return new Color(1f, 0.9f, 0.1f);
+
+        return new Color(1f, 0.15f, 0.1f);
+    }
+
     /// <summary>Bucket color for an audibility score.</summary>
     private static Color AudibilityColor(float s)
     {
@@ -183,7 +206,7 @@ public sealed class PathSoundOverlay : Overlay
 
             var s = Math.Clamp(MathF.Exp(-entry.Smoothed / BroadbandScale), 0f, 1f);
             var clipped = entry.Mode == PathSoundSystem.PathSoundModelMode.MaxDistanceClip;
-            worldHandle.DrawCircle(pos, 0.45f, (clipped ? Color.Red : AudibilityColor(s)).WithAlpha(0.9f), filled: false);
+            worldHandle.DrawCircle(pos, 0.45f, (clipped ? Color.Red : LoudnessColor(FullChainDb(entry))).WithAlpha(0.9f), filled: false);
 
             if (showRoutes && _system.TryGetRoute(srcUid, _routePrimary, _routeDetour))
             {
@@ -237,10 +260,13 @@ public sealed class PathSoundOverlay : Overlay
     {
         var rows = new (Color, string)[]
         {
-            (new Color(0.2f, 1f, 0.2f), "clean (>=70%)"),
-            (new Color(1f, 0.9f, 0.1f), "muffled (30-70%)"),
-            (new Color(1f, 0.15f, 0.1f), "barely (<30%)"),
+            (new Color(0.2f, 1f, 0.2f), "tile: clean path (>=70%)"),
+            (new Color(1f, 0.9f, 0.1f), "tile: muffled path (30-70%)"),
+            (new Color(1f, 0.15f, 0.1f), "tile: barely (<30%)"),
             (Color.DarkGray, "no path"),
+            (new Color(0.2f, 1f, 0.2f), "marker: audible (est >= -15 dB)"),
+            (new Color(1f, 0.9f, 0.1f), "marker: whisper (est -30..-15 dB)"),
+            (new Color(1f, 0.15f, 0.1f), "marker: inaudible (est < -30 dB)"),
             (RoutePrimaryColor, "route (shortest)"),
             (RouteDetourColor, "route (detour)"),
             (Color.Red, "MD: engine mute past the sound's own MaxDistance"),
@@ -269,7 +295,7 @@ public sealed class PathSoundOverlay : Overlay
         handle.DrawString(
             _font,
             pos + new Vector2(0f, 20f),
-            "tiles, % and markers: broadband loudness (the lowpass highs cut steeper); o: raw occl, f: engine filter (write-scaled); source volume, rolloff and MaxDistance apply on top",
+            "tiles/%: path only (no source volume); markers: full chain, est = dB the ear gets; o: raw occl, f: engine filter (write-scaled); sources exist only within ~12.5 tiles (server PVS)",
             Color.DarkGray);
     }
 
@@ -336,10 +362,11 @@ public sealed class PathSoundOverlay : Overlay
 
             var screen = args.ViewportControl!.WorldToScreen(pos);
             var clipped = entry.Mode == PathSoundSystem.PathSoundModelMode.MaxDistanceClip;
+            var fullDb = FullChainDb(entry);
             var label = clipped
                 ? $"MD d:{entry.Distance:0.#}>{entry.MaxDistance:0.#} v:{entry.BaseVolumeDb:0.#}"
-                : $"o:{entry.Occlusion:0.00} f:{entry.Smoothed:0.0} v:{entry.BaseVolumeDb:0.#}";
-            handle.DrawString(_font, screen + new Vector2(10f, -6f), label, clipped ? Color.Red : Color.White.WithAlpha(0.9f));
+                : $"o:{entry.Occlusion:0.00} f:{entry.Smoothed:0.0} v:{entry.BaseVolumeDb:0.#} est:{fullDb:0.#}";
+            handle.DrawString(_font, screen + new Vector2(10f, -6f), label, clipped ? Color.Red : LoudnessColor(fullDb).WithAlpha(0.9f));
         }
     }
 
