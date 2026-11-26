@@ -62,10 +62,10 @@ public sealed class PathSoundTest
         float PerTile,
         float TileSize);
 
-    /// <summary>Round-joins a client, teleports the player to the test-map corridor start and builds a one-tile-wide corridor east; pass capMouths: false to leave both mouths open into space.</summary>
-    private static async Task<Scene> SetupScene(int corridorLength, bool capMouths = true)
+    /// <summary>Round-joins a client, teleports the player to the test-map corridor start and builds a one-tile-wide corridor east; pass capMouths: false to leave both mouths open into space, freshPair: true to take an unpooled pair (heavy scenes poison long reuse chains at ValidateSettings).</summary>
+    private static async Task<Scene> SetupScene(int corridorLength, bool capMouths = true, bool freshPair = false)
     {
-        var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, DummyTicker = false });
+        var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, DummyTicker = false, Fresh = freshPair });
         var server = pair.Server;
         var client = pair.Client;
         var cSys = client.System<PathSoundSystem>();
@@ -856,7 +856,7 @@ public sealed class PathSoundTest
     [Test]
     public async Task LongCleanRouteReadsAsDead()
     {
-        var scene = await SetupScene(12, capMouths: false);
+        var scene = await SetupScene(12, capMouths: false, freshPair: true);
         await using var pair = scene.Pair;
 
         // A detached loop corridor: floor strip y=2 spanning x=-14..14, entered from the west mouth
