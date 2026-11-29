@@ -221,7 +221,7 @@ public sealed class HackableSystem : EntitySystem
                 if (comp.Revealed[i] || comp.Marks[i] == 1)
                     return;
                 // Mines are placed after the first reveal, keeping that cell and its neighbours safe.
-                comp.Mines ??= MinesweeperPuzzle.Generate(size, MinesweeperPuzzle.MinesFor(comp.Difficulty), comp.Seed, msg.X, msg.Y);
+                comp.Mines ??= MinesweeperPuzzle.GenerateNoGuess(size, MinesweeperPuzzle.MinesFor(comp.Difficulty), comp.Seed, msg.X, msg.Y);
                 if (MinesweeperPuzzle.Reveal(size, comp.Mines, comp.Revealed, comp.Marks, msg.X, msg.Y))
                     Lose(ent, i);
                 break;

@@ -128,4 +128,45 @@ public sealed class MinesweeperPuzzleTest
         Assert.That(shown[mine], Is.EqualTo(MinesweeperPuzzle.CellHitMine));
         Assert.That(shown.Count(c => c == MinesweeperPuzzle.CellMine), Is.EqualTo(2));
     }
+
+    [Test]
+    public void SolverRejectsClassicFiftyFifty()
+    {
+        // Plain random boards must sometimes need a guess, otherwise the solver would be meaningless.
+        var unsolvable = 0;
+        for (var seed = 0; seed < 200; seed++)
+        {
+            var m = MinesweeperPuzzle.Generate(12, 24, seed, 6, 6);
+            if (!MinesweeperSolver.IsSolvable(12, m, 6, 6))
+                unsolvable++;
+        }
+
+        Assert.That(unsolvable, Is.GreaterThan(0), "random boards should sometimes require a guess");
+    }
+
+    [TestCase(8, 10)]
+    [TestCase(12, 24)]
+    [TestCase(16, 40)]
+    public void NoGuessBoardsAreSolvableAndFast(int size, int mines)
+    {
+        var watch = System.Diagnostics.Stopwatch.StartNew();
+        for (var seed = 1; seed <= 20; seed++)
+        {
+            var fx = seed % size;
+            var fy = (seed * 7) % size;
+            var m = MinesweeperPuzzle.GenerateNoGuess(size, mines, seed, fx, fy);
+            Assert.That(m.Count(x => x), Is.EqualTo(mines));
+            Assert.That(MinesweeperSolver.IsSolvable(size, m, fx, fy), Is.True, $"seed {seed}");
+            for (var dy = -1; dy <= 1; dy++)
+            for (var dx = -1; dx <= 1; dx++)
+            {
+                var nx = fx + dx;
+                var ny = fy + dy;
+                if (nx >= 0 && ny >= 0 && nx < size && ny < size)
+                    Assert.That(m[ny * size + nx], Is.False);
+            }
+        }
+
+        TestContext.Out.WriteLine($"{size}x{size}/{mines}: 20 boards in {watch.ElapsedMilliseconds} ms");
+    }
 }

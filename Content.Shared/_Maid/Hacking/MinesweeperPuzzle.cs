@@ -60,6 +60,25 @@ public static class MinesweeperPuzzle
         return result;
     }
 
+    /// <summary>
+    /// Like <see cref="Generate"/>, but only returns a layout the player can fully solve by logic from the
+    /// first click (no forced 50/50 guesses). Tries seeded candidates in order, so it is deterministic.
+    /// Falls back to the last candidate if none is found within <paramref name="maxAttempts"/>.
+    /// </summary>
+    public static bool[] GenerateNoGuess(int size, int mines, int seed, int safeX, int safeY, int maxAttempts = 3000)
+    {
+        var rng = new System.Random(seed);
+        var layout = Generate(size, mines, seed, safeX, safeY);
+        for (var attempt = 0; attempt < maxAttempts; attempt++)
+        {
+            if (MinesweeperSolver.IsSolvable(size, layout, safeX, safeY))
+                return layout;
+            layout = Generate(size, mines, rng.Next(), safeX, safeY);
+        }
+
+        return layout;
+    }
+
     public static int Neighbours(int size, IReadOnlyList<bool> mines, int x, int y)
     {
         var count = 0;
