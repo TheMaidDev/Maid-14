@@ -1,4 +1,5 @@
 using Content.Shared.DoAfter;
+using Robust.Shared.Map;
 
 namespace Content.Server._Maid.Dismember;
 
@@ -22,4 +23,10 @@ public sealed partial class DismemberChannelingComponent : Component
 
     [ViewVariables]
     public float TotalDealt;
+
+    /// <summary>
+    /// Where the caster stood on cast; walking away from it breaks the channel.
+    /// </summary>
+    [ViewVariables]
+    public EntityCoordinates CasterPosition;
 }

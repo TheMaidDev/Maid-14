@@ -72,6 +72,12 @@ public sealed partial class DismemberAbilityComponent : Component
     [DataField]
     public float BreakDistance = 3f;
 
+    /// <summary>
+    /// The channel breaks once the caster moves this far from where it started (like a move order in Dota).
+    /// </summary>
+    [DataField]
+    public float MoveBreakThreshold = 0.3f;
+
     [DataField]
     public SoundSpecifier CastSound = new SoundPathSpecifier("/Audio/Effects/gib1.ogg");
 

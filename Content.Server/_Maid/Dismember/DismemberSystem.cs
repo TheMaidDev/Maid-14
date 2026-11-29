@@ -4,6 +4,8 @@ using Content.Shared.Actions;
 using Content.Shared.Buckle.Components;
 using Content.Shared.Chat;
 using Content.Shared.Damage;
+using Content.Shared._Shitmed.Damage;
+using Content.Shared._Shitmed.Targeting;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.DoAfter;
 using Content.Shared.IdentityManagement;
@@ -87,7 +89,9 @@ public sealed class DismemberSystem : EntitySystem
 
         var doAfterArgs = new DoAfterArgs(EntityManager, caster, ent.Comp.ChannelDuration, new DismemberDoAfterEvent(), caster, target: target)
         {
-            BreakOnMove = true,
+            // The do-after's own move check also fires when the victim moves, and the pull always moves it.
+            // Caster movement is checked in Update instead.
+            BreakOnMove = false,
             BreakOnDamage = false,
             NeedHand = false,
             DistanceThreshold = ent.Comp.BreakDistance,
@@ -109,6 +113,7 @@ public sealed class DismemberSystem : EntitySystem
         channel.NextTick = now;
         channel.EndTime = now + ent.Comp.ChannelDuration;
         channel.TotalDealt = 0f;
+        channel.CasterPosition = Transform(caster).Coordinates;
 
         if (ent.Comp.ActionEntity is { } action)
             _actions.SetToggled(action, true);
@@ -173,6 +178,12 @@ public sealed class DismemberSystem : EntitySystem
                 continue;
             }
 
+            if (!_transform.InRange(Transform(uid).Coordinates, channel.CasterPosition, ability.MoveBreakThreshold))
+            {
+                StopChannel(uid);
+                continue;
+            }
+
             Pull((uid, ability), target, frameTime);
 
             if (now < channel.NextTick || now > channel.EndTime)
@@ -206,8 +217,13 @@ public sealed class DismemberSystem : EntitySystem
         SpawnAttachedTo(ent.Comp.BiteEffect, Transform(target).Coordinates);
         _audio.PlayPvs(ent.Comp.BiteSound, target, AudioParams.Default.WithVariation(0.15f));
 
-        var dealt = _damageable.TryChangeDamage(target, ent.Comp.DamagePerTick, origin: ent.Owner, canMiss: false);
-        var amount = dealt?.GetTotal().Float() ?? 0f;
+        if (!TryComp<DamageableComponent>(target, out var targetDamage))
+            return;
+
+        // Measured on the victim's total: with body parts the returned delta doesn't reflect what was dealt.
+        var before = targetDamage.TotalDamage;
+        _damageable.TryChangeDamage(target, ent.Comp.DamagePerTick, damageable: targetDamage, origin: ent.Owner, canMiss: false);
+        var amount = (targetDamage.TotalDamage - before).Float();
         if (amount <= 0f)
             return;
 
@@ -217,8 +233,36 @@ public sealed class DismemberSystem : EntitySystem
         if (heal <= 0f)
             return;
 
-        var healSpec = new DamageSpecifier(_proto.Index(BruteGroup), -heal);
-        _damageable.TryChangeDamage(ent.Owner, healSpec, ignoreResistances: true, interruptsDoAfters: false, origin: ent.Owner, canMiss: false);
+        HealBrute(ent.Owner, heal);
+    }
+
+    /// <summary>
+    /// Heals brute damage the caster actually has, proportionally per type, so none of the heal is wasted on
+    /// damage types it doesn't have (a plain group heal splits evenly over all brute types).
+    /// </summary>
+    private void HealBrute(EntityUid uid, float amount)
+    {
+        if (!TryComp<DamageableComponent>(uid, out var damageable))
+            return;
+
+        var heal = new DamageSpecifier();
+        var total = 0f;
+        foreach (var type in _proto.Index(BruteGroup).DamageTypes)
+        {
+            if (damageable.Damage.DamageDict.TryGetValue(type, out var value) && value > 0)
+            {
+                heal.DamageDict[type] = value;
+                total += value.Float();
+            }
+        }
+
+        if (total <= 0f)
+            return;
+
+        heal *= -MathF.Min(amount, total) / total;
+        _damageable.TryChangeDamage(uid, heal, ignoreResistances: true, interruptsDoAfters: false, damageable: damageable,
+            origin: uid, canMiss: false, targetPart: TargetBodyPart.All, ignoreBlockers: true,
+            splitDamage: SplitDamageBehavior.SplitEnsureAllDamaged);
     }
 
     private void Pull(Entity<DismemberAbilityComponent> ent, EntityUid target, float frameTime)

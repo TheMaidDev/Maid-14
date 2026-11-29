@@ -1,4 +1,5 @@
 #nullable enable
+using System.Linq;
 using System.Numerics;
 using Content.Goobstation.Maths.FixedPoint;
 using Content.IntegrationTests.Tests.Movement;
@@ -50,6 +51,7 @@ public sealed class DismemberTest : MovementTest
         await Server.WaitPost(() =>
             damageable.TryChangeDamage(caster, new DamageSpecifier(ProtoMan.Index<Content.Shared.Damage.Prototypes.DamageTypePrototype>("Blunt"), 40), true));
 
+        var before = string.Join(",", SEntMan.GetComponent<DamageableComponent>(caster).Damage.DamageDict.Where(p => p.Value > 0).Select(p => $"{p.Key}={p.Value}"));
         var (_, victim) = await Cast(1.8f);
         var startDistance = Vector2.Distance(Transform.GetWorldPosition(caster), Transform.GetWorldPosition(victim));
 
@@ -67,7 +69,7 @@ public sealed class DismemberTest : MovementTest
         Assert.Multiple(() =>
         {
             Assert.That(victimDamage, Is.GreaterThanOrEqualTo(FixedPoint2.New(60)), "Six bites should land");
-            Assert.That(casterDamage, Is.LessThan(FixedPoint2.New(40)), "Caster was not healed");
+            Assert.That(casterDamage, Is.LessThan(FixedPoint2.New(40)), $"Caster was not healed: before [{before}] after [{string.Join(",", SEntMan.GetComponent<DamageableComponent>(caster).Damage.DamageDict.Where(p => p.Value > 0).Select(p => $"{p.Key}={p.Value}"))}] victim [{string.Join(",", SEntMan.GetComponent<DamageableComponent>(victim).Damage.DamageDict.Where(p => p.Value > 0).Select(p => $"{p.Key}={p.Value}"))}]");
             Assert.That(endDistance, Is.LessThan(startDistance - 0.5f), "Victim was not pulled in");
             Assert.That(endDistance, Is.GreaterThan(0.85f), "Victim was pulled into the caster");
         });

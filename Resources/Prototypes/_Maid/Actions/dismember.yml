@@ -5,8 +5,8 @@
   description: Grab an adjacent creature and devour it alive for almost three seconds. The victim is stunned and pulled in, every bite heals you. Moving breaks the channel.
   components:
   - type: Action
-    icon: { sprite: Objects/Weapons/Melee/cleaver.rsi, state: icon }
-    iconOn: { sprite: Objects/Weapons/Melee/cleaver.rsi, state: icon }
+    icon: { sprite: Objects/Weapons/Melee/cleaver.rsi, state: butch }
+    iconOn: { sprite: Objects/Weapons/Melee/cleaver.rsi, state: butch }
     itemIconStyle: BigAction
     useDelay: 20
     priority: 1
