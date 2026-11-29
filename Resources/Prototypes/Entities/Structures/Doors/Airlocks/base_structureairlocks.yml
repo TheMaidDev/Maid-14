@@ -220,6 +220,12 @@
         type: StationAiBoundUserInterface
       enum.WiresUiKey.Key:
         type: WiresBoundUserInterface
+      # MAID hack minigame
+      enum.HackUiKey.Key:
+        type: HackBoundUserInterface
+  # MAID hack minigame
+  - type: Hackable
+    difficulty: Medium
   - type: Airtight
     noAirWhenFullyAirBlocked: false
   - type: RadiationBlocker

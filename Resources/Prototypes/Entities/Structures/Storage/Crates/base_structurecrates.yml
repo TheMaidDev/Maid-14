@@ -171,6 +171,14 @@
   - type: Lock
   - type: LockVisuals
   - type: AccessReader
+  # MAID hack minigame
+  - type: Hackable
+    difficulty: Easy
+  # MAID hack minigame
+  - type: UserInterface
+    interfaces:
+      enum.HackUiKey.Key:
+        type: HackBoundUserInterface
   - type: Icon
     sprite: Structures/Storage/Crates/secure.rsi
     state: icon
