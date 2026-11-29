@@ -137,7 +137,8 @@ public static class PipePuzzle
             if (onPath[i])
                 continue;
             var r = rng.Next(100);
-            types[i] = r < 12 ? TypeEmpty : r < 47 ? TypeStraight : r < 85 ? TypeBend : r < 97 ? TypeT : TypeCross;
+            // No empty tiles: every cell holds a pipe.
+            types[i] = r < 38 ? TypeStraight : r < 80 ? TypeBend : r < 95 ? TypeT : TypeCross;
         }
     }
 

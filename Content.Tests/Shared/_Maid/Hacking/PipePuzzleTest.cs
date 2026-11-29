@@ -38,6 +38,7 @@ public sealed class PipePuzzleTest
 
             Assert.That(types, Has.Length.EqualTo(size * size));
             Assert.That(rots, Has.Length.EqualTo(size * size));
+            Assert.That(types, Has.None.EqualTo(PipePuzzle.TypeEmpty), $"seed {seed} has empty tile");
             Assert.That(PipePuzzle.IsSolved(size, types, rots), Is.False, $"seed {seed} generated solved");
             Assert.That(PipePuzzle.IsSolved(size, types, solution), Is.True, $"seed {seed} unsolvable");
         }

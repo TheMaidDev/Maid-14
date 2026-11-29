@@ -1,5 +1,6 @@
 using System.Numerics;
 using Robust.Client.UserInterface.CustomControls;
+using Content.Client.Stylesheets;
 using Content.Shared._Maid.Hacking;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
@@ -32,6 +33,7 @@ public sealed class HackWindow : DefaultWindow
         _locked = new PanelContainer
         {
             PanelOverride = new StyleBoxFlat { BackgroundColor = Color.Black },
+            Margin = new Thickness(4),
             Visible = false,
             VerticalExpand = true,
             HorizontalExpand = true,
@@ -45,13 +47,40 @@ public sealed class HackWindow : DefaultWindow
         };
         _locked.AddChild(_lockedLabel);
 
-        _game.AddChild(_timer);
-        _game.AddChild(_grid);
+        // Maid styling: textured frame, inset panels for the timer and the grid.
+        var timerPanel = new PanelContainer
+        {
+            StyleClasses = { StyleNano.StyleClassMaidTransparentBackground },
+            HorizontalExpand = true,
+            Margin = new Thickness(0, 0, 0, 6),
+        };
+        _timer.Margin = new Thickness(8, 4);
+        timerPanel.AddChild(_timer);
 
+        var gridPanel = new PanelContainer
+        {
+            StyleClasses = { StyleNano.StyleClassMaidTransparentBackground },
+            HorizontalAlignment = HAlignment.Center,
+        };
+        _grid.Margin = new Thickness(6);
+        gridPanel.AddChild(_grid);
+
+        _game.Margin = new Thickness(6);
+        _game.AddChild(timerPanel);
+        _game.AddChild(gridPanel);
+
+        var frame = new PanelContainer
+        {
+            StyleClasses = { StyleNano.StyleClassMaidTexturedBackground },
+            HorizontalExpand = true,
+            VerticalExpand = true,
+            Margin = new Thickness(4),
+        };
         var root = new Control { MinSize = new Vector2(200, 200) };
         root.AddChild(_game);
         root.AddChild(_locked);
-        Contents.AddChild(root);
+        frame.AddChild(root);
+        Contents.AddChild(frame);
 
         _grid.Solved += rot => OnSubmit?.Invoke(rot);
     }
@@ -83,7 +112,7 @@ public sealed class HackWindow : DefaultWindow
         if (locked)
         {
             // Keep the window the same size as the last puzzle so the black panel fills it.
-            _locked.MinSize = _hasPuzzle ? _grid.MinSize + new Vector2(0, 30) : new Vector2(300, 200);
+            _locked.MinSize = _hasPuzzle ? _grid.MinSize + new Vector2(12, 60) : new Vector2(300, 200);
         }
     }
 
