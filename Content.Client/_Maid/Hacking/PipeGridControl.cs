@@ -28,8 +28,8 @@ public sealed class PipeGridControl : Control
     private readonly Texture?[] _textures = new Texture?[5];
     // Quarter-turns clockwise to add so the art matches PipePuzzle base masks
     // (Straight=N|S, Bend=N|E, T=N|E|W, Cross=all).
-    // Art: straight is N|S (0), bend is E|S (1), T is E|W|S (2), cross symmetric.
-    private static readonly int[] ArtOffset = { 0, 0, 1, 2, 0 };
+    // Art: straight is N|S (0), bend is W|S (2), T is E|W|S (2), cross symmetric.
+    private static readonly int[] ArtOffset = { 0, 0, 2, 2, 0 };
 
     private int _size;
     private byte[] _types = Array.Empty<byte>();
