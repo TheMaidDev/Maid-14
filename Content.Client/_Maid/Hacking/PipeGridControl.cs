@@ -23,7 +23,6 @@ public sealed class PipeGridControl : Control
     private static readonly Color CellBg = new(0.08f, 0.1f, 0.12f);
     private static readonly Color EmptyBg = new(0.04f, 0.04f, 0.05f);
     private static readonly Color GridLine = new(0.25f, 0.28f, 0.32f);
-    private static readonly Color Connected = Color.LimeGreen;
 
     private readonly Texture?[] _textures = new Texture?[5];
     // Quarter-turns clockwise to add so the art matches PipePuzzle base masks
@@ -35,6 +34,22 @@ public sealed class PipeGridControl : Control
     private byte[] _types = Array.Empty<byte>();
     private byte[] _rotations = Array.Empty<byte>();
     private bool[] _connected = Array.Empty<bool>();
+
+    // Standard station pipe colours (spray painter palette + atmos pipe colours).
+    private static readonly Color[] Palette =
+    {
+        Color.FromHex("#990000"), // waste
+        Color.FromHex("#0055cc"), // distro
+        Color.FromHex("#03fcd3"), // air
+        Color.FromHex("#947507"), // mix
+        Color.FromHex("#FF1212"), // red
+        Color.FromHex("#B3A234"), // yellow
+        Color.FromHex("#3AB334"), // green
+        Color.FromHex("#0335FC"), // blue
+        Color.FromHex("#FFFFFF"), // white
+    };
+
+    private Color[] _tileColors = Array.Empty<Color>();
     private bool _sourceOk;
     private bool _sinkOk;
     private bool _submitted;
@@ -64,6 +79,15 @@ public sealed class PipeGridControl : Control
         _types = (byte[]) types.Clone();
         _rotations = (byte[]) rotations.Clone();
         _submitted = false;
+
+        // Deterministic per-puzzle colours (stable across repeated state pushes).
+        var seed = 17;
+        foreach (var t in types)
+            seed = unchecked(seed * 31 + t);
+        var rng = new Random(seed);
+        _tileColors = new Color[types.Length];
+        for (var i = 0; i < _tileColors.Length; i++)
+            _tileColors[i] = Palette[rng.Next(Palette.Length)];
 
         var cell = CellFor(size);
         MinSize = new Vector2(size * cell + Pad * 2, size * cell);
@@ -211,7 +235,7 @@ public sealed class PipeGridControl : Control
                     handle.SetTransform(Matrix3x2.Multiply(rot, orig));
                 }
 
-                handle.DrawTextureRect(tex, art, _connected[i] ? Connected : Color.White);
+                handle.DrawTextureRect(tex, art, _connected[i] ? _tileColors[i] : _tileColors[i] * new Color(0.7f, 0.7f, 0.7f));
                 handle.SetTransform(orig);
             }
         }
