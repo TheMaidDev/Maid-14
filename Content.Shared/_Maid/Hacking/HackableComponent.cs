@@ -26,6 +26,10 @@ public sealed partial class HackableComponent : Component
     /// <summary>Runtime: seed of the current minesweeper board.</summary>
     public int Seed;
 
+    /// <summary>Runtime: first clicked cell of the current minesweeper board (-1 until the first valid message).</summary>
+    public int FirstX = -1;
+    public int FirstY = -1;
+
     /// <summary>
     /// Time a hack attempt takes before the puzzle UI opens (seconds). 0 = open immediately.
     /// </summary>

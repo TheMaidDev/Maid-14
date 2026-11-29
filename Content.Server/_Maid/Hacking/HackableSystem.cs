@@ -110,6 +110,8 @@ public sealed class HackableSystem : EntitySystem
             comp.Types = Array.Empty<byte>();
             comp.Rotations = Array.Empty<byte>();
             comp.Seed = _random.Next();
+            comp.FirstX = -1;
+            comp.FirstY = -1;
             comp.EndTime = _timing.CurTime + TimeSpan.FromSeconds(comp.TimeLimit ?? MinesweeperPuzzle.DefaultTime(comp.Difficulty));
             comp.LockedOut = false;
             return;
@@ -184,13 +186,24 @@ public sealed class HackableSystem : EntitySystem
             || comp.EndTime is not { } end || end <= _timing.CurTime)
             return false;
 
-        return fx >= 0 && fy >= 0 && fx < comp.Size && fy < comp.Size;
+        if (fx < 0 || fy < 0 || fx >= comp.Size || fy >= comp.Size)
+            return false;
+
+        // The layout depends on the first click: remember it and refuse any other one afterwards.
+        if (comp.FirstX < 0)
+        {
+            comp.FirstX = fx;
+            comp.FirstY = fy;
+        }
+
+        return comp.FirstX == fx && comp.FirstY == fy;
     }
 
     private void OnMinesweeperSubmit(Entity<HackableComponent> ent, ref HackMinesweeperSubmitMessage msg)
     {
         var comp = ent.Comp;
-        if (!CanPlayMinesweeper(ent, msg.FirstX, msg.FirstY) || msg.Revealed == null)
+        if (msg.Revealed == null || !_interaction.InRangeUnobstructed(msg.Actor, ent.Owner)
+            || !CanPlayMinesweeper(ent, msg.FirstX, msg.FirstY))
             return;
 
         var mines = MinesweeperPuzzle.Generate(comp.Size, MinesweeperPuzzle.MinesFor(comp.Difficulty), comp.Seed, msg.FirstX, msg.FirstY);
@@ -198,9 +211,6 @@ public sealed class HackableSystem : EntitySystem
             return;
 
         var user = msg.Actor;
-        if (!_interaction.InRangeUnobstructed(user, ent.Owner))
-            return;
-
         _ui.CloseUi(ent.Owner, HackUiKey.Key);
         comp.Types = Array.Empty<byte>();
         comp.Rotations = Array.Empty<byte>();
@@ -213,7 +223,8 @@ public sealed class HackableSystem : EntitySystem
     private void OnMineHit(Entity<HackableComponent> ent, ref HackMineHitMessage msg)
     {
         var comp = ent.Comp;
-        if (!CanPlayMinesweeper(ent, msg.FirstX, msg.FirstY) || msg.X < 0 || msg.Y < 0 || msg.X >= comp.Size || msg.Y >= comp.Size)
+        if (!_interaction.InRangeUnobstructed(msg.Actor, ent.Owner)
+            || !CanPlayMinesweeper(ent, msg.FirstX, msg.FirstY) || msg.X < 0 || msg.Y < 0 || msg.X >= comp.Size || msg.Y >= comp.Size)
             return;
 
         // Re-check on the server that the reported cell really is a mine.

@@ -23,6 +23,7 @@ public sealed class HackWindow : DefaultWindow
     private TimeSpan _endTime;
     private bool _isLocked;
     private bool _hasPuzzle;
+    private bool _pendingLock;
 
     public event Action<byte[]>? OnSubmit;
     public event Action<int, int, bool[]>? OnMinesweeperSubmit;
@@ -90,6 +91,11 @@ public sealed class HackWindow : DefaultWindow
 
         _grid.Solved += rot => OnSubmit?.Invoke(rot);
         _mines.Won += (x, y, revealed) => OnMinesweeperSubmit?.Invoke(x, y, revealed);
+        _mines.LoseFinished += () =>
+        {
+            if (_pendingLock)
+                SetLocked(true);
+        };
         _mines.MineHit += (fx, fy, x, y) => OnMineHit?.Invoke(fx, fy, x, y);
     }
 
@@ -98,10 +104,18 @@ public sealed class HackWindow : DefaultWindow
         _endTime = state.EndTime;
         if (state.LockedOut)
         {
+            // Let the lost minesweeper board stay visible until its animation ends.
+            if (_mines.Visible && _mines.LoseAnimating)
+            {
+                _pendingLock = true;
+                return;
+            }
+
             SetLocked(true);
             return;
         }
 
+        _pendingLock = false;
         var sweeper = state.Game == HackGame.Minesweeper;
         _grid.Visible = !sweeper;
         _mines.Visible = sweeper;

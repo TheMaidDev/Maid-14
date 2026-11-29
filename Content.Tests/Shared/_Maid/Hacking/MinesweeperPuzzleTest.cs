@@ -50,4 +50,26 @@ public sealed class MinesweeperPuzzleTest
         Assert.That(MinesweeperPuzzle.Reveal(size, mines, revealed, new bool[size * size], mine % size, mine / size), Is.True);
         Assert.That(MinesweeperPuzzle.IsSolved(size, mines, revealed), Is.False);
     }
+
+    [Test]
+    public void TooManyMinesAreClampedAndCornerClickIsSafe()
+    {
+        var m = MinesweeperPuzzle.Generate(4, 100, 5, 0, 0);
+        // 4x4 minus the 2x2 safe area at the corner.
+        Assert.That(m.Count(x => x), Is.EqualTo(12));
+        Assert.That(m[0] || m[1] || m[4] || m[5], Is.False);
+    }
+
+    [Test]
+    public void FlaggedCellsAreNotRevealedAndBadLengthIsNotSolved()
+    {
+        const int size = 4;
+        var mines = MinesweeperPuzzle.Generate(size, 3, 9, 0, 0);
+        var revealed = new bool[size * size];
+        var flags = new bool[size * size];
+        flags[0] = true;
+        MinesweeperPuzzle.Reveal(size, mines, revealed, flags, 0, 0);
+        Assert.That(revealed[0], Is.False);
+        Assert.That(MinesweeperPuzzle.IsSolved(size, mines, new bool[3]), Is.False);
+    }
 }

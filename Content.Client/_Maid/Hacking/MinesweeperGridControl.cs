@@ -64,7 +64,18 @@ public sealed class MinesweeperGridControl : Control
     private bool _loseSent;
     private bool _pressing;
 
+    private byte[] _numbers = Array.Empty<byte>();
+    private readonly Dictionary<(string, int), VectorFont> _fonts = new();
+    private static readonly Vector2[] FlagTri = new Vector2[3];
+    private static readonly float[] Signs = { -1f, 1f };
+
     public bool Interactive = true;
+
+    /// <summary>True while the lost board is being shown, before the window may lock.</summary>
+    public bool LoseAnimating => _lost && _loseTimer > 0;
+
+    /// <summary>Raised when the lose animation is over.</summary>
+    public event Action? LoseFinished;
 
     /// <summary>Won board: first click and revealed cells.</summary>
     public event Action<int, int, bool[]>? Won;
@@ -96,6 +107,7 @@ public sealed class MinesweeperGridControl : Control
         _mineCount = mines;
         _seed = seed;
         _mines = null;
+        _numbers = Array.Empty<byte>();
         _revealed = new bool[size * size];
         _marks = new byte[size * size];
         _firstX = _firstY = -1;
@@ -104,6 +116,13 @@ public sealed class MinesweeperGridControl : Control
 
         var cell = CellFor(size);
         MinSize = new Vector2(size * cell + BoardPad * 2, size * cell + HeaderH + BoardPad * 2);
+    }
+
+    private VectorFont GetFont(string path, int size)
+    {
+        if (!_fonts.TryGetValue((path, size), out var font))
+            _fonts[(path, size)] = font = new VectorFont(_cache.GetResource<FontResource>(path), size);
+        return font;
     }
 
     private int Flags()
@@ -139,6 +158,9 @@ public sealed class MinesweeperGridControl : Control
             _firstX = x;
             _firstY = y;
             _mines = MinesweeperPuzzle.Generate(_size, _mineCount, _seed, x, y);
+            _numbers = new byte[_mines.Length];
+            for (var k = 0; k < _numbers.Length; k++)
+                _numbers[k] = (byte) MinesweeperPuzzle.Neighbours(_size, _mines, k % _size, k / _size);
         }
 
         var flagged = new bool[_marks.Length];
@@ -162,7 +184,7 @@ public sealed class MinesweeperGridControl : Control
         var i = y * _size + x;
         if (!_revealed[i])
             return;
-        var number = MinesweeperPuzzle.Neighbours(_size, _mines, x, y);
+        int number = _numbers[i];
         if (number == 0)
             return;
 
@@ -198,6 +220,8 @@ public sealed class MinesweeperGridControl : Control
         _hitX = x;
         _hitY = y;
         _loseTimer = LoseDelay;
+        // Tell the server right away so closing the window cannot dodge the lockout.
+        MineHit?.Invoke(_firstX, _firstY, x, y);
     }
 
     private void CheckWin()
@@ -265,7 +289,7 @@ public sealed class MinesweeperGridControl : Control
             return;
 
         _loseSent = true;
-        MineHit?.Invoke(_firstX, _firstY, _hitX, _hitY);
+        LoseFinished?.Invoke();
     }
 
     private Face CurrentFace => _lost ? Face.Dead : _won ? Face.Cool : _pressing ? Face.Oh : Face.Smile;
@@ -306,7 +330,7 @@ public sealed class MinesweeperGridControl : Control
     private void DrawLcd(DrawingHandleScreen handle, int value, UIBox2 box, float s)
     {
         handle.DrawRect(box, Color.Black);
-        var font = new VectorFont(_cache.GetResource<FontResource>("/Fonts/RobotoMono/RobotoMono-Bold.ttf"), 22);
+        var font = GetFont("/Fonts/RobotoMono/RobotoMono-Bold.ttf", 22);
         var text = (value < 0 ? "-" : "") + Math.Min(Math.Abs(value), 99).ToString(value < 0 ? "00" : "000");
         var dim = handle.GetDimensions(font, text, s);
         handle.DrawString(font, new Vector2(box.Left + (box.Width - dim.X) / 2, box.Top + (box.Height - dim.Y) / 2), text, s, Lcd);
@@ -334,7 +358,7 @@ public sealed class MinesweeperGridControl : Control
         switch (face)
         {
             case Face.Dead:
-                foreach (var sx in new[] { -1f, 1f })
+                foreach (var sx in Signs)
                 {
                     var p = c + new Vector2(sx * ex, ey);
                     var d = r * 0.2f;
@@ -381,10 +405,10 @@ public sealed class MinesweeperGridControl : Control
                 return;
             }
 
-            var n = _mines == null ? 0 : MinesweeperPuzzle.Neighbours(_size, _mines, x, y);
+            int n = _mines == null ? 0 : _numbers[i];
             if (n > 0)
             {
-                var font = new VectorFont(_cache.GetResource<FontResource>("/Fonts/NotoSans/NotoSans-Bold.ttf"), (int) (r.Width / s * 0.5f));
+                var font = GetFont("/Fonts/NotoSans/NotoSans-Bold.ttf", (int) (r.Width / s * 0.5f));
                 var text = n.ToString();
                 var dim = handle.GetDimensions(font, text, s);
                 handle.DrawString(font, new Vector2(r.Left + (r.Width - dim.X) / 2, r.Top + (r.Height - dim.Y) / 2), text, s, NumberColors[n]);
@@ -408,7 +432,7 @@ public sealed class MinesweeperGridControl : Control
         }
         else if (mark == 2)
         {
-            var font = new VectorFont(_cache.GetResource<FontResource>("/Fonts/NotoSans/NotoSans-Bold.ttf"), (int) (r.Width / s * 0.55f));
+            var font = GetFont("/Fonts/NotoSans/NotoSans-Bold.ttf", (int) (r.Width / s * 0.55f));
             var dim = handle.GetDimensions(font, "?", s);
             handle.DrawString(font, new Vector2(r.Left + (r.Width - dim.X) / 2, r.Top + (r.Height - dim.Y) / 2), "?", s, Color.FromHex("#ffd83a"));
         }
@@ -420,13 +444,10 @@ public sealed class MinesweeperGridControl : Control
         var poleX = r.Left + w * 0.52f;
         handle.DrawRect(new UIBox2(poleX - s, r.Top + w * 0.2f, poleX + s, r.Top + w * 0.78f), Color.Black);
         handle.DrawRect(new UIBox2(r.Left + w * 0.32f, r.Top + w * 0.74f, r.Left + w * 0.72f, r.Top + w * 0.82f), Color.Black);
-        var tri = new[]
-        {
-            new Vector2(poleX, r.Top + w * 0.2f),
-            new Vector2(r.Left + w * 0.22f, r.Top + w * 0.36f),
-            new Vector2(poleX, r.Top + w * 0.52f),
-        };
-        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, tri, FlagRed);
+        FlagTri[0] = new Vector2(poleX, r.Top + w * 0.2f);
+        FlagTri[1] = new Vector2(r.Left + w * 0.22f, r.Top + w * 0.36f);
+        FlagTri[2] = new Vector2(poleX, r.Top + w * 0.52f);
+        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, FlagTri, FlagRed);
     }
 
     private static void DrawMine(DrawingHandleScreen handle, Vector2 c, float r, float s)
