@@ -147,7 +147,11 @@ public sealed class HackableSystem : EntitySystem
             return;
 
         if (!_interaction.InRangeUnobstructed(user, ent.Owner))
+        {
+            // Resend state so the client unfreezes its grid.
+            PushState(ent);
             return;
+        }
 
         _ui.CloseUi(ent.Owner, HackUiKey.Key);
         comp.Types = Array.Empty<byte>();

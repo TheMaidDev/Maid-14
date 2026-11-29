@@ -53,6 +53,7 @@ public sealed class PipeGridControl : Control
     private bool _sourceOk;
     private bool _sinkOk;
     private bool _submitted;
+    private VectorFont? _font;
 
     public bool Interactive = true;
 
@@ -75,9 +76,12 @@ public sealed class PipeGridControl : Control
 
     public void SetPuzzle(int size, byte[] types, byte[] rotations)
     {
+        // Keep the player's local progress when the server re-sends the same puzzle.
+        var same = _size == size && _types.AsSpan().SequenceEqual(types) && _rotations.Length == rotations.Length;
         _size = size;
         _types = (byte[]) types.Clone();
-        _rotations = (byte[]) rotations.Clone();
+        if (!same)
+            _rotations = (byte[]) rotations.Clone();
         _submitted = false;
 
         // Deterministic per-puzzle colours (stable across repeated state pushes).
@@ -268,7 +272,8 @@ public sealed class PipeGridControl : Control
             handle.DrawRect(new UIBox2(hx, edge.Y - half, hx + 1.2f * scale, edge.Y + half), color);
         }
 
-        var font = new VectorFont(_cache.GetResource<FontResource>("/Fonts/NotoSans/NotoSans-Bold.ttf"), 12);
+        _font ??= new VectorFont(_cache.GetResource<FontResource>("/Fonts/NotoSans/NotoSans-Bold.ttf"), 12);
+        var font = _font;
         var dim = handle.GetDimensions(font, label, scale);
         var tx = side < 0 ? edge.X - pad + 2 * scale : edge.X + pad - dim.X - 2 * scale;
         handle.DrawString(font, new Vector2(tx, edge.Y - dim.Y / 2 - h * 3), label, scale, color);
