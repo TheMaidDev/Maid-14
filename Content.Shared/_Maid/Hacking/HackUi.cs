@@ -19,16 +19,21 @@ public sealed class HackBuiState : BoundUserInterfaceState
     public TimeSpan EndTime;
     public bool LockedOut;
     public HackGame Game;
-    /// <summary>Minesweeper only: board seed and mine count (<see cref="Size"/> is the board side).</summary>
-    public int Seed;
+    /// <summary>
+    /// Minesweeper only: the shared board (<see cref="Size"/> is the board side).
+    /// <see cref="Cells"/> uses the encoding of <see cref="MinesweeperPuzzle"/>; <see cref="Lost"/> means a mine was hit.
+    /// </summary>
     public int Mines;
+    public byte[] Cells = Array.Empty<byte>();
+    public bool Lost;
 
     public HackBuiState(int size, byte[] types, byte[] rotations, TimeSpan endTime, bool lockedOut,
-        HackGame game = HackGame.Pipes, int seed = 0, int mines = 0)
+        HackGame game = HackGame.Pipes, int mines = 0, byte[]? cells = null, bool lost = false)
     {
         Game = game;
-        Seed = seed;
         Mines = mines;
+        Cells = cells ?? Array.Empty<byte>();
+        Lost = lost;
         Size = size;
         Types = types;
         Rotations = rotations;
@@ -49,37 +54,23 @@ public sealed class HackSubmitMessage : BoundUserInterfaceMessage
     }
 }
 
-/// <summary>Client -> server (minesweeper): first clicked cell and the revealed cells of a won board.</summary>
+/// <summary>
+/// Client -> server (minesweeper): one move on the shared board.
+/// <see cref="Action"/> is one of <see cref="MinesweeperPuzzle.ActionReveal"/>, <see cref="MinesweeperPuzzle.ActionMark"/>,
+/// <see cref="MinesweeperPuzzle.ActionChord"/>.
+/// </summary>
 [Serializable, NetSerializable]
-public sealed class HackMinesweeperSubmitMessage : BoundUserInterfaceMessage
+public sealed class HackMinesweeperActionMessage : BoundUserInterfaceMessage
 {
-    public int FirstX;
-    public int FirstY;
-    public bool[] Revealed;
-
-    public HackMinesweeperSubmitMessage(int firstX, int firstY, bool[] revealed)
-    {
-        FirstX = firstX;
-        FirstY = firstY;
-        Revealed = revealed;
-    }
-}
-
-/// <summary>Client -> server (minesweeper): player stepped on a mine; the server locks the attempt out.</summary>
-[Serializable, NetSerializable]
-public sealed class HackMineHitMessage : BoundUserInterfaceMessage
-{
-    public int FirstX;
-    public int FirstY;
     public int X;
     public int Y;
+    public byte Action;
 
-    public HackMineHitMessage(int firstX, int firstY, int x, int y)
+    public HackMinesweeperActionMessage(int x, int y, byte action)
     {
-        FirstX = firstX;
-        FirstY = firstY;
         X = x;
         Y = y;
+        Action = action;
     }
 }
 

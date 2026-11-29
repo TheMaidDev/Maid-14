@@ -23,11 +23,10 @@ public sealed class HackWindow : DefaultWindow
     private TimeSpan _endTime;
     private bool _isLocked;
     private bool _hasPuzzle;
-    private bool _pendingLock;
+    private TimeSpan? _lockAt;
 
     public event Action<byte[]>? OnSubmit;
-    public event Action<int, int, bool[]>? OnMinesweeperSubmit;
-    public event Action<int, int, int, int>? OnMineHit;
+    public event Action<int, int, byte>? OnMinesweeperAction;
 
     public HackWindow()
     {
@@ -90,13 +89,7 @@ public sealed class HackWindow : DefaultWindow
         Contents.AddChild(frame);
 
         _grid.Solved += rot => OnSubmit?.Invoke(rot);
-        _mines.Won += (x, y, revealed) => OnMinesweeperSubmit?.Invoke(x, y, revealed);
-        _mines.LoseFinished += () =>
-        {
-            if (_pendingLock)
-                SetLocked(true);
-        };
-        _mines.MineHit += (fx, fy, x, y) => OnMineHit?.Invoke(fx, fy, x, y);
+        _mines.Action += (x, y, action) => OnMinesweeperAction?.Invoke(x, y, action);
     }
 
     public void UpdateState(HackBuiState state)
@@ -104,23 +97,30 @@ public sealed class HackWindow : DefaultWindow
         _endTime = state.EndTime;
         if (state.LockedOut)
         {
-            // Let the lost minesweeper board stay visible until its animation ends.
-            if (_mines.Visible && _mines.LoseAnimating)
+            // A lost minesweeper board is shown to everybody for a moment before the lockout screen.
+            if (state.Game == HackGame.Minesweeper && state.Lost && state.Cells.Length == state.Size * state.Size)
             {
-                _pendingLock = true;
+                _grid.Visible = false;
+                _mines.Visible = true;
+                _mines.SetState(state.Size, state.Mines, state.Cells, true);
+                _hasPuzzle = true;
+                SetLocked(false);
+                _mines.Interactive = false;
+                _lockAt ??= _timing.CurTime + TimeSpan.FromSeconds(1.4);
                 return;
             }
+
 
             SetLocked(true);
             return;
         }
 
-        _pendingLock = false;
+        _lockAt = null;
         var sweeper = state.Game == HackGame.Minesweeper;
         _grid.Visible = !sweeper;
         _mines.Visible = sweeper;
         if (sweeper)
-            _mines.SetPuzzle(state.Size, state.Mines, state.Seed);
+            _mines.SetState(state.Size, state.Mines, state.Cells, false);
         else
             _grid.SetPuzzle(state.Size, state.Types, state.Rotations);
         _hasPuzzle = true;
@@ -164,7 +164,14 @@ public sealed class HackWindow : DefaultWindow
     protected override void FrameUpdate(FrameEventArgs args)
     {
         base.FrameUpdate(args);
-        if (_hasPuzzle && !_isLocked)
+        if (_lockAt is { } at && _timing.CurTime >= at)
+        {
+            _lockAt = null;
+            SetLocked(true);
+            return;
+        }
+
+        if (_hasPuzzle && !_isLocked && _lockAt == null)
             UpdateTimer();
     }
 }

@@ -23,13 +23,6 @@ public sealed partial class HackableComponent : Component
     [DataField]
     public HackGame Game = HackGame.Pipes;
 
-    /// <summary>Runtime: seed of the current minesweeper board.</summary>
-    public int Seed;
-
-    /// <summary>Runtime: first clicked cell of the current minesweeper board (-1 until the first valid message).</summary>
-    public int FirstX = -1;
-    public int FirstY = -1;
-
     /// <summary>
     /// Time a hack attempt takes before the puzzle UI opens (seconds). 0 = open immediately.
     /// </summary>
@@ -42,6 +35,15 @@ public sealed partial class HackableComponent : Component
     public int Size;
     public TimeSpan? EndTime;
     public bool LockedOut;
+
+    // Minesweeper runtime: one shared board for everybody using this entity (server only).
+    public int Seed;
+    /// <summary>Null until the first reveal (mines are placed after it).</summary>
+    public bool[]? Mines;
+    public bool[] Revealed = Array.Empty<bool>();
+    /// <summary>0 none, 1 flag, 2 question mark.</summary>
+    public byte[] Marks = Array.Empty<byte>();
+    public int HitIndex = -1;
 }
 
 [Serializable, NetSerializable]

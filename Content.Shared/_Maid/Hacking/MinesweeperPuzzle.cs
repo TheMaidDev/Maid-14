@@ -7,6 +7,11 @@ namespace Content.Shared._Maid.Hacking;
 /// </summary>
 public static class MinesweeperPuzzle
 {
+    // Cell encoding in HackBuiState.Cells: 0..8 = revealed number, then the markers below.
+    public const byte CellCovered = 9, CellFlag = 10, CellQuestion = 11, CellMine = 12, CellHitMine = 13, CellWrongFlag = 14;
+
+    public const byte ActionReveal = 0, ActionMark = 1, ActionChord = 2;
+
     public static int SizeFor(HackDifficulty d) => d switch
     {
         HackDifficulty.Easy => 8,
@@ -77,10 +82,10 @@ public static class MinesweeperPuzzle
     }
 
     /// <summary>
-    /// Reveals (x, y) and flood-fills through zero cells. Flagged cells are skipped.
+    /// Reveals (x, y) and flood-fills through zero cells. Flagged cells (mark 1) are skipped.
     /// Returns true if a mine was revealed.
     /// </summary>
-    public static bool Reveal(int size, IReadOnlyList<bool> mines, bool[] revealed, IReadOnlyList<bool> flagged, int x, int y)
+    public static bool Reveal(int size, IReadOnlyList<bool> mines, bool[] revealed, IReadOnlyList<byte> marks, int x, int y)
     {
         var stack = new Stack<(int, int)>();
         stack.Push((x, y));
@@ -91,7 +96,7 @@ public static class MinesweeperPuzzle
             if (cx < 0 || cy < 0 || cx >= size || cy >= size)
                 continue;
             var i = cy * size + cx;
-            if (revealed[i] || flagged[i])
+            if (revealed[i] || marks[i] == 1)
                 continue;
             revealed[i] = true;
             if (mines[i])
@@ -122,5 +127,71 @@ public static class MinesweeperPuzzle
         }
 
         return true;
+    }
+
+    /// <summary>
+    /// Opens the neighbours of a revealed number whose flag count equals it.
+    /// Returns true if that revealed a mine. Does nothing if the flag count does not match.
+    /// </summary>
+    public static bool Chord(int size, IReadOnlyList<bool> mines, bool[] revealed, IReadOnlyList<byte> marks, int x, int y)
+    {
+        if (!revealed[y * size + x])
+            return false;
+        var number = Neighbours(size, mines, x, y);
+        if (number == 0)
+            return false;
+
+        var flags = 0;
+        for (var dy = -1; dy <= 1; dy++)
+        for (var dx = -1; dx <= 1; dx++)
+        {
+            var nx = x + dx;
+            var ny = y + dy;
+            if ((dx != 0 || dy != 0) && nx >= 0 && ny >= 0 && nx < size && ny < size && marks[ny * size + nx] == 1)
+                flags++;
+        }
+
+        if (flags != number)
+            return false;
+
+        var hit = false;
+        for (var dy = -1; dy <= 1; dy++)
+        for (var dx = -1; dx <= 1; dx++)
+        {
+            var nx = x + dx;
+            var ny = y + dy;
+            if ((dx == 0 && dy == 0) || nx < 0 || ny < 0 || nx >= size || ny >= size)
+                continue;
+            if (Reveal(size, mines, revealed, marks, nx, ny))
+                hit = true;
+        }
+
+        return hit;
+    }
+
+    /// <summary>
+    /// Builds the public view of the board sent to clients. Mines are only included when
+    /// <paramref name="lost"/> is set (<paramref name="mines"/> may be null before the first click).
+    /// </summary>
+    public static byte[] ToCells(int size, IReadOnlyList<bool>? mines, IReadOnlyList<bool> revealed, IReadOnlyList<byte> marks,
+        bool lost, int hitIndex)
+    {
+        var cells = new byte[size * size];
+        for (var i = 0; i < cells.Length; i++)
+        {
+            var isMine = mines != null && mines[i];
+            if (lost && i == hitIndex)
+                cells[i] = CellHitMine;
+            else if (lost && isMine && marks[i] != 1)
+                cells[i] = CellMine;
+            else if (lost && !isMine && marks[i] == 1)
+                cells[i] = CellWrongFlag;
+            else if (revealed[i])
+                cells[i] = mines == null ? (byte) 0 : (byte) Neighbours(size, mines, i % size, i / size);
+            else
+                cells[i] = marks[i] switch { 1 => CellFlag, 2 => CellQuestion, _ => CellCovered };
+        }
+
+        return cells;
     }
 }

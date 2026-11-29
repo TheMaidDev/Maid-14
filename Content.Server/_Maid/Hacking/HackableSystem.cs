@@ -38,8 +38,7 @@ public sealed class HackableSystem : EntitySystem
         SubscribeLocalEvent<HackableComponent, GetVerbsEvent<AlternativeVerb>>(OnGetVerbs);
         SubscribeLocalEvent<HackableComponent, HackDoAfterEvent>(OnDoAfter);
         SubscribeLocalEvent<HackableComponent, HackSubmitMessage>(OnSubmit);
-        SubscribeLocalEvent<HackableComponent, HackMinesweeperSubmitMessage>(OnMinesweeperSubmit);
-        SubscribeLocalEvent<HackableComponent, HackMineHitMessage>(OnMineHit);
+        SubscribeLocalEvent<HackableComponent, HackMinesweeperActionMessage>(OnMinesweeperAction);
     }
 
     private bool CanHack(Entity<HackableComponent> ent)
@@ -110,8 +109,10 @@ public sealed class HackableSystem : EntitySystem
             comp.Types = Array.Empty<byte>();
             comp.Rotations = Array.Empty<byte>();
             comp.Seed = _random.Next();
-            comp.FirstX = -1;
-            comp.FirstY = -1;
+            comp.Mines = null;
+            comp.Revealed = new bool[comp.Size * comp.Size];
+            comp.Marks = new byte[comp.Size * comp.Size];
+            comp.HitIndex = -1;
             comp.EndTime = _timing.CurTime + TimeSpan.FromSeconds(comp.TimeLimit ?? MinesweeperPuzzle.DefaultTime(comp.Difficulty));
             comp.LockedOut = false;
             return;
@@ -126,9 +127,18 @@ public sealed class HackableSystem : EntitySystem
     private void PushState(Entity<HackableComponent> ent)
     {
         var comp = ent.Comp;
-        var mines = comp.Game == HackGame.Minesweeper ? MinesweeperPuzzle.MinesFor(comp.Difficulty) : 0;
+        var mines = 0;
+        byte[]? cells = null;
+        var lost = false;
+        if (comp.Game == HackGame.Minesweeper && comp.Size > 0)
+        {
+            mines = MinesweeperPuzzle.MinesFor(comp.Difficulty);
+            lost = comp.HitIndex >= 0;
+            cells = MinesweeperPuzzle.ToCells(comp.Size, comp.Mines, comp.Revealed, comp.Marks, lost, comp.HitIndex);
+        }
+
         var state = new HackBuiState(comp.Size, comp.Types, comp.Rotations, comp.EndTime ?? TimeSpan.Zero, comp.LockedOut,
-            comp.Game, comp.Seed, mines);
+            comp.Game, mines, cells, lost);
         _ui.SetUiState(ent.Owner, HackUiKey.Key, state);
     }
 
@@ -179,62 +189,93 @@ public sealed class HackableSystem : EntitySystem
         ApplyEffect(ent, user);
     }
 
-    private bool CanPlayMinesweeper(Entity<HackableComponent> ent, int fx, int fy)
+    /// <summary>
+    /// One move on the shared minesweeper board. The server owns the whole state (mines, revealed cells, marks),
+    /// so every player using the entity sees and affects the same board.
+    /// </summary>
+    private void OnMinesweeperAction(Entity<HackableComponent> ent, ref HackMinesweeperActionMessage msg)
     {
         var comp = ent.Comp;
-        if (comp.Game != HackGame.Minesweeper || comp.LockedOut || comp.Size == 0
+        var size = comp.Size;
+        if (comp.Game != HackGame.Minesweeper || comp.LockedOut || size == 0
             || comp.EndTime is not { } end || end <= _timing.CurTime)
-            return false;
-
-        if (fx < 0 || fy < 0 || fx >= comp.Size || fy >= comp.Size)
-            return false;
-
-        // The layout depends on the first click: remember it and refuse any other one afterwards.
-        if (comp.FirstX < 0)
-        {
-            comp.FirstX = fx;
-            comp.FirstY = fy;
-        }
-
-        return comp.FirstX == fx && comp.FirstY == fy;
-    }
-
-    private void OnMinesweeperSubmit(Entity<HackableComponent> ent, ref HackMinesweeperSubmitMessage msg)
-    {
-        var comp = ent.Comp;
-        if (msg.Revealed == null || !_interaction.InRangeUnobstructed(msg.Actor, ent.Owner)
-            || !CanPlayMinesweeper(ent, msg.FirstX, msg.FirstY))
             return;
 
-        var mines = MinesweeperPuzzle.Generate(comp.Size, MinesweeperPuzzle.MinesFor(comp.Difficulty), comp.Seed, msg.FirstX, msg.FirstY);
-        if (!MinesweeperPuzzle.IsSolved(comp.Size, mines, msg.Revealed))
+        if (msg.X < 0 || msg.Y < 0 || msg.X >= size || msg.Y >= size)
             return;
 
         var user = msg.Actor;
-        _ui.CloseUi(ent.Owner, HackUiKey.Key);
-        comp.Types = Array.Empty<byte>();
-        comp.Rotations = Array.Empty<byte>();
-        comp.Size = 0;
-        comp.EndTime = null;
+        if (!_interaction.InRangeUnobstructed(user, ent.Owner))
+            return;
 
-        ApplyEffect(ent, user);
+        var i = msg.Y * size + msg.X;
+        switch (msg.Action)
+        {
+            case MinesweeperPuzzle.ActionMark:
+                if (comp.Revealed[i])
+                    return;
+                comp.Marks[i] = (byte) ((comp.Marks[i] + 1) % 3);
+                break;
+
+            case MinesweeperPuzzle.ActionReveal:
+                if (comp.Revealed[i] || comp.Marks[i] == 1)
+                    return;
+                // Mines are placed after the first reveal, keeping that cell and its neighbours safe.
+                comp.Mines ??= MinesweeperPuzzle.Generate(size, MinesweeperPuzzle.MinesFor(comp.Difficulty), comp.Seed, msg.X, msg.Y);
+                if (MinesweeperPuzzle.Reveal(size, comp.Mines, comp.Revealed, comp.Marks, msg.X, msg.Y))
+                    Lose(ent, i);
+                break;
+
+            case MinesweeperPuzzle.ActionChord:
+                if (comp.Mines == null || !comp.Revealed[i])
+                    return;
+                if (MinesweeperPuzzle.Chord(size, comp.Mines, comp.Revealed, comp.Marks, msg.X, msg.Y))
+                    Lose(ent, FirstRevealedMine(comp));
+                break;
+
+            default:
+                return;
+        }
+
+        if (comp.Mines != null && !comp.LockedOut && MinesweeperPuzzle.IsSolved(size, comp.Mines, comp.Revealed))
+        {
+            _ui.CloseUi(ent.Owner, HackUiKey.Key);
+            ResetBoard(comp);
+            ApplyEffect(ent, user);
+            return;
+        }
+
+        PushState(ent);
     }
 
-    private void OnMineHit(Entity<HackableComponent> ent, ref HackMineHitMessage msg)
+    private static int FirstRevealedMine(HackableComponent comp)
     {
-        var comp = ent.Comp;
-        if (!_interaction.InRangeUnobstructed(msg.Actor, ent.Owner)
-            || !CanPlayMinesweeper(ent, msg.FirstX, msg.FirstY) || msg.X < 0 || msg.Y < 0 || msg.X >= comp.Size || msg.Y >= comp.Size)
-            return;
+        for (var i = 0; i < comp.Revealed.Length; i++)
+        {
+            if (comp.Revealed[i] && comp.Mines![i])
+                return i;
+        }
 
-        // Re-check on the server that the reported cell really is a mine.
-        var mines = MinesweeperPuzzle.Generate(comp.Size, MinesweeperPuzzle.MinesFor(comp.Difficulty), comp.Seed, msg.FirstX, msg.FirstY);
-        if (!mines[msg.Y * comp.Size + msg.X])
-            return;
+        return -1;
+    }
 
-        comp.LockedOut = true;
-        comp.EndTime = _timing.CurTime;
-        PushState(ent);
+    private void Lose(Entity<HackableComponent> ent, int hitIndex)
+    {
+        ent.Comp.HitIndex = hitIndex;
+        ent.Comp.LockedOut = true;
+        ent.Comp.EndTime = _timing.CurTime;
+    }
+
+    private static void ResetBoard(HackableComponent comp)
+    {
+        comp.Types = Array.Empty<byte>();
+        comp.Rotations = Array.Empty<byte>();
+        comp.Mines = null;
+        comp.Revealed = Array.Empty<bool>();
+        comp.Marks = Array.Empty<byte>();
+        comp.HitIndex = -1;
+        comp.Size = 0;
+        comp.EndTime = null;
     }
 
     /// <summary>
