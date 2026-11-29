@@ -15,6 +15,7 @@ public sealed class HackWindow : DefaultWindow
     [Dependency] private readonly IGameTiming _timing = default!;
 
     private readonly PipeGridControl _grid = new();
+    private readonly MinesweeperGridControl _mines = new();
     private readonly Label _timer = new() { HorizontalAlignment = HAlignment.Center };
     private readonly BoxContainer _game = new() { Orientation = BoxContainer.LayoutOrientation.Vertical };
     private readonly PanelContainer _locked;
@@ -24,6 +25,8 @@ public sealed class HackWindow : DefaultWindow
     private bool _hasPuzzle;
 
     public event Action<byte[]>? OnSubmit;
+    public event Action<int, int, bool[]>? OnMinesweeperSubmit;
+    public event Action<int, int, int, int>? OnMineHit;
 
     public HackWindow()
     {
@@ -64,6 +67,9 @@ public sealed class HackWindow : DefaultWindow
         };
         _grid.Margin = new Thickness(6);
         gridPanel.AddChild(_grid);
+        _mines.Margin = new Thickness(6);
+        _mines.Visible = false;
+        gridPanel.AddChild(_mines);
 
         _game.Margin = new Thickness(6);
         _game.AddChild(timerPanel);
@@ -83,6 +89,8 @@ public sealed class HackWindow : DefaultWindow
         Contents.AddChild(frame);
 
         _grid.Solved += rot => OnSubmit?.Invoke(rot);
+        _mines.Won += (x, y, revealed) => OnMinesweeperSubmit?.Invoke(x, y, revealed);
+        _mines.MineHit += (fx, fy, x, y) => OnMineHit?.Invoke(fx, fy, x, y);
     }
 
     public void UpdateState(HackBuiState state)
@@ -94,7 +102,13 @@ public sealed class HackWindow : DefaultWindow
             return;
         }
 
-        _grid.SetPuzzle(state.Size, state.Types, state.Rotations);
+        var sweeper = state.Game == HackGame.Minesweeper;
+        _grid.Visible = !sweeper;
+        _mines.Visible = sweeper;
+        if (sweeper)
+            _mines.SetPuzzle(state.Size, state.Mines, state.Seed);
+        else
+            _grid.SetPuzzle(state.Size, state.Types, state.Rotations);
         _hasPuzzle = true;
         SetLocked(false);
         UpdateTimer();
@@ -109,10 +123,11 @@ public sealed class HackWindow : DefaultWindow
         _locked.Visible = locked;
         _game.Visible = !locked;
         _grid.Interactive = !locked;
+        _mines.Interactive = !locked;
         if (locked)
         {
             // Keep the window the same size as the last puzzle so the black panel fills it.
-            _locked.MinSize = _hasPuzzle ? _grid.MinSize + new Vector2(12, 60) : new Vector2(300, 200);
+            _locked.MinSize = _hasPuzzle ? (_mines.Visible ? _mines.MinSize : _grid.MinSize) + new Vector2(12, 60) : new Vector2(300, 200);
         }
     }
 

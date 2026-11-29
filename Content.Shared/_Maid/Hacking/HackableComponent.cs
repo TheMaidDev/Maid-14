@@ -19,6 +19,13 @@ public sealed partial class HackableComponent : Component
     [DataField]
     public float? TimeLimit;
 
+    /// <summary>Which minigame is played.</summary>
+    [DataField]
+    public HackGame Game = HackGame.Pipes;
+
+    /// <summary>Runtime: seed of the current minesweeper board.</summary>
+    public int Seed;
+
     /// <summary>
     /// Time a hack attempt takes before the puzzle UI opens (seconds). 0 = open immediately.
     /// </summary>
@@ -42,4 +49,11 @@ public enum HackDifficulty : byte
     Medium,
     /// <summary>15x15</summary>
     Hard,
+}
+
+[Serializable, NetSerializable]
+public enum HackGame : byte
+{
+    Pipes,
+    Minesweeper,
 }

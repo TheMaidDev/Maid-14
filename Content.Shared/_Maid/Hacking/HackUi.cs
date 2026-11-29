@@ -18,9 +18,17 @@ public sealed class HackBuiState : BoundUserInterfaceState
     /// <summary>Server <c>IGameTiming.CurTime</c> at which the attempt expires.</summary>
     public TimeSpan EndTime;
     public bool LockedOut;
+    public HackGame Game;
+    /// <summary>Minesweeper only: board seed and mine count (<see cref="Size"/> is the board side).</summary>
+    public int Seed;
+    public int Mines;
 
-    public HackBuiState(int size, byte[] types, byte[] rotations, TimeSpan endTime, bool lockedOut)
+    public HackBuiState(int size, byte[] types, byte[] rotations, TimeSpan endTime, bool lockedOut,
+        HackGame game = HackGame.Pipes, int seed = 0, int mines = 0)
     {
+        Game = game;
+        Seed = seed;
+        Mines = mines;
         Size = size;
         Types = types;
         Rotations = rotations;
@@ -38,6 +46,40 @@ public sealed class HackSubmitMessage : BoundUserInterfaceMessage
     public HackSubmitMessage(byte[] rotations)
     {
         Rotations = rotations;
+    }
+}
+
+/// <summary>Client -> server (minesweeper): first clicked cell and the revealed cells of a won board.</summary>
+[Serializable, NetSerializable]
+public sealed class HackMinesweeperSubmitMessage : BoundUserInterfaceMessage
+{
+    public int FirstX;
+    public int FirstY;
+    public bool[] Revealed;
+
+    public HackMinesweeperSubmitMessage(int firstX, int firstY, bool[] revealed)
+    {
+        FirstX = firstX;
+        FirstY = firstY;
+        Revealed = revealed;
+    }
+}
+
+/// <summary>Client -> server (minesweeper): player stepped on a mine; the server locks the attempt out.</summary>
+[Serializable, NetSerializable]
+public sealed class HackMineHitMessage : BoundUserInterfaceMessage
+{
+    public int FirstX;
+    public int FirstY;
+    public int X;
+    public int Y;
+
+    public HackMineHitMessage(int firstX, int firstY, int x, int y)
+    {
+        FirstX = firstX;
+        FirstY = firstY;
+        X = x;
+        Y = y;
     }
 }
 
