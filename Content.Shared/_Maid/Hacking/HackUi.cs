@@ -29,15 +29,20 @@ public sealed class HackBuiState : BoundUserInterfaceState
     }
 }
 
-/// <summary>Client -> server: current rotations; server verifies with <see cref="PipePuzzle.IsSolved"/>.</summary>
+/// <summary>
+/// Client -> server: rotate one tile. The puzzle is shared per entity and the server owns the rotations;
+/// the server checks for completion after every rotation and pushes the new state to all viewers.
+/// </summary>
 [Serializable, NetSerializable]
-public sealed class HackSubmitMessage : BoundUserInterfaceMessage
+public sealed class HackRotateMessage : BoundUserInterfaceMessage
 {
-    public byte[] Rotations;
+    public int Index;
+    public bool Clockwise;
 
-    public HackSubmitMessage(byte[] rotations)
+    public HackRotateMessage(int index, bool clockwise)
     {
-        Rotations = rotations;
+        Index = index;
+        Clockwise = clockwise;
     }
 }
 

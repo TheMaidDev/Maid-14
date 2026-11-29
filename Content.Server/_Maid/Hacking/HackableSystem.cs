@@ -37,7 +37,7 @@ public sealed class HackableSystem : EntitySystem
 
         SubscribeLocalEvent<HackableComponent, GetVerbsEvent<AlternativeVerb>>(OnGetVerbs);
         SubscribeLocalEvent<HackableComponent, HackDoAfterEvent>(OnDoAfter);
-        SubscribeLocalEvent<HackableComponent, HackSubmitMessage>(OnSubmit);
+        SubscribeLocalEvent<HackableComponent, HackRotateMessage>(OnRotate);
     }
 
     private bool CanHack(Entity<HackableComponent> ent)
@@ -132,7 +132,7 @@ public sealed class HackableSystem : EntitySystem
         }
     }
 
-    private void OnSubmit(Entity<HackableComponent> ent, ref HackSubmitMessage msg)
+    private void OnRotate(Entity<HackableComponent> ent, ref HackRotateMessage msg)
     {
         var comp = ent.Comp;
         var user = msg.Actor;
@@ -140,15 +140,22 @@ public sealed class HackableSystem : EntitySystem
         if (comp.LockedOut || comp.Size == 0 || comp.EndTime is not { } end || end <= _timing.CurTime)
             return;
 
-        if (msg.Rotations == null || msg.Rotations.Length != comp.Types.Length)
-            return;
-
-        if (!PipePuzzle.IsSolved(comp.Size, comp.Types, msg.Rotations))
+        if (msg.Index < 0 || msg.Index >= comp.Rotations.Length)
             return;
 
         if (!_interaction.InRangeUnobstructed(user, ent.Owner))
         {
-            // Resend state so the client unfreezes its grid.
+            // Resend state so the client drops any optimistic rotation.
+            PushState(ent);
+            return;
+        }
+
+        var delta = msg.Clockwise ? 1 : 3;
+        comp.Rotations[msg.Index] = (byte) ((comp.Rotations[msg.Index] + delta) & 3);
+
+        if (!PipePuzzle.IsSolved(comp.Size, comp.Types, comp.Rotations))
+        {
+            // Shared puzzle: everyone with the UI open sees the change.
             PushState(ent);
             return;
         }

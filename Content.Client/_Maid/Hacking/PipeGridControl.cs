@@ -52,13 +52,13 @@ public sealed class PipeGridControl : Control
     private Color[] _tileColors = Array.Empty<Color>();
     private bool _sourceOk;
     private bool _sinkOk;
-    private bool _submitted;
     private VectorFont? _font;
 
     public bool Interactive = true;
 
     /// <summary>Raised once when the puzzle becomes solved by the player.</summary>
-    public event Action<byte[]>? Solved;
+    /// <summary>Raised with (tile index, clockwise) when the player rotates a tile; the server owns the state.</summary>
+    public event Action<int, bool>? Rotated;
 
     public PipeGridControl()
     {
@@ -76,13 +76,10 @@ public sealed class PipeGridControl : Control
 
     public void SetPuzzle(int size, byte[] types, byte[] rotations)
     {
-        // Keep the player's local progress when the server re-sends the same puzzle.
-        var same = _size == size && _types.AsSpan().SequenceEqual(types) && _rotations.Length == rotations.Length;
+        // The puzzle is shared and server-authoritative: always take the server rotations.
         _size = size;
         _types = (byte[]) types.Clone();
-        if (!same)
-            _rotations = (byte[]) rotations.Clone();
-        _submitted = false;
+        _rotations = (byte[]) rotations.Clone();
 
         // Deterministic per-puzzle colours (stable across repeated state pushes).
         var seed = 17;
@@ -165,7 +162,7 @@ public sealed class PipeGridControl : Control
     {
         base.KeyBindDown(args);
 
-        if (!Interactive || _size <= 0 || _submitted)
+        if (!Interactive || _size <= 0)
             return;
 
         int delta;
@@ -192,15 +189,11 @@ public sealed class PipeGridControl : Control
             return;
         }
 
+        // Optimistic local rotation; the server state overwrites it.
         _rotations[i] = (byte) ((_rotations[i] + delta) & 3);
         args.Handle();
         Recompute();
-
-        if (PipePuzzle.IsSolved(_size, _types, _rotations))
-        {
-            _submitted = true;
-            Solved?.Invoke((byte[]) _rotations.Clone());
-        }
+        Rotated?.Invoke(i, delta == 1);
     }
 
     protected override void Draw(DrawingHandleScreen handle)

@@ -23,7 +23,7 @@ public sealed class HackWindow : DefaultWindow
     private bool _isLocked;
     private bool _hasPuzzle;
 
-    public event Action<byte[]>? OnSubmit;
+    public event Action<int, bool>? OnRotate;
 
     public HackWindow()
     {
@@ -82,7 +82,7 @@ public sealed class HackWindow : DefaultWindow
         frame.AddChild(root);
         Contents.AddChild(frame);
 
-        _grid.Solved += rot => OnSubmit?.Invoke(rot);
+        _grid.Rotated += (i, cw) => OnRotate?.Invoke(i, cw);
     }
 
     public void UpdateState(HackBuiState state)
