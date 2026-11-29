@@ -1,0 +1,9 @@
+dismember-shout-1 = Свежее мясо!
+dismember-shout-2 = Иди к Пуджу!
+dismember-shout-3 = Время обедать!
+dismember-shout-4 = А ну иди сюда!
+dismember-fail-dead = Тут уже нечего жевать.
+dismember-start-others = { CAPITALIZE(THE($user)) } хватает { THE($target) } и начинает рвать на куски!
+dismember-start-target = { CAPITALIZE(THE($user)) } пожирает вас заживо!
+dismember-start-user = Вы вгрызаетесь в { THE($target) }.
+dismember-killed = { CAPITALIZE(THE($target)) } разорван в клочья!

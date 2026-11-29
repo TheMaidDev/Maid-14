@@ -1,0 +1,7 @@
+- type: soundCollection
+  id: MaidDismemberBite
+  files:
+  - /Audio/Effects/bite.ogg
+  - /Audio/Effects/gib1.ogg
+  - /Audio/Effects/gib2.ogg
+  - /Audio/Effects/gib3.ogg

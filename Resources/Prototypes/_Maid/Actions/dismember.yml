@@ -1,0 +1,20 @@
+- type: entity
+  parent: BaseAction
+  id: ActionDismember
+  name: "[color=#a3201a]Dismember[/color]"
+  description: Grab an adjacent creature and devour it alive for almost three seconds. The victim is stunned and pulled in, every bite heals you. Moving breaks the channel.
+  components:
+  - type: Action
+    icon: { sprite: Objects/Weapons/Melee/cleaver.rsi, state: icon }
+    iconOn: { sprite: Objects/Weapons/Melee/cleaver.rsi, state: icon }
+    itemIconStyle: BigAction
+    useDelay: 20
+    priority: 1
+  - type: TargetAction
+    range: 2
+  - type: EntityTargetAction
+    canTargetSelf: false
+    whitelist:
+      components:
+      - MobState
+    event: !type:DismemberActionEvent
