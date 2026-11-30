@@ -1,0 +1,27 @@
+# Hacker key: applies the successful-hack effect to a hackable entity, skipping the minigame and the retry lock.
+# Reuses the cryptographic sequencer art, tinted ice blue.
+- type: entity
+  parent: [BaseItem, BaseSyndicateContraband]
+  id: IceBreaker
+  name: I.C.E. Breaker
+  description: Intrusion countermeasures? Never heard of them. Breaches any hackable lock in a moment, no puzzles involved.
+  suffix: Unlimited
+  components:
+  - type: IceBreaker
+  - type: Sprite
+    sprite: Objects/Tools/emag.rsi
+    state: icon
+    color: "#8fe3ff"
+  - type: Item
+    sprite: Objects/Tools/emag.rsi
+    storedRotation: -90
+  - type: StaticPrice
+    price: 2500
+
+- type: entity
+  parent: IceBreaker
+  id: IceBreakerLimited
+  suffix: 3 charges
+  components:
+  - type: IceBreaker
+    charges: 3

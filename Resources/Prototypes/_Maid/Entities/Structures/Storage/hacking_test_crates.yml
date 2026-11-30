@@ -1,0 +1,79 @@
+# Test crates for the hacking minigames: one per game and difficulty, plus one with a retry limit.
+# Locked to Central Command access so the only way in is hacking (or an I.C.E. Breaker).
+
+- type: entity
+  parent: CrateBaseSecure
+  id: CrateHackTestBase
+  abstract: true
+  name: hacking test crate
+  description: A secure crate for testing the hacking minigames.
+  categories: [ Debug ]
+  components:
+  - type: AccessReader
+    access: [["CentralCommand"]]
+
+- type: entity
+  parent: CrateHackTestBase
+  id: CrateHackTestPipesEasy
+  suffix: Pipes, Easy
+  components:
+  - type: Hackable
+    game: Pipes
+    difficulty: Easy
+
+- type: entity
+  parent: CrateHackTestBase
+  id: CrateHackTestPipesMedium
+  suffix: Pipes, Medium
+  components:
+  - type: Hackable
+    game: Pipes
+    difficulty: Medium
+
+- type: entity
+  parent: CrateHackTestBase
+  id: CrateHackTestPipesHard
+  suffix: Pipes, Hard
+  components:
+  - type: Hackable
+    game: Pipes
+    difficulty: Hard
+
+- type: entity
+  parent: CrateHackTestBase
+  id: CrateHackTestMinesweeperEasy
+  suffix: Minesweeper, Easy
+  components:
+  - type: Hackable
+    game: Minesweeper
+    difficulty: Easy
+
+- type: entity
+  parent: CrateHackTestBase
+  id: CrateHackTestMinesweeperMedium
+  suffix: Minesweeper, Medium
+  components:
+  - type: Hackable
+    game: Minesweeper
+    difficulty: Medium
+
+- type: entity
+  parent: CrateHackTestBase
+  id: CrateHackTestMinesweeperHard
+  suffix: Minesweeper, Hard
+  components:
+  - type: Hackable
+    game: Minesweeper
+    difficulty: Hard
+
+# Three failed attempts (short 20 s timer) lock the crate against hacking; only an I.C.E. Breaker opens it then.
+- type: entity
+  parent: CrateHackTestBase
+  id: CrateHackTestRetryLimited
+  suffix: Minesweeper, Easy, 3 retries
+  components:
+  - type: Hackable
+    game: Minesweeper
+    difficulty: Easy
+    timeLimit: 20
+    retryCount: 3

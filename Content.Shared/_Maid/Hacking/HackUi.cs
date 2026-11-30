@@ -26,10 +26,16 @@ public sealed class HackBuiState : BoundUserInterfaceState
     public int Mines;
     public byte[] Cells = Array.Empty<byte>();
     public bool Lost;
+    /// <summary>
+    /// The entity ran out of attempts (<see cref="HackableComponent.RetryCount"/>); implies <see cref="LockedOut"/>.
+    /// The lock panel says so, and no new attempt can be started from the window.
+    /// </summary>
+    public bool HackLocked;
 
     public HackBuiState(int size, byte[] types, byte[] rotations, TimeSpan endTime, bool lockedOut,
-        HackGame game = HackGame.Pipes, int mines = 0, byte[]? cells = null, bool lost = false)
+        HackGame game = HackGame.Pipes, int mines = 0, byte[]? cells = null, bool lost = false, bool hackLocked = false)
     {
+        HackLocked = hackLocked;
         Game = game;
         Mines = mines;
         Cells = cells ?? Array.Empty<byte>();
@@ -77,6 +83,12 @@ public sealed class HackMinesweeperActionMessage : BoundUserInterfaceMessage
         Y = y;
         Action = action;
     }
+}
+
+/// <summary>DoAfter of an I.C.E. Breaker used on a hackable entity (see <see cref="IceBreakerComponent"/>).</summary>
+[Serializable, NetSerializable]
+public sealed partial class IceBreakerDoAfterEvent : Content.Shared.DoAfter.SimpleDoAfterEvent
+{
 }
 
 /// <summary>DoAfter fired before the hack UI opens (see <see cref="HackableComponent.DoAfterDelay"/>).</summary>

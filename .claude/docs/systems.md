@@ -6,3 +6,4 @@ Entry point for documentation of individual content systems (gameplay systems su
 - [discord-feed.md](systems/discord-feed.md): admin chat and new-player events copied to Discord channels via webhooks, plus operator setup (CVars, where the webhook URL goes).
 - [campfire.md](systems/campfire.md): bonfires as fuelled fires (feed with wood/cloth, light with a hot item) that heat items lying on them so temperature-based recipes cook food.
 - [hacking.md](systems/hacking.md): hack-a-locked-entity minigames (HackTubes): shared lifecycle, lockout, effects, window; children cover the pipe puzzle and Minesweeper.
+- [hacking.md](systems/hacking.md): hack-a-locked-entity minigames (HackTubes): shared lifecycle, lockout and retry limit, effects, I.C.E. Breaker key, window; children cover the pipe puzzle and Minesweeper.

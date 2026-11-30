@@ -97,6 +97,7 @@ public sealed class HackWindow : DefaultWindow
     public void UpdateState(HackBuiState state)
     {
         _endTime = state.EndTime;
+        _lockedLabel.Text = Loc.GetString(state.HackLocked ? "hack-locked-out" : "hack-access-restricted");
         if (state.LockedOut)
         {
             // A lost minesweeper board is shown to everybody for a moment before the lockout screen.

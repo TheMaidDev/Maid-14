@@ -4,7 +4,8 @@ using Robust.Shared.Serialization;
 namespace Content.Shared._Maid.Hacking;
 
 /// <summary>
-/// Marks an entity (crate, panel, airlock...) that can be hacked via the pipe puzzle minigame.
+/// Marks an entity (crate, panel, airlock...) that can be hacked via a minigame (<see cref="Game"/>: pipes or minesweeper).
+/// Both games are shared per entity: every player sees and edits the same server-side board.
 /// Runtime puzzle state is kept in the fields below (server only, not networked).
 /// </summary>
 [RegisterComponent]
@@ -29,7 +30,26 @@ public sealed partial class HackableComponent : Component
     [DataField]
     public float DoAfterDelay;
 
-    // Runtime (server only, not serialized).
+    /// <summary>
+    /// Failed attempts (timeout or minesweeper mine hit) allowed before the entity becomes permanently hack-locked.
+    /// 0 = unlimited. A successful hack (minigame or I.C.E. Breaker) resets the failure counter.
+    /// </summary>
+    [DataField]
+    public int RetryCount;
+
+    /// <summary>Runtime (server only): failed attempts since the last successful hack.</summary>
+    public int Failures;
+
+    /// <summary>True once <see cref="Failures"/> has reached a non-zero <see cref="RetryCount"/>.</summary>
+    public bool HackLocked => IsRetryLocked(RetryCount, Failures);
+
+    /// <summary>Retry-lock rule: a non-zero limit that the failure count has reached.</summary>
+    public static bool IsRetryLocked(int retryCount, int failures)
+    {
+        return retryCount > 0 && failures >= retryCount;
+    }
+
+    // Runtime (server only, not serialized). Pipes: the shared board, mutated by every rotation.
     public byte[] Types = Array.Empty<byte>();
     public byte[] Rotations = Array.Empty<byte>();
     public int Size;

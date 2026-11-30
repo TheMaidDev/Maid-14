@@ -4,6 +4,7 @@ using Content.Shared.ActionBlocker;
 using Content.Shared.DoAfter;
 using Content.Shared.Doors.Components;
 using Content.Shared.Emag.Systems;
+using Content.Shared.Examine;
 using Content.Shared.Interaction;
 using Content.Shared.Lock;
 using Content.Shared.Popups;
@@ -37,14 +38,18 @@ public sealed class HackableSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<HackableComponent, GetVerbsEvent<AlternativeVerb>>(OnGetVerbs);
+        SubscribeLocalEvent<HackableComponent, ExaminedEvent>(OnExamined);
         SubscribeLocalEvent<HackableComponent, HackDoAfterEvent>(OnDoAfter);
         SubscribeLocalEvent<HackableComponent, HackRotateMessage>(OnRotate);
         SubscribeLocalEvent<HackableComponent, HackMinesweeperActionMessage>(OnMinesweeperAction);
     }
 
-    private bool CanHack(Entity<HackableComponent> ent)
+    /// <summary>
+    /// Whether the entity is in a hackable state at all (ignores the retry limit):
+    /// entities with a lock only while locked, everything else always.
+    /// </summary>
+    public bool CanHack(Entity<HackableComponent> ent)
     {
-        // Locks: only hackable while locked. Everything else is always hackable.
         return !TryComp<LockComponent>(ent, out var lockComp) || lockComp.Locked;
     }
 
@@ -54,16 +59,40 @@ public sealed class HackableSystem : EntitySystem
             return;
 
         var user = args.User;
+        var locked = ent.Comp.HackLocked;
         args.Verbs.Add(new AlternativeVerb
         {
             Text = Loc.GetString("hack-verb"),
             Priority = 1,
+            Disabled = locked,
+            Message = locked ? Loc.GetString("hack-verb-locked") : null,
             Act = () => TryStartHack(ent, user),
         });
     }
 
+    private void OnExamined(Entity<HackableComponent> ent, ref ExaminedEvent args)
+    {
+        if (ent.Comp.RetryCount <= 0 || !args.IsInDetailsRange)
+            return;
+
+        if (ent.Comp.HackLocked)
+        {
+            args.PushMarkup(Loc.GetString("hack-examine-locked"));
+            return;
+        }
+
+        if (ent.Comp.Failures > 0)
+            args.PushMarkup(Loc.GetString("hack-examine-attempts", ("left", ent.Comp.RetryCount - ent.Comp.Failures)));
+    }
+
     private void TryStartHack(Entity<HackableComponent> ent, EntityUid user)
     {
+        if (ent.Comp.HackLocked)
+        {
+            _popup.PopupEntity(Loc.GetString("hack-locked-popup"), ent, user);
+            return;
+        }
+
         if (ent.Comp.DoAfterDelay <= 0f)
         {
             StartHack(ent, user);
@@ -83,7 +112,7 @@ public sealed class HackableSystem : EntitySystem
             return;
 
         args.Handled = true;
-        if (CanHack(ent))
+        if (CanHack(ent) && !ent.Comp.HackLocked)
             StartHack(ent, args.User);
     }
 
@@ -139,7 +168,7 @@ public sealed class HackableSystem : EntitySystem
         }
 
         var state = new HackBuiState(comp.Size, comp.Types, comp.Rotations, comp.EndTime ?? TimeSpan.Zero, comp.LockedOut,
-            comp.Game, mines, cells, lost);
+            comp.Game, mines, cells, lost, comp.HackLocked);
         _ui.SetUiState(ent.Owner, HackUiKey.Key, state);
     }
 
@@ -157,6 +186,7 @@ public sealed class HackableSystem : EntitySystem
             comp.LockedOut = true;
             if (comp.Game == HackGame.Pipes)
                 PipePuzzle.Scramble(comp.Size, comp.Types, comp.Rotations, _random);
+            RegisterFailure((uid, comp));
             PushState((uid, comp));
         }
     }
@@ -192,9 +222,7 @@ public sealed class HackableSystem : EntitySystem
             return;
         }
 
-        _ui.CloseUi(ent.Owner, HackUiKey.Key);
-        ResetBoard(comp);
-        ApplyEffect(ent, user);
+        Succeed(ent, user);
     }
 
     /// <summary>
@@ -247,9 +275,7 @@ public sealed class HackableSystem : EntitySystem
 
         if (comp.Mines != null && !comp.LockedOut && MinesweeperPuzzle.IsSolved(size, comp.Mines, comp.Revealed))
         {
-            _ui.CloseUi(ent.Owner, HackUiKey.Key);
-            ResetBoard(comp);
-            ApplyEffect(ent, user);
+            Succeed(ent, user);
             return;
         }
 
@@ -272,6 +298,45 @@ public sealed class HackableSystem : EntitySystem
         ent.Comp.HitIndex = hitIndex;
         ent.Comp.LockedOut = true;
         ent.Comp.EndTime = _timing.CurTime;
+        RegisterFailure(ent);
+    }
+
+    /// <summary>
+    /// Counts one failed attempt (timeout or mine hit). Reaching <see cref="HackableComponent.RetryCount"/>
+    /// hack-locks the entity; the caller pushes the state, which turns open windows into the permanent lock panel.
+    /// </summary>
+    private void RegisterFailure(Entity<HackableComponent> ent)
+    {
+        if (ent.Comp.RetryCount <= 0)
+            return;
+
+        ent.Comp.Failures++;
+        if (ent.Comp.HackLocked)
+            _popup.PopupEntity(Loc.GetString("hack-locked-popup"), ent, PopupType.MediumCaution);
+    }
+
+    /// <summary>
+    /// Successful hack: closes every open window, resets the board and the failure counter, applies the effect.
+    /// </summary>
+    private void Succeed(Entity<HackableComponent> ent, EntityUid user)
+    {
+        _ui.CloseUi(ent.Owner, HackUiKey.Key);
+        ResetBoard(ent.Comp);
+        ent.Comp.Failures = 0;
+        ApplyEffect(ent, user);
+    }
+
+    /// <summary>
+    /// Applies the successful-hack effect directly, bypassing the minigame and the retry lock (I.C.E. Breaker).
+    /// Returns false if the entity is not in a hackable state (e.g. its lock is already open).
+    /// </summary>
+    public bool ForceHack(Entity<HackableComponent> ent, EntityUid user)
+    {
+        if (!CanHack(ent))
+            return false;
+
+        Succeed(ent, user);
+        return true;
     }
 
     private static void ResetBoard(HackableComponent comp)
