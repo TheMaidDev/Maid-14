@@ -12,13 +12,16 @@ Default game of `HackableComponent` (`Game = Pipes`). The player rotates tiles o
 - On timeout the server scrambles again before pushing the locked state.
 
 ## Client behaviour
-- Left click rotates a tile clockwise, right click counter-clockwise. A live connectivity flood from A (same rules as `IsSolved`) tints connected tiles brighter and turns the A/B arrows green.
+- Left click rotates a tile clockwise, right click counter-clockwise. The control applies the rotation locally at once (optimistic) and raises `Rotated` (tile index, direction); the window sends `HackRotateMessage`. The client never decides that the puzzle is solved.
+- Every `SetPuzzle` call (each state push) replaces the local rotations with the server's, so a dropped or rejected move is undone by the next push and moves of other players appear as they happen. A state whose arrays do not match its size is drawn as an empty board.
+- A live connectivity flood from A (same rules as `IsSolved`) tints connected tiles brighter and turns the A/B arrows green.
 - Tile art comes from the atmos pipe RSI (`storage*` states); a per-type quarter-turn offset (`ArtOffset`) aligns the art with the base masks. Tile colours are drawn from a station pipe palette and are seeded from the board's tile types, so they stay stable across state pushes.
-- When the local board becomes solved the control fires `Solved` once and ignores further clicks; the window sends `HackSubmitMessage` with the rotations.
 
-## Server flow
-- The server stores types and the initial scrambled rotations and pushes them in `HackBuiState`. `OnSubmit` ignores everything unless the attempt is a live pipes attempt, the array length matches, `IsSolved` accepts the submitted rotations and the actor is in range; then it applies the effect.
+## Server flow (shared board)
+- The server keeps the authoritative types and current rotations on `HackableComponent`; there is one board per entity, joined by everyone who opens it (see the lifecycle in `../hacking.md`), and a re-opened window shows the current progress, not the initial scramble.
+- `OnRotate` ignores the message unless the attempt is a live pipes attempt and the index is in range. If the actor is out of reach it closes that actor's window. Otherwise it turns that tile one quarter in the requested direction and checks `IsSolved`: unsolved pushes the new state to all viewers; solved closes the UI for everyone, resets the board and applies the effect for the acting user.
+- Two simultaneous clicks on the same tile are both applied in arrival order; nothing is rejected as stale.
 
 ## Known gaps
-- Progress is not shared: rotations live only on each player's client; the server never learns intermediate states. Two players see the same starting board but turn their own copies, and a re-opened window shows the initial scramble again. Minesweeper does it the other way (server-authoritative shared board); aligning the pipes with that model is the open design question.
-- The client is trusted to report a solution only in the sense that the server re-verifies it; the solution is derivable by the client (it holds the whole board).
+- The solution is derivable by the client (it holds the whole board); the server only guarantees that solving happens through rotations it applied.
+- Every click is a round trip plus a full-state push to every viewer (whole types and rotations arrays); fine for the current sizes, never measured live.

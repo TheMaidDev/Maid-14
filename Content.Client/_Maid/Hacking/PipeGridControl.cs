@@ -77,6 +77,10 @@ public sealed class PipeGridControl : Control
     public void SetPuzzle(int size, byte[] types, byte[] rotations)
     {
         // The puzzle is shared and server-authoritative: always take the server rotations.
+        // A malformed state (arrays not matching the size) is drawn as an empty board instead of throwing.
+        if (size < 0 || types.Length != size * size || rotations.Length != size * size)
+            size = 0;
+
         _size = size;
         _types = (byte[]) types.Clone();
         _rotations = (byte[]) rotations.Clone();

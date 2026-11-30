@@ -33,6 +33,8 @@ public sealed class HackableSystem : EntitySystem
     [Dependency] private readonly LockSystem _lock = default!;
     [Dependency] private readonly SharedWiresSystem _wires = default!;
 
+    private readonly List<Entity<HackableComponent>> _expired = new();
+
     public override void Initialize()
     {
         base.Initialize();
@@ -42,6 +44,20 @@ public sealed class HackableSystem : EntitySystem
         SubscribeLocalEvent<HackableComponent, HackDoAfterEvent>(OnDoAfter);
         SubscribeLocalEvent<HackableComponent, HackRotateMessage>(OnRotate);
         SubscribeLocalEvent<HackableComponent, HackMinesweeperActionMessage>(OnMinesweeperAction);
+        SubscribeLocalEvent<HackableComponent, LockToggledEvent>(OnLockToggled);
+    }
+
+    /// <summary>
+    /// The lock was opened by other means (ID, emag, our own success): the running attempt is pointless,
+    /// so every window closes and the board resets. The failure counter is kept.
+    /// </summary>
+    private void OnLockToggled(Entity<HackableComponent> ent, ref LockToggledEvent args)
+    {
+        if (args.Locked)
+            return;
+
+        _ui.CloseUi(ent.Owner, HackUiKey.Key);
+        ResetBoard(ent);
     }
 
     /// <summary>
@@ -55,7 +71,8 @@ public sealed class HackableSystem : EntitySystem
 
     private void OnGetVerbs(Entity<HackableComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
     {
-        if (!args.CanInteract || !args.CanAccess || !CanHack(ent))
+        // Hands are needed (the do-after checks them too, but a zero delay skips it).
+        if (!args.CanInteract || !args.CanAccess || !args.CanComplexInteract || args.Hands == null || !CanHack(ent))
             return;
 
         var user = args.User;
@@ -85,21 +102,25 @@ public sealed class HackableSystem : EntitySystem
             args.PushMarkup(Loc.GetString("hack-examine-attempts", ("left", ent.Comp.RetryCount - ent.Comp.Failures)));
     }
 
-    private void TryStartHack(Entity<HackableComponent> ent, EntityUid user)
+    /// <summary>
+    /// Starts (or joins) a hack attempt for the user: the do-after if configured, otherwise the window at once.
+    /// Returns false if refused right away (not hackable, hack-locked, or the window could not be opened).
+    /// </summary>
+    public bool TryStartHack(Entity<HackableComponent> ent, EntityUid user)
     {
+        if (!CanHack(ent))
+            return false;
+
         if (ent.Comp.HackLocked)
         {
             _popup.PopupEntity(Loc.GetString("hack-locked-popup"), ent, user);
-            return;
+            return false;
         }
 
         if (ent.Comp.DoAfterDelay <= 0f)
-        {
-            StartHack(ent, user);
-            return;
-        }
+            return StartHack(ent, user);
 
-        _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, user, ent.Comp.DoAfterDelay, new HackDoAfterEvent(), ent, target: ent)
+        return _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, user, ent.Comp.DoAfterDelay, new HackDoAfterEvent(), ent, target: ent)
         {
             BreakOnMove = true,
             NeedHand = true,
@@ -112,27 +133,30 @@ public sealed class HackableSystem : EntitySystem
             return;
 
         args.Handled = true;
-        if (CanHack(ent) && !ent.Comp.HackLocked)
+        if (CanHack(ent) && !ent.Comp.HackLocked && _interaction.InRangeUnobstructed(args.User, ent.Owner))
             StartHack(ent, args.User);
     }
 
-    private void StartHack(Entity<HackableComponent> ent, EntityUid user)
+    private bool StartHack(Entity<HackableComponent> ent, EntityUid user)
     {
+        // Open first: if the window is refused (can't interact, no UI entry) no attempt may start,
+        // otherwise it would run unseen and count as a failure when it expires.
+        if (!_ui.TryOpenUi(ent.Owner, HackUiKey.Key, user))
+            return false;
+
         var comp = ent.Comp;
-
         if (comp.Size == 0 || comp.LockedOut || (comp.EndTime != null && comp.EndTime <= _timing.CurTime))
-        {
             NewPuzzle(ent);
-        }
 
-        _ui.TryOpenUi(ent.Owner, HackUiKey.Key, user);
         // Fresh state also needed if the UI was already open on the lockout screen.
         PushState(ent);
+        return true;
     }
 
     private void NewPuzzle(Entity<HackableComponent> ent)
     {
         var comp = ent.Comp;
+        EnsureComp<ActiveHackComponent>(ent);
         if (comp.Game == HackGame.Minesweeper)
         {
             comp.Size = MinesweeperPuzzle.SizeFor(comp.Difficulty);
@@ -176,18 +200,28 @@ public sealed class HackableSystem : EntitySystem
     {
         base.Update(frameTime);
 
+        // Only running attempts carry ActiveHack; expired ones are collected first, then locked out.
         var curTime = _timing.CurTime;
-        var query = EntityQueryEnumerator<HackableComponent>();
-        while (query.MoveNext(out var uid, out var comp))
+        _expired.Clear();
+        var query = EntityQueryEnumerator<ActiveHackComponent, HackableComponent>();
+        while (query.MoveNext(out var uid, out _, out var comp))
         {
-            if (comp.EndTime is not { } end || comp.LockedOut || end > curTime)
-                continue;
+            if (comp.LockedOut || comp.EndTime is not { } end || end <= curTime)
+                _expired.Add((uid, comp));
+        }
+
+        foreach (var ent in _expired)
+        {
+            RemComp<ActiveHackComponent>(ent);
+            var comp = ent.Comp;
+            if (comp.LockedOut || comp.EndTime == null)
+                continue; // Stale marker: already ended by a mine hit or a reset.
 
             comp.LockedOut = true;
             if (comp.Game == HackGame.Pipes)
                 PipePuzzle.Scramble(comp.Size, comp.Types, comp.Rotations, _random);
-            RegisterFailure((uid, comp));
-            PushState((uid, comp));
+            RegisterFailure(ent);
+            PushState(ent);
         }
     }
 
@@ -207,8 +241,8 @@ public sealed class HackableSystem : EntitySystem
 
         if (!_interaction.InRangeUnobstructed(user, ent.Owner))
         {
-            // Resend state so the client drops any optimistic rotation.
-            PushState(ent);
+            // Out of reach (the BUI auto-close range is wider): close this window instead of re-pushing state to all.
+            _ui.CloseUi(ent.Owner, HackUiKey.Key, user);
             return;
         }
 
@@ -242,7 +276,10 @@ public sealed class HackableSystem : EntitySystem
 
         var user = msg.Actor;
         if (!_interaction.InRangeUnobstructed(user, ent.Owner))
+        {
+            _ui.CloseUi(ent.Owner, HackUiKey.Key, user);
             return;
+        }
 
         var i = msg.Y * size + msg.X;
         switch (msg.Action)
@@ -298,6 +335,7 @@ public sealed class HackableSystem : EntitySystem
         ent.Comp.HitIndex = hitIndex;
         ent.Comp.LockedOut = true;
         ent.Comp.EndTime = _timing.CurTime;
+        RemComp<ActiveHackComponent>(ent);
         RegisterFailure(ent);
     }
 
@@ -321,7 +359,7 @@ public sealed class HackableSystem : EntitySystem
     private void Succeed(Entity<HackableComponent> ent, EntityUid user)
     {
         _ui.CloseUi(ent.Owner, HackUiKey.Key);
-        ResetBoard(ent.Comp);
+        ResetBoard(ent);
         ent.Comp.Failures = 0;
         ApplyEffect(ent, user);
     }
@@ -339,8 +377,11 @@ public sealed class HackableSystem : EntitySystem
         return true;
     }
 
-    private static void ResetBoard(HackableComponent comp)
+    private void ResetBoard(Entity<HackableComponent> ent)
     {
+        RemComp<ActiveHackComponent>(ent);
+        var comp = ent.Comp;
+        comp.LockedOut = false;
         comp.Types = Array.Empty<byte>();
         comp.Rotations = Array.Empty<byte>();
         comp.Mines = null;
