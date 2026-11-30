@@ -27,6 +27,10 @@ public sealed class HackBoundUserInterface : BoundUserInterface
         base.Open();
         _window = this.CreateWindow<HackWindow>();
         _window.LocalPlayer = EntMan.GetNetEntity(PlayerManager.LocalEntity);
+        // The prototype's style is known locally, so the window opens in the right colours before the first state;
+        // HackBuiState.Style stays authoritative (e.g. an entity whose style was changed on the server).
+        if (EntMan.TryGetComponent<HackableComponent>(Owner, out var hackable))
+            _window.ApplyStyle(hackable.Style);
         _window.OnRotate += (i, cw, seq, attempt) => SendMessage(new HackRotateMessage(i, cw, seq, attempt));
         _window.OnMinesweeperAction += (x, y, action) => SendMessage(new HackMinesweeperActionMessage(x, y, action));
         _window.OnMineExploded += PlayMineSound;

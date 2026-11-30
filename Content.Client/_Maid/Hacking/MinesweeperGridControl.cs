@@ -25,14 +25,9 @@ public sealed class MinesweeperGridControl : Control
     private const float HeaderH = 40f;
     private const float BoardPad = 6f;
 
-    private static readonly Color Covered = new(0.42f, 0.46f, 0.52f);
-    private static readonly Color CoveredLight = new(0.66f, 0.71f, 0.78f);
-    private static readonly Color CoveredDark = new(0.2f, 0.23f, 0.27f);
-    private static readonly Color Open = new(0.09f, 0.11f, 0.14f);
-    private static readonly Color GridLine = new(0.04f, 0.05f, 0.06f);
+    private HackStylePalette _palette = HackStylePalette.Nanotrasen;
     private static readonly Color FlagRed = Color.FromHex("#e02020");
     private static readonly Color MineDark = Color.FromHex("#101010");
-    private static readonly Color Lcd = Color.FromHex("#ff2a1a");
     private static readonly Color FaceYellow = Color.FromHex("#ffd83a");
     private static readonly Color Scorched = new(0.24f, 0.1f, 0.04f);
     private static readonly Color BlastOuter = new(1f, 0.42f, 0.08f);
@@ -94,6 +89,12 @@ public sealed class MinesweeperGridControl : Control
         <= 12 => 32f,
         _ => 28f,
     };
+
+    /// <summary>Colours of the window style (covered/open cells, bevel, grid lines, mine counter).</summary>
+    public void SetPalette(HackStylePalette palette)
+    {
+        _palette = palette;
+    }
 
     /// <summary>Applies the authoritative shared board pushed by the server.</summary>
     public void SetState(int size, int mines, byte[] cells, bool lost)
@@ -294,19 +295,19 @@ public sealed class MinesweeperGridControl : Control
 
     private void DrawLcd(DrawingHandleScreen handle, int value, UIBox2 box, float s)
     {
-        handle.DrawRect(box, Color.Black);
+        handle.DrawRect(box, _palette.CounterBackground);
         var font = GetFont("/Fonts/RobotoMono/RobotoMono-Bold.ttf", 22);
         var text = (value < 0 ? "-" : "") + Math.Min(Math.Abs(value), 99).ToString(value < 0 ? "00" : "000");
         var dim = handle.GetDimensions(font, text, s);
-        handle.DrawString(font, new Vector2(box.Left + (box.Width - dim.X) / 2, box.Top + (box.Height - dim.Y) / 2), text, s, Lcd);
+        handle.DrawString(font, new Vector2(box.Left + (box.Width - dim.X) / 2, box.Top + (box.Height - dim.Y) / 2), text, s, _palette.Counter);
     }
 
-    private static void DrawBevel(DrawingHandleScreen handle, UIBox2 r, float s, bool raised)
+    private void DrawBevel(DrawingHandleScreen handle, UIBox2 r, float s, bool raised)
     {
         var b = Math.Max(1f, 3 * s);
-        handle.DrawRect(r, Covered);
-        var light = raised ? CoveredLight : CoveredDark;
-        var dark = raised ? CoveredDark : CoveredLight;
+        handle.DrawRect(r, _palette.Covered);
+        var light = raised ? _palette.CoveredLight : _palette.CoveredDark;
+        var dark = raised ? _palette.CoveredDark : _palette.CoveredLight;
         handle.DrawRect(new UIBox2(r.Left, r.Top, r.Right, r.Top + b), light);
         handle.DrawRect(new UIBox2(r.Left, r.Top, r.Left + b, r.Bottom), light);
         handle.DrawRect(new UIBox2(r.Left, r.Bottom - b, r.Right, r.Bottom), dark);
@@ -370,17 +371,17 @@ public sealed class MinesweeperGridControl : Control
             }
 
             handle.DrawRect(r, v == MinesweeperPuzzle.CellHitMine ? new Color(0.55f, 0.05f, 0.05f) : Scorched);
-            handle.DrawRect(new UIBox2(r.Left, r.Top, r.Right, r.Top + 1), GridLine);
-            handle.DrawRect(new UIBox2(r.Left, r.Top, r.Left + 1, r.Bottom), GridLine);
+            handle.DrawRect(new UIBox2(r.Left, r.Top, r.Right, r.Top + 1), _palette.MineGridLine);
+            handle.DrawRect(new UIBox2(r.Left, r.Top, r.Left + 1, r.Bottom), _palette.MineGridLine);
             DrawMine(handle, r.Center, r.Width * 0.27f, s);
             return;
         }
 
         if (v <= 8 || v == MinesweeperPuzzle.CellMine || v == MinesweeperPuzzle.CellHitMine)
         {
-            handle.DrawRect(r, v == MinesweeperPuzzle.CellHitMine ? new Color(0.55f, 0.05f, 0.05f) : Open);
-            handle.DrawRect(new UIBox2(r.Left, r.Top, r.Right, r.Top + 1), GridLine);
-            handle.DrawRect(new UIBox2(r.Left, r.Top, r.Left + 1, r.Bottom), GridLine);
+            handle.DrawRect(r, v == MinesweeperPuzzle.CellHitMine ? new Color(0.55f, 0.05f, 0.05f) : _palette.Open);
+            handle.DrawRect(new UIBox2(r.Left, r.Top, r.Right, r.Top + 1), _palette.MineGridLine);
+            handle.DrawRect(new UIBox2(r.Left, r.Top, r.Left + 1, r.Bottom), _palette.MineGridLine);
 
             if (v > 8)
             {

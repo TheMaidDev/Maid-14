@@ -20,6 +20,8 @@ public sealed class HackBuiState : BoundUserInterfaceState
     public TimeSpan EndTime;
     public bool LockedOut;
     public HackGame Game;
+    /// <summary>Window colour scheme, from <see cref="HackableComponent.Style"/> (static per entity).</summary>
+    public HackStyle Style;
     /// <summary>
     /// Minesweeper only: the shared board (<see cref="Size"/> is the board side).
     /// <see cref="Cells"/> uses the encoding of <see cref="MinesweeperPuzzle"/>; <see cref="Lost"/> means a mine was hit.

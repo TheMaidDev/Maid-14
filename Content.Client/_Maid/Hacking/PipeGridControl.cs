@@ -26,9 +26,7 @@ public sealed class PipeGridControl : Control
     private const float Pad = 26f;
     private static readonly string RsiPath = "/Textures/Structures/Piping/Atmospherics/pipe.rsi";
 
-    private static readonly Color CellBg = new(0.08f, 0.1f, 0.12f);
-    private static readonly Color EmptyBg = new(0.04f, 0.04f, 0.05f);
-    private static readonly Color GridLine = new(0.25f, 0.28f, 0.32f);
+    private HackStylePalette _palette = HackStylePalette.Nanotrasen;
 
     private readonly Texture?[] _textures = new Texture?[5];
     // Quarter-turns clockwise to add so the art matches PipePuzzle base masks
@@ -48,21 +46,8 @@ public sealed class PipeGridControl : Control
     private static int _nextSeq;
     private readonly List<(int Seq, int Index, byte Delta)> _pending = new();
 
-    // Standard station pipe colours (spray painter palette + atmos pipe colours).
-    private static readonly Color[] Palette =
-    {
-        Color.FromHex("#990000"), // waste
-        Color.FromHex("#0055cc"), // distro
-        Color.FromHex("#03fcd3"), // air
-        Color.FromHex("#947507"), // mix
-        Color.FromHex("#FF1212"), // red
-        Color.FromHex("#B3A234"), // yellow
-        Color.FromHex("#3AB334"), // green
-        Color.FromHex("#0335FC"), // blue
-        Color.FromHex("#FFFFFF"), // white
-    };
-
-    private Color[] _tileColors = Array.Empty<Color>();
+    /// <summary>Per tile a stable random pick; mapped onto the style's pipe colours when drawing.</summary>
+    private int[] _tileColors = Array.Empty<int>();
     private bool _sourceOk;
     private bool _sinkOk;
     private VectorFont? _font;
@@ -120,11 +105,17 @@ public sealed class PipeGridControl : Control
         foreach (var t in types)
             seed = unchecked(seed * 31 + t);
         var rng = new Random(seed);
-        _tileColors = new Color[types.Length];
+        _tileColors = new int[types.Length];
         for (var i = 0; i < _tileColors.Length; i++)
-            _tileColors[i] = Palette[rng.Next(Palette.Length)];
+            _tileColors[i] = rng.Next(int.MaxValue);
 
         MinSize = SizeFor(size);
+    }
+
+    /// <summary>Colours of the window style (cells, grid, pipes, idle endpoint arrows).</summary>
+    public void SetPalette(HackStylePalette palette)
+    {
+        _palette = palette;
     }
 
     /// <summary>Displayed rotations = server rotations + not yet acknowledged local moves.</summary>
@@ -225,7 +216,7 @@ public sealed class PipeGridControl : Control
                 var i = y * _size + x;
                 var type = _types[i];
                 var rect = UIBox2.FromDimensions(pad + x * cell, pad + y * cell, cell, cell);
-                handle.DrawRect(rect, type == PipePuzzle.TypeEmpty ? EmptyBg : CellBg);
+                handle.DrawRect(rect, type == PipePuzzle.TypeEmpty ? _palette.PipeEmpty : _palette.PipeCell);
 
                 var tex = GetTex(type);
                 if (tex == null)
@@ -241,7 +232,9 @@ public sealed class PipeGridControl : Control
                     handle.SetTransform(Matrix3x2.Multiply(rot, orig));
                 }
 
-                handle.DrawTextureRect(tex, art, _connected[i] ? _tileColors[i] : _tileColors[i] * new Color(0.7f, 0.7f, 0.7f));
+                var pipes = _palette.Pipes;
+                var color = pipes[_tileColors[i] % pipes.Length];
+                handle.DrawTextureRect(tex, art, _connected[i] ? color : color * new Color(0.7f, 0.7f, 0.7f));
                 handle.SetTransform(orig);
             }
         }
@@ -249,13 +242,13 @@ public sealed class PipeGridControl : Control
         // Grid lines.
         for (var k = 0; k <= _size; k++)
         {
-            handle.DrawRect(new UIBox2(pad + k * cell - line / 2, pad, pad + k * cell + line / 2, pad + gridPx), GridLine);
-            handle.DrawRect(new UIBox2(pad, pad + k * cell - line / 2, pad + gridPx, pad + k * cell + line / 2), GridLine);
+            handle.DrawRect(new UIBox2(pad + k * cell - line / 2, pad, pad + k * cell + line / 2, pad + gridPx), _palette.PipeGridLine);
+            handle.DrawRect(new UIBox2(pad, pad + k * cell - line / 2, pad + gridPx, pad + k * cell + line / 2), _palette.PipeGridLine);
         }
 
         // Source A points into the grid at its border cell, sink B points out of its border cell.
-        DrawEndpoint(handle, "A", _ends.Source, _ends.SourceSide, true, _sourceOk ? Color.LimeGreen : Color.Orange, cell, pad, scale);
-        DrawEndpoint(handle, "B", _ends.Sink, _ends.SinkSide, false, _sinkOk ? Color.LimeGreen : Color.Cyan, cell, pad, scale);
+        DrawEndpoint(handle, "A", _ends.Source, _ends.SourceSide, true, _sourceOk ? HackStylePalette.Success : _palette.SourceIdle, cell, pad, scale);
+        DrawEndpoint(handle, "B", _ends.Sink, _ends.SinkSide, false, _sinkOk ? HackStylePalette.Success : _palette.SinkIdle, cell, pad, scale);
     }
 
     // Reused vertex buffers: stackalloc is not allowed by the sandbox IL checker.

@@ -191,6 +191,7 @@ public sealed class HackingTest
             Assert.That(ui.TryGetUiState<HackBuiState>(crate, HackUiKey.Key, out var state), Is.True);
             Assert.That(state!.RotateAcks[entMan.GetNetEntity(user)], Is.EqualTo(5));
             Assert.That(state.Ends, Is.EqualTo(ends));
+            Assert.That(state.Style, Is.EqualTo(HackStyle.Nanotrasen));
             Send(other, false, 6, comp.Attempt);
             Assert.That(comp.Rotations[other], Is.EqualTo(otherRot));
 
@@ -306,6 +307,9 @@ public sealed class HackingTest
             var comp = entMan.GetComponent<HackableComponent>(crate);
             var boom = entMan.GetComponent<HackFailureExplosionComponent>(crate);
             Assert.That(hacking.TryStartHack((crate, comp), user), Is.True);
+            Assert.That(comp.Style, Is.EqualTo(HackStyle.Syndicate));
+            Assert.That(ui.TryGetUiState<HackBuiState>(crate, HackUiKey.Key, out var styleState), Is.True);
+            Assert.That(styleState!.Style, Is.EqualTo(HackStyle.Syndicate));
             HitMine(entMan, ui, crate, user);
 
             Assert.That(comp.Failures, Is.EqualTo(1));

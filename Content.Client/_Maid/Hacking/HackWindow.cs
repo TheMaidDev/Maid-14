@@ -22,6 +22,11 @@ public sealed class HackWindow : DefaultWindow
     private readonly PanelContainer _locked;
     private readonly Label _lockedLabel;
     private readonly PanelContainer _success;
+    private readonly PanelContainer _frame;
+    private readonly PanelContainer _timerPanel;
+    private readonly PanelContainer _gridPanel;
+    private HackStyle? _style;
+    private HackStylePalette _palette = HackStylePalette.Nanotrasen;
     private bool _solved;
     private TimeSpan? _closeAt;
     private TimeSpan _endTime;
@@ -52,7 +57,6 @@ public sealed class HackWindow : DefaultWindow
 
         _locked = new PanelContainer
         {
-            PanelOverride = new StyleBoxFlat { BackgroundColor = Color.Black },
             Margin = new Thickness(4),
             Visible = false,
             VerticalExpand = true,
@@ -61,7 +65,6 @@ public sealed class HackWindow : DefaultWindow
         _lockedLabel = new Label
         {
             Text = Loc.GetString("hack-access-restricted"),
-            FontColorOverride = Color.Red,
             HorizontalAlignment = HAlignment.Center,
             VerticalAlignment = VAlignment.Center,
         };
@@ -80,25 +83,23 @@ public sealed class HackWindow : DefaultWindow
         _success.AddChild(new Label
         {
             Text = Loc.GetString("hack-access-granted"),
-            FontColorOverride = Color.LimeGreen,
+            FontColorOverride = HackStylePalette.Success,
             StyleClasses = { StyleNano.StyleClassLabelHeadingBigger },
             HorizontalAlignment = HAlignment.Center,
             VerticalAlignment = VAlignment.Center,
         });
 
-        // Maid styling: textured frame, inset panels for the timer and the grid.
-        var timerPanel = new PanelContainer
+        // Frame and inset panels for the timer and the grid; their boxes come from the style palette (ApplyStyle).
+        var timerPanel = _timerPanel = new PanelContainer
         {
-            StyleClasses = { StyleNano.StyleClassMaidTransparentBackground },
             HorizontalExpand = true,
             Margin = new Thickness(0, 0, 0, 6),
         };
         _timer.Margin = new Thickness(8, 4);
         timerPanel.AddChild(_timer);
 
-        var gridPanel = new PanelContainer
+        var gridPanel = _gridPanel = new PanelContainer
         {
-            StyleClasses = { StyleNano.StyleClassMaidTransparentBackground },
             HorizontalAlignment = HAlignment.Center,
         };
         _grid.Margin = new Thickness(6);
@@ -111,9 +112,8 @@ public sealed class HackWindow : DefaultWindow
         _game.AddChild(timerPanel);
         _game.AddChild(gridPanel);
 
-        var frame = new PanelContainer
+        var frame = _frame = new PanelContainer
         {
-            StyleClasses = { StyleNano.StyleClassMaidTexturedBackground },
             HorizontalExpand = true,
             VerticalExpand = true,
             Margin = new Thickness(4),
@@ -128,10 +128,52 @@ public sealed class HackWindow : DefaultWindow
         _grid.Rotated += (i, cw, seq, attempt) => OnRotate?.Invoke(i, cw, seq, attempt);
         _mines.Action += (x, y, action) => OnMinesweeperAction?.Invoke(x, y, action);
         _mines.Exploded += () => OnMineExploded?.Invoke();
+        ApplyStyle(HackStyle.Nanotrasen);
+    }
+
+    /// <summary>
+    /// Recolours the whole window (title bar, frame, panels, both boards) for <paramref name="style"/>.
+    /// Cheap no-op when the style is unchanged, so it can run on every state.
+    /// </summary>
+    public void ApplyStyle(HackStyle style)
+    {
+        if (_style == style)
+            return;
+
+        _style = style;
+        var p = _palette = HackStylePalette.For(style);
+
+        // Title bar and window background: DefaultWindow exposes its header and title label to subclasses;
+        // overrides win over the stylesheet's windowHeader/windowPanel/windowTitle rules for this window only.
+        WindowHeader.PanelOverride = new StyleBoxFlat
+        {
+            BackgroundColor = p.Header,
+            BorderColor = p.HeaderBorder,
+            BorderThickness = new Thickness(0, 0, 0, 2),
+        };
+        TitleLabel.FontColorOverride = p.HeaderText;
+        foreach (var child in Children)
+        {
+            if (child is PanelContainer panel && panel.HasStyleClass(StyleClassWindowPanel))
+                panel.PanelOverride = HackStylePalette.Box(p.WindowBackground, p.WindowBorder, 2, 0);
+        }
+
+        // Same content margins as the Maid textured (6) and transparent (8) panels they replace: sizes do not change.
+        _frame.PanelOverride = HackStylePalette.Box(p.Frame, p.FrameBorder, 1, 6);
+        _timerPanel.PanelOverride = HackStylePalette.Box(p.Panel, p.PanelBorder, 1, 8);
+        _gridPanel.PanelOverride = HackStylePalette.Box(p.Panel, p.PanelBorder, 1, 8);
+        _locked.PanelOverride = HackStylePalette.Box(p.LockPanel, p.Accent, 1, 0);
+        _lockedLabel.FontColorOverride = p.LockText;
+
+        _grid.SetPalette(p);
+        _mines.SetPalette(p);
+        UpdateTimerColor();
     }
 
     public void UpdateState(HackBuiState state)
     {
+        ApplyStyle(state.Style);
+
         if (state.Solved)
         {
             ShowSuccess(state);
@@ -317,7 +359,15 @@ public sealed class HackWindow : DefaultWindow
         var total = (int) Math.Ceiling(remaining.TotalSeconds);
         var text = $"{total / 60:00}:{total % 60:00}";
         _timer.Text = Loc.GetString("hack-time-left", ("time", text));
-        _timer.FontColorOverride = remaining.TotalSeconds < 10 ? Color.Red : null;
+        _timerWarning = remaining.TotalSeconds < 10;
+        UpdateTimerColor();
+    }
+
+    private bool _timerWarning;
+
+    private void UpdateTimerColor()
+    {
+        _timer.FontColorOverride = _timerWarning ? _palette.TimerWarning : _palette.Text;
     }
 
     protected override void FrameUpdate(FrameEventArgs args)

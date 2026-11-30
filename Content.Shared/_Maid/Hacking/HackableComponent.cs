@@ -24,6 +24,10 @@ public sealed partial class HackableComponent : Component
     [DataField]
     public HackGame Game = HackGame.Pipes;
 
+    /// <summary>Look of the hacking window (colour scheme); sent to clients in <see cref="HackBuiState.Style"/>.</summary>
+    [DataField]
+    public HackStyle Style = HackStyle.Nanotrasen;
+
     /// <summary>
     /// Minesweeper only: the board is deliberately not no-guess. It contains exactly one unavoidable 50/50 and is
     /// otherwise solvable by logic (see <see cref="MinesweeperPuzzle.GenerateFiftyFifty"/>).
@@ -105,4 +109,14 @@ public enum HackGame : byte
 {
     Pipes,
     Minesweeper,
+}
+
+/// <summary>Colour scheme of the hacking window: whose lock the player is breaking.</summary>
+[Serializable, NetSerializable]
+public enum HackStyle : byte
+{
+    /// <summary>Navy blue and white.</summary>
+    Nanotrasen,
+    /// <summary>Black and red.</summary>
+    Syndicate,
 }

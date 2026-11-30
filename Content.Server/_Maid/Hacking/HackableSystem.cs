@@ -220,6 +220,7 @@ public sealed class HackableSystem : EntitySystem
             comp.Game, mines, cells, lost, comp.HackLocked)
         {
             Solved = solved,
+            Style = comp.Style,
             Attempt = comp.Attempt,
             Source = comp.Ends.Source,
             SourceSide = comp.Ends.SourceSide,

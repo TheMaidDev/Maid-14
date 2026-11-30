@@ -1,5 +1,6 @@
 # Test crates for the hacking minigames: one per game and difficulty, plus one with a retry limit.
 # Locked to Central Command access so the only way in is hacking (or an I.C.E. Breaker).
+# Window style is Nanotrasen (from CrateBaseSecure) except Pipes Medium, the 50/50 and the explosive crate (Syndicate).
 
 - type: entity
   parent: CrateBaseSecure
@@ -24,11 +25,12 @@
 - type: entity
   parent: CrateHackTestBase
   id: CrateHackTestPipesMedium
-  suffix: Pipes, Medium
+  suffix: Pipes, Medium, Syndicate
   components:
   - type: Hackable
     game: Pipes
     difficulty: Medium
+    style: Syndicate
 
 - type: entity
   parent: CrateHackTestBase
@@ -82,21 +84,23 @@
 - type: entity
   parent: CrateHackTestBase
   id: CrateHackTestMinesweeperFiftyFifty
-  suffix: Minesweeper, Medium, 50/50
+  suffix: Minesweeper, Medium, 50/50, Syndicate
   components:
   - type: Hackable
     game: Minesweeper
     difficulty: Medium
     fiftyFifty: true
+    style: Syndicate
 
 # Booby-trapped: a mine hit (or a timeout) blows the crate up and destroys everything inside.
 - type: entity
   parent: CrateHackTestBase
   id: CrateHackTestMinesweeperExplosive
-  suffix: Minesweeper, Easy, explosive
+  suffix: Minesweeper, Easy, explosive, Syndicate
   components:
   - type: Hackable
     game: Minesweeper
     difficulty: Easy
     retryCount: 1
+    style: Syndicate
   - type: HackFailureExplosion

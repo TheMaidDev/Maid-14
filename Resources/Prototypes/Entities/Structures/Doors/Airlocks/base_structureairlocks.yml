@@ -226,6 +226,7 @@
   # MAID hack minigame
   - type: Hackable
     difficulty: Medium
+    style: Nanotrasen # MAID hack window style
   - type: Airtight
     noAirWhenFullyAirBlocked: false
   - type: RadiationBlocker
