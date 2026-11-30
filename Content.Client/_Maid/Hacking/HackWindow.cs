@@ -28,6 +28,10 @@ public sealed class HackWindow : DefaultWindow
     private bool _isLocked;
     private bool _hasPuzzle;
     private TimeSpan? _lockAt;
+    private int _lossAttempt = -1;
+
+    /// <summary>A state this much older than its mine hit means the viewer joined late and catches up.</summary>
+    private static readonly TimeSpan LossLateJoin = TimeSpan.FromSeconds(0.5);
     private int _lastSize = -1;
     private HackGame _lastGame;
 
@@ -37,6 +41,9 @@ public sealed class HackWindow : DefaultWindow
     /// <summary>The local player's entity, used to find this player's acks in <see cref="HackBuiState.RotateAcks"/>.</summary>
     public NetEntity? LocalPlayer;
     public event Action<int, int, byte>? OnMinesweeperAction;
+
+    /// <summary>A mine of the loss animation exploded (play the muffled sound).</summary>
+    public event Action? OnMineExploded;
 
     public HackWindow()
     {
@@ -120,6 +127,7 @@ public sealed class HackWindow : DefaultWindow
 
         _grid.Rotated += (i, cw, seq, attempt) => OnRotate?.Invoke(i, cw, seq, attempt);
         _mines.Action += (x, y, action) => OnMinesweeperAction?.Invoke(x, y, action);
+        _mines.Exploded += () => OnMineExploded?.Invoke();
     }
 
     public void UpdateState(HackBuiState state)
@@ -138,16 +146,42 @@ public sealed class HackWindow : DefaultWindow
         _lockedLabel.Text = Loc.GetString(state.HackLocked ? "hack-locked-out" : "hack-access-restricted");
         if (state.LockedOut)
         {
-            // A lost minesweeper board is shown to everybody for a moment before the lockout screen.
+            // A lost minesweeper board plays the explosion sequence for everybody before the lockout screen.
             if (state.Game == HackGame.Minesweeper && state.Lost && state.Cells.Length == state.Size * state.Size)
             {
+                // Sequence already over for this board: a late re-push must not bring the board back.
+                if (_lossAttempt == state.Attempt && _lockAt == null)
+                {
+                    SetLocked(true);
+                    return;
+                }
+
+                var wasLockedBefore = _isLocked;
                 _grid.Visible = false;
                 _mines.Visible = true;
                 _mines.SetState(state.Size, state.Mines, state.Cells, true);
                 _hasPuzzle = true;
                 SetLocked(false);
                 _mines.Interactive = false;
-                _lockAt ??= _timing.CurTime + TimeSpan.FromSeconds(1.4);
+
+                // Re-pushes of the same lost board (someone joined) must not restart the sequence.
+                if (_lossAttempt != state.Attempt)
+                {
+                    _lossAttempt = state.Attempt;
+                    // The client clock is not the server's: a fresh hit starts now; a late joiner catches up instead.
+                    var now = _timing.CurTime;
+                    var start = now - state.LossStart > LossLateJoin ? state.LossStart : now;
+                    _mines.StartLossAnimation(start);
+                    _lockAt = start + HackBuiState.LossDisplayTime;
+                }
+
+                if (wasLockedBefore || state.Size != _lastSize || state.Game != _lastGame)
+                {
+                    _lastSize = state.Size;
+                    _lastGame = state.Game;
+                    FitToContent();
+                }
+
                 return;
             }
 
@@ -156,6 +190,7 @@ public sealed class HackWindow : DefaultWindow
         }
 
         _lockAt = null;
+        _lossAttempt = -1;
         var sweeper = state.Game == HackGame.Minesweeper;
         _grid.Visible = !sweeper;
         _mines.Visible = sweeper;

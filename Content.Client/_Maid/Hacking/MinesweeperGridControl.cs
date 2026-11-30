@@ -13,10 +13,12 @@ namespace Content.Client._Maid.Hacking;
 /// <summary>
 /// Minesweeper board with a mine counter and a smiley, drawn procedurally (no texture assets).
 /// Controls: LMB reveals; RMB cycles flag -> "?" -> clear; MMB, or LMB on a satisfied number, chords.
+/// A lost board plays the loss animation (<see cref="StartLossAnimation"/>): the mines explode one by one.
 /// </summary>
 public sealed class MinesweeperGridControl : Control
 {
     [Dependency] private readonly IResourceCache _cache = default!;
+    [Dependency] private readonly IGameTiming _timing = default!;
 
     public enum Face : byte { Smile, Oh, Dead, Cool }
 
@@ -32,6 +34,14 @@ public sealed class MinesweeperGridControl : Control
     private static readonly Color MineDark = Color.FromHex("#101010");
     private static readonly Color Lcd = Color.FromHex("#ff2a1a");
     private static readonly Color FaceYellow = Color.FromHex("#ffd83a");
+    private static readonly Color Scorched = new(0.24f, 0.1f, 0.04f);
+    private static readonly Color BlastOuter = new(1f, 0.42f, 0.08f);
+    private static readonly Color BlastInner = new(1f, 0.86f, 0.32f);
+
+    /// <summary>Explosions that started longer ago than this are not voiced (a late viewer catching up).</summary>
+    private static readonly TimeSpan SoundStale = TimeSpan.FromSeconds(0.3);
+    /// <summary>Minimum gap between two explosion sounds, so large boards do not stack dozens of them.</summary>
+    private static readonly TimeSpan SoundGap = TimeSpan.FromSeconds(0.1);
 
     // Classic palette, brightened to be readable on the dark background.
     private static readonly Color[] NumberColors =
@@ -56,10 +66,20 @@ public sealed class MinesweeperGridControl : Control
     private static readonly Vector2[] FlagTri = new Vector2[3];
     private static readonly float[] Signs = { -1f, 1f };
 
+    // Loss animation: per cell the explosion time in seconds after _lossStart (-1 = no explosion).
+    private TimeSpan? _lossStart;
+    private float[] _explodeAt = Array.Empty<float>();
+    private List<int> _explosionOrder = new();
+    private int _nextSound;
+    private TimeSpan _lastSound;
+
     public bool Interactive = true;
 
     /// <summary>One move on the shared board: cell x, y and a <c>MinesweeperPuzzle.Action*</c> value.</summary>
     public event Action<int, int, byte>? Action;
+
+    /// <summary>A mine of the loss animation exploded and should be voiced (rate-limited).</summary>
+    public event Action? Exploded;
 
     public MinesweeperGridControl()
     {
@@ -90,7 +110,51 @@ public sealed class MinesweeperGridControl : Control
         if (cells.Length != size * size)
             Array.Fill(_cells, MinesweeperPuzzle.CellCovered);
         _lost = lost;
+        if (!lost)
+            _lossStart = null;
     }
+
+    /// <summary>
+    /// Plays the explosion sequence of the current lost board, starting at <paramref name="start"/> (client time):
+    /// the hit mine first, then the others outwards (<see cref="MinesweeperPuzzle.ExplosionOrder"/>), the whole
+    /// sequence bounded by <see cref="MinesweeperPuzzle.ExplosionSpread"/>. Mines stay covered until they explode.
+    /// </summary>
+    public void StartLossAnimation(TimeSpan start)
+    {
+        _lossStart = start;
+        _explosionOrder = MinesweeperPuzzle.ExplosionOrder(_size, _cells);
+        _explodeAt = new float[_cells.Length];
+        Array.Fill(_explodeAt, -1f);
+        var interval = MinesweeperPuzzle.ExplosionInterval(_explosionOrder.Count);
+        for (var k = 0; k < _explosionOrder.Count; k++)
+            _explodeAt[_explosionOrder[k]] = k * interval;
+        _nextSound = 0;
+        _lastSound = TimeSpan.Zero;
+    }
+
+    protected override void FrameUpdate(FrameEventArgs args)
+    {
+        base.FrameUpdate(args);
+        if (_lossStart is not { } start)
+            return;
+
+        var now = _timing.CurTime;
+        while (_nextSound < _explosionOrder.Count)
+        {
+            var at = start + TimeSpan.FromSeconds(_explodeAt[_explosionOrder[_nextSound]]);
+            if (at > now)
+                break;
+
+            _nextSound++;
+            if (now - at > SoundStale || now - _lastSound < SoundGap)
+                continue;
+            _lastSound = now;
+            Exploded?.Invoke();
+        }
+    }
+
+    /// <summary>Seconds since the loss animation started, or null without one.</summary>
+    private float? LossElapsed => _lossStart is { } start ? (float) (_timing.CurTime - start).TotalSeconds : null;
 
     private VectorFont GetFont(string path, int size)
     {
@@ -177,10 +241,42 @@ public sealed class MinesweeperGridControl : Control
 
         DrawHeader(handle, s, m, gridW);
 
+        var elapsed = LossElapsed;
         for (var y = 0; y < _size; y++)
         {
             for (var x = 0; x < _size; x++)
-                DrawCell(handle, x, y, UIBox2.FromDimensions(m + x * cell, top + y * cell, cell, cell), s);
+                DrawCell(handle, x, y, UIBox2.FromDimensions(m + x * cell, top + y * cell, cell, cell), s, elapsed);
+        }
+
+        // Blasts in a second pass: they spill over neighbouring cells.
+        if (elapsed is not { } t)
+            return;
+        foreach (var i in _explosionOrder)
+        {
+            var p = (t - _explodeAt[i]) / MinesweeperPuzzle.ExplosionDuration;
+            if (p < 0 || p >= 1)
+                continue;
+            var r = UIBox2.FromDimensions(m + i % _size * cell, top + i / _size * cell, cell, cell);
+            DrawBlast(handle, r.Center, cell, p);
+        }
+    }
+
+    /// <summary>One procedural explosion at progress <paramref name="p"/> (0..1): white flash, fireball, sparks.</summary>
+    private static void DrawBlast(DrawingHandleScreen handle, Vector2 c, float cell, float p)
+    {
+        var ease = 1f - (1f - p) * (1f - p);
+        var fade = 1f - p;
+        var r = cell * (0.25f + 0.85f * ease);
+        handle.DrawCircle(c, r, BlastOuter.WithAlpha(0.85f * fade));
+        handle.DrawCircle(c, r * 0.65f, BlastInner.WithAlpha(fade));
+        if (p < 0.35f)
+            handle.DrawCircle(c, r * 0.4f, Color.White.WithAlpha(1f - p / 0.35f));
+
+        for (var k = 0; k < 8; k++)
+        {
+            var a = k * MathF.PI / 4 + 0.3f;
+            var dir = new Vector2(MathF.Cos(a), MathF.Sin(a));
+            handle.DrawLine(c + dir * r * 0.8f, c + dir * r * 1.25f, BlastInner.WithAlpha(fade));
         }
     }
 
@@ -257,9 +353,28 @@ public sealed class MinesweeperGridControl : Control
         }
     }
 
-    private void DrawCell(DrawingHandleScreen handle, int x, int y, UIBox2 r, float s)
+    private void DrawCell(DrawingHandleScreen handle, int x, int y, UIBox2 r, float s, float? lossElapsed)
     {
-        var v = _cells[y * _size + x];
+        var i = y * _size + x;
+        var v = _cells[i];
+
+        // Loss animation: a mine looks as before the hit until it explodes, then shows on a scorched cell.
+        if (lossElapsed is { } t && i < _explodeAt.Length && _explodeAt[i] >= 0)
+        {
+            if (t < _explodeAt[i])
+            {
+                DrawBevel(handle, r, s, true);
+                if (v == MinesweeperPuzzle.CellFlag)
+                    DrawFlag(handle, r, s);
+                return;
+            }
+
+            handle.DrawRect(r, v == MinesweeperPuzzle.CellHitMine ? new Color(0.55f, 0.05f, 0.05f) : Scorched);
+            handle.DrawRect(new UIBox2(r.Left, r.Top, r.Right, r.Top + 1), GridLine);
+            handle.DrawRect(new UIBox2(r.Left, r.Top, r.Left + 1, r.Bottom), GridLine);
+            DrawMine(handle, r.Center, r.Width * 0.27f, s);
+            return;
+        }
 
         if (v <= 8 || v == MinesweeperPuzzle.CellMine || v == MinesweeperPuzzle.CellHitMine)
         {

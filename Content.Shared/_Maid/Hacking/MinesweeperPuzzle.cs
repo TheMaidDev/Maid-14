@@ -79,6 +79,180 @@ public static class MinesweeperPuzzle
         return layout;
     }
 
+    /// <summary>
+    /// 50/50 variant: a layout that is NOT no-guess on purpose. It contains exactly one unavoidable 50/50 on the board
+    /// edge (two neighbouring border cells <paramref name="pairA"/>/<paramref name="pairB"/>, one of them a mine, walled
+    /// by mines so every number next to one of them is next to both; see <see cref="MinesweeperSolver.IsFiftyFifty"/>),
+    /// and everything else is solvable by logic: the solver opens every safe cell except the safe cell of the pair.
+    /// Deterministic from the seed. Falls back to the last candidate with the pattern (which may need further guesses)
+    /// after <paramref name="maxAttempts"/>, or to <see cref="GenerateNoGuess"/> (pair -1) if the pattern does not fit.
+    /// </summary>
+    public static bool[] GenerateFiftyFifty(int size, int mines, int seed, int safeX, int safeY, out int pairA, out int pairB,
+        int maxAttempts = 3000)
+    {
+        pairA = pairB = -1;
+        var placements = FiftyFiftyPlacements(size, safeX, safeY);
+        if (placements.Count == 0)
+            return GenerateNoGuess(size, mines, seed, safeX, safeY);
+
+        var rng = new System.Random(seed);
+        bool[]? last = null;
+        for (var attempt = 0; attempt < maxAttempts; attempt++)
+        {
+            var (a, b) = placements[rng.Next(placements.Count)];
+            var layout = BuildFiftyFifty(size, mines, rng, safeX, safeY, a, b);
+            if (layout == null)
+                continue;
+
+            last = layout;
+            pairA = a;
+            pairB = b;
+            var unopened = MinesweeperSolver.UnopenedSafeCells(size, layout, safeX, safeY);
+            if (unopened is { Count: 1 } && (unopened[0] == a || unopened[0] == b))
+                return layout;
+        }
+
+        if (last != null)
+            return last;
+        return GenerateNoGuess(size, mines, seed, safeX, safeY);
+    }
+
+    /// <summary>Neighbouring border cell pairs whose 50/50 pattern stays clear of the first-click 3x3 area.</summary>
+    private static List<(int, int)> FiftyFiftyPlacements(int size, int safeX, int safeY)
+    {
+        var result = new List<(int, int)>();
+        if (size < 4)
+            return result;
+
+        for (var k = 0; k < size - 1; k++)
+        {
+            Add(k, 0, k + 1, 0);
+            Add(k, size - 1, k + 1, size - 1);
+            Add(0, k, 0, k + 1);
+            Add(size - 1, k, size - 1, k + 1);
+        }
+
+        return result;
+
+        void Add(int ax, int ay, int bx, int by)
+        {
+            var a = ay * size + ax;
+            var b = by * size + bx;
+            for (var i = 0; i < size * size; i++)
+            {
+                var inPattern = i == a || i == b || MinesweeperSolver.Adjacent(size, i, a) || MinesweeperSolver.Adjacent(size, i, b);
+                if (inPattern && Math.Abs(i % size - safeX) <= 1 && Math.Abs(i / size - safeY) <= 1)
+                    return;
+            }
+
+            result.Add((a, b));
+        }
+    }
+
+    /// <summary>
+    /// One candidate: a random one of a/b is a mine, cells next to only one of them are mines (the walls), cells next
+    /// to both stay safe; the remaining mines are shuffled over the free cells. Null if the mines do not fit.
+    /// </summary>
+    private static bool[]? BuildFiftyFifty(int size, int mines, System.Random rng, int safeX, int safeY, int a, int b)
+    {
+        var total = size * size;
+        var result = new bool[total];
+        var fixedCell = new bool[total];
+        var placed = 0;
+        for (var i = 0; i < total; i++)
+        {
+            if (Math.Abs(i % size - safeX) <= 1 && Math.Abs(i / size - safeY) <= 1)
+                fixedCell[i] = true;
+
+            if (i == a || i == b)
+            {
+                fixedCell[i] = true;
+                continue;
+            }
+
+            var nearA = MinesweeperSolver.Adjacent(size, i, a);
+            var nearB = MinesweeperSolver.Adjacent(size, i, b);
+            if (nearA || nearB)
+                fixedCell[i] = true;
+            if (nearA != nearB)
+            {
+                result[i] = true;
+                placed++;
+            }
+        }
+
+        result[rng.Next(2) == 0 ? a : b] = true;
+        placed++;
+        if (placed > mines)
+            return null;
+
+        var candidates = new List<int>();
+        for (var i = 0; i < total; i++)
+        {
+            if (!fixedCell[i])
+                candidates.Add(i);
+        }
+
+        var remaining = mines - placed;
+        if (candidates.Count < remaining)
+            return null;
+
+        for (var i = candidates.Count - 1; i > 0; i--)
+        {
+            var j = rng.Next(i + 1);
+            (candidates[i], candidates[j]) = (candidates[j], candidates[i]);
+        }
+
+        for (var i = 0; i < remaining; i++)
+            result[candidates[i]] = true;
+        return result;
+    }
+
+    // Loss animation (client): mines explode one by one, the hit mine first, then outwards from it.
+    /// <summary>Upper bound for the time between two explosions (seconds).</summary>
+    public const float ExplosionMaxInterval = 0.25f;
+    /// <summary>The last explosion starts at most this long after the first (seconds); large boards explode faster.</summary>
+    public const float ExplosionSpread = 1.9f;
+    /// <summary>Length of one explosion's visual (seconds).</summary>
+    public const float ExplosionDuration = 0.45f;
+
+    /// <summary>
+    /// Order in which the mines of a lost board (<see cref="ToCells"/> output) explode: the hit mine first, then the
+    /// other mines (correctly flagged ones included) by distance from it.
+    /// </summary>
+    public static List<int> ExplosionOrder(int size, IReadOnlyList<byte> cells)
+    {
+        var hit = -1;
+        var order = new List<int>();
+        for (var i = 0; i < cells.Count; i++)
+        {
+            if (cells[i] == CellHitMine)
+                hit = i;
+            else if (cells[i] == CellMine || cells[i] == CellFlag)
+                order.Add(i);
+        }
+
+        if (hit < 0)
+            return order;
+
+        int Dist(int i)
+        {
+            var dx = i % size - hit % size;
+            var dy = i / size - hit / size;
+            return dx * dx + dy * dy;
+        }
+
+        order.Sort((p, q) => Dist(p) != Dist(q) ? Dist(p).CompareTo(Dist(q)) : p.CompareTo(q));
+        order.Insert(0, hit);
+        return order;
+    }
+
+    /// <summary>Seconds between two explosions for <paramref name="count"/> mines (whole sequence bounded).</summary>
+    public static float ExplosionInterval(int count)
+    {
+        return count <= 1 ? 0f : Math.Min(ExplosionMaxInterval, ExplosionSpread / (count - 1));
+    }
+
     public static int Neighbours(int size, IReadOnlyList<bool> mines, int x, int y)
     {
         var count = 0;

@@ -169,4 +169,97 @@ public sealed class MinesweeperPuzzleTest
 
         TestContext.Out.WriteLine($"{size}x{size}/{mines}: 20 boards in {watch.ElapsedMilliseconds} ms");
     }
+
+    [TestCase(8, 10)]
+    [TestCase(12, 24)]
+    [TestCase(16, 40)]
+    public void FiftyFiftyBoardsHaveExactlyOneForcedGuess(int size, int mines)
+    {
+        var watch = System.Diagnostics.Stopwatch.StartNew();
+        for (var seed = 1; seed <= 20; seed++)
+        {
+            var fx = seed % size;
+            var fy = (seed * 7) % size;
+            var m = MinesweeperPuzzle.GenerateFiftyFifty(size, mines, seed, fx, fy, out var a, out var b);
+            Assert.That(m.Count(x => x), Is.EqualTo(mines), $"seed {seed}");
+            Assert.That(a, Is.Not.EqualTo(-1), $"seed {seed}: no pattern placed");
+            for (var dy = -1; dy <= 1; dy++)
+            for (var dx = -1; dx <= 1; dx++)
+            {
+                var nx = fx + dx;
+                var ny = fy + dy;
+                if (nx >= 0 && ny >= 0 && nx < size && ny < size)
+                    Assert.That(m[ny * size + nx], Is.False);
+            }
+
+            // The pair is a true 50/50: swapping the mine changes no visible number and not the mine count.
+            Assert.That(MinesweeperSolver.IsFiftyFifty(size, m, a, b), Is.True, $"seed {seed}");
+            var swapped = (bool[]) m.Clone();
+            (swapped[a], swapped[b]) = (swapped[b], swapped[a]);
+            for (var i = 0; i < m.Length; i++)
+            {
+                if (i == a || i == b || m[i])
+                    continue;
+                Assert.That(MinesweeperPuzzle.Neighbours(size, swapped, i % size, i / size),
+                    Is.EqualTo(MinesweeperPuzzle.Neighbours(size, m, i % size, i / size)), $"seed {seed}, cell {i}");
+            }
+
+            // Logic opens every safe cell except the safe one of the pair, on both versions of the board.
+            var safeOfPair = m[a] ? b : a;
+            Assert.That(MinesweeperSolver.UnopenedSafeCells(size, m, fx, fy), Is.EqualTo(new[] { safeOfPair }), $"seed {seed}");
+            Assert.That(MinesweeperSolver.UnopenedSafeCells(size, swapped, fx, fy), Is.EqualTo(new[] { safeOfPair == a ? b : a }));
+            Assert.That(MinesweeperSolver.IsSolvable(size, m, fx, fy), Is.False);
+        }
+
+        TestContext.Out.WriteLine($"50/50 {size}x{size}/{mines}: 20 boards in {watch.ElapsedMilliseconds} ms");
+    }
+
+    [Test]
+    public void FiftyFiftyIsDeterministic()
+    {
+        var a = MinesweeperPuzzle.GenerateFiftyFifty(12, 24, 99, 5, 5, out var a1, out var b1);
+        var b = MinesweeperPuzzle.GenerateFiftyFifty(12, 24, 99, 5, 5, out var a2, out var b2);
+        Assert.That(a, Is.EqualTo(b));
+        Assert.That((a1, b1), Is.EqualTo((a2, b2)));
+    }
+
+    [Test]
+    public void IsFiftyFiftyRejectsDistinguishablePairs()
+    {
+        // 4x4, mine at (0,0) only: (1,0) is safe, and (2,0)/(2,1) see (1,0) but not (0,0).
+        const int size = 4;
+        var m = new bool[size * size];
+        m[0] = true;
+        Assert.That(MinesweeperSolver.IsFiftyFifty(size, m, 0, 1), Is.False);
+        // Walls of mines at (2,0) and (2,1) make the corner pair a true 50/50.
+        m[2] = true;
+        m[6] = true;
+        Assert.That(MinesweeperSolver.IsFiftyFifty(size, m, 0, 1), Is.True);
+        Assert.That(MinesweeperSolver.IsFiftyFifty(size, m, 0, 2), Is.False);
+    }
+
+    [Test]
+    public void ExplosionOrderStartsAtHitAndGoesOutwards()
+    {
+        const int size = 5;
+        var cells = Enumerable.Repeat(MinesweeperPuzzle.CellCovered, size * size).ToArray();
+        cells[12] = MinesweeperPuzzle.CellHitMine; // centre
+        cells[0] = MinesweeperPuzzle.CellMine; // corner, far
+        cells[13] = MinesweeperPuzzle.CellFlag; // correctly flagged mine, next to the hit
+        cells[7] = MinesweeperPuzzle.CellMine; // next to the hit
+        cells[3] = MinesweeperPuzzle.CellWrongFlag; // not a mine
+        Assert.That(MinesweeperPuzzle.ExplosionOrder(size, cells), Is.EqualTo(new[] { 12, 7, 13, 0 }));
+    }
+
+    [TestCase(1)]
+    [TestCase(10)]
+    [TestCase(40)]
+    [TestCase(200)]
+    public void ExplosionSequenceFitsTheLossDisplayTime(int count)
+    {
+        var interval = MinesweeperPuzzle.ExplosionInterval(count);
+        Assert.That(interval, Is.LessThanOrEqualTo(MinesweeperPuzzle.ExplosionMaxInterval));
+        var total = interval * (count - 1) + MinesweeperPuzzle.ExplosionDuration;
+        Assert.That(total, Is.LessThan(HackBuiState.LossDisplayTime.TotalSeconds));
+    }
 }

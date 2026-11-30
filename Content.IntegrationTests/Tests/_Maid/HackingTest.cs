@@ -1,6 +1,7 @@
 using Content.Server._Maid.Hacking;
 using Content.Shared._Maid.Hacking;
 using Content.Shared.Lock;
+using Content.Shared.Storage.EntitySystems;
 using Robust.Server.GameObjects;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Random;
@@ -204,6 +205,126 @@ public sealed class HackingTest
             Assert.That(comp.SuccessCloseAt, Is.Not.Null);
 
             entMan.DeleteEntity(crate);
+            entMan.DeleteEntity(user);
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>Reveals cells through the real BUI message path until a mine is hit (first reveal places the mines).</summary>
+    private static void HitMine(IEntityManager entMan, UserInterfaceSystem ui, EntityUid crate, EntityUid user)
+    {
+        var comp = entMan.GetComponent<HackableComponent>(crate);
+        ui.RaiseUiMessage(crate, HackUiKey.Key, new HackMinesweeperActionMessage(0, 0, MinesweeperPuzzle.ActionReveal) { Actor = user });
+        Assert.That(comp.Mines, Is.Not.Null);
+        var mine = Array.IndexOf(comp.Mines!, true);
+        ui.RaiseUiMessage(crate, HackUiKey.Key,
+            new HackMinesweeperActionMessage(mine % comp.Size, mine / comp.Size, MinesweeperPuzzle.ActionReveal) { Actor = user });
+        Assert.That(comp.HitIndex, Is.EqualTo(mine));
+    }
+
+    /// <summary>
+    /// A mine hit locks out at once but keeps the lost board for the loss animation: a viewer joining meanwhile gets
+    /// the same lost board; afterwards opening starts a new attempt.
+    /// </summary>
+    [Test]
+    public async Task MinesweeperLossKeepsBoardDuringAnimation()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entMan = server.ResolveDependency<IEntityManager>();
+        var timing = server.ResolveDependency<IGameTiming>();
+        var hacking = entMan.System<HackableSystem>();
+        var ui = entMan.System<UserInterfaceSystem>();
+
+        var map = await pair.CreateTestMap();
+
+        await server.WaitAssertion(() =>
+        {
+            var crate = entMan.SpawnAtPosition("CrateHackTestMinesweeperEasy", map.GridCoords);
+            var user = entMan.SpawnAtPosition("MobHuman", map.GridCoords);
+            var other = entMan.SpawnAtPosition("MobHuman", map.GridCoords);
+            var comp = entMan.GetComponent<HackableComponent>(crate);
+            Assert.That(hacking.TryStartHack((crate, comp), user), Is.True);
+            var attempt = comp.Attempt;
+
+            HitMine(entMan, ui, crate, user);
+            Assert.That(comp.LockedOut, Is.True);
+            Assert.That(comp.LossEndAt, Is.EqualTo(timing.CurTime + HackBuiState.LossDisplayTime));
+            Assert.That(ui.TryGetUiState<HackBuiState>(crate, HackUiKey.Key, out var state), Is.True);
+            Assert.That(state!.Lost, Is.True);
+            Assert.That(state.LossStart, Is.EqualTo(timing.CurTime));
+
+            // Joining during the animation: same lost board, no new attempt.
+            Assert.That(hacking.TryStartHack((crate, comp), other), Is.True);
+            Assert.That(comp.Attempt, Is.EqualTo(attempt));
+            Assert.That(comp.LockedOut, Is.True);
+            Assert.That(ui.IsUiOpen(crate, HackUiKey.Key, other), Is.True);
+
+            // After it: a fresh attempt.
+            comp.LossEndAt = timing.CurTime - TimeSpan.FromSeconds(0.1);
+            Assert.That(hacking.TryStartHack((crate, comp), other), Is.True);
+            Assert.That(comp.Attempt, Is.EqualTo(attempt + 1));
+            Assert.That(comp.LockedOut, Is.False);
+            Assert.That(comp.LossEndAt, Is.Null);
+
+            entMan.DeleteEntity(crate);
+            entMan.DeleteEntity(user);
+            entMan.DeleteEntity(other);
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>
+    /// Explosive crate: a mine hit counts the failure at once, refuses further hacking, and after the loss animation
+    /// time the crate is destroyed together with its contents.
+    /// </summary>
+    [Test]
+    public async Task ExplosiveCrateDestroysContentsOnLoss()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entMan = server.ResolveDependency<IEntityManager>();
+        var timing = server.ResolveDependency<IGameTiming>();
+        var hacking = entMan.System<HackableSystem>();
+        var ui = entMan.System<UserInterfaceSystem>();
+        var storage = entMan.System<SharedEntityStorageSystem>();
+
+        var map = await pair.CreateTestMap();
+
+        EntityUid crate = default;
+        EntityUid user = default;
+        EntityUid item = default;
+        await server.WaitAssertion(() =>
+        {
+            crate = entMan.SpawnAtPosition("CrateHackTestMinesweeperExplosive", map.GridCoords);
+            user = entMan.SpawnAtPosition("MobHuman", map.GridCoords);
+            item = entMan.SpawnAtPosition("Crowbar", map.GridCoords);
+            Assert.That(storage.Insert(item, crate), Is.True);
+
+            var comp = entMan.GetComponent<HackableComponent>(crate);
+            var boom = entMan.GetComponent<HackFailureExplosionComponent>(crate);
+            Assert.That(hacking.TryStartHack((crate, comp), user), Is.True);
+            HitMine(entMan, ui, crate, user);
+
+            Assert.That(comp.Failures, Is.EqualTo(1));
+            Assert.That(comp.HackLocked, Is.True);
+            Assert.That(boom.ExplodeAt, Is.EqualTo(timing.CurTime + HackBuiState.LossDisplayTime));
+            Assert.That(hacking.CanHack((crate, comp)), Is.False);
+            Assert.That(hacking.ForceHack((crate, comp), user), Is.False);
+
+            // Skip the animation time.
+            boom.ExplodeAt = timing.CurTime - TimeSpan.FromSeconds(0.1);
+        });
+
+        await server.WaitRunTicks(5);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entMan.Deleted(crate), Is.True);
+            Assert.That(entMan.Deleted(item), Is.True);
+            Assert.That(entMan.Deleted(user), Is.False);
             entMan.DeleteEntity(user);
         });
 

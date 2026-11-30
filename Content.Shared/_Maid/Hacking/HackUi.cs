@@ -40,6 +40,12 @@ public sealed class HackBuiState : BoundUserInterfaceState
     /// </summary>
     public bool Solved;
 
+    /// <summary>
+    /// Minesweeper, <see cref="Lost"/> only: server time of the mine hit. Windows play the explosion sequence from then
+    /// on and show the lock panel <see cref="LossDisplayTime"/> later.
+    /// </summary>
+    public TimeSpan LossStart;
+
     /// <summary>Server-side attempt counter; changes whenever a new board is generated.</summary>
     public int Attempt;
 
@@ -57,6 +63,12 @@ public sealed class HackBuiState : BoundUserInterfaceState
     public Dictionary<NetEntity, int> RotateAcks = new();
 
     public static readonly TimeSpan SuccessDisplayTime = TimeSpan.FromSeconds(2);
+
+    /// <summary>
+    /// Minesweeper loss: length of the explosion sequence before the lock panel. The server keeps the lost board
+    /// (joining viewers see it too) and fires <see cref="HackFailureExplosionComponent"/> after the same delay.
+    /// </summary>
+    public static readonly TimeSpan LossDisplayTime = TimeSpan.FromSeconds(3);
 
     public PipeEnds Ends => new(Source, SourceSide, Sink, SinkSide);
 

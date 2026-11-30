@@ -1,7 +1,8 @@
 namespace Content.Shared._Maid.Hacking;
 
 /// <summary>
-/// Logical Minesweeper solver used to guarantee boards that need no guessing.
+/// Logical Minesweeper solver used to guarantee boards that need no guessing (or, for the 50/50 variant,
+/// exactly one forced guess).
 /// It only applies deductions a player can make from the visible numbers
 /// (single-cell rule and the subset rule), never a guess.
 /// </summary>
@@ -12,21 +13,23 @@ public static class MinesweeperSolver
     /// </summary>
     public static bool IsSolvable(int size, IReadOnlyList<bool> mines, int startX, int startY)
     {
+        return UnopenedSafeCells(size, mines, startX, startY) is { Count: 0 };
+    }
+
+    /// <summary>
+    /// Plays the board by pure logic from the first reveal and returns the safe cells that logic could not open
+    /// (empty if the board is fully solvable). Null if the start cell is a mine.
+    /// </summary>
+    public static List<int>? UnopenedSafeCells(int size, IReadOnlyList<bool> mines, int startX, int startY)
+    {
         var total = size * size;
         var revealed = new bool[total];
         var marks = new byte[total]; // never set: deduced mines are tracked separately
         var deduced = new bool[total];
 
         if (mines[startY * size + startX])
-            return false;
+            return null;
         MinesweeperPuzzle.Reveal(size, mines, revealed, marks, startX, startY);
-
-        var safeTotal = 0;
-        foreach (var m in mines)
-        {
-            if (!m)
-                safeTotal++;
-        }
 
         while (true)
         {
@@ -38,14 +41,40 @@ public static class MinesweeperSolver
                 break;
         }
 
-        var opened = 0;
-        foreach (var r in revealed)
+        var unopened = new List<int>();
+        for (var i = 0; i < total; i++)
         {
-            if (r)
-                opened++;
+            if (!mines[i] && !revealed[i])
+                unopened.Add(i);
         }
 
-        return opened == safeTotal;
+        return unopened;
+    }
+
+    /// <summary>
+    /// True if cells <paramref name="a"/> and <paramref name="b"/> form an unavoidable 50/50: exactly one of them is a
+    /// mine, and every safe cell next to either of them is next to both. Swapping the mine between them then changes
+    /// no visible number and not the mine count, so neither logic nor the global count can tell them apart.
+    /// </summary>
+    public static bool IsFiftyFifty(int size, IReadOnlyList<bool> mines, int a, int b)
+    {
+        if (a == b || mines[a] == mines[b])
+            return false;
+
+        for (var i = 0; i < size * size; i++)
+        {
+            if (i == a || i == b || mines[i])
+                continue;
+            if (Adjacent(size, i, a) != Adjacent(size, i, b))
+                return false;
+        }
+
+        return true;
+    }
+
+    public static bool Adjacent(int size, int i, int j)
+    {
+        return i != j && Math.Abs(i % size - j % size) <= 1 && Math.Abs(i / size - j / size) <= 1;
     }
 
     private sealed class Constraint

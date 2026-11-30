@@ -1,16 +1,20 @@
+using Content.Server.Explosion.EntitySystems;
 using Content.Shared._Maid.Hacking;
 using Content.Shared.Access.Components;
 using Content.Shared.ActionBlocker;
+using Content.Shared.Destructible;
 using Content.Shared.DoAfter;
 using Content.Shared.Doors.Components;
 using Content.Shared.Emag.Systems;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
 using Content.Shared.Lock;
+using Content.Shared.Mobs.Components;
 using Content.Shared.Popups;
 using Content.Shared.Verbs;
 using Content.Shared.Wires;
 using Robust.Server.GameObjects;
+using Robust.Shared.Containers;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
@@ -32,9 +36,13 @@ public sealed class HackableSystem : EntitySystem
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly LockSystem _lock = default!;
     [Dependency] private readonly SharedWiresSystem _wires = default!;
+    [Dependency] private readonly ExplosionSystem _explosion = default!;
+    [Dependency] private readonly SharedContainerSystem _container = default!;
+    [Dependency] private readonly SharedDestructibleSystem _destructible = default!;
 
     private readonly List<Entity<HackableComponent>> _expired = new();
     private readonly List<Entity<HackableComponent>> _successDone = new();
+    private readonly List<Entity<HackFailureExplosionComponent>> _detonate = new();
 
     public override void Initialize()
     {
@@ -64,10 +72,13 @@ public sealed class HackableSystem : EntitySystem
 
     /// <summary>
     /// Whether the entity is in a hackable state at all (ignores the retry limit):
-    /// entities with a lock only while locked, everything else always.
+    /// entities with a lock only while locked, everything else always; never while a failure detonation is pending.
     /// </summary>
     public bool CanHack(Entity<HackableComponent> ent)
     {
+        if (TryComp<HackFailureExplosionComponent>(ent, out var boom) && boom.ExplodeAt != null)
+            return false;
+
         return !TryComp<LockComponent>(ent, out var lockComp) || lockComp.Locked;
     }
 
@@ -148,7 +159,9 @@ public sealed class HackableSystem : EntitySystem
             return false;
 
         var comp = ent.Comp;
-        if (comp.Size == 0 || comp.LockedOut || (comp.EndTime != null && comp.EndTime <= _timing.CurTime))
+        // During the loss animation a joining viewer gets the lost board (and the rest of the animation), not a new one.
+        var showingLoss = comp.LossEndAt is { } lossEnd && lossEnd > _timing.CurTime;
+        if (comp.Size == 0 || (!showingLoss && (comp.LockedOut || (comp.EndTime != null && comp.EndTime <= _timing.CurTime))))
             NewPuzzle(ent);
 
         // Fresh state also needed if the UI was already open on the lockout screen.
@@ -163,6 +176,7 @@ public sealed class HackableSystem : EntitySystem
         comp.Attempt++;
         comp.RotateAcks.Clear();
         comp.SuccessCloseAt = null;
+        comp.LossEndAt = null;
         if (comp.Game == HackGame.Minesweeper)
         {
             comp.Size = MinesweeperPuzzle.SizeFor(comp.Difficulty);
@@ -211,6 +225,7 @@ public sealed class HackableSystem : EntitySystem
             SourceSide = comp.Ends.SourceSide,
             Sink = comp.Ends.Sink,
             SinkSide = comp.Ends.SinkSide,
+            LossStart = lost && comp.LossEndAt is { } lossEnd ? lossEnd - HackBuiState.LossDisplayTime : TimeSpan.Zero,
         };
 
         foreach (var (actor, seq) in comp.RotateAcks)
@@ -262,9 +277,55 @@ public sealed class HackableSystem : EntitySystem
             comp.LockedOut = true;
             if (comp.Game == HackGame.Pipes)
                 PipePuzzle.Scramble(comp.Size, comp.Types, comp.Rotations, comp.Ends, _random);
-            RegisterFailure(ent);
+            RegisterFailure(ent, TimeSpan.Zero);
             PushState(ent);
         }
+
+        // Booby-trapped entities whose failure detonation is due. Only entities with the component are iterated.
+        _detonate.Clear();
+        var boomQuery = EntityQueryEnumerator<HackFailureExplosionComponent>();
+        while (boomQuery.MoveNext(out var uid, out var boom))
+        {
+            if (boom.ExplodeAt is { } at && at <= curTime)
+                _detonate.Add((uid, boom));
+        }
+
+        foreach (var ent in _detonate)
+            Detonate(ent);
+    }
+
+    /// <summary>
+    /// Failure detonation (<see cref="HackFailureExplosionComponent"/>): closes every window, deletes the contents
+    /// (mobs are ejected instead), queues a small explosion at the entity and destroys it.
+    /// </summary>
+    private void Detonate(Entity<HackFailureExplosionComponent> ent)
+    {
+        ent.Comp.ExplodeAt = null;
+        if (TerminatingOrDeleted(ent))
+            return;
+
+        _ui.CloseUi(ent.Owner, HackUiKey.Key);
+
+        if (TryComp<ContainerManagerComponent>(ent, out var containers))
+        {
+            foreach (var container in _container.GetAllContainers(ent, containers))
+            {
+                foreach (var contained in new List<EntityUid>(container.ContainedEntities))
+                {
+                    // Nobody gets deleted for hiding in a crate: they are thrown out and take the blast.
+                    if (HasComp<MobStateComponent>(contained))
+                        _container.Remove(contained, container, force: true);
+                    else
+                        Del(contained);
+                }
+            }
+        }
+
+        _explosion.QueueExplosion(ent.Owner, ent.Comp.ExplosionType, ent.Comp.TotalIntensity, ent.Comp.IntensitySlope,
+            ent.Comp.MaxIntensity, maxTileBreak: 0, canCreateVacuum: false);
+
+        if (!_destructible.DestroyEntity(ent))
+            QueueDel(ent);
     }
 
     private void OnRotate(Entity<HackableComponent> ent, ref HackRotateMessage msg)
@@ -338,7 +399,10 @@ public sealed class HackableSystem : EntitySystem
                 if (comp.Revealed[i] || comp.Marks[i] == 1)
                     return;
                 // Mines are placed after the first reveal, keeping that cell and its neighbours safe.
-                comp.Mines ??= MinesweeperPuzzle.GenerateNoGuess(size, MinesweeperPuzzle.MinesFor(comp.Difficulty), comp.Seed, msg.X, msg.Y);
+                // The 50/50 variant deliberately contains one forced guess; the default board needs none.
+                comp.Mines ??= comp.FiftyFifty
+                    ? MinesweeperPuzzle.GenerateFiftyFifty(size, MinesweeperPuzzle.MinesFor(comp.Difficulty), comp.Seed, msg.X, msg.Y, out _, out _)
+                    : MinesweeperPuzzle.GenerateNoGuess(size, MinesweeperPuzzle.MinesFor(comp.Difficulty), comp.Seed, msg.X, msg.Y);
                 if (MinesweeperPuzzle.Reveal(size, comp.Mines, comp.Revealed, comp.Marks, msg.X, msg.Y))
                     Lose(ent, i);
                 break;
@@ -374,21 +438,30 @@ public sealed class HackableSystem : EntitySystem
         return -1;
     }
 
+    /// <summary>
+    /// Mine hit: the failure is counted at once (authoritative), but the lost board is kept for
+    /// <see cref="HackBuiState.LossDisplayTime"/> so windows can play the explosion sequence before the lock panel.
+    /// </summary>
     private void Lose(Entity<HackableComponent> ent, int hitIndex)
     {
         ent.Comp.HitIndex = hitIndex;
         ent.Comp.LockedOut = true;
         ent.Comp.EndTime = _timing.CurTime;
+        ent.Comp.LossEndAt = _timing.CurTime + HackBuiState.LossDisplayTime;
         RemComp<ActiveHackComponent>(ent);
-        RegisterFailure(ent);
+        RegisterFailure(ent, HackBuiState.LossDisplayTime);
     }
 
     /// <summary>
     /// Counts one failed attempt (timeout or mine hit). Reaching <see cref="HackableComponent.RetryCount"/>
     /// hack-locks the entity; the caller pushes the state, which turns open windows into the permanent lock panel.
+    /// A booby-trapped entity is scheduled to detonate after <paramref name="detonateDelay"/>.
     /// </summary>
-    private void RegisterFailure(Entity<HackableComponent> ent)
+    private void RegisterFailure(Entity<HackableComponent> ent, TimeSpan detonateDelay)
     {
+        if (TryComp<HackFailureExplosionComponent>(ent, out var boom))
+            boom.ExplodeAt ??= _timing.CurTime + detonateDelay;
+
         if (ent.Comp.RetryCount <= 0)
             return;
 
@@ -447,6 +520,7 @@ public sealed class HackableSystem : EntitySystem
         comp.EndTime = null;
         comp.RotateAcks.Clear();
         comp.SuccessCloseAt = null;
+        comp.LossEndAt = null;
     }
 
     /// <summary>

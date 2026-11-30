@@ -77,3 +77,26 @@
     difficulty: Easy
     timeLimit: 20
     retryCount: 3
+
+# Not no-guess on purpose: every board contains exactly one forced 50/50 (the rest is solvable by logic).
+- type: entity
+  parent: CrateHackTestBase
+  id: CrateHackTestMinesweeperFiftyFifty
+  suffix: Minesweeper, Medium, 50/50
+  components:
+  - type: Hackable
+    game: Minesweeper
+    difficulty: Medium
+    fiftyFifty: true
+
+# Booby-trapped: a mine hit (or a timeout) blows the crate up and destroys everything inside.
+- type: entity
+  parent: CrateHackTestBase
+  id: CrateHackTestMinesweeperExplosive
+  suffix: Minesweeper, Easy, explosive
+  components:
+  - type: Hackable
+    game: Minesweeper
+    difficulty: Easy
+    retryCount: 1
+  - type: HackFailureExplosion

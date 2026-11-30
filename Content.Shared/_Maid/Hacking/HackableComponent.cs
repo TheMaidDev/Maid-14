@@ -25,6 +25,13 @@ public sealed partial class HackableComponent : Component
     public HackGame Game = HackGame.Pipes;
 
     /// <summary>
+    /// Minesweeper only: the board is deliberately not no-guess. It contains exactly one unavoidable 50/50 and is
+    /// otherwise solvable by logic (see <see cref="MinesweeperPuzzle.GenerateFiftyFifty"/>).
+    /// </summary>
+    [DataField]
+    public bool FiftyFifty;
+
+    /// <summary>
     /// Time a hack attempt takes before the puzzle UI opens (seconds). 0 = open immediately.
     /// </summary>
     [DataField]
@@ -75,6 +82,11 @@ public sealed partial class HackableComponent : Component
     /// <summary>0 none, 1 flag, 2 question mark.</summary>
     public byte[] Marks = Array.Empty<byte>();
     public int HitIndex = -1;
+    /// <summary>
+    /// Set by a mine hit: until then windows play the loss animation, and opening the entity joins the lost board
+    /// instead of starting a new one (see <see cref="HackBuiState.LossDisplayTime"/>).
+    /// </summary>
+    public TimeSpan? LossEndAt;
 }
 
 [Serializable, NetSerializable]
