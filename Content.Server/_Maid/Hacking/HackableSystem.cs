@@ -34,6 +34,7 @@ public sealed class HackableSystem : EntitySystem
     [Dependency] private readonly SharedWiresSystem _wires = default!;
 
     private readonly List<Entity<HackableComponent>> _expired = new();
+    private readonly List<Entity<HackableComponent>> _successDone = new();
 
     public override void Initialize()
     {
@@ -53,7 +54,8 @@ public sealed class HackableSystem : EntitySystem
     /// </summary>
     private void OnLockToggled(Entity<HackableComponent> ent, ref LockToggledEvent args)
     {
-        if (args.Locked)
+        // Our own success unlocks the entity too: the windows then stay open with the success overlay until the timer.
+        if (args.Locked || ent.Comp.SuccessCloseAt != null)
             return;
 
         _ui.CloseUi(ent.Owner, HackUiKey.Key);
@@ -108,7 +110,8 @@ public sealed class HackableSystem : EntitySystem
     /// </summary>
     public bool TryStartHack(Entity<HackableComponent> ent, EntityUid user)
     {
-        if (!CanHack(ent))
+        // Still showing the success overlay of the previous attempt: nothing to start until it closes.
+        if (!CanHack(ent) || ent.Comp.SuccessCloseAt != null)
             return false;
 
         if (ent.Comp.HackLocked)
@@ -133,7 +136,7 @@ public sealed class HackableSystem : EntitySystem
             return;
 
         args.Handled = true;
-        if (CanHack(ent) && !ent.Comp.HackLocked && _interaction.InRangeUnobstructed(args.User, ent.Owner))
+        if (CanHack(ent) && !ent.Comp.HackLocked && ent.Comp.SuccessCloseAt == null && _interaction.InRangeUnobstructed(args.User, ent.Owner))
             StartHack(ent, args.User);
     }
 
@@ -157,6 +160,9 @@ public sealed class HackableSystem : EntitySystem
     {
         var comp = ent.Comp;
         EnsureComp<ActiveHackComponent>(ent);
+        comp.Attempt++;
+        comp.RotateAcks.Clear();
+        comp.SuccessCloseAt = null;
         if (comp.Game == HackGame.Minesweeper)
         {
             comp.Size = MinesweeperPuzzle.SizeFor(comp.Difficulty);
@@ -173,12 +179,17 @@ public sealed class HackableSystem : EntitySystem
         }
 
         comp.Size = PipePuzzle.SizeFor(comp.Difficulty);
-        PipePuzzle.Generate(comp.Size, _random, out comp.Types, out comp.Rotations);
+        PipePuzzle.Generate(comp.Size, _random, out comp.Types, out comp.Rotations, out comp.Ends);
         comp.EndTime = _timing.CurTime + TimeSpan.FromSeconds(comp.TimeLimit ?? PipePuzzle.DefaultTime(comp.Difficulty));
         comp.LockedOut = false;
     }
 
     private void PushState(Entity<HackableComponent> ent)
+    {
+        _ui.SetUiState(ent.Owner, HackUiKey.Key, BuildState(ent, false));
+    }
+
+    private HackBuiState BuildState(Entity<HackableComponent> ent, bool solved)
     {
         var comp = ent.Comp;
         var mines = 0;
@@ -192,8 +203,23 @@ public sealed class HackableSystem : EntitySystem
         }
 
         var state = new HackBuiState(comp.Size, comp.Types, comp.Rotations, comp.EndTime ?? TimeSpan.Zero, comp.LockedOut,
-            comp.Game, mines, cells, lost, comp.HackLocked);
-        _ui.SetUiState(ent.Owner, HackUiKey.Key, state);
+            comp.Game, mines, cells, lost, comp.HackLocked)
+        {
+            Solved = solved,
+            Attempt = comp.Attempt,
+            Source = comp.Ends.Source,
+            SourceSide = comp.Ends.SourceSide,
+            Sink = comp.Ends.Sink,
+            SinkSide = comp.Ends.SinkSide,
+        };
+
+        foreach (var (actor, seq) in comp.RotateAcks)
+        {
+            if (TryGetNetEntity(actor, out var net))
+                state.RotateAcks[net.Value] = seq;
+        }
+
+        return state;
     }
 
     public override void Update(float frameTime)
@@ -203,11 +229,27 @@ public sealed class HackableSystem : EntitySystem
         // Only running attempts carry ActiveHack; expired ones are collected first, then locked out.
         var curTime = _timing.CurTime;
         _expired.Clear();
+        _successDone.Clear();
         var query = EntityQueryEnumerator<ActiveHackComponent, HackableComponent>();
         while (query.MoveNext(out var uid, out _, out var comp))
         {
+            if (comp.SuccessCloseAt is { } closeAt)
+            {
+                if (closeAt <= curTime)
+                    _successDone.Add((uid, comp));
+                continue;
+            }
+
             if (comp.LockedOut || comp.EndTime is not { } end || end <= curTime)
                 _expired.Add((uid, comp));
+        }
+
+        // Success overlay shown long enough: close every window (clients normally close themselves first).
+        foreach (var ent in _successDone)
+        {
+            RemComp<ActiveHackComponent>(ent);
+            ent.Comp.SuccessCloseAt = null;
+            _ui.CloseUi(ent.Owner, HackUiKey.Key);
         }
 
         foreach (var ent in _expired)
@@ -219,7 +261,7 @@ public sealed class HackableSystem : EntitySystem
 
             comp.LockedOut = true;
             if (comp.Game == HackGame.Pipes)
-                PipePuzzle.Scramble(comp.Size, comp.Types, comp.Rotations, _random);
+                PipePuzzle.Scramble(comp.Size, comp.Types, comp.Rotations, comp.Ends, _random);
             RegisterFailure(ent);
             PushState(ent);
         }
@@ -236,7 +278,7 @@ public sealed class HackableSystem : EntitySystem
         if (comp.LockedOut || comp.Size == 0 || comp.EndTime is not { } end || end <= _timing.CurTime)
             return;
 
-        if (msg.Index < 0 || msg.Index >= comp.Rotations.Length)
+        if (msg.Attempt != comp.Attempt || msg.Index < 0 || msg.Index >= comp.Rotations.Length)
             return;
 
         if (!_interaction.InRangeUnobstructed(user, ent.Owner))
@@ -248,8 +290,10 @@ public sealed class HackableSystem : EntitySystem
 
         var delta = msg.Clockwise ? 1 : 3;
         comp.Rotations[msg.Index] = (byte) ((comp.Rotations[msg.Index] + delta) & 3);
+        // Ack for client prediction: the pushed state now includes this player's moves up to Seq.
+        comp.RotateAcks[user] = msg.Seq;
 
-        if (!PipePuzzle.IsSolved(comp.Size, comp.Types, comp.Rotations))
+        if (!PipePuzzle.IsSolved(comp.Size, comp.Types, comp.Rotations, comp.Ends))
         {
             // Shared puzzle: everyone with the UI open sees the change.
             PushState(ent);
@@ -354,13 +398,24 @@ public sealed class HackableSystem : EntitySystem
     }
 
     /// <summary>
-    /// Successful hack: closes every open window, resets the board and the failure counter, applies the effect.
+    /// Successful hack: resets the board and the failure counter and applies the effect at once. Open windows get a
+    /// final <see cref="HackBuiState.Solved"/> state (the last board plus the success overlay); they close themselves
+    /// after <see cref="HackBuiState.SuccessDisplayTime"/>, and the server closes the UI at that time as a backstop.
+    /// Until then no new attempt can start, so nobody sees a stale solved board as a live one.
     /// </summary>
     private void Succeed(Entity<HackableComponent> ent, EntityUid user)
     {
-        _ui.CloseUi(ent.Owner, HackUiKey.Key);
+        var solvedState = _ui.IsUiOpen(ent.Owner, HackUiKey.Key) ? BuildState(ent, true) : null;
         ResetBoard(ent);
         ent.Comp.Failures = 0;
+
+        if (solvedState != null)
+        {
+            ent.Comp.SuccessCloseAt = _timing.CurTime + HackBuiState.SuccessDisplayTime;
+            EnsureComp<ActiveHackComponent>(ent);
+            _ui.SetUiState(ent.Owner, HackUiKey.Key, solvedState);
+        }
+
         ApplyEffect(ent, user);
     }
 
@@ -390,6 +445,8 @@ public sealed class HackableSystem : EntitySystem
         comp.HitIndex = -1;
         comp.Size = 0;
         comp.EndTime = null;
+        comp.RotateAcks.Clear();
+        comp.SuccessCloseAt = null;
     }
 
     /// <summary>

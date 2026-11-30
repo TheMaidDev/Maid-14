@@ -11,7 +11,13 @@ using Robust.Shared.IoC;
 
 namespace Content.Client._Maid.Hacking;
 
-/// <summary>Draws and handles clicks on the N x N pipe puzzle grid.</summary>
+/// <summary>
+/// Draws and handles clicks on the N x N pipe puzzle grid.
+/// Client prediction: a click rotates the tile at once and is kept as a pending move (sequence number, tile, delta).
+/// Every server state replaces the base rotations; pending moves the server has acknowledged for this player
+/// (<see cref="HackBuiState.RotateAcks"/>) are dropped and the rest are re-applied on top, so a push that predates
+/// the latest clicks never turns tiles back. A new board (attempt) drops all pending moves.
+/// </summary>
 public sealed class PipeGridControl : Control
 {
     [Dependency] private readonly IEntitySystemManager _sysMan = default!;
@@ -33,7 +39,14 @@ public sealed class PipeGridControl : Control
     private int _size;
     private byte[] _types = Array.Empty<byte>();
     private byte[] _rotations = Array.Empty<byte>();
+    private byte[] _serverRotations = Array.Empty<byte>();
     private bool[] _connected = Array.Empty<bool>();
+    private PipeEnds _ends;
+    private int _attempt = -1;
+
+    // Sequence numbers are unique per client process, so a reopened window never reuses an acknowledged number.
+    private static int _nextSeq;
+    private readonly List<(int Seq, int Index, byte Delta)> _pending = new();
 
     // Standard station pipe colours (spray painter palette + atmos pipe colours).
     private static readonly Color[] Palette =
@@ -56,9 +69,10 @@ public sealed class PipeGridControl : Control
 
     public bool Interactive = true;
 
-    /// <summary>Raised once when the puzzle becomes solved by the player.</summary>
-    /// <summary>Raised with (tile index, clockwise) when the player rotates a tile; the server owns the state.</summary>
-    public event Action<int, bool>? Rotated;
+    /// <summary>
+    /// Raised with (tile index, clockwise, sequence number, attempt) when the player rotates a tile; the server owns the state.
+    /// </summary>
+    public event Action<int, bool, int, int>? Rotated;
 
     public PipeGridControl()
     {
@@ -74,16 +88,32 @@ public sealed class PipeGridControl : Control
         _ => 32f,
     };
 
-    public void SetPuzzle(int size, byte[] types, byte[] rotations)
+    /// <summary>Pixel size (unscaled) the control needs for a board of <paramref name="size"/>.</summary>
+    public static Vector2 SizeFor(int size)
     {
-        // The puzzle is shared and server-authoritative: always take the server rotations.
-        // A malformed state (arrays not matching the size) is drawn as an empty board instead of throwing.
-        if (size < 0 || types.Length != size * size || rotations.Length != size * size)
+        var side = size * CellFor(size) + Pad * 2;
+        return new Vector2(side, side);
+    }
+
+    /// <param name="ack">Last of this player's moves the server has applied (-1 if none).</param>
+    /// <param name="final">Solved/final board: show the server rotations as they are and drop pending moves.</param>
+    public void SetPuzzle(int size, byte[] types, byte[] rotations, PipeEnds ends, int attempt, int ack, bool final = false)
+    {
+        // A malformed state (arrays not matching the size, ends off the border) is drawn as an empty board.
+        if (size < 0 || types.Length != size * size || rotations.Length != size * size || (size > 0 && !ends.IsValid(size)))
             size = 0;
 
+        if (attempt != _attempt || size != _size || final)
+            _pending.Clear();
+        else
+            _pending.RemoveAll(p => p.Seq <= ack);
+
+        _attempt = attempt;
         _size = size;
+        _ends = ends;
         _types = (byte[]) types.Clone();
-        _rotations = (byte[]) rotations.Clone();
+        _serverRotations = (byte[]) rotations.Clone();
+        ApplyPending();
 
         // Deterministic per-puzzle colours (stable across repeated state pushes).
         var seed = 17;
@@ -94,8 +124,19 @@ public sealed class PipeGridControl : Control
         for (var i = 0; i < _tileColors.Length; i++)
             _tileColors[i] = Palette[rng.Next(Palette.Length)];
 
-        var cell = CellFor(size);
-        MinSize = new Vector2(size * cell + Pad * 2, size * cell);
+        MinSize = SizeFor(size);
+    }
+
+    /// <summary>Displayed rotations = server rotations + not yet acknowledged local moves.</summary>
+    private void ApplyPending()
+    {
+        _rotations = (byte[]) _serverRotations.Clone();
+        foreach (var (_, index, delta) in _pending)
+        {
+            if (index >= 0 && index < _rotations.Length)
+                _rotations[index] = (byte) ((_rotations[index] + delta) & 3);
+        }
+
         Recompute();
     }
 
@@ -121,45 +162,7 @@ public sealed class PipeGridControl : Control
     {
         var n = _size;
         _connected = new bool[n * n];
-        _sourceOk = false;
-        _sinkOk = false;
-        if (n <= 0 || _types.Length != n * n || _rotations.Length != n * n)
-            return;
-
-        if ((PipePuzzle.Mask(_types[0], _rotations[0]) & PipePuzzle.W) == 0)
-            return;
-        _sourceOk = true;
-
-        var stack = new Stack<int>();
-        stack.Push(0);
-        _connected[0] = true;
-        while (stack.Count > 0)
-        {
-            var i = stack.Pop();
-            var m = PipePuzzle.Mask(_types[i], _rotations[i]);
-            var x = i % n;
-            var y = i / n;
-            if (i == n * n - 1 && (m & PipePuzzle.E) != 0)
-                _sinkOk = true;
-
-            TryStep(m, PipePuzzle.N, PipePuzzle.S, x, y - 1, stack);
-            TryStep(m, PipePuzzle.E, PipePuzzle.W, x + 1, y, stack);
-            TryStep(m, PipePuzzle.S, PipePuzzle.N, x, y + 1, stack);
-            TryStep(m, PipePuzzle.W, PipePuzzle.E, x - 1, y, stack);
-        }
-    }
-
-    private void TryStep(byte mask, byte dir, byte opposite, int nx, int ny, Stack<int> stack)
-    {
-        if ((mask & dir) == 0 || nx < 0 || ny < 0 || nx >= _size || ny >= _size)
-            return;
-        var ni = ny * _size + nx;
-        if (_connected[ni])
-            return;
-        if ((PipePuzzle.Mask(_types[ni], _rotations[ni]) & opposite) == 0)
-            return;
-        _connected[ni] = true;
-        stack.Push(ni);
+        _sinkOk = PipePuzzle.Flood(n, _types, _rotations, _ends, n > 0 ? _connected : null, out _sourceOk);
     }
 
     protected override void KeyBindDown(GUIBoundKeyEventArgs args)
@@ -178,7 +181,7 @@ public sealed class PipeGridControl : Control
             return;
 
         var cell = CellFor(_size) * UIScale;
-        var pos = args.RelativePixelPosition - new Vector2(Pad * UIScale, 0);
+        var pos = args.RelativePixelPosition - new Vector2(Pad * UIScale, Pad * UIScale);
         if (pos.X < 0 || pos.Y < 0)
             return;
         var x = (int) (pos.X / cell);
@@ -193,11 +196,13 @@ public sealed class PipeGridControl : Control
             return;
         }
 
-        // Optimistic local rotation; the server state overwrites it.
+        // Predicted local rotation, kept until the server acknowledges it (see class summary).
+        var seq = ++_nextSeq;
+        _pending.Add((seq, i, (byte) delta));
         _rotations[i] = (byte) ((_rotations[i] + delta) & 3);
         args.Handle();
         Recompute();
-        Rotated?.Invoke(i, delta == 1);
+        Rotated?.Invoke(i, delta == 1, seq, _attempt);
     }
 
     protected override void Draw(DrawingHandleScreen handle)
@@ -219,7 +224,7 @@ public sealed class PipeGridControl : Control
             {
                 var i = y * _size + x;
                 var type = _types[i];
-                var rect = UIBox2.FromDimensions(pad + x * cell, y * cell, cell, cell);
+                var rect = UIBox2.FromDimensions(pad + x * cell, pad + y * cell, cell, cell);
                 handle.DrawRect(rect, type == PipePuzzle.TypeEmpty ? EmptyBg : CellBg);
 
                 var tex = GetTex(type);
@@ -244,35 +249,53 @@ public sealed class PipeGridControl : Control
         // Grid lines.
         for (var k = 0; k <= _size; k++)
         {
-            handle.DrawRect(new UIBox2(pad + k * cell - line / 2, 0, pad + k * cell + line / 2, gridPx), GridLine);
-            handle.DrawRect(new UIBox2(pad, k * cell - line / 2, pad + gridPx, k * cell + line / 2), GridLine);
+            handle.DrawRect(new UIBox2(pad + k * cell - line / 2, pad, pad + k * cell + line / 2, pad + gridPx), GridLine);
+            handle.DrawRect(new UIBox2(pad, pad + k * cell - line / 2, pad + gridPx, pad + k * cell + line / 2), GridLine);
         }
 
-        // Source A (left of cell 0,0) and sink B (right of last cell).
-        DrawEndpoint(handle, "A", new Vector2(pad, cell / 2), -1, _sourceOk ? Color.LimeGreen : Color.Orange, pad, scale);
-        DrawEndpoint(handle, "B", new Vector2(pad + gridPx, gridPx - cell / 2), 1, _sinkOk ? Color.LimeGreen : Color.Cyan, pad, scale);
+        // Source A points into the grid at its border cell, sink B points out of its border cell.
+        DrawEndpoint(handle, "A", _ends.Source, _ends.SourceSide, true, _sourceOk ? Color.LimeGreen : Color.Orange, cell, pad, scale);
+        DrawEndpoint(handle, "B", _ends.Sink, _ends.SinkSide, false, _sinkOk ? Color.LimeGreen : Color.Cyan, cell, pad, scale);
     }
 
-    private void DrawEndpoint(DrawingHandleScreen handle, string label, Vector2 edge, int side, Color color, float pad, float scale)
+    private void DrawEndpoint(DrawingHandleScreen handle, string label, int index, byte side, bool inward, Color color,
+        float cell, float pad, float scale)
     {
-        // Arrow pointing into the grid for A (side -1) or out of it for B (side +1), as a small bar plus label.
-        var h = 3f * scale;
-        var len = pad * 0.45f;
-        var x0 = side < 0 ? edge.X - len : edge.X;
-        handle.DrawRect(new UIBox2(x0, edge.Y - h / 2, x0 + len, edge.Y + h / 2), color);
-        // Arrow head: stack of shrinking bars pointing right.
-        var headX = side < 0 ? edge.X - len * 0.35f : edge.X + len;
-        for (var s = 0; s < 4; s++)
+        // Outward unit vector of the side, and the midpoint of that cell edge.
+        var dir = side switch
         {
-            var half = (4 - s) * 1.2f * scale;
-            var hx = headX + s * 1.2f * scale - (side < 0 ? 0 : 3f * scale);
-            handle.DrawRect(new UIBox2(hx, edge.Y - half, hx + 1.2f * scale, edge.Y + half), color);
-        }
+            PipePuzzle.N => new Vector2(0, -1),
+            PipePuzzle.S => new Vector2(0, 1),
+            PipePuzzle.W => new Vector2(-1, 0),
+            _ => new Vector2(1, 0),
+        };
+        var x = index % _size;
+        var y = index / _size;
+        var center = new Vector2(pad + (x + 0.5f) * cell, pad + (y + 0.5f) * cell);
+        var edge = center + dir * (cell / 2);
+        var normal = new Vector2(-dir.Y, dir.X);
 
+        // Shaft across the padding strip, arrow head at the grid edge (A, pointing in) or at the outer end (B, pointing out).
+        var len = pad * 0.6f;
+        var outer = edge + dir * len;
+        var h = 1.5f * scale;
+        var a = edge + normal * h;
+        var b = edge - normal * h;
+        var c = outer - normal * h;
+        var d = outer + normal * h;
+        Span<Vector2> shaft = stackalloc Vector2[] { a, b, c, a, c, d };
+        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, shaft, color);
+
+        var tip = inward ? edge : outer;
+        var back = tip + (inward ? dir : -dir) * 7f * scale;
+        var w = 5f * scale;
+        Span<Vector2> head = stackalloc Vector2[] { tip, back + normal * w, back - normal * w };
+        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, head, color);
+
+        // Label beside the shaft, offset along the edge so it does not cover the arrow.
         _font ??= new VectorFont(_cache.GetResource<FontResource>("/Fonts/NotoSans/NotoSans-Bold.ttf"), 12);
-        var font = _font;
-        var dim = handle.GetDimensions(font, label, scale);
-        var tx = side < 0 ? edge.X - pad + 2 * scale : edge.X + pad - dim.X - 2 * scale;
-        handle.DrawString(font, new Vector2(tx, edge.Y - dim.Y / 2 - h * 3), label, scale, color);
+        var dim = handle.GetDimensions(_font, label, scale);
+        var mid = edge + dir * (len * 0.55f) + normal * (w + 2f * scale + Math.Max(dim.X, dim.Y) / 2);
+        handle.DrawString(_font, mid - dim / 2, label, scale, color);
     }
 }

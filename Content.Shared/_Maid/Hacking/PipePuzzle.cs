@@ -5,7 +5,8 @@ namespace Content.Shared._Maid.Hacking;
 /// <summary>
 /// Pipe puzzle logic shared by server (generation / verification) and client (live solved check).
 /// Grid is row-major (index = y * size + x), y grows downwards.
-/// Source A feeds from the WEST side of cell (0,0); sink B is left through the EAST side of cell (size-1,size-1).
+/// Source A feeds a border cell from outside the grid (<see cref="PipeEnds.Source"/>, <see cref="PipeEnds.SourceSide"/>);
+/// sink B is left through the outer side of another border cell (<see cref="PipeEnds.Sink"/>, <see cref="PipeEnds.SinkSide"/>).
 /// </summary>
 public static class PipePuzzle
 {
@@ -58,28 +59,53 @@ public static class PipePuzzle
 
     private static readonly byte[] Dirs = { N, E, S, W };
 
-    /// <summary>True if a path from A to B exists through connected pipes.</summary>
+    /// <summary>Default ends (old fixed layout): A feeds the west side of (0,0), B leaves the east side of the last cell.</summary>
+    public static PipeEnds DefaultEnds(int size) => new(0, W, size * size - 1, E);
+
+    /// <summary>True if a path from A to B exists through connected pipes (default corner ends).</summary>
     public static bool IsSolved(int size, IReadOnlyList<byte> types, IReadOnlyList<byte> rotations)
     {
-        if (size <= 0 || types.Count != size * size || rotations.Count != size * size)
+        return IsSolved(size, types, rotations, DefaultEnds(size));
+    }
+
+    /// <summary>True if a path from A to B exists through connected pipes.</summary>
+    public static bool IsSolved(int size, IReadOnlyList<byte> types, IReadOnlyList<byte> rotations, PipeEnds ends)
+    {
+        return Flood(size, types, rotations, ends, null, out _);
+    }
+
+    /// <summary>
+    /// Flood from source A through connected pipes. Fills <paramref name="connected"/> if given (must be size*size long).
+    /// Returns whether sink B is reached; <paramref name="sourceOk"/> tells whether the source tile accepts A at all.
+    /// </summary>
+    public static bool Flood(int size, IReadOnlyList<byte> types, IReadOnlyList<byte> rotations, PipeEnds ends,
+        bool[]? connected, out bool sourceOk)
+    {
+        sourceOk = false;
+        var n = size * size;
+        if (size <= 0 || types.Count != n || rotations.Count != n || !ends.IsValid(size))
             return false;
 
-        var start = 0;
-        if ((Mask(types[start], rotations[start]) & W) == 0)
+        if ((Mask(types[ends.Source], rotations[ends.Source]) & ends.SourceSide) == 0)
             return false;
+        sourceOk = true;
 
-        var visited = new bool[size * size];
+        var visited = connected ?? new bool[n];
         var stack = new Stack<int>();
-        stack.Push(start);
-        visited[start] = true;
-        var end = size * size - 1;
+        stack.Push(ends.Source);
+        visited[ends.Source] = true;
+        var reached = false;
 
         while (stack.Count > 0)
         {
             var i = stack.Pop();
             var m = Mask(types[i], rotations[i]);
-            if (i == end && (m & E) != 0)
-                return true;
+            if (i == ends.Sink && (m & ends.SinkSide) != 0)
+            {
+                reached = true;
+                if (connected == null)
+                    return true;
+            }
 
             var x = i % size;
             var y = i / size;
@@ -101,28 +127,62 @@ public static class PipePuzzle
             }
         }
 
-        return false;
+        return reached;
     }
 
     /// <summary>
-    /// Generates a puzzle: a random winding path from A to B plus random decoy tiles, then scrambles rotations.
-    /// Guaranteed not to be solved initially.
+    /// Generates a puzzle: random source/sink on the border, a random winding path between them plus random decoy tiles,
+    /// then scrambles rotations. Guaranteed not to be solved initially.
     /// </summary>
-    public static void Generate(int size, IRobustRandom rng, out byte[] types, out byte[] rotations)
+    public static void Generate(int size, IRobustRandom rng, out byte[] types, out byte[] rotations, out PipeEnds ends)
     {
-        GenerateWithSolution(size, rng, out types, out rotations, out _);
+        GenerateWithSolution(size, rng, out types, out rotations, out _, out ends);
     }
 
-    private static void BuildPath(int size, List<int> path, out byte[] types, out byte[] rotations)
+    /// <summary>
+    /// Picks source A and sink B on two different sides of the grid, each on a random border cell, at least
+    /// <c>size - 1</c> steps apart (Manhattan) so the path is never trivial.
+    /// </summary>
+    public static PipeEnds RandomEnds(int size, IRobustRandom rng)
+    {
+        if (size < 2)
+            return DefaultEnds(Math.Max(size, 1));
+
+        for (var attempt = 0; attempt < 64; attempt++)
+        {
+            var srcSide = Dirs[rng.Next(4)];
+            var sinkSide = Dirs[rng.Next(4)];
+            if (sinkSide == srcSide)
+                continue;
+            var src = BorderCell(size, srcSide, rng.Next(size));
+            var sink = BorderCell(size, sinkSide, rng.Next(size));
+            var dist = Math.Abs(src % size - sink % size) + Math.Abs(src / size - sink / size);
+            if (dist >= size - 1)
+                return new PipeEnds(src, srcSide, sink, sinkSide);
+        }
+
+        return DefaultEnds(size);
+    }
+
+    /// <summary>Cell on the border facing <paramref name="side"/>, at position <paramref name="pos"/> along that side.</summary>
+    private static int BorderCell(int size, byte side, int pos) => side switch
+    {
+        N => pos,
+        S => (size - 1) * size + pos,
+        W => pos * size,
+        _ => pos * size + size - 1,
+    };
+
+    private static void BuildPath(int size, List<int> path, PipeEnds ends, out byte[] types, out byte[] rotations)
     {
         types = new byte[size * size];
         rotations = new byte[size * size];
         for (var k = 0; k < path.Count; k++)
         {
             var i = path[k];
-            // Entry side: A feeds from the west for the first tile.
-            var inDir = k == 0 ? W : DirBetween(i, path[k - 1], size);
-            var outDir = k == path.Count - 1 ? E : DirBetween(i, path[k + 1], size);
+            // Entry side: A feeds the first tile from outside the grid; B leaves the last one.
+            var inDir = k == 0 ? ends.SourceSide : DirBetween(i, path[k - 1], size);
+            var outDir = k == path.Count - 1 ? ends.SinkSide : DirBetween(i, path[k + 1], size);
             FitTile((byte) (inDir | outDir), out types[i], out rotations[i]);
         }
     }
@@ -145,27 +205,33 @@ public static class PipePuzzle
     /// <summary>
     /// Same as <see cref="Generate"/> but also returns a rotation array that solves the puzzle (for tests / debugging).
     /// </summary>
-    public static void GenerateWithSolution(int size, IRobustRandom rng, out byte[] types, out byte[] rotations, out byte[] solution)
+    public static void GenerateWithSolution(int size, IRobustRandom rng, out byte[] types, out byte[] rotations,
+        out byte[] solution, out PipeEnds ends)
     {
-        var path = RandomPath(size, rng);
-        BuildPath(size, path, out types, out solution);
+        ends = RandomEnds(size, rng);
+        var path = RandomPath(size, ends.Source, ends.Sink, rng);
+        BuildPath(size, path, ends, out types, out solution);
         FillDecoys(types, path, size, rng);
         rotations = (byte[]) solution.Clone();
-        Scramble(size, types, rotations, rng, path);
+        Scramble(size, types, rotations, ends, rng);
     }
 
     /// <summary>Randomises all rotations; re-rolls so the result is not already solved.</summary>
-    public static void Scramble(int size, byte[] types, byte[] rotations, IRobustRandom rng, IReadOnlyList<int>? path = null)
+    public static void Scramble(int size, byte[] types, byte[] rotations, PipeEnds ends, IRobustRandom rng)
     {
         for (var attempt = 0; attempt < 32; attempt++)
         {
             for (var i = 0; i < rotations.Length; i++)
                 rotations[i] = (byte) rng.Next(4);
-            if (!IsSolved(size, types, rotations))
+            if (!IsSolved(size, types, rotations, ends))
                 return;
         }
-        // Fallback: force-break by rotating the first tile off-axis.
-        rotations[0] = (byte) ((rotations[0] + 1) & 3);
+
+        // Fallback: turn the source tile until it no longer accepts A (always possible for straight/bend path tiles).
+        if (!ends.IsValid(size) || types.Length != size * size)
+            return;
+        for (var r = 0; r < 4 && IsSolved(size, types, rotations, ends); r++)
+            rotations[ends.Source] = (byte) ((rotations[ends.Source] + 1) & 3);
     }
 
     private static byte DirBetween(int from, int to, int size)
@@ -192,14 +258,13 @@ public static class PipePuzzle
         throw new InvalidOperationException($"No tile for mask {need}");
     }
 
-    /// <summary>Randomised DFS self-avoiding path from (0,0) to (size-1,size-1).</summary>
-    private static List<int> RandomPath(int size, IRobustRandom rng)
+    /// <summary>Randomised DFS self-avoiding path from <paramref name="start"/> to <paramref name="goal"/>.</summary>
+    private static List<int> RandomPath(int size, int start, int goal, IRobustRandom rng)
     {
-        var goal = size * size - 1;
         var visited = new bool[size * size];
-        var path = new List<int> { 0 };
+        var path = new List<int> { start };
         var orders = new Stack<byte[]>();
-        visited[0] = true;
+        visited[start] = true;
         orders.Push(Shuffled(rng));
 
         while (path.Count > 0)
@@ -238,10 +303,14 @@ public static class PipePuzzle
             }
         }
 
-        // Unreachable on an open grid, but keep a safe L-shaped fallback.
+        // Unreachable on an open grid, but keep a safe L-shaped fallback (horizontal leg, then vertical).
         var fallback = new List<int>();
-        for (var x = 0; x < size; x++) fallback.Add(x);
-        for (var y = 1; y < size; y++) fallback.Add(y * size + size - 1);
+        int sx = start % size, sy = start / size, gx = goal % size, gy = goal / size;
+        for (var x = sx; x != gx; x += Math.Sign(gx - sx))
+            fallback.Add(sy * size + x);
+        for (var y = sy; y != gy; y += Math.Sign(gy - sy))
+            fallback.Add(y * size + gx);
+        fallback.Add(goal);
         return fallback;
     }
 
@@ -254,5 +323,32 @@ public static class PipePuzzle
             (a[i], a[j]) = (a[j], a[i]);
         }
         return a;
+    }
+}
+
+/// <summary>
+/// Where source A enters and sink B leaves the pipe grid: a border cell index plus the outer side (direction flag of
+/// <see cref="PipePuzzle"/>) that faces out of the grid.
+/// </summary>
+public readonly record struct PipeEnds(int Source, byte SourceSide, int Sink, byte SinkSide)
+{
+    public bool IsValid(int size)
+    {
+        return size > 0 && Source >= 0 && Source < size * size && Sink >= 0 && Sink < size * size
+               && Faces(size, Source, SourceSide) && Faces(size, Sink, SinkSide);
+    }
+
+    /// <summary>True if <paramref name="side"/> of cell <paramref name="i"/> faces out of the grid.</summary>
+    public static bool Faces(int size, int i, byte side)
+    {
+        int x = i % size, y = i / size;
+        return side switch
+        {
+            PipePuzzle.N => y == 0,
+            PipePuzzle.S => y == size - 1,
+            PipePuzzle.W => x == 0,
+            PipePuzzle.E => x == size - 1,
+            _ => false,
+        };
     }
 }

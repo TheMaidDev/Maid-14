@@ -55,6 +55,17 @@ public sealed partial class HackableComponent : Component
     public int Size;
     public TimeSpan? EndTime;
     public bool LockedOut;
+    /// <summary>Pipes: where source A enters and sink B leaves the grid.</summary>
+    public PipeEnds Ends;
+    /// <summary>Incremented by every new board; lets clients and moves tell boards apart.</summary>
+    public int Attempt;
+    /// <summary>Pipes: last processed rotate sequence number per player (client prediction acks).</summary>
+    public Dictionary<EntityUid, int> RotateAcks = new();
+    /// <summary>
+    /// Set after a success while windows show the success overlay; the server closes the UI at this time.
+    /// No new attempt can start until then.
+    /// </summary>
+    public TimeSpan? SuccessCloseAt;
 
     // Minesweeper runtime: one shared board for everybody using this entity (server only).
     public int Seed;

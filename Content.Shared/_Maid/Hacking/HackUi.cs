@@ -1,4 +1,5 @@
 using Robust.Shared.Serialization;
+using Robust.Shared.GameObjects;
 
 namespace Content.Shared._Maid.Hacking;
 
@@ -32,6 +33,33 @@ public sealed class HackBuiState : BoundUserInterfaceState
     /// </summary>
     public bool HackLocked;
 
+    /// <summary>
+    /// The hack succeeded (minigame solved or I.C.E. Breaker). The board fields hold the final board (or are empty);
+    /// the window shows the success overlay on top of it, blocks input and closes itself after
+    /// <see cref="SuccessDisplayTime"/>. The server closes the UI after the same delay as a backstop.
+    /// </summary>
+    public bool Solved;
+
+    /// <summary>Server-side attempt counter; changes whenever a new board is generated.</summary>
+    public int Attempt;
+
+    /// <summary>Pipes: source A / sink B border cells and their outer sides (see <see cref="PipeEnds"/>).</summary>
+    public int Source;
+    public byte SourceSide;
+    public int Sink;
+    public byte SinkSide;
+
+    /// <summary>
+    /// Pipes: per viewer (player entity) the sequence number of the last <see cref="HackRotateMessage"/> the server has
+    /// processed from them. The client drops its pending local rotations up to that number and re-applies the rest
+    /// on top of the server rotations (client-side prediction).
+    /// </summary>
+    public Dictionary<NetEntity, int> RotateAcks = new();
+
+    public static readonly TimeSpan SuccessDisplayTime = TimeSpan.FromSeconds(2);
+
+    public PipeEnds Ends => new(Source, SourceSide, Sink, SinkSide);
+
     public HackBuiState(int size, byte[] types, byte[] rotations, TimeSpan endTime, bool lockedOut,
         HackGame game = HackGame.Pipes, int mines = 0, byte[]? cells = null, bool lost = false, bool hackLocked = false)
     {
@@ -57,11 +85,17 @@ public sealed class HackRotateMessage : BoundUserInterfaceMessage
 {
     public int Index;
     public bool Clockwise;
+    /// <summary>Client-chosen increasing sequence number, echoed back in <see cref="HackBuiState.RotateAcks"/>.</summary>
+    public int Seq;
+    /// <summary><see cref="HackBuiState.Attempt"/> the move was made on; moves on another board are ignored.</summary>
+    public int Attempt;
 
-    public HackRotateMessage(int index, bool clockwise)
+    public HackRotateMessage(int index, bool clockwise, int seq, int attempt)
     {
         Index = index;
         Clockwise = clockwise;
+        Seq = seq;
+        Attempt = attempt;
     }
 }
 

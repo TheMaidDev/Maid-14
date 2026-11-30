@@ -3,6 +3,7 @@ using Content.Shared._Maid.Hacking;
 using Content.Shared.Lock;
 using Robust.Server.GameObjects;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Random;
 using Robust.Shared.Timing;
 
 namespace Content.IntegrationTests.Tests._Maid;
@@ -12,7 +13,8 @@ public sealed class HackingTest
 {
     /// <summary>
     /// Unlocking mid-attempt resets it; timeouts count as failures; reaching RetryCount hack-locks the crate; a forced hack (I.C.E. Breaker path)
-    /// still works on a hack-locked crate, unlocks it and resets the counter.
+    /// still works on a hack-locked crate, unlocks it and resets the counter, shows the success state to the open window
+    /// and closes it after the display time.
     /// </summary>
     [Test]
     public async Task RetryLimitAndForceHack()
@@ -99,10 +101,107 @@ public sealed class HackingTest
             Assert.That(comp.HackLocked, Is.False);
             Assert.That(comp.Size, Is.EqualTo(0));
             Assert.That(entMan.GetComponent<LockComponent>(crate).Locked, Is.False);
-            Assert.That(ui.IsUiOpen(crate, HackUiKey.Key, user), Is.False);
+
+            // The open window stays open with the success overlay (the unlock must not close it), and no new attempt
+            // can start meanwhile.
+            Assert.That(ui.IsUiOpen(crate, HackUiKey.Key, user), Is.True);
+            Assert.That(ui.TryGetUiState<HackBuiState>(crate, HackUiKey.Key, out var state), Is.True);
+            Assert.That(state!.Solved, Is.True);
+            Assert.That(comp.SuccessCloseAt, Is.Not.Null);
+            Assert.That(entMan.HasComponent<ActiveHackComponent>(crate), Is.True);
+            Assert.That(hacking.TryStartHack((crate, comp), user), Is.False);
 
             // Nothing left to hack once the lock is open.
             Assert.That(hacking.ForceHack((crate, comp), user), Is.False);
+
+            // Skip the display time; the server then closes the window itself.
+            comp.SuccessCloseAt = timing.CurTime - TimeSpan.FromSeconds(0.1);
+        });
+        await server.WaitRunTicks(3);
+
+        await server.WaitAssertion(() =>
+        {
+            var comp = entMan.GetComponent<HackableComponent>(crate);
+            Assert.That(ui.IsUiOpen(crate, HackUiKey.Key, user), Is.False);
+            Assert.That(comp.SuccessCloseAt, Is.Null);
+            Assert.That(comp.Size, Is.EqualTo(0));
+            Assert.That(entMan.HasComponent<ActiveHackComponent>(crate), Is.False);
+
+            entMan.DeleteEntity(crate);
+            entMan.DeleteEntity(user);
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>
+    /// Pipe moves through the real BUI message path: stale-attempt moves are ignored, accepted moves are acknowledged
+    /// per player for client prediction, and the solving move keeps the window open with a solved state while the
+    /// effect (unlock) is applied at once.
+    /// </summary>
+    [Test]
+    public async Task PipeMovesAndSuccessOverlay()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entMan = server.ResolveDependency<IEntityManager>();
+        var hacking = entMan.System<HackableSystem>();
+        var ui = entMan.System<UserInterfaceSystem>();
+
+        var map = await pair.CreateTestMap();
+
+        await server.WaitAssertion(() =>
+        {
+            var crate = entMan.SpawnAtPosition("CrateHackTestPipesEasy", map.GridCoords);
+            var user = entMan.SpawnAtPosition("MobHuman", map.GridCoords);
+            var comp = entMan.GetComponent<HackableComponent>(crate);
+            Assert.That(hacking.TryStartHack((crate, comp), user), Is.True);
+            Assert.That(comp.Size, Is.EqualTo(PipePuzzle.SizeFor(HackDifficulty.Easy)));
+            Assert.That(comp.Ends.IsValid(comp.Size), Is.True);
+
+            // Replace the board with one whose solution is known: solved except for the source tile.
+            var rng = new RobustRandom();
+            rng.SetSeed(1234);
+            PipePuzzle.GenerateWithSolution(comp.Size, rng, out var types, out _, out var solution, out var ends);
+            comp.Types = types;
+            comp.Ends = ends;
+            comp.Rotations = (byte[]) solution.Clone();
+            comp.Rotations[ends.Source] = (byte) ((solution[ends.Source] + 3) & 3);
+            Assert.That(PipePuzzle.IsSolved(comp.Size, comp.Types, comp.Rotations, ends), Is.False);
+
+            void Send(int index, bool cw, int seq, int attempt)
+            {
+                var msg = new HackRotateMessage(index, cw, seq, attempt) { Actor = user };
+                ui.RaiseUiMessage(crate, HackUiKey.Key, msg);
+            }
+
+            // A move made on another board is ignored.
+            var before = comp.Rotations[ends.Source];
+            Send(ends.Source, true, 1, comp.Attempt - 1);
+            Assert.That(comp.Rotations[ends.Source], Is.EqualTo(before));
+            Assert.That(comp.RotateAcks.ContainsKey(user), Is.False);
+
+            // An accepted move is applied and acknowledged in the pushed state.
+            var other = ends.Source == 0 ? 1 : 0;
+            var otherRot = comp.Rotations[other];
+            Send(other, true, 5, comp.Attempt);
+            Assert.That(comp.Rotations[other], Is.EqualTo((byte) ((otherRot + 1) & 3)));
+            Assert.That(comp.RotateAcks[user], Is.EqualTo(5));
+            Assert.That(ui.TryGetUiState<HackBuiState>(crate, HackUiKey.Key, out var state), Is.True);
+            Assert.That(state!.RotateAcks[entMan.GetNetEntity(user)], Is.EqualTo(5));
+            Assert.That(state.Ends, Is.EqualTo(ends));
+            Send(other, false, 6, comp.Attempt);
+            Assert.That(comp.Rotations[other], Is.EqualTo(otherRot));
+
+            // The solving move: effect applied now, window kept open with the solved state, board reset.
+            Send(ends.Source, true, 7, comp.Attempt);
+            Assert.That(entMan.GetComponent<LockComponent>(crate).Locked, Is.False);
+            Assert.That(ui.IsUiOpen(crate, HackUiKey.Key, user), Is.True);
+            Assert.That(ui.TryGetUiState(crate, HackUiKey.Key, out state), Is.True);
+            Assert.That(state!.Solved, Is.True);
+            Assert.That(state.Size, Is.EqualTo(PipePuzzle.SizeFor(HackDifficulty.Easy)));
+            Assert.That(comp.Size, Is.EqualTo(0));
+            Assert.That(comp.SuccessCloseAt, Is.Not.Null);
 
             entMan.DeleteEntity(crate);
             entMan.DeleteEntity(user);

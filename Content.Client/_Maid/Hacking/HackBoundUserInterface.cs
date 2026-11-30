@@ -17,7 +17,8 @@ public sealed class HackBoundUserInterface : BoundUserInterface
     {
         base.Open();
         _window = this.CreateWindow<HackWindow>();
-        _window.OnRotate += (i, cw) => SendMessage(new HackRotateMessage(i, cw));
+        _window.LocalPlayer = EntMan.GetNetEntity(PlayerManager.LocalEntity);
+        _window.OnRotate += (i, cw, seq, attempt) => SendMessage(new HackRotateMessage(i, cw, seq, attempt));
         _window.OnMinesweeperAction += (x, y, action) => SendMessage(new HackMinesweeperActionMessage(x, y, action));
     }
 

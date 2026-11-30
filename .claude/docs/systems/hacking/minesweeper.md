@@ -5,7 +5,7 @@ Second game (`Game = Minesweeper` on `HackableComponent`). One shared board per 
 ## Board state (server)
 - `NewPuzzle` allocates the empty board: size and time from per-difficulty lookups (`SizeFor`, `DefaultTime`; `MinesFor` supplies the mine count at the first reveal and in the pushed state), a random `Seed`, revealed and mark arrays, no mine layout. Marks are 0 none, 1 flag, 2 question mark.
 - The mine layout (`Mines`) does not exist until the first successful reveal by any player. That reveal calls `GenerateNoGuess` for the clicked cell; a click on a flagged or already revealed cell, a flag, or a chord never creates it (a chord needs the layout and a revealed number, so it cannot come first).
-- Winning is checked after every move: all safe cells revealed (`IsSolved`). Then the UI closes for everyone, the board resets and `ApplyEffect` runs for the acting user.
+- Winning is checked after every move: all safe cells revealed (`IsSolved`). Then the success flow runs (final board under the success overlay, board reset, `ApplyEffect` for the acting user; see `../hacking.md`).
 - Hitting a mine (directly or through a chord) records the hit cell, sets `LockedOut`, counts a failure toward `RetryCount` and ends the attempt for everyone; the next open creates a new board unless the entity is now hack-locked.
 
 ## Moves and replication

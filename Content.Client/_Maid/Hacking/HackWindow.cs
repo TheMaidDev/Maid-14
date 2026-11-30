@@ -6,6 +6,7 @@ using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Client.Graphics;
 using Robust.Shared.IoC;
+using Robust.Shared.Maths;
 using Robust.Shared.Timing;
 
 namespace Content.Client._Maid.Hacking;
@@ -20,6 +21,9 @@ public sealed class HackWindow : DefaultWindow
     private readonly BoxContainer _game = new() { Orientation = BoxContainer.LayoutOrientation.Vertical };
     private readonly PanelContainer _locked;
     private readonly Label _lockedLabel;
+    private readonly PanelContainer _success;
+    private bool _solved;
+    private TimeSpan? _closeAt;
     private TimeSpan _endTime;
     private bool _isLocked;
     private bool _hasPuzzle;
@@ -27,7 +31,11 @@ public sealed class HackWindow : DefaultWindow
     private int _lastSize = -1;
     private HackGame _lastGame;
 
-    public event Action<int, bool>? OnRotate;
+    /// <summary>(tile index, clockwise, sequence number, attempt).</summary>
+    public event Action<int, bool, int, int>? OnRotate;
+
+    /// <summary>The local player's entity, used to find this player's acks in <see cref="HackBuiState.RotateAcks"/>.</summary>
+    public NetEntity? LocalPlayer;
     public event Action<int, int, byte>? OnMinesweeperAction;
 
     public HackWindow()
@@ -51,6 +59,25 @@ public sealed class HackWindow : DefaultWindow
             VerticalAlignment = VAlignment.Center,
         };
         _locked.AddChild(_lockedLabel);
+
+        // Success overlay: dims the final board, shows a green banner and swallows clicks until the window closes.
+        _success = new PanelContainer
+        {
+            PanelOverride = new StyleBoxFlat { BackgroundColor = Color.Black.WithAlpha(0.6f) },
+            Margin = new Thickness(4),
+            Visible = false,
+            VerticalExpand = true,
+            HorizontalExpand = true,
+            MouseFilter = MouseFilterMode.Stop,
+        };
+        _success.AddChild(new Label
+        {
+            Text = Loc.GetString("hack-access-granted"),
+            FontColorOverride = Color.LimeGreen,
+            StyleClasses = { StyleNano.StyleClassLabelHeadingBigger },
+            HorizontalAlignment = HAlignment.Center,
+            VerticalAlignment = VAlignment.Center,
+        });
 
         // Maid styling: textured frame, inset panels for the timer and the grid.
         var timerPanel = new PanelContainer
@@ -87,15 +114,26 @@ public sealed class HackWindow : DefaultWindow
         var root = new Control { MinSize = new Vector2(200, 200) };
         root.AddChild(_game);
         root.AddChild(_locked);
+        root.AddChild(_success);
         frame.AddChild(root);
         Contents.AddChild(frame);
 
-        _grid.Rotated += (i, cw) => OnRotate?.Invoke(i, cw);
+        _grid.Rotated += (i, cw, seq, attempt) => OnRotate?.Invoke(i, cw, seq, attempt);
         _mines.Action += (x, y, action) => OnMinesweeperAction?.Invoke(x, y, action);
     }
 
     public void UpdateState(HackBuiState state)
     {
+        if (state.Solved)
+        {
+            ShowSuccess(state);
+            return;
+        }
+
+        // After a success only the close (by us or the server) is expected; ignore anything else.
+        if (_solved)
+            return;
+
         _endTime = state.EndTime;
         _lockedLabel.Text = Loc.GetString(state.HackLocked ? "hack-locked-out" : "hack-access-restricted");
         if (state.LockedOut)
@@ -124,7 +162,7 @@ public sealed class HackWindow : DefaultWindow
         if (sweeper)
             _mines.SetState(state.Size, state.Mines, state.Cells, false);
         else
-            _grid.SetPuzzle(state.Size, state.Types, state.Rotations);
+            _grid.SetPuzzle(state.Size, state.Types, state.Rotations, state.Ends, state.Attempt, AckFor(state));
         var wasLocked = _isLocked;
         _hasPuzzle = true;
         SetLocked(false);
@@ -135,23 +173,100 @@ public sealed class HackWindow : DefaultWindow
         {
             _lastSize = state.Size;
             _lastGame = state.Game;
-            SetSize = Vector2.Zero;
-            InvalidateMeasure();
+            FitToContent();
         }
+    }
+
+    private int AckFor(HackBuiState state)
+    {
+        return LocalPlayer is { } me && state.RotateAcks.TryGetValue(me, out var ack) ? ack : -1;
+    }
+
+    /// <summary>
+    /// Final state of a successful hack: the board as it was solved (if any) stays visible under a green banner,
+    /// input is blocked and the window closes itself after <see cref="HackBuiState.SuccessDisplayTime"/>.
+    /// </summary>
+    private void ShowSuccess(HackBuiState state)
+    {
+        if (_solved)
+            return;
+
+        _solved = true;
+        _lockAt = null;
+        var n = state.Size * state.Size;
+        if (!state.LockedOut && state.Size > 0)
+        {
+            var sweeper = state.Game == HackGame.Minesweeper;
+            if (sweeper && state.Cells.Length == n)
+            {
+                _grid.Visible = false;
+                _mines.Visible = true;
+                _mines.SetState(state.Size, state.Mines, state.Cells, false);
+                _hasPuzzle = true;
+                SetLocked(false);
+            }
+            else if (!sweeper && state.Types.Length == n && state.Rotations.Length == n)
+            {
+                _mines.Visible = false;
+                _grid.Visible = true;
+                _grid.SetPuzzle(state.Size, state.Types, state.Rotations, state.Ends, state.Attempt, -1, final: true);
+                _hasPuzzle = true;
+                SetLocked(false);
+            }
+
+            if (state.Size != _lastSize || state.Game != _lastGame)
+            {
+                _lastSize = state.Size;
+                _lastGame = state.Game;
+                FitToContent();
+            }
+        }
+
+        _grid.Interactive = false;
+        _mines.Interactive = false;
+        _success.Visible = true;
+        _closeAt = _timing.CurTime + HackBuiState.SuccessDisplayTime;
+    }
+
+    /// <summary>
+    /// Sizes the window to its content (timer, board, padding) and makes that the minimum size, so the board is never
+    /// clipped. Keeps the window centre where it was and the window on screen.
+    /// Note: <c>SetSize = Vector2.Zero</c> would force a zero size (clamped to the window minimum), not "auto";
+    /// NaN is the engine's "unset" value.
+    /// </summary>
+    private void FitToContent()
+    {
+        // Before the first layout pass Size is still zero; the open call already measured and positioned the window.
+        var oldSize = Size == Vector2.Zero ? DesiredSize : Size;
+        var oldPos = Position;
+        SetSize = new Vector2(float.NaN, float.NaN);
+        MinSize = Vector2.Zero;
+        Measure(Vector2Helpers.Infinity);
+        var desired = DesiredSize;
+        MinSize = desired;
+
+        if (Parent == null || oldSize == Vector2.Zero)
+            return;
+
+        var pos = oldPos + (oldSize - desired) / 2;
+        pos = Vector2.Clamp(pos, Vector2.Zero, Vector2.Max(Vector2.Zero, Parent.Size - desired));
+        LayoutContainer.SetPosition(this, pos);
     }
 
     private void SetLocked(bool locked)
     {
+        if (locked && !_isLocked)
+        {
+            // Keep the window the same size as the last puzzle so the black panel fills it.
+            var last = _game.DesiredSize - new Vector2(_locked.Margin.SumHorizontal, _locked.Margin.SumVertical);
+            _locked.MinSize = _hasPuzzle && last.X > 0 && last.Y > 0 ? last : new Vector2(300, 200);
+        }
+
         _isLocked = locked;
         _locked.Visible = locked;
         _game.Visible = !locked;
         _grid.Interactive = !locked;
         _mines.Interactive = !locked;
-        if (locked)
-        {
-            // Keep the window the same size as the last puzzle so the black panel fills it.
-            _locked.MinSize = _hasPuzzle ? (_mines.Visible ? _mines.MinSize : _grid.MinSize) + new Vector2(12, 60) : new Vector2(300, 200);
-        }
     }
 
     private void UpdateTimer()
@@ -173,6 +288,17 @@ public sealed class HackWindow : DefaultWindow
     protected override void FrameUpdate(FrameEventArgs args)
     {
         base.FrameUpdate(args);
+        if (_solved)
+        {
+            if (_closeAt is { } close && _timing.CurTime >= close)
+            {
+                _closeAt = null;
+                Close();
+            }
+
+            return;
+        }
+
         if (_lockAt is { } at && _timing.CurTime >= at)
         {
             _lockAt = null;
