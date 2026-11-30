@@ -258,6 +258,10 @@ public sealed class PipeGridControl : Control
         DrawEndpoint(handle, "B", _ends.Sink, _ends.SinkSide, false, _sinkOk ? Color.LimeGreen : Color.Cyan, cell, pad, scale);
     }
 
+    // Reused vertex buffers: stackalloc is not allowed by the sandbox IL checker.
+    private readonly Vector2[] _shaftVerts = new Vector2[6];
+    private readonly Vector2[] _headVerts = new Vector2[3];
+
     private void DrawEndpoint(DrawingHandleScreen handle, string label, int index, byte side, bool inward, Color color,
         float cell, float pad, float scale)
     {
@@ -283,13 +287,15 @@ public sealed class PipeGridControl : Control
         var b = edge - normal * h;
         var c = outer - normal * h;
         var d = outer + normal * h;
-        Span<Vector2> shaft = stackalloc Vector2[] { a, b, c, a, c, d };
+        var shaft = _shaftVerts;
+        shaft[0] = a; shaft[1] = b; shaft[2] = c; shaft[3] = a; shaft[4] = c; shaft[5] = d;
         handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, shaft, color);
 
         var tip = inward ? edge : outer;
         var back = tip + (inward ? dir : -dir) * 7f * scale;
         var w = 5f * scale;
-        Span<Vector2> head = stackalloc Vector2[] { tip, back + normal * w, back - normal * w };
+        var head = _headVerts;
+        head[0] = tip; head[1] = back + normal * w; head[2] = back - normal * w;
         handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, head, color);
 
         // Label beside the shaft, offset along the edge so it does not cover the arrow.
