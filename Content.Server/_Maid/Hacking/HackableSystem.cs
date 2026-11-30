@@ -17,8 +17,9 @@ using Robust.Shared.Utility;
 namespace Content.Server._Maid.Hacking;
 
 /// <summary>
-/// Server logic of the pipe-puzzle hacking minigame. Puzzle state lives in <see cref="HackableComponent"/>;
-/// the server is authoritative: solutions are always re-verified with <see cref="PipePuzzle.IsSolved"/>.
+/// Server logic of the hacking minigames (pipes, minesweeper). Puzzle state lives in <see cref="HackableComponent"/>
+/// and is server-authoritative for both games: clients send single moves, the server applies them to the shared
+/// board, checks for completion and pushes the new state to every viewer.
 /// </summary>
 public sealed class HackableSystem : EntitySystem
 {
@@ -37,7 +38,7 @@ public sealed class HackableSystem : EntitySystem
 
         SubscribeLocalEvent<HackableComponent, GetVerbsEvent<AlternativeVerb>>(OnGetVerbs);
         SubscribeLocalEvent<HackableComponent, HackDoAfterEvent>(OnDoAfter);
-        SubscribeLocalEvent<HackableComponent, HackSubmitMessage>(OnSubmit);
+        SubscribeLocalEvent<HackableComponent, HackRotateMessage>(OnRotate);
         SubscribeLocalEvent<HackableComponent, HackMinesweeperActionMessage>(OnMinesweeperAction);
     }
 
@@ -160,7 +161,7 @@ public sealed class HackableSystem : EntitySystem
         }
     }
 
-    private void OnSubmit(Entity<HackableComponent> ent, ref HackSubmitMessage msg)
+    private void OnRotate(Entity<HackableComponent> ent, ref HackRotateMessage msg)
     {
         var comp = ent.Comp;
         var user = msg.Actor;
@@ -171,21 +172,28 @@ public sealed class HackableSystem : EntitySystem
         if (comp.LockedOut || comp.Size == 0 || comp.EndTime is not { } end || end <= _timing.CurTime)
             return;
 
-        if (msg.Rotations == null || msg.Rotations.Length != comp.Types.Length)
-            return;
-
-        if (!PipePuzzle.IsSolved(comp.Size, comp.Types, msg.Rotations))
+        if (msg.Index < 0 || msg.Index >= comp.Rotations.Length)
             return;
 
         if (!_interaction.InRangeUnobstructed(user, ent.Owner))
+        {
+            // Resend state so the client drops any optimistic rotation.
+            PushState(ent);
             return;
+        }
+
+        var delta = msg.Clockwise ? 1 : 3;
+        comp.Rotations[msg.Index] = (byte) ((comp.Rotations[msg.Index] + delta) & 3);
+
+        if (!PipePuzzle.IsSolved(comp.Size, comp.Types, comp.Rotations))
+        {
+            // Shared puzzle: everyone with the UI open sees the change.
+            PushState(ent);
+            return;
+        }
 
         _ui.CloseUi(ent.Owner, HackUiKey.Key);
-        comp.Types = Array.Empty<byte>();
-        comp.Rotations = Array.Empty<byte>();
-        comp.Size = 0;
-        comp.EndTime = null;
-
+        ResetBoard(comp);
         ApplyEffect(ent, user);
     }
 

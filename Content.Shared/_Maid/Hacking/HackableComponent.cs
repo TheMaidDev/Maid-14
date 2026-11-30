@@ -5,7 +5,7 @@ namespace Content.Shared._Maid.Hacking;
 
 /// <summary>
 /// Marks an entity (crate, panel, airlock...) that can be hacked via the pipe puzzle minigame.
-/// Server-side puzzle state is kept in <see cref="HackablePuzzleState"/> fields below (not networked).
+/// Runtime puzzle state is kept in the fields below (server only, not networked).
 /// </summary>
 [RegisterComponent]
 public sealed partial class HackableComponent : Component

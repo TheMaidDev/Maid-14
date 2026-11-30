@@ -52,12 +52,13 @@ public sealed class PipeGridControl : Control
     private Color[] _tileColors = Array.Empty<Color>();
     private bool _sourceOk;
     private bool _sinkOk;
-    private bool _submitted;
+    private VectorFont? _font;
 
     public bool Interactive = true;
 
     /// <summary>Raised once when the puzzle becomes solved by the player.</summary>
-    public event Action<byte[]>? Solved;
+    /// <summary>Raised with (tile index, clockwise) when the player rotates a tile; the server owns the state.</summary>
+    public event Action<int, bool>? Rotated;
 
     public PipeGridControl()
     {
@@ -75,10 +76,10 @@ public sealed class PipeGridControl : Control
 
     public void SetPuzzle(int size, byte[] types, byte[] rotations)
     {
+        // The puzzle is shared and server-authoritative: always take the server rotations.
         _size = size;
         _types = (byte[]) types.Clone();
         _rotations = (byte[]) rotations.Clone();
-        _submitted = false;
 
         // Deterministic per-puzzle colours (stable across repeated state pushes).
         var seed = 17;
@@ -161,7 +162,7 @@ public sealed class PipeGridControl : Control
     {
         base.KeyBindDown(args);
 
-        if (!Interactive || _size <= 0 || _submitted)
+        if (!Interactive || _size <= 0)
             return;
 
         int delta;
@@ -188,15 +189,11 @@ public sealed class PipeGridControl : Control
             return;
         }
 
+        // Optimistic local rotation; the server state overwrites it.
         _rotations[i] = (byte) ((_rotations[i] + delta) & 3);
         args.Handle();
         Recompute();
-
-        if (PipePuzzle.IsSolved(_size, _types, _rotations))
-        {
-            _submitted = true;
-            Solved?.Invoke((byte[]) _rotations.Clone());
-        }
+        Rotated?.Invoke(i, delta == 1);
     }
 
     protected override void Draw(DrawingHandleScreen handle)
@@ -268,7 +265,8 @@ public sealed class PipeGridControl : Control
             handle.DrawRect(new UIBox2(hx, edge.Y - half, hx + 1.2f * scale, edge.Y + half), color);
         }
 
-        var font = new VectorFont(_cache.GetResource<FontResource>("/Fonts/NotoSans/NotoSans-Bold.ttf"), 12);
+        _font ??= new VectorFont(_cache.GetResource<FontResource>("/Fonts/NotoSans/NotoSans-Bold.ttf"), 12);
+        var font = _font;
         var dim = handle.GetDimensions(font, label, scale);
         var tx = side < 0 ? edge.X - pad + 2 * scale : edge.X + pad - dim.X - 2 * scale;
         handle.DrawString(font, new Vector2(tx, edge.Y - dim.Y / 2 - h * 3), label, scale, color);

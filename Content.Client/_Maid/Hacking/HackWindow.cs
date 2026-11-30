@@ -24,8 +24,10 @@ public sealed class HackWindow : DefaultWindow
     private bool _isLocked;
     private bool _hasPuzzle;
     private TimeSpan? _lockAt;
+    private int _lastSize = -1;
+    private HackGame _lastGame;
 
-    public event Action<byte[]>? OnSubmit;
+    public event Action<int, bool>? OnRotate;
     public event Action<int, int, byte>? OnMinesweeperAction;
 
     public HackWindow()
@@ -88,7 +90,7 @@ public sealed class HackWindow : DefaultWindow
         frame.AddChild(root);
         Contents.AddChild(frame);
 
-        _grid.Solved += rot => OnSubmit?.Invoke(rot);
+        _grid.Rotated += (i, cw) => OnRotate?.Invoke(i, cw);
         _mines.Action += (x, y, action) => OnMinesweeperAction?.Invoke(x, y, action);
     }
 
@@ -110,7 +112,6 @@ public sealed class HackWindow : DefaultWindow
                 return;
             }
 
-
             SetLocked(true);
             return;
         }
@@ -123,12 +124,19 @@ public sealed class HackWindow : DefaultWindow
             _mines.SetState(state.Size, state.Mines, state.Cells, false);
         else
             _grid.SetPuzzle(state.Size, state.Types, state.Rotations);
+        var wasLocked = _isLocked;
         _hasPuzzle = true;
         SetLocked(false);
         UpdateTimer();
-        // Resize the window to fit the (possibly different sized) grid.
-        SetSize = Vector2.Zero;
-        InvalidateMeasure();
+
+        // Both games push state after every shared move; only re-fit the window when the board changes shape.
+        if (wasLocked || state.Size != _lastSize || state.Game != _lastGame)
+        {
+            _lastSize = state.Size;
+            _lastGame = state.Game;
+            SetSize = Vector2.Zero;
+            InvalidateMeasure();
+        }
     }
 
     private void SetLocked(bool locked)

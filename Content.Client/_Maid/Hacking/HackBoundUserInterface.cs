@@ -17,7 +17,7 @@ public sealed class HackBoundUserInterface : BoundUserInterface
     {
         base.Open();
         _window = this.CreateWindow<HackWindow>();
-        _window.OnSubmit += rotations => SendMessage(new HackSubmitMessage(rotations));
+        _window.OnRotate += (i, cw) => SendMessage(new HackRotateMessage(i, cw));
         _window.OnMinesweeperAction += (x, y, action) => SendMessage(new HackMinesweeperActionMessage(x, y, action));
     }
 
