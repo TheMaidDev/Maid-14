@@ -59,3 +59,5 @@ alerts-mood-very-very-good-name = Great
 alerts-mood-very-very-good-desc = My soul is full of light and strength, and I am ready to fight the darkness in this cruel world.
 alerts-mood-dead-name = Dead
 alerts-mood-dead-desc = Eternal emptiness has enveloped me, and the world no longer has power over my soul.
+mood-effect-hacked-security = I outsmarted the security system. I am a genius.
+mood-effect-minigame-won = I solved that puzzle. Feels good.

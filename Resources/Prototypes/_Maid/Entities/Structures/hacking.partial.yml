@@ -1,0 +1,23 @@
+# Hacking minigame on every airlock and secure crate: the "Hack" verb plays a pipes or minesweeper game,
+# a win opens the lock and switches the access reader to open access.
+- type: !PartialOnly entity
+  id: Airlock
+  components:
+  - type: UserInterface
+    interfaces:
+      enum.MiniGameUiKey.Key:
+        type: MiniGameBoundUserInterface
+  - type: Hackable
+  - type: MiniGame
+    difficulty: Medium
+
+- type: !PartialOnly entity
+  id: CrateBaseSecure
+  components:
+  - type: UserInterface
+    interfaces:
+      enum.MiniGameUiKey.Key:
+        type: MiniGameBoundUserInterface
+  - type: Hackable
+  - type: MiniGame
+    difficulty: Easy

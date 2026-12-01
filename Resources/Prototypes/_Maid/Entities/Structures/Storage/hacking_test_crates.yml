@@ -1,6 +1,6 @@
 # Test crates for the hacking minigames: one per game and difficulty, plus one with a retry limit.
 # Locked to Central Command access so the only way in is hacking (or an I.C.E. Breaker).
-# Window style is Nanotrasen (from CrateBaseSecure) except Pipes Medium, the 50/50 and the explosive crate (Syndicate).
+# Window style is Nanotrasen (the default) except Pipes Medium, the 50/50 and the explosive crate (Syndicate).
 
 - type: entity
   parent: CrateBaseSecure
@@ -8,7 +8,6 @@
   abstract: true
   name: hacking test crate
   description: A secure crate for testing the hacking minigames.
-  categories: [ Debug ]
   components:
   - type: AccessReader
     access: [["CentralCommand"]]
@@ -18,7 +17,7 @@
   id: CrateHackTestPipesEasy
   suffix: Pipes, Easy
   components:
-  - type: Hackable
+  - type: MiniGame
     game: Pipes
     difficulty: Easy
 
@@ -27,7 +26,7 @@
   id: CrateHackTestPipesMedium
   suffix: Pipes, Medium, Syndicate
   components:
-  - type: Hackable
+  - type: MiniGame
     game: Pipes
     difficulty: Medium
     style: Syndicate
@@ -37,7 +36,7 @@
   id: CrateHackTestPipesHard
   suffix: Pipes, Hard
   components:
-  - type: Hackable
+  - type: MiniGame
     game: Pipes
     difficulty: Hard
 
@@ -46,7 +45,7 @@
   id: CrateHackTestMinesweeperEasy
   suffix: Minesweeper, Easy
   components:
-  - type: Hackable
+  - type: MiniGame
     game: Minesweeper
     difficulty: Easy
 
@@ -55,7 +54,7 @@
   id: CrateHackTestMinesweeperMedium
   suffix: Minesweeper, Medium
   components:
-  - type: Hackable
+  - type: MiniGame
     game: Minesweeper
     difficulty: Medium
 
@@ -64,7 +63,7 @@
   id: CrateHackTestMinesweeperHard
   suffix: Minesweeper, Hard
   components:
-  - type: Hackable
+  - type: MiniGame
     game: Minesweeper
     difficulty: Hard
 
@@ -74,7 +73,7 @@
   id: CrateHackTestRetryLimited
   suffix: Minesweeper, Easy, 3 retries
   components:
-  - type: Hackable
+  - type: MiniGame
     game: Minesweeper
     difficulty: Easy
     timeLimit: 20
@@ -86,7 +85,7 @@
   id: CrateHackTestMinesweeperFiftyFifty
   suffix: Minesweeper, Medium, 50/50, Syndicate
   components:
-  - type: Hackable
+  - type: MiniGame
     game: Minesweeper
     difficulty: Medium
     fiftyFifty: true
@@ -98,7 +97,7 @@
   id: CrateHackTestMinesweeperExplosive
   suffix: Minesweeper, Easy, explosive, Syndicate
   components:
-  - type: Hackable
+  - type: MiniGame
     game: Minesweeper
     difficulty: Easy
     retryCount: 1

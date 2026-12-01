@@ -1,6 +1,6 @@
 using Robust.Shared.Random;
 
-namespace Content.Shared._Maid.Hacking;
+namespace Content.Shared._Maid.MiniGames;
 
 /// <summary>
 /// Pipe puzzle logic shared by server (generation / verification) and client (live solved check).
@@ -15,17 +15,17 @@ public static class PipePuzzle
 
     public const byte TypeEmpty = 0, TypeStraight = 1, TypeBend = 2, TypeT = 3, TypeCross = 4;
 
-    public static int SizeFor(HackDifficulty d) => d switch
+    public static int SizeFor(MiniGameDifficulty d) => d switch
     {
-        HackDifficulty.Easy => 6,
-        HackDifficulty.Medium => 10,
+        MiniGameDifficulty.Easy => 6,
+        MiniGameDifficulty.Medium => 10,
         _ => 15,
     };
 
-    public static float DefaultTime(HackDifficulty d) => d switch
+    public static float DefaultTime(MiniGameDifficulty d) => d switch
     {
-        HackDifficulty.Easy => 60f,
-        HackDifficulty.Medium => 120f,
+        MiniGameDifficulty.Easy => 60f,
+        MiniGameDifficulty.Medium => 120f,
         _ => 180f,
     };
 

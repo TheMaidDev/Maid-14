@@ -622,4 +622,9 @@ public enum LogType
     /// Silicon law changes.
     /// </summary>
     SiliconLaws = 10005, // Goobstation
+
+    /// <summary>
+    /// A player won a minigame (pipes, minesweeper) on an entity and gained access with it.
+    /// </summary>
+    MiniGameHack = 20001, // Maid
 }

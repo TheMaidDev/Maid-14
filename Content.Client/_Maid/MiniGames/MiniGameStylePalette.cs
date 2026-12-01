@@ -1,14 +1,14 @@
-using Content.Shared._Maid.Hacking;
+using Content.Shared._Maid.MiniGames;
 using Robust.Client.Graphics;
 using Robust.Shared.Maths;
 
-namespace Content.Client._Maid.Hacking;
+namespace Content.Client._Maid.MiniGames;
 
 /// <summary>
-/// Colour scheme of the hacking window for one <see cref="HackStyle"/>: window chrome, panels and both game boards.
+/// Colour scheme of the hacking window for one <see cref="MiniGameStyle"/>: window chrome, panels and both game boards.
 /// The success banner (green) and the Minesweeper explosion colours are the same in every style on purpose.
 /// </summary>
-public sealed class HackStylePalette
+public sealed class MiniGameStylePalette
 {
     // Window chrome.
     public required Color WindowBackground { get; init; }
@@ -54,7 +54,7 @@ public sealed class HackStylePalette
     /// <summary>Connected pipe ends and the success banner: green in every style.</summary>
     public static readonly Color Success = Color.LimeGreen;
 
-    public static readonly HackStylePalette Nanotrasen = new()
+    public static readonly MiniGameStylePalette Nanotrasen = new()
     {
         WindowBackground = Color.FromHex("#0b2239"),
         WindowBorder = Color.FromHex("#3a78b5"),
@@ -93,7 +93,7 @@ public sealed class HackStylePalette
         CounterBackground = Color.FromHex("#02070d"),
     };
 
-    public static readonly HackStylePalette Syndicate = new()
+    public static readonly MiniGameStylePalette Syndicate = new()
     {
         WindowBackground = Color.FromHex("#2a0508"),
         WindowBorder = Color.FromHex("#b5121b"),
@@ -132,20 +132,20 @@ public sealed class HackStylePalette
         CounterBackground = Color.Black,
     };
 
-    private static readonly Dictionary<HackStyle, HackStylePalette> Palettes = new()
+    private static readonly Dictionary<MiniGameStyle, MiniGameStylePalette> Palettes = new()
     {
-        [HackStyle.Nanotrasen] = Nanotrasen,
-        [HackStyle.Syndicate] = Syndicate,
+        [MiniGameStyle.Nanotrasen] = Nanotrasen,
+        [MiniGameStyle.Syndicate] = Syndicate,
     };
 
     /// <summary>Palette of <paramref name="style"/>; false for a style without one.</summary>
-    public static bool TryGet(HackStyle style, out HackStylePalette palette)
+    public static bool TryGet(MiniGameStyle style, out MiniGameStylePalette palette)
     {
         return Palettes.TryGetValue(style, out palette!);
     }
 
     /// <summary>Palette of <paramref name="style"/>, Nanotrasen for an unknown value.</summary>
-    public static HackStylePalette For(HackStyle style)
+    public static MiniGameStylePalette For(MiniGameStyle style)
     {
         return TryGet(style, out var palette) ? palette : Nanotrasen;
     }

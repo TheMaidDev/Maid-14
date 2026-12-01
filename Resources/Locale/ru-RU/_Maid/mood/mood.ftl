@@ -59,3 +59,5 @@ alerts-mood-very-very-good-name = Великолепно
 alerts-mood-very-very-good-desc = Моя душа полна света и силы, и я готов сразиться с тьмой в этом жестоком мире.
 alerts-mood-dead-name = Мёртв
 alerts-mood-dead-desc = Вечная пустота окутала меня, и мир больше не имеет власти над моей душой.
+mood-effect-hacked-security = Я перехитрил систему защиты. Я гений.
+mood-effect-minigame-won = Я решил эту головоломку. Приятно.

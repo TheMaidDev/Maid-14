@@ -1,9 +1,9 @@
 using System;
 using System.Linq;
-using Content.Shared._Maid.Hacking;
+using Content.Shared._Maid.MiniGames;
 using NUnit.Framework;
 
-namespace Content.Tests.Shared._Maid.Hacking;
+namespace Content.Tests.Shared._Maid.MiniGames;
 
 [TestFixture]
 public sealed class MinesweeperPuzzleTest
@@ -260,6 +260,6 @@ public sealed class MinesweeperPuzzleTest
         var interval = MinesweeperPuzzle.ExplosionInterval(count);
         Assert.That(interval, Is.LessThanOrEqualTo(MinesweeperPuzzle.ExplosionMaxInterval));
         var total = interval * (count - 1) + MinesweeperPuzzle.ExplosionDuration;
-        Assert.That(total, Is.LessThan(HackBuiState.LossDisplayTime.TotalSeconds));
+        Assert.That(total, Is.LessThan(MiniGameBuiState.LossDisplayTime.TotalSeconds));
     }
 }

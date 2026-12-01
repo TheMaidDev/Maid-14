@@ -1,6 +1,6 @@
 using System.Numerics;
 using Robust.Shared.GameObjects;
-using Content.Shared._Maid.Hacking;
+using Content.Shared._Maid.MiniGames;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
@@ -9,13 +9,13 @@ using Robust.Shared.Utility;
 using Robust.Client.GameObjects;
 using Robust.Shared.IoC;
 
-namespace Content.Client._Maid.Hacking;
+namespace Content.Client._Maid.MiniGames;
 
 /// <summary>
 /// Draws and handles clicks on the N x N pipe puzzle grid.
 /// Client prediction: a click rotates the tile at once and is kept as a pending move (sequence number, tile, delta).
 /// Every server state replaces the base rotations; pending moves the server has acknowledged for this player
-/// (<see cref="HackBuiState.RotateAcks"/>) are dropped and the rest are re-applied on top, so a push that predates
+/// (<see cref="MiniGameBuiState.RotateAcks"/>) are dropped and the rest are re-applied on top, so a push that predates
 /// the latest clicks never turns tiles back. A new board (attempt) drops all pending moves.
 /// </summary>
 public sealed class PipeGridControl : Control
@@ -26,7 +26,7 @@ public sealed class PipeGridControl : Control
     private const float Pad = 26f;
     private static readonly string RsiPath = "/Textures/Structures/Piping/Atmospherics/pipe.rsi";
 
-    private HackStylePalette _palette = HackStylePalette.Nanotrasen;
+    private MiniGameStylePalette _palette = MiniGameStylePalette.Nanotrasen;
 
     private readonly Texture?[] _textures = new Texture?[5];
     // Quarter-turns clockwise to add so the art matches PipePuzzle base masks
@@ -113,7 +113,7 @@ public sealed class PipeGridControl : Control
     }
 
     /// <summary>Colours of the window style (cells, grid, pipes, idle endpoint arrows).</summary>
-    public void SetPalette(HackStylePalette palette)
+    public void SetPalette(MiniGameStylePalette palette)
     {
         _palette = palette;
     }
@@ -247,8 +247,8 @@ public sealed class PipeGridControl : Control
         }
 
         // Source A points into the grid at its border cell, sink B points out of its border cell.
-        DrawEndpoint(handle, "A", _ends.Source, _ends.SourceSide, true, _sourceOk ? HackStylePalette.Success : _palette.SourceIdle, cell, pad, scale);
-        DrawEndpoint(handle, "B", _ends.Sink, _ends.SinkSide, false, _sinkOk ? HackStylePalette.Success : _palette.SinkIdle, cell, pad, scale);
+        DrawEndpoint(handle, "A", _ends.Source, _ends.SourceSide, true, _sourceOk ? MiniGameStylePalette.Success : _palette.SourceIdle, cell, pad, scale);
+        DrawEndpoint(handle, "B", _ends.Sink, _ends.SinkSide, false, _sinkOk ? MiniGameStylePalette.Success : _palette.SinkIdle, cell, pad, scale);
     }
 
     // Reused vertex buffers: stackalloc is not allowed by the sandbox IL checker.

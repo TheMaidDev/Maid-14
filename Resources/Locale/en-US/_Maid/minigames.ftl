@@ -1,0 +1,10 @@
+minigame-window-title = Minigame
+minigame-time-left = Time left: { $time }
+minigame-game-over = GAME OVER
+minigame-solved = SOLVED
+minigame-no-tries = NO ATTEMPTS LEFT
+minigame-arcade-play = Play { $game }
+minigame-arcade-game-pipes = Pipes
+minigame-arcade-game-minesweeper = Minesweeper
+minigame-arcade-busy = Somebody is still playing the other game.
+minigame-arcade-win = You win!

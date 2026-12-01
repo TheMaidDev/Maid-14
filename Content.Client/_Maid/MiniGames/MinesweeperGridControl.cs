@@ -1,5 +1,5 @@
 using System.Numerics;
-using Content.Shared._Maid.Hacking;
+using Content.Shared._Maid.MiniGames;
 using Content.Shared.Input;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
@@ -8,7 +8,7 @@ using Robust.Shared.Input;
 using Robust.Shared.IoC;
 using Robust.Shared.Timing;
 
-namespace Content.Client._Maid.Hacking;
+namespace Content.Client._Maid.MiniGames;
 
 /// <summary>
 /// Minesweeper board with a mine counter and a smiley, drawn procedurally (no texture assets).
@@ -25,7 +25,7 @@ public sealed class MinesweeperGridControl : Control
     private const float HeaderH = 40f;
     private const float BoardPad = 6f;
 
-    private HackStylePalette _palette = HackStylePalette.Nanotrasen;
+    private MiniGameStylePalette _palette = MiniGameStylePalette.Nanotrasen;
     private static readonly Color FlagRed = Color.FromHex("#e02020");
     private static readonly Color MineDark = Color.FromHex("#101010");
     private static readonly Color FaceYellow = Color.FromHex("#ffd83a");
@@ -91,7 +91,7 @@ public sealed class MinesweeperGridControl : Control
     };
 
     /// <summary>Colours of the window style (covered/open cells, bevel, grid lines, mine counter).</summary>
-    public void SetPalette(HackStylePalette palette)
+    public void SetPalette(MiniGameStylePalette palette)
     {
         _palette = palette;
     }

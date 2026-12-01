@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
-using Content.Shared._Maid.Hacking;
+using Content.Shared._Maid.MiniGames;
 using NUnit.Framework;
 using Robust.Shared.Random;
 
-namespace Content.Tests.Shared._Maid.Hacking;
+namespace Content.Tests.Shared._Maid.MiniGames;
 
 [TestFixture]
 public sealed class PipePuzzleTest

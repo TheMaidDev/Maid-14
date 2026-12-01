@@ -51,7 +51,7 @@ public sealed class IceBreakerSystem : EntitySystem
             return;
         }
 
-        if (!_hackable.CanHack((target, hackable)))
+        if (!_hackable.CanHack(target))
         {
             _popup.PopupEntity(Loc.GetString("ice-breaker-nothing"), target, user);
             return;

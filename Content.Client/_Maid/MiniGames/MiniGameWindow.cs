@@ -1,7 +1,7 @@
 using System.Numerics;
 using Robust.Client.UserInterface.CustomControls;
 using Content.Client.Stylesheets;
-using Content.Shared._Maid.Hacking;
+using Content.Shared._Maid.MiniGames;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Client.Graphics;
@@ -9,9 +9,9 @@ using Robust.Shared.IoC;
 using Robust.Shared.Maths;
 using Robust.Shared.Timing;
 
-namespace Content.Client._Maid.Hacking;
+namespace Content.Client._Maid.MiniGames;
 
-public sealed class HackWindow : DefaultWindow
+public sealed class MiniGameWindow : DefaultWindow
 {
     [Dependency] private readonly IGameTiming _timing = default!;
 
@@ -25,8 +25,8 @@ public sealed class HackWindow : DefaultWindow
     private readonly PanelContainer _frame;
     private readonly PanelContainer _timerPanel;
     private readonly PanelContainer _gridPanel;
-    private HackStyle? _style;
-    private HackStylePalette _palette = HackStylePalette.Nanotrasen;
+    private MiniGameStyle? _style;
+    private MiniGameStylePalette _palette = MiniGameStylePalette.Nanotrasen;
     private bool _solved;
     private TimeSpan? _closeAt;
     private TimeSpan _endTime;
@@ -38,22 +38,22 @@ public sealed class HackWindow : DefaultWindow
     /// <summary>A state this much older than its mine hit means the viewer joined late and catches up.</summary>
     private static readonly TimeSpan LossLateJoin = TimeSpan.FromSeconds(0.5);
     private int _lastSize = -1;
-    private HackGame _lastGame;
+    private MiniGameType _lastGame;
 
     /// <summary>(tile index, clockwise, sequence number, attempt).</summary>
     public event Action<int, bool, int, int>? OnRotate;
 
-    /// <summary>The local player's entity, used to find this player's acks in <see cref="HackBuiState.RotateAcks"/>.</summary>
+    /// <summary>The local player's entity, used to find this player's acks in <see cref="MiniGameBuiState.RotateAcks"/>.</summary>
     public NetEntity? LocalPlayer;
     public event Action<int, int, byte>? OnMinesweeperAction;
 
     /// <summary>A mine of the loss animation exploded (play the muffled sound).</summary>
     public event Action? OnMineExploded;
 
-    public HackWindow()
+    public MiniGameWindow()
     {
         IoCManager.InjectDependencies(this);
-        Title = Loc.GetString("hack-window-title");
+        Title = Loc.GetString("minigame-window-title");
 
         _locked = new PanelContainer
         {
@@ -64,7 +64,7 @@ public sealed class HackWindow : DefaultWindow
         };
         _lockedLabel = new Label
         {
-            Text = Loc.GetString("hack-access-restricted"),
+            Text = Loc.GetString("minigame-game-over"),
             HorizontalAlignment = HAlignment.Center,
             VerticalAlignment = VAlignment.Center,
         };
@@ -82,8 +82,8 @@ public sealed class HackWindow : DefaultWindow
         };
         _success.AddChild(new Label
         {
-            Text = Loc.GetString("hack-access-granted"),
-            FontColorOverride = HackStylePalette.Success,
+            Text = Loc.GetString("minigame-solved"),
+            FontColorOverride = MiniGameStylePalette.Success,
             StyleClasses = { StyleNano.StyleClassLabelHeadingBigger },
             HorizontalAlignment = HAlignment.Center,
             VerticalAlignment = VAlignment.Center,
@@ -128,20 +128,20 @@ public sealed class HackWindow : DefaultWindow
         _grid.Rotated += (i, cw, seq, attempt) => OnRotate?.Invoke(i, cw, seq, attempt);
         _mines.Action += (x, y, action) => OnMinesweeperAction?.Invoke(x, y, action);
         _mines.Exploded += () => OnMineExploded?.Invoke();
-        ApplyStyle(HackStyle.Nanotrasen);
+        ApplyStyle(MiniGameStyle.Nanotrasen);
     }
 
     /// <summary>
     /// Recolours the whole window (title bar, frame, panels, both boards) for <paramref name="style"/>.
     /// Cheap no-op when the style is unchanged, so it can run on every state.
     /// </summary>
-    public void ApplyStyle(HackStyle style)
+    public void ApplyStyle(MiniGameStyle style)
     {
         if (_style == style)
             return;
 
         _style = style;
-        var p = _palette = HackStylePalette.For(style);
+        var p = _palette = MiniGameStylePalette.For(style);
 
         // Title bar and window background: DefaultWindow exposes its header and title label to subclasses;
         // overrides win over the stylesheet's windowHeader/windowPanel/windowTitle rules for this window only.
@@ -155,14 +155,14 @@ public sealed class HackWindow : DefaultWindow
         foreach (var child in Children)
         {
             if (child is PanelContainer panel && panel.HasStyleClass(StyleClassWindowPanel))
-                panel.PanelOverride = HackStylePalette.Box(p.WindowBackground, p.WindowBorder, 2, 0);
+                panel.PanelOverride = MiniGameStylePalette.Box(p.WindowBackground, p.WindowBorder, 2, 0);
         }
 
         // Same content margins as the Maid textured (6) and transparent (8) panels they replace: sizes do not change.
-        _frame.PanelOverride = HackStylePalette.Box(p.Frame, p.FrameBorder, 1, 6);
-        _timerPanel.PanelOverride = HackStylePalette.Box(p.Panel, p.PanelBorder, 1, 8);
-        _gridPanel.PanelOverride = HackStylePalette.Box(p.Panel, p.PanelBorder, 1, 8);
-        _locked.PanelOverride = HackStylePalette.Box(p.LockPanel, p.Accent, 1, 0);
+        _frame.PanelOverride = MiniGameStylePalette.Box(p.Frame, p.FrameBorder, 1, 6);
+        _timerPanel.PanelOverride = MiniGameStylePalette.Box(p.Panel, p.PanelBorder, 1, 8);
+        _gridPanel.PanelOverride = MiniGameStylePalette.Box(p.Panel, p.PanelBorder, 1, 8);
+        _locked.PanelOverride = MiniGameStylePalette.Box(p.LockPanel, p.Accent, 1, 0);
         _lockedLabel.FontColorOverride = p.LockText;
 
         _grid.SetPalette(p);
@@ -170,7 +170,7 @@ public sealed class HackWindow : DefaultWindow
         UpdateTimerColor();
     }
 
-    public void UpdateState(HackBuiState state)
+    public void UpdateState(MiniGameBuiState state)
     {
         ApplyStyle(state.Style);
 
@@ -185,11 +185,11 @@ public sealed class HackWindow : DefaultWindow
             return;
 
         _endTime = state.EndTime;
-        _lockedLabel.Text = Loc.GetString(state.HackLocked ? "hack-locked-out" : "hack-access-restricted");
+        _lockedLabel.Text = Loc.GetString(state.RetriesExhausted ? "minigame-no-tries" : "minigame-game-over");
         if (state.LockedOut)
         {
             // A lost minesweeper board plays the explosion sequence for everybody before the lockout screen.
-            if (state.Game == HackGame.Minesweeper && state.Lost && state.Cells.Length == state.Size * state.Size)
+            if (state.Game == MiniGameType.Minesweeper && state.Lost && state.Cells.Length == state.Size * state.Size)
             {
                 // Sequence already over for this board: a late re-push must not bring the board back.
                 if (_lossAttempt == state.Attempt && _lockAt == null)
@@ -214,7 +214,7 @@ public sealed class HackWindow : DefaultWindow
                     var now = _timing.CurTime;
                     var start = now - state.LossStart > LossLateJoin ? state.LossStart : now;
                     _mines.StartLossAnimation(start);
-                    _lockAt = start + HackBuiState.LossDisplayTime;
+                    _lockAt = start + MiniGameBuiState.LossDisplayTime;
                 }
 
                 if (wasLockedBefore || state.Size != _lastSize || state.Game != _lastGame)
@@ -233,7 +233,7 @@ public sealed class HackWindow : DefaultWindow
 
         _lockAt = null;
         _lossAttempt = -1;
-        var sweeper = state.Game == HackGame.Minesweeper;
+        var sweeper = state.Game == MiniGameType.Minesweeper;
         _grid.Visible = !sweeper;
         _mines.Visible = sweeper;
         if (sweeper)
@@ -254,16 +254,16 @@ public sealed class HackWindow : DefaultWindow
         }
     }
 
-    private int AckFor(HackBuiState state)
+    private int AckFor(MiniGameBuiState state)
     {
         return LocalPlayer is { } me && state.RotateAcks.TryGetValue(me, out var ack) ? ack : -1;
     }
 
     /// <summary>
     /// Final state of a successful hack: the board as it was solved (if any) stays visible under a green banner,
-    /// input is blocked and the window closes itself after <see cref="HackBuiState.SuccessDisplayTime"/>.
+    /// input is blocked and the window closes itself after <see cref="MiniGameBuiState.SuccessDisplayTime"/>.
     /// </summary>
-    private void ShowSuccess(HackBuiState state)
+    private void ShowSuccess(MiniGameBuiState state)
     {
         if (_solved)
             return;
@@ -273,7 +273,7 @@ public sealed class HackWindow : DefaultWindow
         var n = state.Size * state.Size;
         if (!state.LockedOut && state.Size > 0)
         {
-            var sweeper = state.Game == HackGame.Minesweeper;
+            var sweeper = state.Game == MiniGameType.Minesweeper;
             if (sweeper && state.Cells.Length == n)
             {
                 _grid.Visible = false;
@@ -302,7 +302,7 @@ public sealed class HackWindow : DefaultWindow
         _grid.Interactive = false;
         _mines.Interactive = false;
         _success.Visible = true;
-        _closeAt = _timing.CurTime + HackBuiState.SuccessDisplayTime;
+        _closeAt = _timing.CurTime + MiniGameBuiState.SuccessDisplayTime;
     }
 
     /// <summary>
@@ -358,7 +358,7 @@ public sealed class HackWindow : DefaultWindow
 
         var total = (int) Math.Ceiling(remaining.TotalSeconds);
         var text = $"{total / 60:00}:{total % 60:00}";
-        _timer.Text = Loc.GetString("hack-time-left", ("time", text));
+        _timer.Text = Loc.GetString("minigame-time-left", ("time", text));
         _timerWarning = remaining.TotalSeconds < 10;
         UpdateTimerColor();
     }

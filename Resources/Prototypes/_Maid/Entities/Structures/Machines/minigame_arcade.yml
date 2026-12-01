@@ -1,0 +1,31 @@
+# Test arcade cabinet with both minigames (pipes and minesweeper). Use it to play the current game,
+# alt-click for a verb per game. Wins give a mood boost and unlock nothing.
+- type: entity
+  id: MiniGameArcade
+  name: puzzle arcade
+  description: An arcade cabinet with two puzzle games. No prizes, just bragging rights.
+  suffix: Pipes, Minesweeper
+  parent: ArcadeBase
+  components:
+  - type: Sprite
+    sprite: Structures/Machines/arcade.rsi
+    layers:
+    - map: ["computerLayerBody"]
+      state: arcade
+    - map: ["computerLayerScreen"]
+      state: screen_invaders
+    - map: ["enum.WiresVisualLayers.MaintenancePanel"]
+      state: panel
+      visible: false
+  - type: PointLight
+    color: "#3b9bd9"
+  - type: MiniGame
+    game: Pipes
+    difficulty: Easy
+  - type: MiniGameArcade
+  - type: UserInterface
+    interfaces:
+      enum.MiniGameUiKey.Key:
+        type: MiniGameBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface

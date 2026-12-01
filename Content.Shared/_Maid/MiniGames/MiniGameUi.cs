@@ -1,17 +1,17 @@
 using Robust.Shared.Serialization;
 using Robust.Shared.GameObjects;
 
-namespace Content.Shared._Maid.Hacking;
+namespace Content.Shared._Maid.MiniGames;
 
 [Serializable, NetSerializable]
-public enum HackUiKey : byte
+public enum MiniGameUiKey : byte
 {
     Key,
 }
 
 /// <summary>Server -> client. If <see cref="LockedOut"/> the client shows a black screen with "access restricted".</summary>
 [Serializable, NetSerializable]
-public sealed class HackBuiState : BoundUserInterfaceState
+public sealed class MiniGameBuiState : BoundUserInterfaceState
 {
     public int Size;
     public byte[] Types;
@@ -19,9 +19,9 @@ public sealed class HackBuiState : BoundUserInterfaceState
     /// <summary>Server <c>IGameTiming.CurTime</c> at which the attempt expires.</summary>
     public TimeSpan EndTime;
     public bool LockedOut;
-    public HackGame Game;
-    /// <summary>Window colour scheme, from <see cref="HackableComponent.Style"/> (static per entity).</summary>
-    public HackStyle Style;
+    public MiniGameType Game;
+    /// <summary>Window colour scheme, from <see cref="MiniGameComponent.Style"/> (static per entity).</summary>
+    public MiniGameStyle Style;
     /// <summary>
     /// Minesweeper only: the shared board (<see cref="Size"/> is the board side).
     /// <see cref="Cells"/> uses the encoding of <see cref="MinesweeperPuzzle"/>; <see cref="Lost"/> means a mine was hit.
@@ -30,13 +30,13 @@ public sealed class HackBuiState : BoundUserInterfaceState
     public byte[] Cells = Array.Empty<byte>();
     public bool Lost;
     /// <summary>
-    /// The entity ran out of attempts (<see cref="HackableComponent.RetryCount"/>); implies <see cref="LockedOut"/>.
+    /// The entity ran out of attempts (<see cref="MiniGameComponent.RetryCount"/>); implies <see cref="LockedOut"/>.
     /// The lock panel says so, and no new attempt can be started from the window.
     /// </summary>
-    public bool HackLocked;
+    public bool RetriesExhausted;
 
     /// <summary>
-    /// The hack succeeded (minigame solved or I.C.E. Breaker). The board fields hold the final board (or are empty);
+    /// The game was won (solved, or forced by something like an I.C.E. Breaker). The board fields hold the final board (or are empty);
     /// the window shows the success overlay on top of it, blocks input and closes itself after
     /// <see cref="SuccessDisplayTime"/>. The server closes the UI after the same delay as a backstop.
     /// </summary>
@@ -58,7 +58,7 @@ public sealed class HackBuiState : BoundUserInterfaceState
     public byte SinkSide;
 
     /// <summary>
-    /// Pipes: per viewer (player entity) the sequence number of the last <see cref="HackRotateMessage"/> the server has
+    /// Pipes: per viewer (player entity) the sequence number of the last <see cref="MiniGameRotateMessage"/> the server has
     /// processed from them. The client drops its pending local rotations up to that number and re-applies the rest
     /// on top of the server rotations (client-side prediction).
     /// </summary>
@@ -68,16 +68,16 @@ public sealed class HackBuiState : BoundUserInterfaceState
 
     /// <summary>
     /// Minesweeper loss: length of the explosion sequence before the lock panel. The server keeps the lost board
-    /// (joining viewers see it too) and fires <see cref="HackFailureExplosionComponent"/> after the same delay.
+    /// (joining viewers see it too) and raises <see cref="MiniGameLostEvent"/> after the same delay.
     /// </summary>
     public static readonly TimeSpan LossDisplayTime = TimeSpan.FromSeconds(3);
 
     public PipeEnds Ends => new(Source, SourceSide, Sink, SinkSide);
 
-    public HackBuiState(int size, byte[] types, byte[] rotations, TimeSpan endTime, bool lockedOut,
-        HackGame game = HackGame.Pipes, int mines = 0, byte[]? cells = null, bool lost = false, bool hackLocked = false)
+    public MiniGameBuiState(int size, byte[] types, byte[] rotations, TimeSpan endTime, bool lockedOut,
+        MiniGameType game = MiniGameType.Pipes, int mines = 0, byte[]? cells = null, bool lost = false, bool retriesExhausted = false)
     {
-        HackLocked = hackLocked;
+        RetriesExhausted = retriesExhausted;
         Game = game;
         Mines = mines;
         Cells = cells ?? Array.Empty<byte>();
@@ -95,16 +95,16 @@ public sealed class HackBuiState : BoundUserInterfaceState
 /// the server checks for completion after every rotation and pushes the new state to all viewers.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class HackRotateMessage : BoundUserInterfaceMessage
+public sealed class MiniGameRotateMessage : BoundUserInterfaceMessage
 {
     public int Index;
     public bool Clockwise;
-    /// <summary>Client-chosen increasing sequence number, echoed back in <see cref="HackBuiState.RotateAcks"/>.</summary>
+    /// <summary>Client-chosen increasing sequence number, echoed back in <see cref="MiniGameBuiState.RotateAcks"/>.</summary>
     public int Seq;
-    /// <summary><see cref="HackBuiState.Attempt"/> the move was made on; moves on another board are ignored.</summary>
+    /// <summary><see cref="MiniGameBuiState.Attempt"/> the move was made on; moves on another board are ignored.</summary>
     public int Attempt;
 
-    public HackRotateMessage(int index, bool clockwise, int seq, int attempt)
+    public MiniGameRotateMessage(int index, bool clockwise, int seq, int attempt)
     {
         Index = index;
         Clockwise = clockwise;
@@ -119,28 +119,16 @@ public sealed class HackRotateMessage : BoundUserInterfaceMessage
 /// <see cref="MinesweeperPuzzle.ActionChord"/>.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class HackMinesweeperActionMessage : BoundUserInterfaceMessage
+public sealed class MiniGameMinesweeperActionMessage : BoundUserInterfaceMessage
 {
     public int X;
     public int Y;
     public byte Action;
 
-    public HackMinesweeperActionMessage(int x, int y, byte action)
+    public MiniGameMinesweeperActionMessage(int x, int y, byte action)
     {
         X = x;
         Y = y;
         Action = action;
     }
-}
-
-/// <summary>DoAfter of an I.C.E. Breaker used on a hackable entity (see <see cref="IceBreakerComponent"/>).</summary>
-[Serializable, NetSerializable]
-public sealed partial class IceBreakerDoAfterEvent : Content.Shared.DoAfter.SimpleDoAfterEvent
-{
-}
-
-/// <summary>DoAfter fired before the hack UI opens (see <see cref="HackableComponent.DoAfterDelay"/>).</summary>
-[Serializable, NetSerializable]
-public sealed partial class HackDoAfterEvent : Content.Shared.DoAfter.SimpleDoAfterEvent
-{
 }

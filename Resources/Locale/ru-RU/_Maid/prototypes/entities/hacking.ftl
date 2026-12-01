@@ -33,3 +33,6 @@ ent-CrateHackTestMinesweeperFiftyFifty = { ent-CrateHackTestBase }
 ent-CrateHackTestMinesweeperExplosive = { ent-CrateHackTestBase }
     .desc = { ent-CrateHackTestBase.desc }
     .suffix = Сапёр, Лёгкий, взрывной, Синдикат
+ent-MiniGameArcade = аркада-головоломка
+    .desc = Игровой автомат с двумя головоломками. Призов нет, только право хвастаться.
+    .suffix = Трубы, Сапёр

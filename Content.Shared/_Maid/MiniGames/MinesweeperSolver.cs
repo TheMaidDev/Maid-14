@@ -1,4 +1,4 @@
-namespace Content.Shared._Maid.Hacking;
+namespace Content.Shared._Maid.MiniGames;
 
 /// <summary>
 /// Logical Minesweeper solver used to guarantee boards that need no guessing (or, for the 50/50 variant,

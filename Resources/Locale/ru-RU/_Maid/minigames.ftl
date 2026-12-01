@@ -1,0 +1,10 @@
+minigame-window-title = Мини-игра
+minigame-time-left = Осталось времени: { $time }
+minigame-game-over = ИГРА ОКОНЧЕНА
+minigame-solved = РЕШЕНО
+minigame-no-tries = ПОПЫТКИ ЗАКОНЧИЛИСЬ
+minigame-arcade-play = Играть: { $game }
+minigame-arcade-game-pipes = Трубы
+minigame-arcade-game-minesweeper = Сапёр
+minigame-arcade-busy = Кто-то ещё играет в другую игру.
+minigame-arcade-win = Вы выиграли!

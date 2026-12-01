@@ -210,3 +210,17 @@
   description: mood-effect-health-heavy-damage
   moodChange: Large
   category: Health
+
+- type: moodEffect
+  id: HackedSecurity
+  description: mood-effect-hacked-security
+  moodChange: Medium
+  positive: true
+  timeout: 120
+
+- type: moodEffect
+  id: MiniGameWon
+  description: mood-effect-minigame-won
+  moodChange: Small
+  positive: true
+  timeout: 120

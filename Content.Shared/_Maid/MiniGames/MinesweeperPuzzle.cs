@@ -1,4 +1,4 @@
-namespace Content.Shared._Maid.Hacking;
+namespace Content.Shared._Maid.MiniGames;
 
 /// <summary>
 /// Minesweeper logic shared by server (verification) and client (play).
@@ -7,29 +7,29 @@ namespace Content.Shared._Maid.Hacking;
 /// </summary>
 public static class MinesweeperPuzzle
 {
-    // Cell encoding in HackBuiState.Cells: 0..8 = revealed number, then the markers below.
+    // Cell encoding in MiniGameBuiState.Cells: 0..8 = revealed number, then the markers below.
     public const byte CellCovered = 9, CellFlag = 10, CellQuestion = 11, CellMine = 12, CellHitMine = 13, CellWrongFlag = 14;
 
     public const byte ActionReveal = 0, ActionMark = 1, ActionChord = 2;
 
-    public static int SizeFor(HackDifficulty d) => d switch
+    public static int SizeFor(MiniGameDifficulty d) => d switch
     {
-        HackDifficulty.Easy => 8,
-        HackDifficulty.Medium => 12,
+        MiniGameDifficulty.Easy => 8,
+        MiniGameDifficulty.Medium => 12,
         _ => 16,
     };
 
-    public static int MinesFor(HackDifficulty d) => d switch
+    public static int MinesFor(MiniGameDifficulty d) => d switch
     {
-        HackDifficulty.Easy => 10,
-        HackDifficulty.Medium => 24,
+        MiniGameDifficulty.Easy => 10,
+        MiniGameDifficulty.Medium => 24,
         _ => 40,
     };
 
-    public static float DefaultTime(HackDifficulty d) => d switch
+    public static float DefaultTime(MiniGameDifficulty d) => d switch
     {
-        HackDifficulty.Easy => 90f,
-        HackDifficulty.Medium => 180f,
+        MiniGameDifficulty.Easy => 90f,
+        MiniGameDifficulty.Medium => 180f,
         _ => 300f,
     };
 
