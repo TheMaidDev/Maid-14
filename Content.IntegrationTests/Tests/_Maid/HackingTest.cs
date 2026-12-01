@@ -55,11 +55,14 @@ public sealed class HackingTest
             Assert.That(entMan.HasComponent<ActiveMiniGameComponent>(crate), Is.True);
             Assert.That(ui.IsUiOpen(crate, MiniGameUiKey.Key, user), Is.True);
 
+            game.Failures = 1;
             lockSys.Unlock(crate, null);
             Assert.That(ui.IsUiOpen(crate, MiniGameUiKey.Key, user), Is.False);
             Assert.That(game.Size, Is.EqualTo(0));
             Assert.That(entMan.HasComponent<ActiveMiniGameComponent>(crate), Is.False);
-            Assert.That(game.Failures, Is.EqualTo(0));
+            // The counter survives the unlock; only a win resets it.
+            Assert.That(game.Failures, Is.EqualTo(1));
+            game.Failures = 0;
 
             // Nothing to hack while unlocked.
             Assert.That(hacking.TryStartHack(ent, user), Is.False);
@@ -334,6 +337,7 @@ public sealed class HackingTest
         {
             Assert.That(entMan.Deleted(crate), Is.True);
             Assert.That(entMan.Deleted(item), Is.True);
+            // The player standing next to the crate survives the removal of the crate itself.
             Assert.That(entMan.Deleted(user), Is.False);
             entMan.DeleteEntity(user);
         });

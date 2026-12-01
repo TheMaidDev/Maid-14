@@ -313,8 +313,10 @@ public sealed class MiniGameWindow : DefaultWindow
     /// </summary>
     private void FitToContent()
     {
-        // Before the first layout pass Size is still zero; the open call already measured and positioned the window.
-        var oldSize = Size == Vector2.Zero ? DesiredSize : Size;
+        // Before the first layout pass Size is still zero: the open call measured and positioned the window (at the
+        // saved position) without the board, so there is no meaningful old size to keep the centre of.
+        var unmeasured = Size == Vector2.Zero;
+        var oldSize = Size;
         var oldPos = Position;
         SetSize = new Vector2(float.NaN, float.NaN);
         MinSize = Vector2.Zero;
@@ -322,7 +324,7 @@ public sealed class MiniGameWindow : DefaultWindow
         var desired = DesiredSize;
         MinSize = desired;
 
-        if (Parent == null || oldSize == Vector2.Zero)
+        if (Parent == null || unmeasured)
             return;
 
         var pos = oldPos + (oldSize - desired) / 2;
@@ -338,6 +340,10 @@ public sealed class MiniGameWindow : DefaultWindow
             var last = _game.DesiredSize - new Vector2(_locked.Margin.SumHorizontal, _locked.Margin.SumVertical);
             _locked.MinSize = _hasPuzzle && last.X > 0 && last.Y > 0 ? last : new Vector2(300, 200);
         }
+
+        // The lock panel replaces the board: the clock must not stay frozen above it.
+        if (locked)
+            SetTimerSeconds(0);
 
         _isLocked = locked;
         _locked.Visible = locked;
@@ -356,12 +362,23 @@ public sealed class MiniGameWindow : DefaultWindow
             remaining = TimeSpan.Zero;
         }
 
-        var total = (int) Math.Ceiling(remaining.TotalSeconds);
-        var text = $"{total / 60:00}:{total % 60:00}";
-        _timer.Text = Loc.GetString("minigame-time-left", ("time", text));
+        SetTimerSeconds((int) Math.Ceiling(remaining.TotalSeconds));
         _timerWarning = remaining.TotalSeconds < 10;
         UpdateTimerColor();
     }
+
+    /// <summary>Label text changes invalidate the layout, so it is only set when the shown second changes.</summary>
+    private void SetTimerSeconds(int total)
+    {
+        if (total == _shownSeconds)
+            return;
+
+        _shownSeconds = total;
+        var text = $"{total / 60:00}:{total % 60:00}";
+        _timer.Text = Loc.GetString("minigame-time-left", ("time", text));
+    }
+
+    private int _shownSeconds = -1;
 
     private bool _timerWarning;
 

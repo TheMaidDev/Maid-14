@@ -1,4 +1,5 @@
 using Content.Shared._Maid.MiniGames;
+using Content.Shared.ActionBlocker;
 using Content.Shared.Interaction;
 using Robust.Server.GameObjects;
 using Robust.Shared.Random;
@@ -17,6 +18,7 @@ public sealed class MiniGameSystem : EntitySystem
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly UserInterfaceSystem _ui = default!;
+    [Dependency] private readonly ActionBlockerSystem _blocker = default!;
     [Dependency] private readonly SharedInteractionSystem _interaction = default!;
 
     private readonly List<Entity<MiniGameComponent>> _expired = new();
@@ -223,6 +225,10 @@ public sealed class MiniGameSystem : EntitySystem
         if (msg.Attempt != comp.Attempt || msg.Index < 0 || msg.Index >= comp.Rotations.Length)
             return;
 
+        // The BUI only checks plain interaction; the games need hands and a mind (the opening verbs require this too).
+        if (!_blocker.CanComplexInteract(user))
+            return;
+
         if (!_interaction.InRangeUnobstructed(user, ent.Owner))
         {
             // Out of reach (the BUI auto-close range is wider): close this window instead of re-pushing state to all.
@@ -262,6 +268,9 @@ public sealed class MiniGameSystem : EntitySystem
             return;
 
         var user = msg.Actor;
+        if (!_blocker.CanComplexInteract(user))
+            return;
+
         if (!_interaction.InRangeUnobstructed(user, ent.Owner))
         {
             _ui.CloseUi(ent.Owner, MiniGameUiKey.Key, user);

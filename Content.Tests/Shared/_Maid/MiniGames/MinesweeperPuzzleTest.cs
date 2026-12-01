@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Content.Shared._Maid.MiniGames;
 using NUnit.Framework;
@@ -73,6 +74,30 @@ public sealed class MinesweeperPuzzleTest
         Assert.That(MinesweeperPuzzle.IsSolved(size, mines, new bool[3]), Is.False);
     }
 
+    /// <summary>A revealed number with a mine next to it and a covered safe neighbour; false if the board has none.</summary>
+    private static bool FindChordCandidate(int size, bool[] mines, bool[] revealed, out int x, out int y)
+    {
+        for (var i = 0; i < revealed.Length; i++)
+        {
+            x = i % size;
+            y = i / size;
+            if (!revealed[i] || mines[i] || MinesweeperPuzzle.Neighbours(size, mines, x, y) == 0)
+                continue;
+
+            for (var dy = -1; dy <= 1; dy++)
+            for (var dx = -1; dx <= 1; dx++)
+            {
+                var nx = x + dx;
+                var ny = y + dy;
+                if (nx >= 0 && ny >= 0 && nx < size && ny < size && !revealed[ny * size + nx] && !mines[ny * size + nx])
+                    return true;
+            }
+        }
+
+        x = y = -1;
+        return false;
+    }
+
     [Test]
     public void ChordNeedsMatchingFlagsAndOpensNeighbours()
     {
@@ -81,36 +106,78 @@ public sealed class MinesweeperPuzzleTest
         var revealed = new bool[size * size];
         var marks = new byte[size * size];
         MinesweeperPuzzle.Reveal(size, mines, revealed, marks, 0, 0);
+        Assert.That(FindChordCandidate(size, mines, revealed, out var x, out var y), Is.True, "no suitable number found");
 
-        // Find a revealed number with at least one covered safe neighbour.
-        for (var i = 0; i < revealed.Length; i++)
+        // No flags: chord does nothing.
+        var before = (bool[]) revealed.Clone();
+        Assert.That(MinesweeperPuzzle.Chord(size, mines, revealed, marks, x, y), Is.False);
+        Assert.That(revealed, Is.EqualTo(before));
+
+        // One flag short of the number: still nothing (partial flags do not count).
+        var neighbourMines = new List<int>();
+        for (var dy = -1; dy <= 1; dy++)
+        for (var dx = -1; dx <= 1; dx++)
         {
-            var x = i % size;
-            var y = i / size;
-            var n = MinesweeperPuzzle.Neighbours(size, mines, x, y);
-            if (!revealed[i] || n == 0)
-                continue;
-
-            // No flags: chord does nothing.
-            var before = (bool[]) revealed.Clone();
-            Assert.That(MinesweeperPuzzle.Chord(size, mines, revealed, marks, x, y), Is.False);
-            Assert.That(revealed, Is.EqualTo(before));
-
-            // Flag exactly the neighbouring mines: chord opens the rest, no mine hit.
-            for (var dy = -1; dy <= 1; dy++)
-            for (var dx = -1; dx <= 1; dx++)
-            {
-                var nx = x + dx;
-                var ny = y + dy;
-                if (nx >= 0 && ny >= 0 && nx < size && ny < size && mines[ny * size + nx])
-                    marks[ny * size + nx] = 1;
-            }
-
-            Assert.That(MinesweeperPuzzle.Chord(size, mines, revealed, marks, x, y), Is.False);
-            return;
+            var nx = x + dx;
+            var ny = y + dy;
+            if (nx >= 0 && ny >= 0 && nx < size && ny < size && mines[ny * size + nx])
+                neighbourMines.Add(ny * size + nx);
         }
 
-        Assert.Fail("no suitable number found");
+        if (neighbourMines.Count > 1)
+        {
+            marks[neighbourMines[0]] = 1;
+            Assert.That(MinesweeperPuzzle.Chord(size, mines, revealed, marks, x, y), Is.False);
+            Assert.That(revealed, Is.EqualTo(before));
+        }
+
+        // Flag exactly the neighbouring mines: no mine hit, and every other neighbour is now open.
+        foreach (var mine in neighbourMines)
+            marks[mine] = 1;
+
+        Assert.That(MinesweeperPuzzle.Chord(size, mines, revealed, marks, x, y), Is.False);
+        Assert.That(revealed.Count(r => r), Is.GreaterThan(before.Count(r => r)));
+        for (var dy = -1; dy <= 1; dy++)
+        for (var dx = -1; dx <= 1; dx++)
+        {
+            var nx = x + dx;
+            var ny = y + dy;
+            if (nx >= 0 && ny >= 0 && nx < size && ny < size && !mines[ny * size + nx])
+                Assert.That(revealed[ny * size + nx], Is.True, $"neighbour {nx},{ny} stayed covered");
+        }
+
+        foreach (var mine in neighbourMines)
+            Assert.That(revealed[mine], Is.False);
+    }
+
+    [Test]
+    public void ChordWithWrongFlagHitsAMine()
+    {
+        const int size = 8;
+        var mines = MinesweeperPuzzle.Generate(size, 10, 3, 0, 0);
+        var revealed = new bool[size * size];
+        var marks = new byte[size * size];
+        MinesweeperPuzzle.Reveal(size, mines, revealed, marks, 0, 0);
+        Assert.That(FindChordCandidate(size, mines, revealed, out var x, out var y), Is.True, "no suitable number found");
+
+        // As many flags as the number says, but on the wrong cells: the real mine around gets opened.
+        var needed = MinesweeperPuzzle.Neighbours(size, mines, x, y);
+        for (var dy = -1; dy <= 1 && needed > 0; dy++)
+        for (var dx = -1; dx <= 1 && needed > 0; dx++)
+        {
+            var nx = x + dx;
+            var ny = y + dy;
+            if (nx >= 0 && ny >= 0 && nx < size && ny < size && !revealed[ny * size + nx] && !mines[ny * size + nx])
+            {
+                marks[ny * size + nx] = 1;
+                needed--;
+            }
+        }
+
+        if (needed > 0)
+            Assert.Ignore("not enough covered safe neighbours to place wrong flags on this board");
+
+        Assert.That(MinesweeperPuzzle.Chord(size, mines, revealed, marks, x, y), Is.True);
     }
 
     [Test]

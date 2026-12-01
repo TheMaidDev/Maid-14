@@ -184,6 +184,10 @@ public sealed class HackableSystem : EntitySystem
 
         if (TryComp<MiniGameComponent>(ent, out var game))
         {
+            // Still showing the previous win: nothing more to breach (and no second effect, log entry or charge).
+            if (game.SuccessCloseAt != null)
+                return false;
+
             // Goes through the game so that open windows show the win overlay; OnWon applies the effect.
             _miniGames.ForceWin((ent, game), user);
             return true;
