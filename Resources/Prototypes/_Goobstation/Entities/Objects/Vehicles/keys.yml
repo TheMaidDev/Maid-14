@@ -69,7 +69,7 @@
   description: Interesting design.
   components:
   - type: Sprite
-    sprite: Objects/Vehicles/janicart.rsi
+    sprite: _Maid/Objects/Vehicles/janicart.rsi # Maid changes
     state: keys
   - type: Tag
     tags:
