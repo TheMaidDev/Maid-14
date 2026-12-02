@@ -102,6 +102,7 @@
     solution: food
     delay: 1
     forceFeedDelay: 1
+    requiresSpecialDigestion: true
   - type: FlavorProfile
     flavors:
     - paper
