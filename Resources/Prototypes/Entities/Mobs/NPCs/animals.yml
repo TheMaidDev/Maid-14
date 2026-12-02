@@ -2221,14 +2221,14 @@
     color: "#808080"
     activateSound: null
     deactivateSound: null
-  - type: EggLayer
-    eggSpawn:
-    - id: MobMouse
-    hungerUsage: 20
-    eggLayCooldownMin: 180 # MAID mouse breeding
-    eggLayCooldownMax: 360 # MAID mouse breeding
-    eggLayAction: MouseMultiply
-    hungerRequired: true
+  # - type: EggLayer # Toggled of for Maid request
+  #   eggSpawn:
+  #   - id: MobMouse
+  #   hungerUsage: 20
+  #   eggLayCooldownMin: 180 # MAID mouse breeding
+  #   eggLayCooldownMax: 360 # MAID mouse breeding
+  #   eggLayAction: MouseMultiply
+  #   hungerRequired: true
   - type: GibThisGuy
     ocNames:
     - Gallagin
