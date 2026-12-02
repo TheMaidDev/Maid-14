@@ -102,7 +102,7 @@
     solution: food
     delay: 1
     forceFeedDelay: 1
-    requiresSpecialDigestion: true
+    requiresSpecialDigestion: true # Maid changes
   - type: FlavorProfile
     flavors:
     - paper
