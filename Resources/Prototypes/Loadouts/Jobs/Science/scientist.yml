@@ -144,17 +144,17 @@
 
 - type: loadout
   id: SeniorResearcherJumpsuit
-  effects:
-  - !type:GroupLoadoutEffect
-    proto: SeniorResearcher
+  # effects:  # Maid changes
+  # - !type:GroupLoadoutEffect
+  #   proto: SeniorResearcher
   equipment:
     jumpsuit: ClothingUniformJumpsuitSeniorResearcher
 
-- type: loadout
+- type: loadout # Maid changes
   id: SeniorResearcherJumpskirt
-  effects:
-  - !type:GroupLoadoutEffect
-    proto: SeniorResearcher
+  # effects:  # Maid changes
+  # - !type:GroupLoadoutEffect
+  #   proto: SeniorResearcher
   equipment:
     jumpsuit: ClothingUniformJumpskirtSeniorResearcher
 
@@ -208,9 +208,9 @@
 
 - type: loadout
   id: SeniorResearcherLabCoat
-  effects:
-  - !type:GroupLoadoutEffect
-    proto: SeniorResearcher
+  # effects:  # Maid changes
+  # - !type:GroupLoadoutEffect
+  #   proto: SeniorResearcher
   equipment:
     outerClothing: ClothingOuterCoatLabSeniorResearcher
 
@@ -241,8 +241,8 @@
 
 - type: loadout
   id: SeniorResearcherPDA
-  effects:
-  - !type:GroupLoadoutEffect
-    proto: SeniorResearcher
+  # effects:  # Maid changes
+  # - !type:GroupLoadoutEffect
+  #   proto: SeniorResearcher
   equipment:
     id: SeniorResearcherPDA
