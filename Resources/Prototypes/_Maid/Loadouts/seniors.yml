@@ -28,6 +28,16 @@
   - SeniorEngineerPDA
 
 - type: loadoutGroup
+  id: SeniorPhysicianJobHead
+  speciesBlacklist: [Plasmaman] # MAID species loadout restrictions
+  name: loadout-group-medical-doctor-head
+  minLimit: 0
+  loadouts:
+  - MedicalBeret
+  - SeniorPhysicianBeret
+  - MedicalHeadMirror
+
+- type: loadoutGroup
   id: SeniorPhysicianJobJumpsuit
   speciesBlacklist: [Plasmaman]
   name: loadout-group-senior-physician-jumpsuit
@@ -107,7 +117,7 @@
   id: JobSeniorPhysician
   groups:
   - GroupTankHarness
-  - MedicalDoctorHead
+  - SeniorPhysicianJobHead
   - MedicalDoctorEnvirohelm
   - MedicalMask
   - SeniorPhysicianJobJumpsuit
