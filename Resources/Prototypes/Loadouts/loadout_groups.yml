@@ -1090,13 +1090,13 @@
   - StationEngineerPDA
   # - SeniorEngineerPDA # Maid changes
 
-# - type: loadoutGroup  # Maid changes
-#   id: AtmosphericTechnicianHead
-#   speciesBlacklist: [Plasmaman] # MAID species loadout restrictions
-#   name: loadout-group-atmospheric-technician-head
-#   minLimit: 0
-#   loadouts:
-#   - SeniorEngineerBeret   # Goobstation
+- type: loadoutGroup
+  id: AtmosphericTechnicianHead
+  speciesBlacklist: [Plasmaman] # MAID species loadout restrictions
+  name: loadout-group-atmospheric-technician-head
+  minLimit: 0
+  loadouts:
+  - SeniorEngineerBeret   # Goobstation
 
 - type: loadoutGroup
   id: AtmosphericTechnicianJumpsuit
