@@ -1,0 +1,31 @@
+- type: !PartialOnly entity
+  id: MobMouse
+  components:
+  - type: SpriteMovement
+    noMovementLayers:
+      movement:
+        state: mouse-moving-0
+
+- type: !PartialOnly entity
+  id: MobMouse1
+  components:
+  - type: SpriteMovement
+    noMovementLayers:
+      movement:
+        state: mouse-moving-1
+
+- type: !PartialOnly entity
+  id: MobMouse2
+  components:
+  - type: SpriteMovement
+    noMovementLayers:
+      movement:
+        state: mouse-moving-2
+
+- type: !PartialOnly entity
+  id: MobGiantSpider
+  components:
+  - type: SpriteMovement
+    noMovementLayers:
+      movement:
+        state: tarantula-moving

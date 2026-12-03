@@ -1,0 +1,12 @@
+- type: !PartialOnly entity
+  id: SpawnPointGhostNukeOperative
+  components:
+  - type: Sprite
+    layers:
+    - !CombineIndex:1 sprite: _Maid/Structures/Wallmounts/signs.rsi
+- type: !PartialOnly entity
+  id: SpawnPointLoneNukeOperative
+  components:
+  - type: Sprite
+    layers:
+    - !CombineIndex:1 sprite: _Maid/Structures/Wallmounts/signs.rsi

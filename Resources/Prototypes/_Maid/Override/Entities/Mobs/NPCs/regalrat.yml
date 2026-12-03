@@ -1,0 +1,7 @@
+- type: !PartialOnly entity
+  id: MobRatServant
+  components:
+  - type: SpriteMovement
+    noMovementLayers:
+      movement:
+        state: rat-moving

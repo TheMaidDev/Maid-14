@@ -1,0 +1,5 @@
+- type: !PartialOnly entity
+  id: ComputerContractor
+  components:
+  - type: Sprite
+    sprite: _Maid/Structures/Machines/computers.rsi

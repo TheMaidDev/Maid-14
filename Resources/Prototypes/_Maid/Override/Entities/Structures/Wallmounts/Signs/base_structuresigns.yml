@@ -1,0 +1,5 @@
+- type: !PartialOnly entity
+  id: BaseSign
+  components:
+  - type: Sprite
+    sprite: _Maid/Structures/Wallmounts/signs.rsi

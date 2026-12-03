@@ -1,0 +1,4 @@
+- type: !PartialOnly entity
+  id: MobRatServant
+  categories:
+  - !Remove HideSpawnMenu

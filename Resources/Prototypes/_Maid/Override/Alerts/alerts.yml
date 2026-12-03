@@ -1,0 +1,6 @@
+- type: !PartialOnly alert
+  id: Internals
+  icons:
+  - !CombineIndex:0 sprite: /Textures/_Maid/Interface/Alerts/internals.rsi
+  - !CombineIndex:1 sprite: /Textures/_Maid/Interface/Alerts/internals.rsi
+  - !CombineIndex:2 sprite: /Textures/_Maid/Interface/Alerts/internals.rsi
