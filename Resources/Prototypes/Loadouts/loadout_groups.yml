@@ -1055,8 +1055,8 @@
   - StationEngineerJumpsuit
   - StationEngineerJumpskirt
   - StationEngineerHazardsuit
-  - SeniorEngineerJumpsuit
-  - SeniorEngineerJumpskirt
+  # - SeniorEngineerJumpsuit  # Maid changes
+  # - SeniorEngineerJumpskirt # Maid changes
   - EngiMJ # goob
 
 - type: loadoutGroup
@@ -1088,7 +1088,7 @@
   name: loadout-group-station-engineer-id
   loadouts:
   - StationEngineerPDA
-  - SeniorEngineerPDA
+  # - SeniorEngineerPDA # Maid changes
 
 - type: loadoutGroup
   id: AtmosphericTechnicianHead
@@ -1106,8 +1106,8 @@
   - AtmosphericTechnicianJumpsuit
   - AtmosphericTechnicianJumpskirt
   - AtmosphericTechnicianJumpsuitCasual
-  - SeniorEngineerJumpskirt  # Goobstation
-  - SeniorEngineerJumpsuit   # Goobstation
+  # - SeniorEngineerJumpskirt  # Goobstation  # Maid changes
+  # - SeniorEngineerJumpsuit   # Goobstation  # Maid changes
   - AtmosMJ # goob
 
 - type: loadoutGroup
@@ -1216,8 +1216,8 @@
   - ScientistJumpskirt
   #- RoboticistJumpsuit
   #- RoboticistJumpskirt
-  - SeniorResearcherJumpsuit
-  - SeniorResearcherJumpskirt
+  # - SeniorResearcherJumpsuit  # Maid changes
+  # - SeniorResearcherJumpskirt # Maid changes
   - ResearchMJ # goob
 
 - type: loadoutGroup
@@ -1239,7 +1239,7 @@
   - ScienceWintercoat
   - RoboticistLabCoat
   - RoboticistWintercoat
-  - SeniorResearcherLabCoat
+  # - SeniorResearcherLabCoat # Maid changes
 
 - type: loadoutGroup
   id: ScientistShoes
@@ -1264,7 +1264,7 @@
   name: loadout-group-scientist-id
   loadouts:
   - ScientistPDA
-  - SeniorResearcherPDA
+  # - SeniorResearcherPDA # Maid changes
 
 - type: loadoutGroup
   id: ResearchAssistantJumpsuit
@@ -1362,8 +1362,8 @@
   - SecurityJumpskirt
   - SecurityJumpsuitGrey
   - SecurityJumpskirtGrey
-  - SeniorOfficerJumpsuit
-  - SeniorOfficerJumpskirt
+  # - SeniorOfficerJumpsuit # Maid changes
+  # - SeniorOfficerJumpskirt # Maid changes
   - TrooperUniform
 
 - type: loadoutGroup
@@ -1390,7 +1390,7 @@
   - ArmorVest
   - ArmorVestSlim
   - SecurityOfficerWintercoat
-  - WinterCoatSeniorSecArmored # Goobstation
+  # - WinterCoatSeniorSecArmored # Goobstation, Maid changes
 
 - type: loadoutGroup
   id: SecurityShoes
@@ -1405,7 +1405,7 @@
   name: loadout-group-security-id
   loadouts:
   - SecurityPDA
-  - SeniorOfficerPDA
+  # - SeniorOfficerPDA # Maid changes
 
 - type: loadoutGroup
   id: DetectiveHead
@@ -1523,7 +1523,7 @@
   minLimit: 0
   loadouts:
   - MedicalBeret
-  - SeniorPhysicianBeret
+  # - SeniorPhysicianBeret # Maid changes
   - MedicalHeadMirror
   - BlueSurgeryCap
   - GreenSurgeryCap
@@ -1537,8 +1537,8 @@
   loadouts:
   - MedicalDoctorJumpsuit
   - MedicalDoctorJumpskirt
-  - SeniorPhysicianJumpsuit
-  - SeniorPhysicianJumpskirt
+  # - SeniorPhysicianJumpsuit # Maid changes
+  # - SeniorPhysicianJumpskirt # Maid changes
   - MedicalBlueScrubs
   - MedicalGreenScrubs
   - MedicalPurpleScrubs
@@ -1551,7 +1551,7 @@
   loadouts:
   - RegularLabCoat
   - MedicalDoctorWintercoat
-  - SeniorPhysicianLabCoat
+  # - SeniorPhysicianLabCoat  # Maid changes
 
 - type: loadoutGroup
   id: MedicalBackpack
@@ -1574,7 +1574,7 @@
   name: loadout-group-medical-doctor-id
   loadouts:
   - MedicalDoctorPDA
-  - SeniorPhysicianPDA
+  # - SeniorPhysicianPDA  # Maid changes
 
 - type: loadoutGroup
   id: MedicalGloves
@@ -1608,8 +1608,8 @@
   loadouts:
   - ChemistJumpsuit
   - ChemistJumpskirt
-  - SeniorPhysicianJumpsuit # Goobstation
-  - SeniorPhysicianJumpskirt # Goobstation
+  # - SeniorPhysicianJumpsuit # Goobstation, Maid changes
+  # - SeniorPhysicianJumpskirt # Goobstation, Maid changes
   - ChemistMJ # goob
 
 - type: loadoutGroup
@@ -1620,7 +1620,7 @@
   - RegularLabCoat
   - ChemistLabCoat
   - ChemistWintercoat
-  - SeniorPhysicianLabCoat # Goobstation
+  # - SeniorPhysicianLabCoat # Goobstation, Maid changes
 
 - type: loadoutGroup
   id: ChemistBackpack
@@ -1638,7 +1638,7 @@
   minLimit: 0
   loadouts:
   - ParamedicHead
-  - SeniorPhysicianBeret # Goobstation
+  # - SeniorPhysicianBeret # Goobstation, Maid changes
 
 - type: loadoutGroup
   id: ParamedicJumpsuit
@@ -1647,8 +1647,8 @@
   loadouts:
   - ParamedicJumpsuit
   - ParamedicJumpskirt
-  - SeniorPhysicianJumpsuit # Goobstation
-  - SeniorPhysicianJumpskirt # Goobstation
+  # - SeniorPhysicianJumpsuit # Goobstation, Maid changes
+  # - SeniorPhysicianJumpskirt # Goobstation, Maid changes
   - ParamedMJ # goob
 
 - type: loadoutGroup
@@ -1659,7 +1659,7 @@
   - ParamedicWindbreaker
   - ParamedicWintercoat
   - ParamedicDavidsJacket # Goobstation
-  - SeniorPhysicianLabCoat # Goobstation
+  # - SeniorPhysicianLabCoat # Goobstation, Maid changes
 
 - type: loadoutGroup
   id: ParamedicShoes

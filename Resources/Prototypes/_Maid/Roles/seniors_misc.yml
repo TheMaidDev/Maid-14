@@ -18,5 +18,5 @@
   id: JobIconSeniorSalvageSpecialist
   icon:
     sprite: /Textures/_Maid/Interface/Misc/job_icons.rsi
-    state: ShaftMiner
+    state: SeniorSalvageSpecialist
   jobName: job-name-senior-salvage-specialist

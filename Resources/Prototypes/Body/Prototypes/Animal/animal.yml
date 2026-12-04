@@ -54,7 +54,7 @@
         stomach: OrganMouseStomach
         liver: OrganAnimalLiver
         kidneys: OrganAnimalKidneys
-        egg_sack: OrganMouseEggSack # Trauma
+        # egg_sack: OrganMouseEggSack # Trauma, toggled off for Maid request
     legs:
       part: LegsAnimal
       connections:

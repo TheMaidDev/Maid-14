@@ -718,7 +718,7 @@
       - !type:GibBehavior
         gibContents: Skip # Shitmed Change
         recursive: false
-  - type: NonSpreaderZombie
+  # - type: NonSpreaderZombie #  Maid changes
   - type: LanguageKnowledge # Einstein Engines - Languages
     speaks: [Hissing]
     understands: [Hissing]
@@ -2207,7 +2207,7 @@
   - type: MobPrice
     price: 50
   - type: BadFood
-  - type: NonSpreaderZombie
+  # - type: NonSpreaderZombie # Maid changes
   - type: FireVisuals
     sprite: Mobs/Effects/onfire.rsi
     normalState: Mouse_burning
@@ -2221,14 +2221,14 @@
     color: "#808080"
     activateSound: null
     deactivateSound: null
-  - type: EggLayer
-    eggSpawn:
-    - id: MobMouse
-    hungerUsage: 20
-    eggLayCooldownMin: 180 # MAID mouse breeding
-    eggLayCooldownMax: 360 # MAID mouse breeding
-    eggLayAction: MouseMultiply
-    hungerRequired: true
+  # - type: EggLayer # Maid changes start
+  #   eggSpawn:
+  #   - id: MobMouse
+  #   hungerUsage: 20
+  #   eggLayCooldownMin: 180 # MAID mouse breeding
+  #   eggLayCooldownMax: 360 # MAID mouse breeding
+  #   eggLayAction: MouseMultiply
+  #   hungerRequired: true # Maid changes end
   - type: GibThisGuy
     ocNames:
     - Gallagin
@@ -4011,7 +4011,7 @@
     baseResistTime: 3
   - type: MobPrice
     price: 60
-  - type: NonSpreaderZombie
+  # - type: NonSpreaderZombie # Maid changes
   - type: FireVisuals
     sprite: Mobs/Effects/onfire.rsi
     normalState: Mouse_burning
