@@ -1,0 +1,5 @@
+- type: !PartialOnly entity
+  id: VirtualElectrocutionLoadBase
+  components:
+  - type: Icon
+    sprite: _Maid/Structures/Wallmounts/signs.rsi

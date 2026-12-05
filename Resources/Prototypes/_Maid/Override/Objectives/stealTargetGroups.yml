@@ -1,0 +1,4 @@
+- type: !PartialOnly stealTargetGroup
+  id: HeadBedsheet
+  sprite:
+    sprite: _Maid/Objects/Misc/bedsheets.rsi

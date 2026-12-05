@@ -1,0 +1,8 @@
+- type: !PartialOnly entity
+  id: filingCabinetDrawer
+  components:
+  - type: Sprite
+    layers: !Clear
+    - state: chestdrawer-open
+    - state: chestdrawer-open
+      map: ["openLayer"]

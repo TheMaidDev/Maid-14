@@ -1,0 +1,10 @@
+- type: !PartialOnly entity
+  id: WallmountTelescreen
+  components:
+  - type: Sprite
+    sprite: _Maid/Structures/Machines/computers.rsi
+- type: !PartialOnly entity
+  id: WallmountTelescreenFrame
+  components:
+  - type: Sprite
+    sprite: _Maid/Structures/Machines/computers.rsi

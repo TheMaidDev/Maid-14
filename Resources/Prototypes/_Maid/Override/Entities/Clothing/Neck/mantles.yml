@@ -1,0 +1,35 @@
+- type: !PartialOnly entity
+  id: ClothingNeckMantleCap
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Neck/mantles/capmantle.rsi
+  - type: Clothing
+    sprite: _Maid/Clothing/Neck/mantles/capmantle.rsi
+- type: !PartialOnly entity
+  id: ClothingNeckMantleCE
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Neck/mantles/cemantle.rsi
+  - type: Clothing
+    sprite: _Maid/Clothing/Neck/mantles/cemantle.rsi
+- type: !PartialOnly entity
+  id: ClothingNeckMantleCMO
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Neck/mantles/cmomantle.rsi
+  - type: Clothing
+    sprite: _Maid/Clothing/Neck/mantles/cmomantle.rsi
+- type: !PartialOnly entity
+  id: ClothingNeckMantleHOP
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Neck/mantles/hopmantle.rsi
+  - type: Clothing
+    sprite: _Maid/Clothing/Neck/mantles/hopmantle.rsi
+- type: !PartialOnly entity
+  id: ClothingNeckMantleHOS
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Neck/mantles/hosmantle.rsi
+  - type: Clothing
+    sprite: _Maid/Clothing/Neck/mantles/hosmantle.rsi

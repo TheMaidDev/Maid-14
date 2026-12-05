@@ -1,0 +1,260 @@
+- type: !PartialOnly decal
+  id: FullTileOverlayGreyscale
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: BrickBoxOverlay
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: BrickCornerOverlayNE
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: BrickCornerOverlayNW
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: BrickCornerOverlaySE
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: BrickCornerOverlaySW
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: BrickEndOverlayE
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: BrickEndOverlayN
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: BrickEndOverlayS
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: BrickEndOverlayW
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: BrickLineOverlayE
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: BrickLineOverlayN
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: BrickLineOverlayS
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: BrickLineOverlayW
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: HalfTileOverlayGreyscale
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: HalfTileOverlayGreyscale90
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: HalfTileOverlayGreyscale180
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: HalfTileOverlayGreyscale270
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: QuarterTileOverlayGreyscale
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: QuarterTileOverlayGreyscale90
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: QuarterTileOverlayGreyscale180
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: QuarterTileOverlayGreyscale270
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: ThreeQuarterTileOverlayGreyscale
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: ThreeQuarterTileOverlayGreyscale90
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: ThreeQuarterTileOverlayGreyscale180
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: ThreeQuarterTileOverlayGreyscale270
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: MonoOverlay
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: CheckerNESW
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: CheckerNWSE
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: DiagonalOverlay
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: DiagonalCheckerAOverlay
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: DiagonalCheckerBOverlay
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: HerringboneOverlay
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: MiniTileOverlay
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: MiniTileCheckerAOverlay
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: MiniTileCheckerBOverlay
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: MiniTileDiagonalOverlay
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: MiniTileDiagonalCheckerAOverlay
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: MiniTileDiagonalCheckerBOverlay
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: MiniTileBoxOverlay
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: MiniTileCornerOverlayNE
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: MiniTileCornerOverlayNW
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: MiniTileCornerOverlaySE
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: MiniTileCornerOverlaySW
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: MiniTileEndOverlayE
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: MiniTileEndOverlayN
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: MiniTileEndOverlayS
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: MiniTileEndOverlayW
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: MiniTileInnerOverlayNE
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: MiniTileInnerOverlayNW
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: MiniTileInnerOverlaySE
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: MiniTileInnerOverlaySW
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: MiniTileLineOverlayE
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: MiniTileLineOverlayN
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: MiniTileLineOverlayS
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: MiniTileLineOverlayW
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: OffsetOverlay
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: OffsetCheckerAOverlay
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: OffsetCheckerBOverlay
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: PavementOverlay
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: PavementCheckerAOverlay
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: PavementCheckerBOverlay
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: PavementVerticalOverlay
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: PavementVerticalCheckerAOverlay
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi
+- type: !PartialOnly decal
+  id: PavementVerticalCheckerBOverlay
+  sprite:
+    sprite: _Maid/Decals/Overlays/greyscale.rsi

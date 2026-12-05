@@ -1,0 +1,36 @@
+- type: !PartialOnly entity
+  id: SpawnPointLoneAbductor
+  components:
+  - type: Sprite
+    layers:
+    - !CombineIndex:1 sprite: _Maid/Structures/Wallmounts/signs.rsi
+- type: !PartialOnly entity
+  id: LoneAbductorSpawner
+  components:
+  - type: Sprite
+    layers:
+    - !CombineIndex:1 sprite: _Maid/Structures/Wallmounts/signs.rsi
+- type: !PartialOnly entity
+  id: SpawnPointAbductorAgent
+  components:
+  - type: Sprite
+    layers:
+    - !CombineIndex:1 sprite: _Maid/Structures/Wallmounts/signs.rsi
+- type: !PartialOnly entity
+  id: AbductorAgentSpawner
+  components:
+  - type: Sprite
+    layers:
+    - !CombineIndex:1 sprite: _Maid/Structures/Wallmounts/signs.rsi
+- type: !PartialOnly entity
+  id: SpawnPointAbductorScientist
+  components:
+  - type: Sprite
+    layers:
+    - !CombineIndex:1 sprite: _Maid/Structures/Wallmounts/signs.rsi
+- type: !PartialOnly entity
+  id: AbductorScientistSpawner
+  components:
+  - type: Sprite
+    layers:
+    - !CombineIndex:1 sprite: _Maid/Structures/Wallmounts/signs.rsi

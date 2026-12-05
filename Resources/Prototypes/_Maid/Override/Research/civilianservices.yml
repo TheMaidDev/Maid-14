@@ -1,0 +1,4 @@
+- type: !PartialOnly technology
+  id: AdvancedEntertainment
+  icon:
+    sprite: _Maid/Structures/Machines/computers.rsi
