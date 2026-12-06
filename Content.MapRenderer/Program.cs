@@ -23,6 +23,7 @@ using System.Linq;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Content.IntegrationTests;
+using Content.MapRenderer._Maid; // MAID tiled output
 using Content.MapRenderer.Painters;
 using Content.Server.Maps;
 using Robust.Shared.Prototypes;
@@ -222,6 +223,10 @@ namespace Content.MapRenderer
 
                 mapNames.Add(mapShort);
 
+                var tiledWriter = arguments.TileSize is { } tileSize // MAID tiled output
+                    ? new TiledMapWriter(directory, mapShort, mapViewerData, tileSize, arguments.Format)
+                    : null;
+
                 var i = 0;
                 try
                 {
@@ -229,6 +234,15 @@ namespace Content.MapRenderer
                     {
                         var grid = renderedGrid.Image;
                         Directory.CreateDirectory(directory);
+
+                        // MAID BEGIN tiled output
+                        if (tiledWriter != null)
+                        {
+                            await tiledWriter.WriteGridAsync(renderedGrid, i++);
+                            grid.Dispose();
+                            continue;
+                        }
+                        // MAID END tiled output
 
                         var savePath = $"{directory}{Path.DirectorySeparatorChar}{mapShort}-{i}.{arguments.Format}";
 
@@ -266,6 +280,14 @@ namespace Content.MapRenderer
                     continue;
                 }
 
+                // MAID BEGIN tiled output
+                if (tiledWriter != null)
+                {
+                    if (arguments.ExportViewerJson)
+                        await tiledWriter.WriteJsonAsync(arguments.OutputPath);
+                }
+                else
+                // MAID END tiled output
                 if (arguments.ExportViewerJson)
                 {
                     var json = JsonSerializer.Serialize(mapViewerData);

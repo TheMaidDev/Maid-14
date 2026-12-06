@@ -1,0 +1,106 @@
+name: Map Viewer
+
+# Every deploy replaces the whole Pages site, so all pool maps are rendered on each run.
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - Resources/Maps/_Maid/**
+      - Resources/Prototypes/_Maid/Maps/**
+      - Resources/Prototypes/_Maid/Parallaxes/**
+      - Resources/Prototypes/Parallaxes/**
+      - Resources/Textures/Parallaxes/**
+      - Content.MapRenderer/**
+      - .github/workflows/maid-map-viewer.yml # Initial trigger
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+env:
+  MAP_POOL: MaidStationMapPool
+  MAP_POOL_FILE: Resources/Prototypes/_Maid/Maps/Pools/gameMapPool.yml
+
+jobs:
+  render:
+    if: github.repository == 'TheMaidDev/Maid-14'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4.2.2
+
+      - name: Setup stuff
+        run: git submodule update --init --recursive
+
+      - name: Pull engine updates (idk why we need that but that seems necessary)
+        uses: space-wizards/submodule-dependency@v0.1.5
+
+      - name: Update Engine Submodules
+        run: |
+          cd RobustToolbox/
+          git submodule update --init --recursive
+
+      - name: Setup .NET Core
+        uses: actions/setup-dotnet@v4.1.0
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Install dependencies
+        run: dotnet restore
+
+      - name: Build Map Renderer
+        run: dotnet build Content.MapRenderer --configuration Release --no-restore /m
+
+      - name: Read map pool
+        id: pool
+        run: |
+          maps=$(yq -r ".[] | select(.id == \"$MAP_POOL\") | .maps[]" "$MAP_POOL_FILE" | xargs)
+          if [ -z "$maps" ]; then
+            echo "Map pool $MAP_POOL not found or empty in $MAP_POOL_FILE"
+            exit 1
+          fi
+          echo "Maps: $maps"
+          echo "maps=$maps" >> "$GITHUB_OUTPUT"
+
+      - name: Render maps
+        run: >
+          dotnet run --project Content.MapRenderer --configuration Release --no-build --
+          --tile 1024 --viewer --parallax --format webp
+          -o "${{ runner.temp }}/maps"
+          ${{ steps.pool.outputs.maps }}
+
+      - name: Verify all maps rendered
+        # The renderer skips a map that fails to paint but still exits with code 0, and a deploy
+        # replaces the whole site. map.json is only written after all grids of a map were painted.
+        run: |
+          for map in ${{ steps.pool.outputs.maps }}; do
+            if [ ! -f "${{ runner.temp }}/maps/$map/map.json" ]; then
+              echo "::error::Map $map was not rendered, refusing to deploy an incomplete site"
+              exit 1
+            fi
+          done
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/maps
+
+  deploy:
+    needs: render
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
