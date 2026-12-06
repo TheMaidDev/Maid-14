@@ -8,6 +8,9 @@ on:
     paths:
       - Resources/Maps/_Maid/**
       - Resources/Prototypes/_Maid/Maps/**
+      - Resources/Prototypes/_Maid/Parallaxes/**
+      - Resources/Prototypes/Parallaxes/**
+      - Resources/Textures/Parallaxes/**
       - Content.MapRenderer/**
       - .github/workflows/maid-map-viewer.yml # Initial trigger
   workflow_dispatch:
@@ -73,6 +76,17 @@ jobs:
           --tile 1024 --viewer --parallax --format webp
           -o "${{ runner.temp }}/maps"
           ${{ steps.pool.outputs.maps }}
+
+      - name: Verify all maps rendered
+        # The renderer skips a map that fails to paint but still exits with code 0, and a deploy
+        # replaces the whole site. map.json is only written after all grids of a map were painted.
+        run: |
+          for map in ${{ steps.pool.outputs.maps }}; do
+            if [ ! -f "${{ runner.temp }}/maps/$map/map.json" ]; then
+              echo "::error::Map $map was not rendered, refusing to deploy an incomplete site"
+              exit 1
+            fi
+          done
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
