@@ -20,6 +20,7 @@ public sealed class CommandLineArguments
     public bool ArgumentsAreFileNames { get; set; } = false;
     public bool ShowMarkers { get; set; } = false;
     public bool OutputParallax { get; set; } = false;
+    public int? TileSize { get; set; } // MAID
 
     public static bool TryParse(IReadOnlyList<string> args, [NotNullWhen(true)] out CommandLineArguments? parsed)
     {
@@ -72,6 +73,19 @@ public sealed class CommandLineArguments
                     parsed.ShowMarkers = true;
                     break;
 
+                // MAID BEGIN tiled output
+                case "--tile":
+                    if (!enumerator.MoveNext() || !int.TryParse(enumerator.Current, out var tileSize) || tileSize <= 0)
+                    {
+                        Console.WriteLine("--tile requires a positive tile size in pixels, e.g. --tile 1024");
+                        parsed = null;
+                        return false;
+                    }
+
+                    parsed.TileSize = tileSize;
+                    break;
+                // MAID END tiled output
+
                 case "-h":
                 case "--help":
                     PrintHelp();
@@ -122,6 +136,8 @@ Options:
         Show hidden markers on map render. Defaults to false.
     --parallax
         Output images and data used for map viewer parallax.
+    --tile <size>
+        Writes each grid as a size x size pixel tile pyramid ({grid}/{level}/{x}_{y}.<format>)
     -h / --help
         Displays this help text");
     }

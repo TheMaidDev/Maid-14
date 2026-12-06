@@ -147,6 +147,8 @@ namespace Content.MapRenderer.Painters
                     var res = _pair.Client.InstanceDependencyCollection.Resolve<IResourceManager>();
                     mapViewerData.ParallaxLayers.Add(LayerGroup.DefaultParallax(res, parallaxOutput));
                 });
+
+                mapViewerData.MaidParallax = await _Maid.ParallaxExporter.ExportAsync(_pair, _grids, parallaxOutput); // MAID tiled output
             }
 
             return mapViewerData;
@@ -238,6 +240,7 @@ namespace Content.MapRenderer.Painters
                 {
                     GridUid = uid,
                     Offset = xformSystem.GetWorldPosition(uid),
+                    LocalOrigin = grid.LocalAABB.BottomLeft - customOffset, // MAID tiled output
                 };
 
                 yield return renderedImage;

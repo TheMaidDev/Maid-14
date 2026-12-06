@@ -21,6 +21,7 @@ public sealed class MapViewerData
     public List<GridLayer> Grids { get; set; } = new();
     public string? Attributions { get; set; }
     public List<LayerGroup> ParallaxLayers { get; set; } = new();
+    [JsonIgnore] public List<_Maid.TiledParallaxLayer> MaidParallax { get; set; } = new();
 }
 
 public sealed class GridLayer
