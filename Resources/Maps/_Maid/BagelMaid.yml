@@ -4,8 +4,8 @@ meta:
   engineVersion: 294.0.2
   forkId: ""
   forkVersion: ""
-  time: 12/07/2026 12:55:48
-  entityCount: 24640
+  time: 12/08/2026 11:25:30
+  entityCount: 24648
 maps:
 - 1
 grids:
@@ -130604,6 +130604,48 @@ entities:
     - type: Transform
       parent: 2
       pos: -9.5,-27.5
+- proto: SpawnPointLatejoin
+  entities:
+  - uid: 24641
+    components:
+    - type: Transform
+      parent: 2
+      pos: -2.5,-68.5
+  - uid: 24642
+    components:
+    - type: Transform
+      parent: 2
+      pos: -2.5,-67.5
+  - uid: 24643
+    components:
+    - type: Transform
+      parent: 2
+      pos: -2.5,-66.5
+  - uid: 24644
+    components:
+    - type: Transform
+      parent: 2
+      pos: -2.5,-65.5
+  - uid: 24645
+    components:
+    - type: Transform
+      parent: 2
+      pos: 3.5,-65.5
+  - uid: 24646
+    components:
+    - type: Transform
+      parent: 2
+      pos: 3.5,-66.5
+  - uid: 24647
+    components:
+    - type: Transform
+      parent: 2
+      pos: 3.5,-67.5
+  - uid: 24648
+    components:
+    - type: Transform
+      parent: 2
+      pos: 3.5,-68.5
 - proto: SpawnPointLawyer
   entities:
   - uid: 19341
