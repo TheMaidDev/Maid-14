@@ -1,0 +1,15 @@
+- type: !PartialOnly entity
+  id: BaseBarricade
+  components:
+  - type: Sprite
+    sprite: _Maid/Structures/barricades.rsi
+- type: !PartialOnly entity
+  id: BarricadeBlock
+  components:
+  - type: Sprite
+    sprite: _Maid/Structures/barricades.rsi
+- type: !PartialOnly entity
+  id: BarricadeDirectional
+  components:
+  - type: Sprite
+    sprite: _Maid/Structures/barricades.rsi

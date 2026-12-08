@@ -1,0 +1,6 @@
+- type: !PartialOnly entity
+  id: BedsheetSpawner
+  components:
+  - type: Sprite
+    layers:
+    - !CombineIndex:1 sprite: _Maid/Objects/Misc/bedsheets.rsi

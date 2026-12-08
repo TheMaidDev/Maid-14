@@ -1,0 +1,49 @@
+- type: !PartialOnly entity
+  id: ClothingHeadHatHardhatBlue
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Head/Hardhats/blue.rsi
+  - type: Clothing
+    sprite: _Maid/Clothing/Head/Hardhats/blue.rsi
+- type: !PartialOnly entity
+  id: ClothingHeadHatHardhatOrange
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Head/Hardhats/orange.rsi
+  - type: Clothing
+    sprite: _Maid/Clothing/Head/Hardhats/orange.rsi
+- type: !PartialOnly entity
+  id: ClothingHeadHatHardhatRed
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Head/Hardhats/red.rsi
+  - type: Clothing
+    sprite: _Maid/Clothing/Head/Hardhats/red.rsi
+- type: !PartialOnly entity
+  id: ClothingHeadHatHardhatWhite
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Head/Hardhats/white.rsi
+  - type: Clothing
+    sprite: _Maid/Clothing/Head/Hardhats/white.rsi
+- type: !PartialOnly entity
+  id: ClothingHeadHatHardhatYellow
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Head/Hardhats/yellow.rsi
+  - type: Clothing
+    sprite: _Maid/Clothing/Head/Hardhats/yellow.rsi
+- type: !PartialOnly entity
+  id: ClothingHeadHatHardhatYellowDark
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Head/Hardhats/dark_yellow.rsi
+  - type: Clothing
+    sprite: _Maid/Clothing/Head/Hardhats/dark_yellow.rsi
+- type: !PartialOnly entity
+  id: ClothingHeadHatHardhatArmored
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Head/Hardhats/armored.rsi
+  - type: Clothing
+    sprite: _Maid/Clothing/Head/Hardhats/armored.rsi

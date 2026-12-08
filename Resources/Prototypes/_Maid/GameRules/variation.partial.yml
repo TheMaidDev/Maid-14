@@ -1,0 +1,41 @@
+- type: !PartialOnly entity
+  id: BasicTrashVariationPass
+  components:
+  - type: EntitySpawnVariationPass
+    tilesPerEntityAverage: 210
+    tilesPerEntityStdDev: 24
+
+- type: !PartialOnly entity
+  id: BasicDecalDirtVariationPass
+  components:
+  - type: EntitySpawnVariationPass
+    tilesPerEntityAverage: 1000000
+    tilesPerEntityStdDev: 0
+
+- type: !PartialOnly entity
+  id: BasicDecalGraffitiVariationPass
+  components:
+  - type: EntitySpawnVariationPass
+    tilesPerEntityAverage: 1000000
+    tilesPerEntityStdDev: 0
+
+- type: !PartialOnly entity
+  id: BasicDecalBrunsVariationPass
+  components:
+  - type: EntitySpawnVariationPass
+    tilesPerEntityAverage: 1000000
+    tilesPerEntityStdDev: 0
+
+- type: !PartialOnly entity
+  id: BasicPuddleMessVariationPass
+  components:
+  - type: PuddleMessVariationPass
+    tilesPerSpillAverage: 2400
+    tilesPerSpillStdDev: 200
+
+- type: !PartialOnly entity
+  id: BloodbathPuddleMessVariationPass
+  components:
+  - type: PuddleMessVariationPass
+    tilesPerSpillAverage: 600
+    tilesPerSpillStdDev: 40

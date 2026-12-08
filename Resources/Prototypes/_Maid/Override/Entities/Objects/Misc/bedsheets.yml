@@ -1,0 +1,5 @@
+- type: !PartialOnly entity
+  id: BedsheetBase
+  components:
+  - type: Sprite
+    sprite: _Maid/Objects/Misc/bedsheets.rsi

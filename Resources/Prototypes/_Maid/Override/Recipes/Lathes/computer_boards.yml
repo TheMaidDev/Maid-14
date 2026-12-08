@@ -1,0 +1,4 @@
+- type: !PartialOnly latheRecipe
+  id: ComputerTelevisionCircuitboard
+  icon:
+    sprite: _Maid/Structures/Machines/computers.rsi

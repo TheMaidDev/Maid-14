@@ -1,0 +1,12 @@
+- type: !PartialOnly entity
+  id: AbductorVictimVirtualInsanity
+  components:
+  - type: Objective
+    icon:
+      sprite: _Maid/Structures/Machines/computers.rsi
+- type: !PartialOnly entity
+  id: AbductorVictimDismantleComputers
+  components:
+  - type: Objective
+    icon:
+      sprite: _Maid/Structures/Machines/computers.rsi

@@ -1,0 +1,8 @@
+- type: !PartialOnly entity
+  id: ActionToggleInternals
+  components:
+  - type: Action
+    icon:
+      sprite: _Maid/Interface/Alerts/internals.rsi
+    iconOn:
+      sprite: _Maid/Interface/Alerts/internals.rsi

@@ -1,0 +1,7 @@
+- type: !PartialOnly constructionGraph
+  id: MineBot
+  graph:
+  - !CombineIndex:0 edges:
+    - !CombineIndex:0 steps:
+      - !CombineIndex:2 icon:
+          sprite: _Maid/Clothing/Head/Hardhats/yellow.rsi
