@@ -1,4 +1,25 @@
 - type: !PartialOnly cargoProduct
+  id: EmergencyExplosive
+  cost: 650
+
+- type: !PartialOnly cargoProduct
+  id: EmergencyFire
+  cost: 1600
+
+- type: !PartialOnly cargoProduct
+  id: EmergencyInternals
+  cost: 500
+
+- type: !PartialOnly cargoProduct
+  id: EmergencyInternalsLarge
+  cost: 2000
+
+- type: !PartialOnly cargoProduct
   id: EmergencyRadiation
   icon:
     sprite: _Maid/Structures/Wallmounts/signs.rsi
+  cost: 1200
+
+- type: !PartialOnly cargoProduct
+  id: EmergencyNitrogenTanks
+  cost: 300

@@ -1,0 +1,23 @@
+- type: !PartialOnly cargoProduct
+  id: EmergencyBurnKit
+  cost: 2100
+
+- type: !PartialOnly cargoProduct
+  id: EmergencyToxinKit
+  cost: 700
+
+- type: !PartialOnly cargoProduct
+  id: EmergencyO2Kit
+  cost: 1100
+
+- type: !PartialOnly cargoProduct
+  id: EmergencyBruteKit
+  cost: 3600
+
+- type: !PartialOnly cargoProduct
+  id: EmergencyAdvancedKit
+  cost: 3700
+
+- type: !PartialOnly cargoProduct
+  id: EmergencyRadiationKit
+  cost: 2500

@@ -1,0 +1,15 @@
+- type: !PartialOnly cargoProduct
+  id: AtmosphericsAir
+  cost: 2700
+
+- type: !PartialOnly cargoProduct
+  id: AtmosphericsOxygen
+  cost: 2300
+
+- type: !PartialOnly cargoProduct
+  id: AtmosphericsNitrogen
+  cost: 3200
+
+- type: !PartialOnly cargoProduct
+  id: AtmosphericsCarbonDioxide
+  cost: 2600

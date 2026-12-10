@@ -1,0 +1,112 @@
+- type: !PartialOnly cargoProduct
+  id: CrateVendingMachineRestockBooze
+  cost: 9000
+
+- type: cargoProduct
+  id: CrateVendingMachineRestockChefvend
+  icon:
+    sprite: Objects/Specific/Service/vending_machine_restock.rsi
+    state: base
+  product: CrateVendingMachineRestockChefvendFilled
+  cost: 680
+  category: cargoproduct-category-name-service
+  group: market
+
+- type: !PartialOnly cargoProduct
+  id: CrateVendingMachineRestockClothes
+  cost: 11000
+
+- type: cargoProduct
+  id: CrateVendingMachineRestockAutoDrobe
+  icon:
+    sprite: Objects/Specific/Service/vending_machine_restock.rsi
+    state: base
+  product: CrateVendingMachineRestockAutoDrobeFilled
+  cost: 2500
+  category: cargoproduct-category-name-service
+  group: market
+
+- type: cargoProduct
+  id: CrateVendingMachineRestockCondimentStation
+  icon:
+    sprite: Objects/Specific/Service/vending_machine_restock.rsi
+    state: base
+  product: CrateVendingMachineRestockCondimentStationFilled
+  cost: 300
+  category: cargoproduct-category-name-service
+  group: market
+
+- type: cargoProduct
+  id: CrateVendingMachineRestockEngineering
+  icon:
+    sprite: Objects/Specific/Service/vending_machine_restock.rsi
+    state: base
+  product: CrateVendingMachineRestockEngineeringFilled
+  cost: 3200
+  category: cargoproduct-category-name-engineering
+  group: market
+
+- type: cargoProduct
+  id: CrateVendingMachineRestockGames
+  icon:
+    sprite: Objects/Specific/Service/vending_machine_restock.rsi
+    state: base
+  product: CrateVendingMachineRestockGamesFilled
+  cost: 750
+  category: cargoproduct-category-name-service
+  group: market
+
+- type: !PartialOnly cargoProduct
+  id: CrateVendingMachineRestockHotDrinks
+  cost: 1500
+
+- type: !PartialOnly cargoProduct
+  id: CrateVendingMachineRestockMedical
+  cost: 1750
+
+
+- type: !PartialOnly cargoProduct
+  id: CrateVendingMachineRestockPTech
+  cost: 2000
+
+- type: cargoProduct
+  id: CrateVendingMachineRestockSecTech
+  icon:
+    sprite: Objects/Specific/Service/vending_machine_restock.rsi
+    state: base
+  product: CrateVendingMachineRestockSecTechFilled
+  cost: 2200
+  category: cargoproduct-category-name-security
+  group: market
+
+- type: !PartialOnly cargoProduct
+  id: CrateVendingMachineRestockSeeds
+  cost: 4000
+
+- type: !PartialOnly cargoProduct
+  id: CrateVendingMachineRestockSmokes
+  cost: 1500
+
+- type: !PartialOnly cargoProduct
+  id: CrateVendingMachineRestockRobotics
+  cost: 2800
+
+- type: !PartialOnly cargoProduct
+  id: CrateVendingMachineRestockTankDispenser
+  cost: 1000
+
+- type: !PartialOnly cargoProduct
+  id: CrateVendingMachineRestockGetmoreChocolateCorp
+  cost: 2000
+
+- type: !PartialOnly cargoProduct
+  id: CrateVendingMachineRestockChang
+  cost: 2000
+
+- type: !PartialOnly cargoProduct
+  id: CrateVendingMachineRestockDiscountDans
+  cost: 2000
+
+- type: !PartialOnly cargoProduct
+  id: CrateVendingMachineRestockDonut
+  cost: 2000
