@@ -4,3 +4,22 @@
   - !CombineIndex:0 sprite: /Textures/_Maid/Interface/Alerts/internals.rsi
   - !CombineIndex:1 sprite: /Textures/_Maid/Interface/Alerts/internals.rsi
   - !CombineIndex:2 sprite: /Textures/_Maid/Interface/Alerts/internals.rsi
+
+- type: !PartialOnly alert
+  id: HumanCrit
+  icons:
+  - !CombineIndex:0 sprite: /Textures/_Maid/Interface/Alerts/human_critical.rsi
+
+- type: !PartialOnly alert
+  id: HumanDead
+  icons:
+  - !CombineIndex:0 sprite: /Textures/_Maid/Interface/Alerts/human_dead.rsi
+
+- type: !PartialOnly alert
+  id: HumanHealth
+  icons:
+  - !CombineIndex:0 sprite: /Textures/_Maid/Interface/Alerts/human_alive.rsi
+  - !CombineIndex:1 sprite: /Textures/_Maid/Interface/Alerts/human_alive.rsi
+  - !CombineIndex:2 sprite: /Textures/_Maid/Interface/Alerts/human_alive.rsi
+  - !CombineIndex:3 sprite: /Textures/_Maid/Interface/Alerts/human_alive.rsi
+  - !CombineIndex:4 sprite: /Textures/_Maid/Interface/Alerts/human_alive.rsi
