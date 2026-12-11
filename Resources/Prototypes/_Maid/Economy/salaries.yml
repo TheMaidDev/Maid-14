@@ -15,7 +15,7 @@
     CommandMaid: 300
     # Security
     Warden: 500
-    SeniorOfficer: 400
+    SeniorOfficer: 500
     Detective: 400
     SecurityOfficer: 300
     Brigmedic: 250
