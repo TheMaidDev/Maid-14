@@ -18,6 +18,7 @@
     SeniorOfficer: 500
     Detective: 400
     SecurityOfficer: 300
+    SeniorOfficer: 400
     Brigmedic: 250
     SecurityCadet: 200
     SecurityClown: 200
