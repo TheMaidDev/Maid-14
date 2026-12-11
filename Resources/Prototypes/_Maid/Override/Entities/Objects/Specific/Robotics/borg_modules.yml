@@ -4,8 +4,4 @@
   - type: ItemBorgModule
     moduleId: AdvancedMining
     items:
-    - MiningDrillDiamond
-    - Shovel
-    - AdvancedMineralScannerUnpowered
-    - OreBagOfHolding
     - WeaponProtoKineticAccelerator
