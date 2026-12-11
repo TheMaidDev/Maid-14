@@ -15,10 +15,9 @@
     CommandMaid: 300
     # Security
     Warden: 500
-    SeniorOfficer: 500
+    SeniorOfficer: 400
     Detective: 400
     SecurityOfficer: 300
-    SeniorOfficer: 400
     Brigmedic: 250
     SecurityCadet: 200
     SecurityClown: 200
