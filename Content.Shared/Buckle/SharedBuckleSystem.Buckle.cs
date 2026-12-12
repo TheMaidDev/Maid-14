@@ -194,12 +194,17 @@ public abstract partial class SharedBuckleSystem
             && strap.UnbuckleDoafterTime > 0)
         {
             args.Cancel();
+            // MAID BEGIN unbuckle on hover
+            // Do-after moved to UnbuckleOnPullSystem: this handler also runs from CanPull checks (verb collection).
+            /*
             var doAfter = new DoAfterArgs(EntityManager, args.Puller, TimeSpan.FromSeconds(strap.UnbuckleDoafterTime), new UnbuckleDoAfterEvent(), ent.Owner, target: ent.Owner)
             {
                 BreakOnMove = true,
                 BreakOnDamage = true,
             };
             _doAfter.TryStartDoAfter(doAfter);
+            */
+            // MAID END unbuckle on hover
             return;
         }
         // Goobstation
