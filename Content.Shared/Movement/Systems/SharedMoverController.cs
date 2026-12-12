@@ -593,7 +593,7 @@ public abstract partial class SharedMoverController : VirtualController
 
     public void Friction(float minimumFrictionSpeed, float frameTime, float friction, ref float velocity)
     {
-        if (velocity < minimumFrictionSpeed)
+        if (MathF.Abs(velocity) < minimumFrictionSpeed) // MAID pull spin friction
             return;
 
         // This equation is lifted from the Physics Island solver.
