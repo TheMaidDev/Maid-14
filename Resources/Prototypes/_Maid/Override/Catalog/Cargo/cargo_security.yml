@@ -2,46 +2,6 @@
   id: SecurityArmor
   cost: 700
 
-- type: cargoProduct
-  id: SecurityHelmet
-  icon:
-    sprite: _Maid/Clothing/Head/Helmets/security.rsi #Maid
-    state: icon
-  product: CrateSecurityHelmet
-  cost: 550
-  category: cargoproduct-category-name-security
-  group: market
-
-- type: cargoProduct
-  id: SecurityNonLethal
-  icon:
-    sprite: Objects/Weapons/Guns/Battery/disabler.rsi
-    state: icon
-  product: CrateSecurityNonlethal
-  cost: 4000
-  category: cargoproduct-category-name-security
-  group: market
-
-- type: cargoProduct
-  id: SecuritySupplies
-  icon:
-    sprite: Objects/Storage/boxes.rsi
-    state: box_security
-  product: CrateSecuritySupplies
-  cost: 500
-  category: cargoproduct-category-name-security
-  group: market
-
-- type: cargoProduct
-  id: SecurityRestraints
-  icon:
-    sprite: Objects/Misc/handcuffs.rsi
-    state: handcuff
-  product: CrateRestraints
-  cost: 1000
-  category: cargoproduct-category-name-security
-  group: market
-
 - type: !PartialOnly cargoProduct
   id: SecurityBiosuit
-  cost: 800
+  cost: 1100

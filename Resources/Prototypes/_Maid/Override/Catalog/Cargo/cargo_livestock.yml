@@ -1,6 +1,6 @@
 - type: !PartialOnly cargoProduct
   id: LivestockBee
-  cost: 4000
+  cost: 4200
 
 - type: !PartialOnly cargoProduct
   id: LivestockButterfly
@@ -12,11 +12,11 @@
 
 - type: !PartialOnly cargoProduct
   id: LivestockChicken
-  cost: 2500
+  cost: 2600
 
 - type: !PartialOnly cargoProduct
   id: LivestockCrab
-  cost: 1800
+  cost: 1900
 
 - type: !PartialOnly cargoProduct
   id: LivestockDuck
@@ -40,7 +40,7 @@
 
 - type: !PartialOnly cargoProduct
   id: LivestockMouse
-  cost: 2500
+  cost: 2700
 
 - type: !PartialOnly cargoProduct
   id: LivestockParrot

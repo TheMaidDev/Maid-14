@@ -8,7 +8,7 @@
 
 - type: !PartialOnly cargoProduct
   id: EmergencyInternals
-  cost: 500
+  cost: 600
 
 - type: !PartialOnly cargoProduct
   id: EmergencyInternalsLarge
@@ -22,4 +22,4 @@
 
 - type: !PartialOnly cargoProduct
   id: EmergencyNitrogenTanks
-  cost: 300
+  cost: 400

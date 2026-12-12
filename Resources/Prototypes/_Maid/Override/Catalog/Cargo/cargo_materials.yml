@@ -1,14 +1,14 @@
 - type: !PartialOnly cargoProduct
   id: MaterialGlass
-  cost: 1000
+  cost: 1500
 
 - type: !PartialOnly cargoProduct
   id: MaterialSteel
-  cost: 1000
+  cost: 1500
 
 - type: !PartialOnly cargoProduct
   id: MaterialPlastic
-  cost: 1500
+  cost: 1900
 
 - type: !PartialOnly cargoProduct
   id: MaterialPlasteel
