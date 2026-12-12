@@ -4,7 +4,7 @@
 
 - type: !PartialOnly cargoProduct
   id: LivestockButterfly
-  cost: 2500
+  cost: 2700
 
 - type: !PartialOnly cargoProduct
   id: LivestockCat
