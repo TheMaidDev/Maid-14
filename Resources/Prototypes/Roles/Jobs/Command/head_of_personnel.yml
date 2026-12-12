@@ -165,6 +165,7 @@
   weight: 20
   startingGear: HoPGear
   icon: "JobIconHeadOfPersonnel"
+  requireAdminNotify: true # Maid
   supervisors: job-supervisors-captain
   canBeAntag: true # Maid
   access:

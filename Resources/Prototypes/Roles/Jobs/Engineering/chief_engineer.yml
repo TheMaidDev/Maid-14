@@ -152,6 +152,7 @@
   weight: 10
   startingGear: ChiefEngineerGear
   icon: "JobIconChiefEngineer"
+  requireAdminNotify: true # Maid
   supervisors: job-supervisors-captain
   #canBeAntag: false
   antagAdvantage: 15 # MAID uplink price rebalance

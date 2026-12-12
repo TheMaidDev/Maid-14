@@ -169,6 +169,7 @@
   weight: 20
   startingGear: CaptainGear
   icon: "JobIconCaptain"
+  requireAdminNotify: true # Maid
   joinNotifyCrew: true
   supervisors: job-supervisors-centcom
   canBeAntag: false

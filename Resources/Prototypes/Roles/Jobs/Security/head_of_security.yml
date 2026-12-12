@@ -164,6 +164,7 @@
   weight: 10
   startingGear: HoSGear
   icon: "JobIconHeadOfSecurity"
+  requireAdminNotify: true # Maid
   supervisors: job-supervisors-captain
   canBeAntag: false
   guides: # goobstation

@@ -148,6 +148,7 @@
   weight: 10
   startingGear: QuartermasterGear
   icon: "JobIconQuarterMaster"
+  requireAdminNotify: true # Maid
   supervisors: job-supervisors-captain
   canBeAntag: true
   antagAdvantage: 15 # MAID uplink price rebalance
