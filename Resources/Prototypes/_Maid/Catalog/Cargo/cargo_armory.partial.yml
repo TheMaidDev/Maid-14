@@ -1,0 +1,11 @@
+- type: !PartialOnly cargoProduct
+  id: ArmorySmg
+  cost: 9000
+
+- type: !PartialOnly cargoProduct
+  id: ArmoryShotgun
+  cost: 7000
+
+- type: !PartialOnly cargoProduct
+  id: ArmoryPistol
+  cost: 5200

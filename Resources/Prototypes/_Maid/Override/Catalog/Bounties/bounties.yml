@@ -1,0 +1,11 @@
+- type: cargoBounty
+  id: BountyLung
+  reward: 1450
+
+- type: !PartialOnly cargoBounty
+  id: BountyOrgans
+  reward: 1450
+
+- type: !PartialOnly cargoBounty
+  id: BountyFood
+  reward: 2200

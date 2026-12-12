@@ -1,0 +1,7 @@
+- type: !PartialOnly latheRecipe
+  parent: BaseToolRecipe
+  id: CrowbarGreen
+  result: Crowbar
+  icon:
+    sprite: Objects/Tools/crowbar.rsi
+    state: icon

@@ -1,0 +1,51 @@
+- type: !PartialOnly cargoProduct
+  id: CrateVendingMachineRestockBooze
+  cost: 9000
+
+- type: !PartialOnly cargoProduct
+  id: CrateVendingMachineRestockClothes
+  cost: 11000
+
+- type: !PartialOnly cargoProduct
+  id: CrateVendingMachineRestockHotDrinks
+  cost: 1500
+
+- type: !PartialOnly cargoProduct
+  id: CrateVendingMachineRestockMedical
+  cost: 2400
+
+- type: !PartialOnly cargoProduct
+  id: CrateVendingMachineRestockPTech
+  cost: 2000
+
+- type: !PartialOnly cargoProduct
+  id: CrateVendingMachineRestockSeeds
+  cost: 4000
+
+- type: !PartialOnly cargoProduct
+  id: CrateVendingMachineRestockSmokes
+  cost: 1500
+
+- type: !PartialOnly cargoProduct
+  id: CrateVendingMachineRestockRobotics
+  cost: 2800
+
+- type: !PartialOnly cargoProduct
+  id: CrateVendingMachineRestockTankDispenser
+  cost: 1400
+
+- type: !PartialOnly cargoProduct
+  id: CrateVendingMachineRestockGetmoreChocolateCorp
+  cost: 2000
+
+- type: !PartialOnly cargoProduct
+  id: CrateVendingMachineRestockChang
+  cost: 2000
+
+- type: !PartialOnly cargoProduct
+  id: CrateVendingMachineRestockDiscountDans
+  cost: 2000
+
+- type: !PartialOnly cargoProduct
+  id: CrateVendingMachineRestockDonut
+  cost: 2000

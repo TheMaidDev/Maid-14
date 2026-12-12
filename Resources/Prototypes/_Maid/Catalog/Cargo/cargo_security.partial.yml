@@ -1,0 +1,7 @@
+- type: !PartialOnly cargoProduct
+  id: SecurityArmor
+  cost: 700
+
+- type: !PartialOnly cargoProduct
+  id: SecurityBiosuit
+  cost: 1100

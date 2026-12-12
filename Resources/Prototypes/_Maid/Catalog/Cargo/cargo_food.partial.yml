@@ -1,0 +1,16 @@
+- type: !PartialOnly cargoProduct
+  id: FoodPizza
+  cost: 450
+
+- type: !PartialOnly cargoProduct
+  id: FoodMRE
+  cost: 1000
+
+- type: !PartialOnly cargoProduct
+  id: FoodBarSupply
+  cost: 1000
+
+- type: !PartialOnly cargoProduct
+  id: FoodSoftdrinks
+  cost: 1200
+

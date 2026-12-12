@@ -152,6 +152,7 @@
   weight: 10
   startingGear: ResearchDirectorGear
   icon: "JobIconResearchDirector"
+  requireAdminNotify: true # Maid
   supervisors: job-supervisors-captain
   canBeAntag: true # Maid
   antagAdvantage: 15 # MAID uplink price rebalance

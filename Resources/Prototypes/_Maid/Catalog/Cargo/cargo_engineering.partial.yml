@@ -1,0 +1,15 @@
+- type: !PartialOnly cargoProduct
+  id: EngineeringCableLv
+  cost: 600
+
+- type: !PartialOnly cargoProduct
+  id: EngineeringCableMv
+  cost: 600
+
+- type: !PartialOnly cargoProduct
+  id: EngineeringCableHv
+  cost: 600
+
+- type: !PartialOnly cargoProduct
+  id: EngineeringCableBulk
+  cost: 1200

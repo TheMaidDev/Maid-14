@@ -285,3 +285,11 @@
   completetime: 0.1
   materials:
     Cotton: 200 #my pyrocloth keeps catching on fire whenever I make it!
+# Maid start
+- type: latheRecipe
+  id: SheetBSCrystal1
+  result: MaterialBSCrystal1
+  completetime: 0.5
+  materials:
+    BSCrystalUnprocessed: 100
+# Maid end

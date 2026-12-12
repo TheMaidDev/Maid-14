@@ -152,6 +152,7 @@
       - Human
   startingGear: CMOGear
   icon: "JobIconChiefMedicalOfficer"
+  requireAdminNotify: true # Maid
   supervisors: job-supervisors-captain
   canBeAntag: true # Maid
   guides: # goobstation

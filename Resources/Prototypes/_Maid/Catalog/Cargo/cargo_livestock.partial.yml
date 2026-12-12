@@ -1,0 +1,63 @@
+- type: !PartialOnly cargoProduct
+  id: LivestockBee
+  cost: 4200
+
+- type: !PartialOnly cargoProduct
+  id: LivestockButterfly
+  cost: 2700
+
+- type: !PartialOnly cargoProduct
+  id: LivestockCat
+  cost: 1000
+
+- type: !PartialOnly cargoProduct
+  id: LivestockChicken
+  cost: 2600
+
+- type: !PartialOnly cargoProduct
+  id: LivestockCrab
+  cost: 1900
+
+- type: !PartialOnly cargoProduct
+  id: LivestockDuck
+  cost: 3500
+
+- type: !PartialOnly cargoProduct
+  id: LivestockCorgi
+  cost: 1000
+
+- type: !PartialOnly cargoProduct
+  id: LivestockGoat
+  cost: 1000
+
+- type: !PartialOnly cargoProduct
+  id: LivestockGoose
+  cost: 1500
+
+- type: !PartialOnly cargoProduct
+  id: LivestockGorilla
+  cost: 1000
+
+- type: !PartialOnly cargoProduct
+  id: LivestockMouse
+  cost: 2700
+
+- type: !PartialOnly cargoProduct
+  id: LivestockParrot
+  cost: 2000
+
+- type: !PartialOnly cargoProduct
+  id: LivestockPenguin
+  cost: 1500
+
+- type: !PartialOnly cargoProduct
+  id: LivestockPig
+  cost: 1000
+
+- type: !PartialOnly cargoProduct
+  id: LivestockSnake
+  cost: 2000
+
+- type: !PartialOnly cargoProduct
+  id: LivestockLizard
+  cost: 1000
