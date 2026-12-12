@@ -101,6 +101,7 @@
 
 using Content.Goobstation.Common.Grab;
 using Content.Shared._Shitcode.Heretic.Components;
+using Content.Shared._Maid.Pulling; // MAID unbuckle on hover
 using Content.Shared.ActionBlocker;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Alert;
@@ -605,6 +606,13 @@ public sealed class PullingSystem : EntitySystem
 
         if (pullerComp.Pulling == pullableUid)
             return true;
+
+        // MAID BEGIN unbuckle on hover
+        var pullRequest = new PullStartRequestEvent(pullerUid, pullableUid);
+        RaiseLocalEvent(pullableUid, ref pullRequest);
+        if (pullRequest.Handled)
+            return false;
+        // MAID END unbuckle on hover
 
         if (!CanPull(pullerUid, pullableUid))
             return false;
