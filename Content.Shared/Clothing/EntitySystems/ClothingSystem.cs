@@ -154,13 +154,10 @@ public abstract class ClothingSystem : EntitySystem
 
             if (_invSystem.TryGetSlotEntity(userEnt, slotDef.Name, out var slotEntity, userEnt))
             {
-                // MAID BEGIN Fix hat/helmet auto-unequip
-                /*
                 // Item in slot has to be quick equipable as well
-                // if (TryComp(slotEntity, out ClothingComponent? item) && !item.QuickEquip)
-                //     continue;
-                */
-                // MAID END Fix hat/helmet auto-unequip
+                 if (TryComp(slotEntity, out ClothingComponent? item) && !item.QuickEquip)
+                    continue;
+
                 if (!_invSystem.TryUnequip(userEnt, slotDef.Name, true, inventory: userEnt, checkDoafter: true))
                     continue;
 
