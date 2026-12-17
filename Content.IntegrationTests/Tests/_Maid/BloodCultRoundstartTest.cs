@@ -2,10 +2,13 @@ using System.Linq;
 using System.Numerics;
 using Content.Server._Maid.BloodCult;
 using Content.Server.Antag.Components;
+using Content.Server.Atmos.EntitySystems;
 using Content.Server.GameTicking;
 using Content.Server.GameTicking.Presets;
-using Content.Shared.CCVar;
+using Content.Server.Preferences.Managers;
 using Content.Shared._Maid.BloodCult;
+using Content.Shared.Atmos;
+using Content.Shared.CCVar;
 using Content.Shared.GameTicking;
 using Content.Shared.Inventory;
 using Content.Shared.Interaction;
@@ -51,6 +54,13 @@ public sealed class BloodCultRoundstartTest
         var inventory = server.System<InventorySystem>();
         var players = await server.AddDummySessions(20);
         await pair.RunTicksSync(5);
+        var preferences = server.ResolveDependency<IServerPreferencesManager>();
+        foreach (var player in players.Take(19).Append(pair.Player!))
+        {
+            var profile = (HumanoidCharacterProfile) preferences.GetPreferences(player.UserId).SelectedCharacter;
+            await server.WaitPost(() => preferences.SetProfile(player.UserId, 0, profile.WithSpecies("Human")).Wait());
+        }
+
         await pair.SetJobPriorities(("Passenger", JobPriority.High));
         await pair.SetAntagPreference("Cultist", true);
 
@@ -94,6 +104,15 @@ public sealed class BloodCultRoundstartTest
         });
 
         var map = await pair.CreateTestMap(tile: "CultFloor");
+        await server.WaitPost(() =>
+        {
+            // The open test grid needs breathable air for the duration of the final ritual.
+            var air = new GasMixture(Atmospherics.CellVolume) { Temperature = Atmospherics.T20C };
+            air.SetMoles(Gas.Oxygen, Atmospherics.MolesCellStandard * Atmospherics.OxygenStandard);
+            air.SetMoles(Gas.Nitrogen, Atmospherics.MolesCellStandard * Atmospherics.NitrogenStandard);
+            server.System<AtmosphereSystem>().SetMapAtmosphere(map.MapUid, space: false, air);
+        });
+
         var transform = server.System<SharedTransformSystem>();
         var tickRate = server.ResolveDependency<IGameTiming>().TickRate;
         var center = new EntityCoordinates(map.Grid, new Vector2(0.5f, 0.5f));
