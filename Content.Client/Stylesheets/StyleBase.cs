@@ -36,6 +36,7 @@ namespace Content.Client.Stylesheets
         public const string StyleClassLabelHeading = "LabelHeading";
         public const string StyleClassLabelSubText = "LabelSubText";
         public const string StyleClassItalic = "Italic";
+        public const string StyleClassClassicSpeech = "ClassicSpeech"; // MAID legacy typography
 
         public const string ClassAngleRect = "AngleRect";
 
@@ -61,6 +62,19 @@ namespace Content.Client.Stylesheets
         protected StyleBoxTexture BaseAngleRect { get; }
         protected StyleBoxTexture AngleBorderRect { get; }
 
+        // MAID BEGIN legacy typography
+        internal static Font GetClassicSpeechFont(IResourceCache resCache, int size)
+        {
+            return resCache.GetFont(new[]
+            {
+                "/Fonts/Bedstead/Bedstead.otf",
+                "/Fonts/IBMPlexSans/IBMPlexSans-Regular.ttf",
+                "/Fonts/NotoSans/NotoSansSymbols2-Regular.ttf",
+                "/Fonts/NotoSans/NotoSansSC-Regular.ttf",
+            }, size);
+        }
+        // MAID END legacy typography
+
         // Goobstation - ZH text support
         protected StyleBase(IResourceCache resCache)
         {
@@ -68,6 +82,7 @@ namespace Content.Client.Stylesheets
             (
                 new []
                 {
+                    "/Fonts/IBMPlexSans/IBMPlexSans-Regular.ttf", // MAID legacy typography
                     "/Fonts/NotoSans/NotoSans-Regular.ttf",
                     "/Fonts/NotoSans/NotoSansSC-Regular.ttf",
                     "/Fonts/NotoSans/NotoSansSymbols-Regular.ttf",
@@ -79,6 +94,7 @@ namespace Content.Client.Stylesheets
             (
                 new []
                 {
+                    "/Fonts/IBMPlexSans/IBMPlexSans-Italic.ttf", // MAID legacy typography
                     "/Fonts/NotoSans/NotoSans-Italic.ttf",
                     "/Fonts/NotoSans/NotoSansSC-Regular.ttf",
                     "/Fonts/NotoSans/NotoSansSymbols-Regular.ttf",
@@ -86,10 +102,11 @@ namespace Content.Client.Stylesheets
                 },
                 12
             );
-            var textureCloseButton = resCache.GetTexture("/Textures/Interface/Nano/cross.svg.png");
+            var classicSpeech = GetClassicSpeechFont(resCache, 12); // MAID legacy typography
+            var textureCloseButton = resCache.GetTexture("/Textures/_Maid/Interface/Nano/cross.svg.png"); // MAID archived interface textures
 
             // Button styles.
-            var buttonTex = resCache.GetTexture("/Textures/Interface/Nano/button.svg.96dpi.png");
+            var buttonTex = resCache.GetTexture("/Textures/_Maid/Interface/Nano/button.svg.96dpi.png"); // MAID archived interface textures
             BaseButton = new StyleBoxTexture
             {
                 Texture = buttonTex,
@@ -147,7 +164,7 @@ namespace Content.Client.Stylesheets
 
             var vScrollBarGrabberNormal = new StyleBoxFlat
             {
-                BackgroundColor = Color.Gray.WithAlpha(0.35f), ContentMarginLeftOverride = DefaultGrabberSize,
+                BackgroundColor = Color.CornflowerBlue.WithAlpha(0.35f), ContentMarginLeftOverride = DefaultGrabberSize, // MAID legacy palette
                 ContentMarginTopOverride = DefaultGrabberSize
             };
             var vScrollBarGrabberHover = new StyleBoxFlat
@@ -163,7 +180,7 @@ namespace Content.Client.Stylesheets
 
             var hScrollBarGrabberNormal = new StyleBoxFlat
             {
-                BackgroundColor = Color.Gray.WithAlpha(0.35f), ContentMarginTopOverride = DefaultGrabberSize
+                BackgroundColor = Color.CornflowerBlue.WithAlpha(0.35f), ContentMarginTopOverride = DefaultGrabberSize // MAID legacy palette
             };
             var hScrollBarGrabberHover = new StyleBoxFlat
             {
@@ -193,6 +210,12 @@ namespace Content.Client.Stylesheets
                         new StyleProperty("font", notoSans12Italic),
                     }),
 
+                // MAID BEGIN legacy typography
+                new StyleRule(
+                    new SelectorElement(typeof(RichTextLabel), new[] {StyleClassClassicSpeech}, null, null),
+                    new[] {new StyleProperty("font", classicSpeech)}),
+                // MAID END legacy typography
+
                 // Window close button base texture.
                 new StyleRule(
                     new SelectorElement(typeof(TextureButton), new[] {DefaultWindow.StyleClassWindowCloseButton}, null,
@@ -200,7 +223,7 @@ namespace Content.Client.Stylesheets
                     new[]
                     {
                         new StyleProperty(TextureButton.StylePropertyTexture, textureCloseButton),
-                        new StyleProperty(Control.StylePropertyModulateSelf, Color.FromHex("#808080")),
+                        new StyleProperty(Control.StylePropertyModulateSelf, Color.FromHex("#4B596A")), // MAID legacy palette
                     }),
                 // Window close button hover.
                 new StyleRule(

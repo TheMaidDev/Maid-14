@@ -988,6 +988,8 @@ namespace Content.Client.Lobby.UI
 
             PreviewDummy = _controller.LoadProfileEntity(Profile, JobOverride, ShowClothes.Pressed);
             SpriteView.SetEntity(PreviewDummy);
+            SideSpriteView.OverrideDirection = Direction.East; // MAID classic profile layout
+            SideSpriteView.SetEntity(PreviewDummy); // MAID classic profile layout
             _entManager.System<MetaDataSystem>().SetEntityName(PreviewDummy, Profile.Name);
 
             // Check and set the dirty flag to enable the save/reset buttons as appropriate.
@@ -1964,6 +1966,7 @@ namespace Content.Client.Lobby.UI
             // SpriteViewE.InvalidateMeasure();
             // SpriteViewW.InvalidateMeasure();
             SpriteView.InvalidateMeasure();
+            SideSpriteView.InvalidateMeasure(); // MAID classic profile layout
         }
         // end Goobstation: port EE height/width sliders # Maid
 
