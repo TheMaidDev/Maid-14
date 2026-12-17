@@ -1,0 +1,6 @@
+- type: !PartialOnly entity
+  id: BaseComputer
+  components:
+  - type: EmitSoundOnUIOpen
+    sound:
+      params: !Remove

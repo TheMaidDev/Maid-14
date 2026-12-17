@@ -1,0 +1,20 @@
+- type: soundCollection
+  id: MaidFootstepWeb
+  files:
+  - /Audio/_Maid/Override/White/Web/walk1.ogg
+  - /Audio/_Maid/Override/White/Web/walk2.ogg
+  - /Audio/_Maid/Override/White/Web/walk3.ogg
+
+- type: !PartialOnly entity
+  id: SpiderWeb
+  components:
+  - type: MeleeSound
+    soundGroups:
+      Brute:
+        path: /Audio/_Maid/Override/White/Web/attack.ogg
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: MaidFootstepWeb
+      params:
+        volume: 1
+

@@ -1,0 +1,33 @@
+- type: !PartialOnly entity
+  id: CounterWoodFrame
+  components:
+  - type: Destructible
+    thresholds:
+    - !CombineIndex:1 behaviors:
+      - !CombineIndex:0 sound: /Audio/_Maid/Override/Effects/woodhit.ogg
+
+- type: !PartialOnly entity
+  id: TableWood
+  components:
+  - type: Destructible
+    thresholds:
+    - !CombineIndex:1 behaviors:
+      - !CombineIndex:0 sound: /Audio/_Maid/Override/Effects/woodhit.ogg
+
+- type: !PartialOnly entity
+  id: TableCarpet
+  components:
+  - type: Destructible
+    thresholds:
+    - !CombineIndex:0 behaviors:
+      - !CombineIndex:0 sound: /Audio/_Maid/Override/Effects/woodhit.ogg
+    - !CombineIndex:1 behaviors:
+      - !CombineIndex:0 sound: /Audio/_Maid/Override/Effects/woodhit.ogg
+
+- type: !PartialOnly entity
+  id: TableCounterWood
+  components:
+  - type: Destructible
+    thresholds:
+    - !CombineIndex:1 behaviors:
+      - !CombineIndex:0 sound: /Audio/_Maid/Override/Effects/woodhit.ogg

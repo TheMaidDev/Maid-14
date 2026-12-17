@@ -324,7 +324,7 @@
   - type: MeleeWeapon
     animation: WeaponArcPunch
     soundHit:
-      path: /Audio/Items/hypospray.ogg
+      path: /Audio/_Maid/Override/Weapons/syringe.ogg # MAID: White Dream 2023 audio
     damage:
       groups:
         Brute: 3

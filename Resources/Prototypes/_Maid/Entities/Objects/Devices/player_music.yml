@@ -48,6 +48,9 @@
   - type: Item
     size: Tiny
   - type: PlayerMusicCassette
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/_Maid/Override/White/Jukebox/Tapes/tape_fall.ogg
   - type: Label
 
 - type: entity

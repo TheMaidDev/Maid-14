@@ -124,7 +124,7 @@
       announcement: alert-level-gamma-announcement
       selectable: false
       sound:
-        path: /Audio/Misc/gamma.ogg
+        path: /Audio/_Maid/Override/Misc/siren.ogg # MAID: White Dream 2023 audio
         params:
           volume: -2
       disableSelection: true

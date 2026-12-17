@@ -1,0 +1,9 @@
+- type: !PartialOnly entity
+  id: WallWeb
+  components:
+  - type: Destructible
+    thresholds:
+    - !CombineIndex:0 behaviors:
+      - !CombineIndex:0 sound: /Audio/_Maid/Override/Effects/woodhit.ogg
+    - !CombineIndex:1 behaviors:
+      - !CombineIndex:2 sound: /Audio/_Maid/Override/Effects/woodhit.ogg
