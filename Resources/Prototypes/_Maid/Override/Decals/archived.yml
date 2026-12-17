@@ -1,0 +1,336 @@
+- type: !PartialOnly decal
+  id: Caution
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/markings.rsi
+    state: caution
+
+- type: !PartialOnly decal
+  id: CautionGreyscale
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/markings.rsi
+    state: caution_greyscale
+
+- type: !PartialOnly decal
+  id: StandClear
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/markings.rsi
+    state: standclear
+
+- type: !PartialOnly decal
+  id: StandClearGreyscale
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/markings.rsi
+    state: standclear_greyscale
+
+- type: !PartialOnly decal
+  id: CheckerNESW
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/Overlays/greyscale.rsi
+    state: checkerNESW
+
+- type: !PartialOnly decal
+  id: CheckerNWSE
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/Overlays/greyscale.rsi
+    state: checkerNWSE
+
+- type: !PartialOnly decal
+  id: DiagonalCheckerAOverlay
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/Overlays/greyscale.rsi
+    state: diagonal_checker_a
+
+- type: !PartialOnly decal
+  id: DiagonalCheckerBOverlay
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/Overlays/greyscale.rsi
+    state: diagonal_checker_b
+
+- type: !PartialOnly decal
+  id: DiagonalOverlay
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/Overlays/greyscale.rsi
+    state: diagonal
+
+- type: !PartialOnly decal
+  id: FullTileOverlayGreyscale
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/Overlays/greyscale.rsi
+    state: fulltile_overlay
+
+- type: !PartialOnly decal
+  id: HalfTileOverlayGreyscale
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/Overlays/greyscale.rsi
+    state: halftile_overlay
+
+- type: !PartialOnly decal
+  id: HalfTileOverlayGreyscale180
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/Overlays/greyscale.rsi
+    state: halftile_overlay_180
+
+- type: !PartialOnly decal
+  id: HalfTileOverlayGreyscale270
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/Overlays/greyscale.rsi
+    state: halftile_overlay_270
+
+- type: !PartialOnly decal
+  id: HalfTileOverlayGreyscale90
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/Overlays/greyscale.rsi
+    state: halftile_overlay_90
+
+- type: !PartialOnly decal
+  id: HerringboneOverlay
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/Overlays/greyscale.rsi
+    state: herringbone
+
+- type: !PartialOnly decal
+  id: MiniTileCheckerAOverlay
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/Overlays/greyscale.rsi
+    state: minitile_checker_a
+
+- type: !PartialOnly decal
+  id: MiniTileCheckerBOverlay
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/Overlays/greyscale.rsi
+    state: minitile_checker_b
+
+- type: !PartialOnly decal
+  id: MiniTileDiagonalCheckerAOverlay
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/Overlays/greyscale.rsi
+    state: minitile_diagonal_a
+
+- type: !PartialOnly decal
+  id: MiniTileDiagonalCheckerBOverlay
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/Overlays/greyscale.rsi
+    state: minitile_diagonal_b
+
+- type: !PartialOnly decal
+  id: MiniTileDiagonalOverlay
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/Overlays/greyscale.rsi
+    state: minitile_diagonal
+
+- type: !PartialOnly decal
+  id: MiniTileOverlay
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/Overlays/greyscale.rsi
+    state: minitile
+
+- type: !PartialOnly decal
+  id: MonoOverlay
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/Overlays/greyscale.rsi
+    state: mono
+
+- type: !PartialOnly decal
+  id: OffsetCheckerAOverlay
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/Overlays/greyscale.rsi
+    state: offset_checker_a
+
+- type: !PartialOnly decal
+  id: OffsetCheckerBOverlay
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/Overlays/greyscale.rsi
+    state: offset_checker_b
+
+- type: !PartialOnly decal
+  id: OffsetOverlay
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/Overlays/greyscale.rsi
+    state: offset
+
+- type: !PartialOnly decal
+  id: PavementCheckerAOverlay
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/Overlays/greyscale.rsi
+    state: pavement_checker_a
+
+- type: !PartialOnly decal
+  id: PavementCheckerBOverlay
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/Overlays/greyscale.rsi
+    state: pavement_checker_b
+
+- type: !PartialOnly decal
+  id: PavementOverlay
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/Overlays/greyscale.rsi
+    state: pavement
+
+- type: !PartialOnly decal
+  id: PavementVerticalCheckerAOverlay
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/Overlays/greyscale.rsi
+    state: pavement_vertical_checker_a
+
+- type: !PartialOnly decal
+  id: PavementVerticalCheckerBOverlay
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/Overlays/greyscale.rsi
+    state: pavement_vertical_checker_b
+
+- type: !PartialOnly decal
+  id: PavementVerticalOverlay
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/Overlays/greyscale.rsi
+    state: pavement_vertical
+
+- type: !PartialOnly decal
+  id: QuarterTileOverlayGreyscale
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/Overlays/greyscale.rsi
+    state: quartertile_overlay
+
+- type: !PartialOnly decal
+  id: QuarterTileOverlayGreyscale180
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/Overlays/greyscale.rsi
+    state: quartertile_overlay_180
+
+- type: !PartialOnly decal
+  id: QuarterTileOverlayGreyscale270
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/Overlays/greyscale.rsi
+    state: quartertile_overlay_270
+
+- type: !PartialOnly decal
+  id: QuarterTileOverlayGreyscale90
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/Overlays/greyscale.rsi
+    state: quartertile_overlay_90
+
+- type: !PartialOnly decal
+  id: ThreeQuarterTileOverlayGreyscale
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/Overlays/greyscale.rsi
+    state: threequartertile_overlay
+
+- type: !PartialOnly decal
+  id: ThreeQuarterTileOverlayGreyscale180
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/Overlays/greyscale.rsi
+    state: threequartertile_overlay_180
+
+- type: !PartialOnly decal
+  id: ThreeQuarterTileOverlayGreyscale270
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/Overlays/greyscale.rsi
+    state: threequartertile_overlay_270
+
+- type: !PartialOnly decal
+  id: ThreeQuarterTileOverlayGreyscale90
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/Overlays/greyscale.rsi
+    state: threequartertile_overlay_90
+
+- type: !PartialOnly decal
+  id: WoodTrimThinBox
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/wood_trim.rsi
+    state: thin_box
+
+- type: !PartialOnly decal
+  id: WoodTrimThinCornerNe
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/wood_trim.rsi
+    state: thin_corner_ne
+
+- type: !PartialOnly decal
+  id: WoodTrimThinCornerNw
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/wood_trim.rsi
+    state: thin_corner_nw
+
+- type: !PartialOnly decal
+  id: WoodTrimThinCornerSe
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/wood_trim.rsi
+    state: thin_corner_se
+
+- type: !PartialOnly decal
+  id: WoodTrimThinCornerSw
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/wood_trim.rsi
+    state: thin_corner_sw
+
+- type: !PartialOnly decal
+  id: WoodTrimThinEndE
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/wood_trim.rsi
+    state: thin_end_e
+
+- type: !PartialOnly decal
+  id: WoodTrimThinEndN
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/wood_trim.rsi
+    state: thin_end_n
+
+- type: !PartialOnly decal
+  id: WoodTrimThinEndS
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/wood_trim.rsi
+    state: thin_end_s
+
+- type: !PartialOnly decal
+  id: WoodTrimThinEndW
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/wood_trim.rsi
+    state: thin_end_w
+
+- type: !PartialOnly decal
+  id: WoodTrimThinInnerNe
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/wood_trim.rsi
+    state: thin_inner_ne
+
+- type: !PartialOnly decal
+  id: WoodTrimThinInnerNw
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/wood_trim.rsi
+    state: thin_inner_nw
+
+- type: !PartialOnly decal
+  id: WoodTrimThinInnerSe
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/wood_trim.rsi
+    state: thin_inner_se
+
+- type: !PartialOnly decal
+  id: WoodTrimThinInnerSw
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/wood_trim.rsi
+    state: thin_inner_sw
+
+- type: !PartialOnly decal
+  id: WoodTrimThinLineE
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/wood_trim.rsi
+    state: thin_line_e
+
+- type: !PartialOnly decal
+  id: WoodTrimThinLineN
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/wood_trim.rsi
+    state: thin_line_n
+
+- type: !PartialOnly decal
+  id: WoodTrimThinLineS
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/wood_trim.rsi
+    state: thin_line_s
+
+- type: !PartialOnly decal
+  id: WoodTrimThinLineW
+  sprite:
+    sprite: _Maid/Decals/WhiteDream/wood_trim.rsi
+    state: thin_line_w
+
