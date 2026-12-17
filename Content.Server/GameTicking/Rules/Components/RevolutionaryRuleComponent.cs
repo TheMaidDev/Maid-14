@@ -43,6 +43,12 @@ public sealed partial class RevolutionaryRuleComponent : Component
     [DataField, ViewVariables(VVAccess.ReadWrite)]
     public TimeSpan ShuttleCallTime = TimeSpan.FromMinutes(5);
 
+    // MAID BEGIN archived round outcome
+    public bool ArchivedRules;
+    public HashSet<EntityUid> CommandMinds = new();
+    public string? ArchivedOutcome;
+    // MAID END archived round outcome
+
     // goob edit start
     [DataField] public bool HasAnnouncementPlayed = false;
     [DataField] public bool HasRevAnnouncementPlayed = false;

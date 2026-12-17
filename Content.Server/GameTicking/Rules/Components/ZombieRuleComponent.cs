@@ -39,6 +39,13 @@ public sealed partial class ZombieRuleComponent : Component
     [DataField]
     public float ZombieShuttleCallPercentage = 0.7f;
 
+    // MAID BEGIN archived zombie behavior
+    [DataField]
+    public bool ArchivedRules;
+
+    public bool ShuttleCalled;
+    // MAID END archived zombie behavior
+
     // goob edit
     public bool StartAnnounced = false;
 }

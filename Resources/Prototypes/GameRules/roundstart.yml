@@ -416,7 +416,7 @@
       briefing:
         text: head-rev-role-greeting
         color: CornflowerBlue
-        sound: "/Audio/_Maid/Ambience/Antag/headrev_start.ogg" #MAID Sound porting
+        sound: "/Audio/_Maid/Override/White/Revolution/reva_start.ogg" # MAID archival revolution audio
       startingGear: HeadRevGear
       components:
       - type: Revolutionary

@@ -239,6 +239,14 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
             ChooseAntags((uid, comp), args.Players);
             AssignPreSelectedSessions((uid, comp));
         }
+
+        // MAID: Remember the crew before late joiners can enter the delayed Traitor pool.
+        var delayed = QueryDelayedRules();
+        while (delayed.MoveNext(out _, out _, out var comp, out _))
+        {
+            if (comp.UseRoundstartCandidates)
+                comp.RoundstartCandidates = args.Players;
+        }
     }
 
     private void OnJobNotAssigned(NoJobsAvailableSpawningEvent args)
@@ -337,13 +345,17 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
         if (GameTicker.RunLevel != GameRunLevel.InRound)
             return;
 
-        if (component.AssignmentComplete)
+        if (component.AssignmentComplete || component.SelectionTime == AntagSelectionTime.Manual) // MAID
             return;
 
         var players = _playerManager.Sessions
             .Where(x => GameTicker.PlayerGameStatuses.TryGetValue(x.UserId, out var status) &&
                         status == PlayerGameStatus.JoinedGame)
             .ToList();
+
+        // MAID: A delayed rule added at round start must not roll people who joined after it.
+        if (component.RoundstartCandidates is { } candidates)
+            players.RemoveAll(player => player.AttachedEntity == null || !candidates.Contains(player));
 
         ChooseAntags((uid, component), players, midround: true);
         AssignPreSelectedSessions((uid, component));
@@ -395,7 +407,13 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
     {
         var playerPool = GetPlayerPool(ent, pool, def);
         var existingAntagCount = ent.Comp.PreSelectedSessions.TryGetValue(def, out var existingAntags) ?  existingAntags.Count : 0;
-        var count = GetTargetAntagCount(ent, GetTotalPlayerCount(pool), def) - existingAntagCount;
+        // MAID: Archived Nukeops sized its team from everyone connected, including lobby players.
+        var population = GetTotalPlayerCount(pool);
+        if (ent.Comp.AllocateRolesInOrder)
+            population = _playerManager.PlayerCount;
+        else if (ent.Comp.FillWithoutPreferences)
+            population = playerPool.Count + existingAntagCount;
+        var count = GetTargetAntagCount(ent, population, def) - existingAntagCount;
 
         // if there is both a spawner and players getting picked, let it fall back to a spawner.
         var noSpawner = def.SpawnerPrototype == null;
@@ -456,7 +474,7 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
 
             foreach (var session in set)
             {
-                TryMakeAntag(ent, session, def);
+                TryMakeAntag(ent, session, def, checkPref: !ent.Comp.FillWithoutPreferences); // MAID archived fallback candidates
             }
         }
 
@@ -640,6 +658,7 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
     {
         var preferredList = new List<ICommonSession>();
         var fallbackList = new List<ICommonSession>();
+        var unpreferred = new List<ICommonSession>(); // MAID
         foreach (var session in sessions)
         {
             if (!IsSessionValid(ent, session, def) || !IsEntityValid(session.AttachedEntity, def))
@@ -656,9 +675,18 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
             {
                 fallbackList.Add(session);
             }
+            else if (ent.Comp.FillWithoutPreferences) // MAID
+            {
+                unpreferred.Add(session);
+            }
         }
 
-        return new AntagSelectionPlayerPool(new() { ToWeightsDict(preferredList), ToWeightsDict(fallbackList) }); // Goobstation
+        // MAID: Keep opted-in roles ahead of the unrestricted fallback.
+        var pools = new List<Dictionary<ICommonSession, float>> { ToWeightsDict(preferredList), ToWeightsDict(fallbackList) };
+        if (ent.Comp.FillWithoutPreferences)
+            pools.Add(ToWeightsDict(unpreferred));
+
+        return new AntagSelectionPlayerPool(pools);
     }
 
     /// <summary>

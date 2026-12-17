@@ -1,0 +1,67 @@
+- type: !PartialOnly entity
+  id: Traitor
+  components:
+  - type: GameRule
+    minPlayers: 3
+    delay:
+      min: 240
+      max: 420
+  - type: AntagSelection
+    selectionTime: PostPlayerSpawn
+    fillWithoutPreferences: true
+    useRoundstartCandidates: true
+    definitions:
+    - !CombineIndex:0 max: 12
+
+- type: !PartialOnly entity
+  id: Revolutionary
+  components:
+  - type: GameRule
+    minPlayers: 20
+  - type: AntagSelection
+    selectionTime: Manual
+    fillWithoutPreferences: true
+    definitions:
+    - !CombineIndex:0 max: 5
+      playerRatio: 10
+      jobBlacklist: !Remove
+      startingGear: ArchivedRevolutionaryGear
+
+- type: !PartialOnly entity
+  id: Zombie
+  components:
+  - type: ZombieRule
+    archivedRules: true
+    zombieShuttleCallPercentage: 0.5
+  - type: AntagSelection
+    fillWithoutPreferences: true
+    definitions:
+    - !CombineIndex:0 min: 1
+      max: 6
+      playerRatio: 10
+      jobBlacklist: !Remove
+      blacklist:
+        components: !Clear
+        - ZombieImmune
+        - AntagImmune
+      components:
+      - !CombineIndex:0 type: PendingZombie
+        minInitialInfectedGrace: 750
+        maxInitialInfectedGrace: 900
+        infectionWarningChance: 0.0166
+        damage:
+          types:
+            Blunt: 0.25
+            Poison: 0.1
+
+- type: !PartialOnly entity
+  id: Nukeops
+  components:
+  - type: AntagSelection
+    allocateRolesInOrder: true
+    fillWithoutPreferences: true
+    definitions:
+    - !CombineIndex:1 min: 0
+    - !CombineIndex:2 min: 0
+      max: 3
+      playerRatio: 10

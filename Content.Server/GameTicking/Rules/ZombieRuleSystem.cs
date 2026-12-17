@@ -140,7 +140,7 @@ public sealed class ZombieRuleSystem : GameRuleSystem<ZombieRuleComponent>
         base.AppendRoundEndText(uid, component, gameRule, ref args);
 
         // This is just the general condition thing used for determining the win/lose text
-        var fraction = GetInfectedFraction(true, true);
+        var fraction = GetInfectedFraction(true, true, component.ArchivedRules); // MAID archived zombie behavior
 
         if (fraction <= 0)
             args.AddLine(Loc.GetString("zombie-round-end-amount-none"));
@@ -162,7 +162,7 @@ public sealed class ZombieRuleSystem : GameRuleSystem<ZombieRuleComponent>
                 ("username", data.UserName)));
         }
 
-        var healthy = GetHealthyHumans(true); // Einstein Engines - Zombie Improvements Take 2
+        var healthy = GetHealthyHumans(true, component.ArchivedRules); // MAID archived zombie behavior
         // Gets a bunch of the living players and displays them if they're under a threshold.
         // InitialInfected is used for the threshold because it scales with the player count well.
         if (healthy.Count <= 0 || healthy.Count > 2 * antags.Count)
@@ -190,12 +190,16 @@ public sealed class ZombieRuleSystem : GameRuleSystem<ZombieRuleComponent>
     /// </summary>
     private void CheckRoundEnd(ZombieRuleComponent zombieRuleComponent)
     {
-        var healthy = GetHealthyHumans();
+        // MAID BEGIN archived zombie behavior
+        var archived = zombieRuleComponent.ArchivedRules;
+        var healthy = GetHealthyHumans(archived, archived);
+        var stationInfectedFraction = GetInfectedFraction(includeOffStation: false, includeDead: !archived, archivedRules: archived);
+        // MAID END archived zombie behavior
         if (healthy.Count == 1) // Only one human left. spooky
             _popup.PopupEntity(Loc.GetString("zombie-alone"), healthy[0], healthy[0]);
 
         // goob edit
-        if (GetInfectedFraction(false) > zombieRuleComponent.ZombieShuttleCallPercentage / 5f && !zombieRuleComponent.StartAnnounced)
+        if (!archived && stationInfectedFraction > zombieRuleComponent.ZombieShuttleCallPercentage / 5f && !zombieRuleComponent.StartAnnounced) // MAID archived zombie behavior
         {
             zombieRuleComponent.StartAnnounced = true;
 
@@ -209,7 +213,14 @@ public sealed class ZombieRuleSystem : GameRuleSystem<ZombieRuleComponent>
             _audio.PlayGlobal("/Audio/_Maid/Announcements/outbreak7.ogg", Filter.Broadcast(), true, AudioParams.Default.WithVolume(-2f)); // Maid
         }
 
-        if (GetInfectedFraction(false) > zombieRuleComponent.ZombieShuttleCallPercentage && !_roundEnd.IsRoundEndRequested())
+        // MAID BEGIN archived zombie behavior
+        var threshold = zombieRuleComponent.ZombieShuttleCallPercentage;
+        var shouldCallShuttle = archived
+            ? !zombieRuleComponent.ShuttleCalled && stationInfectedFraction >= threshold
+            : stationInfectedFraction > threshold && !_roundEnd.IsRoundEndRequested();
+        // MAID END archived zombie behavior
+
+        if (shouldCallShuttle)
         {
             foreach (var station in _station.GetStations())
             {
@@ -218,12 +229,13 @@ public sealed class ZombieRuleSystem : GameRuleSystem<ZombieRuleComponent>
 
             //_audio.PlayGlobal("/Audio/_Goobstation/Announcements/violet.ogg", Filter.Broadcast(), true, AudioParams.Default.WithVolume(-2f)); // Goobstation
 
+            zombieRuleComponent.ShuttleCalled = true; // MAID archived zombie behavior
             _roundEnd.RequestRoundEnd(null, false);
         }
 
         // we include dead for this count because we don't want to end the round
         // when everyone gets on the shuttle.
-        if (GetInfectedFraction() >= 1) // Oops, all zombies
+        if (GetInfectedFraction(archived, !archived, archived) >= 1) // MAID archived zombie behavior
             _roundEnd.EndRound();
     }
 
@@ -256,9 +268,9 @@ public sealed class ZombieRuleSystem : GameRuleSystem<ZombieRuleComponent>
     /// <param name="includeOffStation">Include healthy players that are not on the station grid</param>
     /// <param name="includeDead">Should dead zombies be included in the count</param>
     /// <returns></returns>
-    private float GetInfectedFraction(bool includeOffStation = false, bool includeDead = true)  // Einstein Engines - Zombie Improvements Take 2
+    private float GetInfectedFraction(bool includeOffStation, bool includeDead, bool archivedRules) // MAID archived zombie behavior
     {
-        var players = GetHealthyHumans(includeOffStation);
+        var players = GetHealthyHumans(includeOffStation, archivedRules); // MAID archived zombie behavior
         var zombieCount = 0;
         var query = EntityQueryEnumerator<HumanoidAppearanceComponent, ZombieComponent, MobStateComponent>();
         while (query.MoveNext(out _, out _, out _, out var mob))
@@ -276,14 +288,15 @@ public sealed class ZombieRuleSystem : GameRuleSystem<ZombieRuleComponent>
     /// Flying off via a shuttle disqualifies you.
     /// </summary>
     /// <returns></returns>
-    private List<EntityUid> GetHealthyHumans(bool includeOffStation = false)  // Einstein Engines - Zombie Improvements Take 2
+    private List<EntityUid> GetHealthyHumans(bool includeOffStation, bool archivedRules) // MAID archived zombie behavior
     {
         var healthy = new List<EntityUid>();
 
         var stationGrids = new HashSet<EntityUid>();
         if (!includeOffStation)
         {
-            foreach (var station in _gameTicker.GetSpawnableStations())  // Einstein Engines - Zombie Improvements Take 2
+            IEnumerable<EntityUid> stations = archivedRules ? _station.GetStations() : _gameTicker.GetSpawnableStations(); // MAID archived zombie behavior
+            foreach (var station in stations)
             {
                 if (_station.GetLargestGrid(station) is { } grid)
                     stationGrids.Add(grid);
@@ -297,9 +310,9 @@ public sealed class ZombieRuleSystem : GameRuleSystem<ZombieRuleComponent>
         {
             // Einstein Engines - Zombie Improvements Take 2
             if (!_mobState.IsAlive(uid, mob)
-                || HasComp<PendingZombieComponent>(uid) // Do not include infected players in the "Healthy players" list.
-                || HasComp<ZombifyOnDeathComponent>(uid)
-                || zombieImmune.HasComponent(uid) // Goobstation
+                || !archivedRules && (HasComp<PendingZombieComponent>(uid)
+                    || HasComp<ZombifyOnDeathComponent>(uid)
+                    || zombieImmune.HasComponent(uid)) // MAID archived zombie behavior
                 || zombers.HasComponent(uid)
                 || !includeOffStation && !stationGrids.Contains(xform.GridUid ?? EntityUid.Invalid))
                 continue;
