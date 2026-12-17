@@ -1,0 +1,56 @@
+- type: !PartialOnly entity
+  id: BureaucraticError
+  components:
+  - type: StationEvent
+    weight: 5
+
+- type: !PartialOnly entity
+  id: ImmovableRodSpawn
+  components:
+  - type: StationEvent
+    weight: 1
+    earliestStart: 45
+    minimumPlayers: 20
+    reoccurrenceDelay: 30
+  - type: ImmovableRodRule
+    rodPrototypes: !Clear
+    - id: MaidStationImmovableRod
+
+- type: !PartialOnly entity
+  id: VentClog
+  components:
+  - type: GameRule
+    delay:
+      min: 50
+      max: 50
+  - type: StationEvent
+    startAudio:
+      path: /Audio/_Maid/Announcements/attention.ogg
+
+- type: !PartialOnly entityTable
+  id: BasicCalmEventsTable
+  table: !type:AllSelector
+    children:
+    - id: FalseAlarm
+    - id: ImmovableRodSpawn
+    - id: MaidStationMeteorSwarm
+    - id: VentCritters
+
+- type: !PartialOnly entityTable
+  id: BasicAntagEventsTable
+  table: !type:AllSelector
+    children:
+    - id: RevenantSpawn
+
+- type: !PartialOnly entity
+  id: KingRatMigration
+  components:
+  - type: StationEvent
+    earliestStart: 30
+    minimumPlayers: 35
+    weight: 5
+    duration: 50
+  - type: VentCrittersRule
+    specialEntries: !Clear
+    - id: SpawnPointGhostRatKing
+      prob: 0.005

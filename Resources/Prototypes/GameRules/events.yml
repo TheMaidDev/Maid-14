@@ -185,7 +185,7 @@
     children:
     - id: ClosetSkeleton
     - id: DragonSpawn
-    - id: KingRatMigration
+    # - id: KingRatMigration # MAID rat king migrated with mice
     - id: NinjaSpawn
     - id: ParadoxCloneSpawn
     #- id: RevenantSpawn  # GoobStation - removed till rework
