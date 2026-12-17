@@ -121,6 +121,10 @@ public sealed class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleComponent>
             _antags.SendBriefing(member, briefing, Color.DarkRed, null);
     }
 
+    /// <summary>
+    /// Finds the active blood cult whose antagonist selection includes the entity's mind.
+    /// </summary>
+    /// <returns>Whether a matching cult was found.</returns>
     public bool TryGetCult(EntityUid member, out Entity<BloodCultRuleComponent> cult)
     {
         cult = default;
@@ -141,6 +145,10 @@ public sealed class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleComponent>
         return false;
     }
 
+    /// <summary>
+    /// Enumerates the cult's assigned bodies that still have the blood cultist component.
+    /// </summary>
+    /// <returns>The current member bodies, including dead bodies that still exist.</returns>
     public IEnumerable<EntityUid> GetCultMembers(Entity<BloodCultRuleComponent> cult)
     {
         if (!TryComp<AntagSelectionComponent>(cult, out var selection))
@@ -154,6 +162,10 @@ public sealed class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleComponent>
         }
     }
 
+    /// <summary>
+    /// Collects living cult members near the rune who are outside containers.
+    /// </summary>
+    /// <returns>A snapshot of the members eligible to participate.</returns>
     public List<EntityUid> GetRitualParticipants(EntityUid rune, Entity<BloodCultRuleComponent> cult)
     {
         const float range = 0.7f;
@@ -163,6 +175,10 @@ public sealed class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleComponent>
             _transform.GetMapCoordinates(member).InRange(center, range)).ToList();
     }
 
+    /// <summary>
+    /// Attempts to assign the cult antagonist role to a recruit, bypassing role preferences.
+    /// </summary>
+    /// <returns>Whether the recruit was assigned the role.</returns>
     public bool TryConvert(Entity<BloodCultRuleComponent> cult, ICommonSession recruit)
     {
         if (recruit.GetMind() == cult.Comp.TargetMind || !TryComp<AntagSelectionComponent>(cult, out var selection))
@@ -171,6 +187,10 @@ public sealed class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleComponent>
         return _antags.TryMakeAntag((cult.Owner, selection), recruit, selection.Definitions[0], checkPref: false);
     }
 
+    /// <summary>
+    /// Checks the cult's membership and target requirements for the final ritual.
+    /// </summary>
+    /// <returns>Whether the cult meets the requirements and has yet to complete the ritual.</returns>
     public bool CanSummon(Entity<BloodCultRuleComponent> cult)
     {
         if (cult.Comp.Succeeded ||
@@ -184,6 +204,9 @@ public sealed class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleComponent>
             TryComp<MindComponent>(cult.Comp.TargetMind, out var target) && _mind.IsCharacterDeadIc(target);
     }
 
+    /// <summary>
+    /// Records the cult's victory, transfers cultist minds to reapers, and ends the round.
+    /// </summary>
     public void CompleteSummoning(Entity<BloodCultRuleComponent> cult)
     {
         if (cult.Comp.Succeeded || !TryComp<AntagSelectionComponent>(cult, out var selection))

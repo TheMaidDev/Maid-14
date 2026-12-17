@@ -83,6 +83,10 @@ public sealed class CultRuneScribingSystem : EntitySystem
             _ui.CloseUi(ent.Owner, CultRuneUiKey.Draw, args.Actor);
     }
 
+    /// <summary>
+    /// Starts the timed action to draw an allowed rune with the ritual dagger.
+    /// </summary>
+    /// <returns>Whether the timed action started.</returns>
     public bool TryDraw(EntityUid user, Entity<CultRuneDaggerComponent?> dagger, EntProtoId rune, string? label)
     {
         if (!CanUseDagger(user, dagger) || !Resolve(dagger, ref dagger.Comp)

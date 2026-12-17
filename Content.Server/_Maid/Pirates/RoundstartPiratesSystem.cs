@@ -45,7 +45,7 @@ public sealed class RoundstartPiratesSystem : GameRuleSystem<RoundstartPiratesCo
         var active = QueryActiveRules();
         while (active.MoveNext(out var uid, out _, out var rule, out _))
         {
-            if (rule.Shuttle != null || args.PlayerPool.Count == 0)
+            if (rule.Shuttle is not null || args.PlayerPool.Count == 0)
                 continue;
 
             var selection = (Owner: uid, Comp: Comp<AntagSelectionComponent>(uid));

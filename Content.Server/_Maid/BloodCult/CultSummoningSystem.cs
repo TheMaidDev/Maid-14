@@ -56,7 +56,7 @@ public sealed class CultSummoningSystem : EntitySystem
             return;
 
         args.Handled = true;
-        if (cult.Comp.SummoningRune != null)
+        if (cult.Comp.SummoningRune is not null)
         {
             ShowHint(rune, args.User, "maid-blood-cult-ritual-already-started");
             return;

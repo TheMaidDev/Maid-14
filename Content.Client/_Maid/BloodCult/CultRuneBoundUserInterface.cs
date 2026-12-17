@@ -15,7 +15,7 @@ public sealed class CultRuneBoundUserInterface(EntityUid owner, Enum uiKey) : Bo
     protected override void Open()
     {
         base.Open();
-        if (_window != null)
+        if (_window is not null)
             return;
 
         _window = this.CreateWindow<CultRuneWindow>();
@@ -45,7 +45,8 @@ public sealed class CultRuneBoundUserInterface(EntityUid owner, Enum uiKey) : Bo
                 _window?.DrawOptions(draw.Options, message => SendMessage(message));
                 break;
             case CultRuneTravelState travel:
-                _window?.ChooseDestination(travel.Destinations.Select(destination => (destination.Label, destination.Rune)),
+                _window?.ChooseDestination(
+                    travel.Destinations.Select(destination => (destination.Label, destination.Rune)),
                     destination => SendMessage(new CultRuneTravelMessage(destination)));
                 break;
             case CultRuneSummonState summon:
@@ -58,7 +59,11 @@ public sealed class CultRuneBoundUserInterface(EntityUid owner, Enum uiKey) : Bo
 
 public sealed class CultRuneWindow : DefaultWindow
 {
-    private readonly BoxContainer _choices = new() { Orientation = BoxContainer.LayoutOrientation.Vertical, SeparationOverride = 4 };
+    private readonly BoxContainer _choices = new()
+    {
+        Orientation = BoxContainer.LayoutOrientation.Vertical,
+        SeparationOverride = 4,
+    };
 
     public CultRuneWindow()
     {
@@ -72,6 +77,9 @@ public sealed class CultRuneWindow : DefaultWindow
         });
     }
 
+    /// <summary>
+    /// Replaces the window contents with rune choices and asks for a label when any choice supports one.
+    /// </summary>
     public void DrawOptions(List<CultRuneOption> options, Action<CultRuneDrawMessage> select)
     {
         _choices.RemoveAllChildren();
@@ -82,11 +90,15 @@ public sealed class CultRuneWindow : DefaultWindow
         foreach (var option in options)
         {
             var button = new Button { Text = option.Name, HorizontalExpand = true };
-            button.OnPressed += _ => select(new CultRuneDrawMessage(option.Rune, option.NeedsLabel ? label.Text : string.Empty));
+            button.OnPressed += _ =>
+                select(new CultRuneDrawMessage(option.Rune, option.NeedsLabel ? label.Text : string.Empty));
             _choices.AddChild(button);
         }
     }
 
+    /// <summary>
+    /// Replaces the window contents with destination buttons that report the selected network entity.
+    /// </summary>
     public void ChooseDestination(IEnumerable<(string Label, NetEntity Entity)> destinations, Action<NetEntity> select)
     {
         _choices.RemoveAllChildren();

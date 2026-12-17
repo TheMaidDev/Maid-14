@@ -64,7 +64,8 @@ public sealed class CultCallRuneSystem : EntitySystem
 
         _ui.SetUiState(rune.Owner, CultRuneUiKey.Summon, new CultRuneSummonState(targets));
         if (_ui.TryOpenUi(rune.Owner, CultRuneUiKey.Summon, args.User))
-            _chat.TrySendInGameICMessage(args.User, "N'ath reth sh'yro eth d'rekkathnor!", InGameICChatType.Speak, hideChat: false);
+            _chat.TrySendInGameICMessage(
+                args.User, "N'ath reth sh'yro eth d'rekkathnor!", InGameICChatType.Speak, hideChat: false);
     }
 
     private void OnSummonSelected(Entity<CultCallRuneComponent> rune, ref CultRuneSummonMessage args)
@@ -73,10 +74,15 @@ public sealed class CultCallRuneSystem : EntitySystem
             _ui.CloseUi(rune.Owner, CultRuneUiKey.Summon, args.Actor);
     }
 
+    /// <summary>
+    /// Moves an eligible cult member to the rune and plays the arrival sound.
+    /// </summary>
+    /// <returns>Whether the member was moved.</returns>
     public bool TrySummon(EntityUid user, Entity<CultCallRuneComponent?> rune, EntityUid target)
     {
         if (!Resolve(rune, ref rune.Comp) || !CanInvoke(user, rune, out var cult) ||
-            TerminatingOrDeleted(target) || !_cult.TryGetCult(target, out var targetCult) || targetCult.Owner != cult.Owner)
+            TerminatingOrDeleted(target) || !_cult.TryGetCult(target, out var targetCult) ||
+            targetCult.Owner != cult.Owner)
             return false;
 
         var participants = _cult.GetRitualParticipants(rune, cult);

@@ -26,7 +26,8 @@ public sealed class RunicConstructionSystem : EntitySystem
 
     private void OnMetalUsed(Entity<RunicMetalComponent> ent, ref AfterInteractEvent args)
     {
-        if (args.Handled || !args.CanReach || args.Target != null || !HasComp<BloodCultistComponent>(args.User))
+        if (args.Handled || !args.CanReach || args.Target is not null ||
+            !HasComp<BloodCultistComponent>(args.User))
             return;
 
         args.Handled = true;

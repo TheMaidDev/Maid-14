@@ -46,7 +46,7 @@ public sealed class FontFallbackSystem : EntitySystem
             "DefaultBoldItalic" => "BoldItalic",
             _ => null,
         };
-        if (variation != null)
+        if (variation is not null)
             return _resourceCache.NotoStack(variation, size);
 
         if (protoId.Id == "Bedstead")

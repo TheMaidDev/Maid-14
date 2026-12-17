@@ -78,6 +78,10 @@ public sealed class CultTeleportRuneSystem : EntitySystem
             _ui.CloseUi(ent.Owner, CultRuneUiKey.Teleport, args.Actor);
     }
 
+    /// <summary>
+    /// Attempts to travel from the origin rune to another teleport rune.
+    /// </summary>
+    /// <returns>Whether the teleport succeeded.</returns>
     public bool TryTeleport(EntityUid user, Entity<CultTeleportRuneComponent?> origin, EntityUid destination)
     {
         if (!CanInvoke(user, origin.Owner) || !Resolve(origin, ref origin.Comp) || origin.Owner == destination
