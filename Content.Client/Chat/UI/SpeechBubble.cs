@@ -322,7 +322,7 @@ namespace Content.Client.Chat.UI
             if (message.Channel == ChatChannel.Emotes && !ConfigManager.GetCVar(CCVars.ChatEnableFancyBubbles))
             {
                 label.StyleClasses.Add(StyleBase.StyleClassClassicSpeech);
-                var emote = FormattedMessage.EscapeText(FormattedMessage.RemoveMarkup(message.Message));
+                var emote = FormattedMessage.EscapeText(FormattedMessage.RemoveMarkupOrThrow(message.Message));
                 label.SetMessage(FormatSpeech(emote, fontColor));
             }
             else
