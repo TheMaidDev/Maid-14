@@ -1,0 +1,9 @@
+- type: !PartialOnly entity
+  id: RitualDagger
+  components:
+  - type: CultRuneDagger
+    runePrototypes: [OfferingRune, BuffRune, TeleportRune, BarrierRune, SummoningRune, ReviveRune, BloodBoilRune, ApocalypseRune]
+  - type: UserInterface
+    interfaces:
+      enum.CultRuneUiKey.Draw:
+        type: CultRuneBoundUserInterface

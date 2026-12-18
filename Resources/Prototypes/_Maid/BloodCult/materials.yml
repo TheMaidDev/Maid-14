@@ -1,0 +1,73 @@
+- type: material
+  id: CultRunicMetal
+  stackEntity: CultRunicMetal1
+  name: materials-runic-metal
+  icon: { sprite: /Textures/_Maid/Cult/runic_metal.rsi, state: runic }
+  color: "#9d2b39"
+  price: 0.05
+
+- type: stack
+  id: RunicMetalSheets
+  name: materials-runic-metal
+  icon: { sprite: /Textures/_Maid/Cult/runic_metal.rsi, state: runic }
+  spawn: CultRunicMetal1
+  maxCount: 30
+
+- type: entity
+  id: CultRunicMetal
+  parent: BaseItem
+  name: runic metal
+  description: An unusual sheet of metal with a pulsating rune.
+  suffix: Full
+  components:
+  - type: Sprite
+    sprite: _Maid/Cult/runic_metal.rsi
+    layers:
+    - state: runic_3
+      map: [base]
+  - type: Item
+    sprite: _Maid/Cult/runic_metal.rsi
+    size: Normal
+  - type: RunicMetal
+  - type: Appearance
+  - type: Tag
+    tags: [Sheet, DroneUsable]
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      CultRunicMetal: 100
+  - type: Stack
+    stackType: RunicMetalSheets
+    baseLayer: base
+    layerStates: [runic, runic_2, runic_3]
+
+- type: entity
+  id: CultRunicMetal1
+  parent: CultRunicMetal
+  suffix: Single
+  components:
+  - type: Stack
+    count: 1
+  - type: Item
+    size: Small
+
+- type: entity
+  id: CultRunicMetal20
+  parent: CultRunicMetal
+  suffix: 20
+  components:
+  - type: Stack
+    count: 20
+
+- type: tile
+  id: CultFloor
+  name: tiles-cult-floor
+  sprite: /Textures/_Maid/Cult/cult_tile.rsi/cult.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [Prying]
+  footstepSounds:
+    collection: FootstepFloor
+  itemDrop: FloorTileItemSteel
+  heatCapacity: 10000
