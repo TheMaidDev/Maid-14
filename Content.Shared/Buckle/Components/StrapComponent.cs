@@ -179,13 +179,13 @@ public sealed partial class StrapComponent : Component
     /// The sound to be played when a mob is buckled
     /// </summary>
     [DataField]
-    public SoundSpecifier BuckleSound  = new SoundPathSpecifier("/Audio/_Maid/Override/Effects/buckle.ogg"); // MAID archived sound defaults
+    public SoundSpecifier BuckleSound  = new SoundPathSpecifier("/Audio/Effects/buckle.ogg");
 
     /// <summary>
     /// The sound to be played when a mob is unbuckled
     /// </summary>
     [DataField]
-    public SoundSpecifier UnbuckleSound = new SoundPathSpecifier("/Audio/_Maid/Override/Effects/unbuckle.ogg"); // MAID archived sound defaults
+    public SoundSpecifier UnbuckleSound = new SoundPathSpecifier("/Audio/Effects/unbuckle.ogg");
 
     /// <summary>
     /// ID of the alert to show when buckled

@@ -41,5 +41,5 @@ public sealed partial class BluespaceAnomalyComponent : Component
     /// The sound played after players are shuffled/teleported around
     /// </summary>
     [DataField("teleportSound"), ViewVariables(VVAccess.ReadWrite)]
-    public SoundSpecifier TeleportSound = new SoundPathSpecifier("/Audio/_Maid/Override/Effects/teleport_arrival.ogg"); // MAID archived sound defaults
+    public SoundSpecifier TeleportSound = new SoundPathSpecifier("/Audio/Effects/teleport_arrival.ogg");
 }
