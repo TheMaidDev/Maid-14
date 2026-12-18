@@ -1,0 +1,40 @@
+- type: gamePreset
+  id: Pirates
+  alias: [pirates]
+  name: pirates-title
+  description: pirates-description
+  showInVote: true
+  rules:
+  - Pirates
+  - ArchivedStationEventScheduler
+
+- type: entity
+  id: Pirates
+  parent: BaseGameRule
+  components:
+  - type: GameRule
+    minPlayers: 25
+  - type: AntagSelection
+  - type: RoundstartPirates
+    shuttlePath: /Maps/Shuttles/pirate.yml
+    spawnMarker: SpawnPointPirates
+    crew:
+      startingGear: RoundstartPirateGear
+      mindRoles: [MindRolePirate]
+      briefing:
+        sound:
+          path: /Audio/_Maid/Override/Ambience/Antag/pirate_start.ogg
+          params:
+            volume: 4
+
+- type: startingGear
+  id: RoundstartPirateGear
+  parent: PirateGear
+  equipment:
+    id: PassengerPDA
+  storage:
+    back:
+    - BoxSurvival
+    - Cutlass
+    - WeaponRevolverPirate
+    - ClothingEyesEyepatch
