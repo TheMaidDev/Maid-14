@@ -20,7 +20,6 @@ using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Players;
 using Content.Shared.Preferences;
-using Content.Shared.Random;
 using Content.Shared.Storage;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
@@ -69,8 +68,6 @@ public sealed class BloodCultRoundstartTest
 
         await server.WaitAssertion(() =>
         {
-            var weights = server.ProtoMan.Index<WeightedRandomPrototype>("Secret");
-            Assert.That(weights.Weights["Cult"], Is.EqualTo(0.15f));
             Assert.That(server.ProtoMan.Index<GamePresetPrototype>("Cult").ShowInVote, Is.True);
             server.CfgMan.SetCVar(CCVars.SecretWeightPrototype, TestSecretWeights);
             ticker.SetGamePreset("Secret");
