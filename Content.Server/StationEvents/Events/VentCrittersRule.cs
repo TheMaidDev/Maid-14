@@ -94,7 +94,7 @@ public sealed class VentCrittersRule : StationEventSystem<VentCrittersRuleCompon
         foreach (var vent in vents)
         {
             foreach (var spawn in EntitySpawnCollection.GetSpawns(entries, RobustRandom))
-                Spawn(spawn, vent);
+                SpawnAttachedTo(spawn, vent);
         }
 
         SpawnSpecialEntries(comp, vents);
@@ -150,7 +150,7 @@ public sealed class VentCrittersRule : StationEventSystem<VentCrittersRuleCompon
             foreach (var spawn in _entityTable.GetSpawns(comp.Table))
             {
                 var spawnCoords = RobustRandom.Pick(spawnLocations);
-                Spawn(spawn, spawnCoords);
+                SpawnAttachedTo(spawn, spawnCoords);
             }
         }
 
@@ -166,12 +166,12 @@ public sealed class VentCrittersRule : StationEventSystem<VentCrittersRuleCompon
 
         var specialEntry = RobustRandom.Pick(comp.SpecialEntries);
         var specialCoords = RobustRandom.Pick(spawnLocations);
-        Spawn(specialEntry.PrototypeId, specialCoords);
+        SpawnAttachedTo(specialEntry.PrototypeId, specialCoords);
 
         foreach (var location in spawnLocations.Distinct())
         {
             foreach (var spawn in EntitySpawnCollection.GetSpawns(comp.SpecialEntries, RobustRandom))
-                Spawn(spawn, location);
+                SpawnAttachedTo(spawn, location);
         }
     }
     // MAID END archive vent spawn handling

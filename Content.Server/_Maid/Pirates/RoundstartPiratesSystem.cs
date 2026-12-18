@@ -141,7 +141,7 @@ public sealed class RoundstartPiratesSystem : GameRuleSystem<RoundstartPiratesCo
         if (args.Handled || ent.Comp.SpawnPoints.Count == 0)
             return;
 
-        var pirate = Spawn(PirateBody, RobustRandom.Pick(ent.Comp.SpawnPoints));
+        var pirate = SpawnAttachedTo(PirateBody, RobustRandom.Pick(ent.Comp.SpawnPoints));
         var gender = RobustRandom.Prob(0.5f) ? Gender.Male : Gender.Female;
         _metadata.SetEntityName(pirate, _naming.GetName("Human", gender));
         args.Entity = pirate;
