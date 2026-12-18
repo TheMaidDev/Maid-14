@@ -54,8 +54,6 @@
     s2: 13
 
     midroundRules:
-    - id: ItemArtifacts
-      baseWeight: 10
     - id: ZombieOutbreak
       baseWeight: 10
       conditions:
