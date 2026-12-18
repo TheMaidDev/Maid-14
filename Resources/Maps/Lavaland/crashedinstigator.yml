@@ -3760,7 +3760,7 @@ entities:
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
-- proto: WeaponTurretSyndicate
+- proto: WeaponTurretLavaland
   entities:
   - uid: 292
     components:

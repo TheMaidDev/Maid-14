@@ -1,0 +1,7 @@
+# Xeno turret shoots anyone except xenos
+- type: !PartialOnly entity
+  id: WeaponTurretXeno
+  components:
+  - type: NpcFactionMember
+    factions: !Clear
+    - MaidXenoTurret

@@ -648,7 +648,7 @@ entities:
     - type: Transform
       pos: 0.5539513,0.51385236
       parent: 1
-- proto: WeaponTurretHostile
+- proto: WeaponTurretLavaland
   entities:
   - uid: 79
     components:
