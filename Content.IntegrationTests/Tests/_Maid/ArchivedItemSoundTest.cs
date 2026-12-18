@@ -17,6 +17,8 @@ namespace Content.IntegrationTests.Tests._Maid;
 [TestFixture]
 public sealed class ArchivedItemSoundTest
 {
+    private const string RyanSound = "/Audio/_Maid/Override/Legacy/ryan.ogg";
+    private const string CprSound = "/Audio/_Maid/Override/Legacy/CPR.ogg";
     private const string CassetteSound = "/Audio/_Maid/Override/White/Jukebox/Tapes/tape_fall.ogg";
     private const string ReloadSound = "/Audio/_Maid/Override/White/Gun/insert.ogg";
 
@@ -46,6 +48,12 @@ public sealed class ArchivedItemSoundTest
             Assert.That(departure.Params.Variation, Is.Null);
             Assert.That(departure.Params.Pitch, Is.EqualTo(1f));
 
+            var ryan = entities.SpawnAtPosition("PlushieRyanForg", origin);
+            var squeak = entities.GetComponent<EmitSoundOnActivateComponent>(ryan).Sound;
+            Assert.That(((SoundPathSpecifier) squeak!).Path.ToString(), Is.EqualTo(RyanSound));
+            var cpr = new Content.Server.Medical.CPR.CPRTrainingComponent();
+            Assert.That(((SoundPathSpecifier) cpr.CPRSound).Path.ToString(), Is.EqualTo(CprSound));
+
             var cassette = entities.SpawnAtPosition("MaidBlankCassette", origin);
             var land = new LandEvent(null, PlaySound: true);
             entities.EventBus.RaiseLocalEvent(cassette, ref land);
@@ -66,7 +74,7 @@ public sealed class ArchivedItemSoundTest
         await pair.Client.WaitAssertion(() =>
         {
             var resources = pair.Client.ResolveDependency<IResourceCache>();
-            foreach (var path in new[] { CassetteSound, ReloadSound })
+            foreach (var path in new[] { CassetteSound, ReloadSound, RyanSound, CprSound })
                 Assert.That(resources.GetResource<AudioResource>(path).AudioStream.Length, Is.GreaterThan(TimeSpan.Zero));
         });
 

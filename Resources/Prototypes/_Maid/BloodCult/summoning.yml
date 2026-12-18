@@ -20,10 +20,10 @@
   - type: Sprite
     sprite: _Maid/Cult/narsie.rsi
     drawdepth: 100
-    shader: unshaded
     scale: 0.6, 0.6
     layers:
     - state: narsie_spawn_anim
+      shader: unshaded
       map: [manifestation]
   - type: Appearance
   - type: GenericVisualizer
@@ -49,9 +49,10 @@
   - type: MovementIgnoreGravity
 
 - type: entity
-  id: ReaperConstruct
+  id: BaseBloodConstruct
+  abstract: true
   parent: BaseMob
-  name: reaper
+  name: construct
   components:
   - type: Sprite
     sprite: _Maid/Cult/mobs.rsi
@@ -64,7 +65,6 @@
         density: 300
         mask: [FlyingMobMask]
         layer: [FlyingMobLayer]
-  - type: BloodCultist
   - type: NpcFactionMember
     factions: [BloodCult]
   - type: MovementSpeedModifier
@@ -92,8 +92,72 @@
     angle: 30
     animation: WeaponArcFist
     attackRate: 0.9
+
+- type: entity
+  id: ReaperConstruct
+  parent: BaseBloodConstruct
+  name: reaper
+  components:
+  - type: BloodCultist
+  - type: MeleeWeapon
     damage:
       types:
         Blunt: 20
         Slash: 20
         Structural: 80
+
+- type: entity
+  id: JuggernautConstruct
+  parent: BaseBloodConstruct
+  name: juggernaut
+  components:
+  - type: CultConstruct
+  - type: Sprite
+    state: golem
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2
+    baseSprintSpeed: 2
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 25
+        Structural: 90
+
+- type: entity
+  id: ArtificerConstruct
+  parent: BaseBloodConstruct
+  name: artificer
+  components:
+  - type: CultConstruct
+  - type: Sprite
+    state: boneshaper
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.5
+    baseSprintSpeed: 2.5
+  - type: MobThresholds
+    thresholds: !Clear
+      0: Alive
+      50: Dead
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 5
+        Structural: 60
+
+- type: entity
+  id: WraithConstruct
+  parent: BaseBloodConstruct
+  name: wraith
+  components:
+  - type: CultConstruct
+  - type: Sprite
+    state: envoy_of_death
+  - type: MobThresholds
+    thresholds: !Clear
+      0: Alive
+      65: Dead
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 10
+        Slash: 10

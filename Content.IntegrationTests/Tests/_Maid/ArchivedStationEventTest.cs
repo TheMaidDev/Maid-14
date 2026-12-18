@@ -23,8 +23,8 @@ namespace Content.IntegrationTests.Tests._Maid;
 [TestFixture]
 public sealed class ArchivedStationEventTest
 {
-    private static readonly ProtoId<EntityTablePrototype> CalmEvents = "BasicCalmEventsTable";
-    private static readonly ProtoId<EntityTablePrototype> BasicEvents = "BasicGameRulesTable";
+    private static readonly ProtoId<EntityTablePrototype> CalmEvents = "ArchivedStationEvents";
+    private static readonly ProtoId<EntityTablePrototype> BasicEvents = "ArchivedGameRulesTable";
 
     [TestPrototypes]
     private const string VentTestPrototype = """
@@ -160,6 +160,17 @@ public sealed class ArchivedStationEventTest
 
         await server.WaitAssertion(() =>
         {
+            foreach (var scheduler in new[] { "ArchivedStationEventScheduler", "DynamicStationEventScheduler" })
+            {
+                var uid = server.EntMan.SpawnEntity(scheduler, MapCoordinates.Nullspace);
+                var settings = server.EntMan.GetComponent<BasicStationEventSchedulerComponent>(uid);
+                Assert.That(settings.MinimumTimeUntilFirstEvent, Is.EqualTo(300));
+                Assert.That(settings.FirstEventVariance, Is.Zero);
+                Assert.That(settings.MinMaxEventTiming.Min, Is.EqualTo(300));
+                Assert.That(settings.MinMaxEventTiming.Max, Is.EqualTo(1500));
+                server.EntMan.DeleteEntity(uid);
+            }
+
             Assert.That(Available(19, 60), Does.Not.Contain("ImmovableRodSpawn"));
             Assert.That(Available(20, 44), Does.Not.Contain("ImmovableRodSpawn"));
             Assert.That(Available(20, 45), Does.Contain("ImmovableRodSpawn"));
@@ -171,6 +182,10 @@ public sealed class ArchivedStationEventTest
             foreach (var id in new[] { CalmEvents, BasicEvents })
             {
                 Assert.That(events.TryBuildLimitedEvents(prototypes.Index(id).Table, eligible, out var pool), Is.True);
+                Assert.That(pool.Keys.Select(proto => proto.ID), Has.None.EqualTo("ClericalError"));
+                Assert.That(pool.Keys.Select(proto => proto.ID), Has.None.EqualTo("IonStorm"));
+                Assert.That(pool.Keys.Select(proto => proto.ID), Has.None.EqualTo("MimicVendorRule"));
+                Assert.That(pool.Keys.Any(proto => proto.ID == "DragonSpawn"), Is.EqualTo(id == BasicEvents));
                 var rod = pool.Single(entry => entry.Key.ID == "ImmovableRodSpawn").Value;
                 var error = pool.Single(entry => entry.Key.ID == "BureaucraticError").Value;
                 Assert.That(rod.Weight, Is.EqualTo(1));

@@ -1,0 +1,3 @@
+Original recordings from https://github.com/frosty-dev/white at 87a3ddb4ae2873dbe1bb263eb8abdf9ef1672df0
+CPR.ogg — Resources/White/Audio/CPR.ogg
+ryan.ogg — Resources/Textures/White/Fluff/Forg/ryan.ogg

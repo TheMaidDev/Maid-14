@@ -66,21 +66,33 @@ public sealed class CultOfferingRuneSystem : EntitySystem
         if (!participants.Contains(args.User))
             return;
 
-        if (_mind.GetMind(victim) is { } mind && mind == cult.Comp.TargetMind)
+        var mind = _mind.GetMind(victim);
+        var objective = mind != null && mind == cult.Comp.TargetMind;
+        var dead = _mobState.IsDead(victim);
+        if (objective || dead || mind == null || HasComp<MindShieldComponent>(victim) ||
+            !TryComp<ActorComponent>(victim, out var actor))
         {
-            var required = _mobState.IsDead(victim) ? 1 : 3;
-            if (!HasEnoughCultists(rune, args.User, participants.Count, required) ||
-                _body.GibBody(victim).Count == 0)
+            if (!HasEnoughCultists(rune, args.User, participants.Count, dead ? 1 : 3))
                 return;
 
-            cult.Comp.TargetOffered = true;
+            var position = Transform(rune.Owner).Coordinates;
+            if (_body.GibBody(victim).Count == 0)
+                return;
+
+            if (objective)
+                cult.Comp.TargetOffered = true;
+            else if (mind is { } soul)
+            {
+                var shard = SpawnAtPosition("SoulShard", position);
+                Comp<CultSoulShardComponent>(shard).Cult = cult.Owner;
+                _mind.TransferTo(soul, shard);
+            }
+
             cult.Comp.RevivalCharges++;
         }
         else
         {
-            if (_mobState.IsDead(victim) || HasComp<MindShieldComponent>(victim) ||
-                !TryComp<ActorComponent>(victim, out var actor) ||
-                !HasEnoughCultists(rune, args.User, participants.Count, 2) ||
+            if (!HasEnoughCultists(rune, args.User, participants.Count, 2) ||
                 !_cult.TryConvert(cult, actor.PlayerSession))
                 return;
 

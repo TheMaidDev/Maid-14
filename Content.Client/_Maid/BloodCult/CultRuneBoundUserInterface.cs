@@ -22,6 +22,7 @@ public sealed class CultRuneBoundUserInterface(EntityUid owner, Enum uiKey) : Bo
         _window.Title = Loc.GetString(UiKey switch
         {
             CultRuneUiKey.Draw => "maid-cult-rune-draw-menu",
+            CultRuneUiKey.Construct => "maid-cult-construct-menu",
             CultRuneUiKey.Summon => "maid-cult-rune-summon-menu",
             _ => "maid-cult-rune-teleport-menu",
         });
@@ -67,7 +68,7 @@ public sealed class CultRuneWindow : DefaultWindow
 
     public CultRuneWindow()
     {
-        MinWidth = 280;
+        MinWidth = 340;
         MinHeight = 180;
         Contents.AddChild(new ScrollContainer
         {

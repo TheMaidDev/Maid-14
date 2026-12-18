@@ -22,6 +22,8 @@ public sealed partial class BasicStationEventSchedulerComponent : Component
     [DataField]
     public float MinimumTimeUntilFirstEvent = 200;
 
+    [DataField] public float FirstEventVariance = 120; // MAID archived event timing
+
     /// <summary>
     /// The minimum and maximum time between rule starts in seconds.
     /// </summary>

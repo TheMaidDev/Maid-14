@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.Linq;
 using Content.Server.Administration.Logs;
 using Content.Server.Antag;
@@ -33,6 +32,7 @@ public sealed class DynamicRuleSystem : GameRuleSystem<DynamicRuleComponent>
     [Dependency] private readonly AntagSelectionSystem _antagSelection = default!;
     [Dependency] private readonly IPrototypeManager _prototypes = default!;
     [Dependency] private readonly ISharedPlayerManager _players = default!;
+    private static readonly EntProtoId SleeperAgents = "SleeperAgents";
     private static readonly TimeSpan PopulationRetryInterval = TimeSpan.FromSeconds(10);
 
     protected override void Added(EntityUid uid, DynamicRuleComponent component, GameRuleComponent gameRule, GameRuleAddedEvent args)
@@ -120,7 +120,7 @@ public sealed class DynamicRuleSystem : GameRuleSystem<DynamicRuleComponent>
             Timing.CurTime + _random.Next(entity.Comp.MinRuleInterval, entity.Comp.MaxRuleInterval);
     }
 
-    private bool CanSelectRoundStartAntag(EntProtoId rule, List<ICommonSession> readyPlayers)
+    private bool CanSelectAntag(EntProtoId rule, List<ICommonSession> readyPlayers)
     {
         if (!_prototypes.Index(rule).TryGetComponent(out AntagSelectionComponent? selection, EntityManager.ComponentFactory))
             return true;
@@ -159,7 +159,7 @@ public sealed class DynamicRuleSystem : GameRuleSystem<DynamicRuleComponent>
                 && (!_gameTicker.LobbyEnabled || status == PlayerGameStatus.ReadyToPlay)).ToList();
 
             contextData.Add(RoundStartAntagAvailabilityCondition.ContextKey,
-                (EntProtoId rule) => CanSelectRoundStartAntag(rule, readyPlayers));
+                (EntProtoId rule) => CanSelectAntag(rule, readyPlayers));
         }
 
         return _entityTable.GetSpawns(entity.Comp.Table, ctx: new EntityTableContext(contextData));
@@ -190,8 +190,29 @@ public sealed class DynamicRuleSystem : GameRuleSystem<DynamicRuleComponent>
 
         foreach (var rule in GetRuleSpawns(entity))
         {
-            var res = GameTicker.StartGameRule(rule, out var ruleUid);
-            Debug.Assert(res);
+            if (rule == SleeperAgents)
+            {
+                var crew = _players.Sessions.Where(session => session.AttachedEntity is { } body &&
+                    _mobStateSystem.IsAlive(body) && _gameTicker.PlayerGameStatuses.TryGetValue(session.UserId, out var status) &&
+                    status == PlayerGameStatus.JoinedGame).ToList();
+                if (!CanSelectAntag(rule, crew))
+                {
+                    entity.Comp.NextRuleTime = Timing.CurTime + PopulationRetryInterval;
+                    continue;
+                }
+            }
+
+            if (!GameTicker.StartGameRule(rule, out var ruleUid))
+                continue;
+
+            // SleeperAgents selects synchronously. A failed roll must not consume
+            // the only low-population midround threat or its budget.
+            if (rule == SleeperAgents && Comp<AntagSelectionComponent>(ruleUid).AssignedMinds.Count == 0)
+            {
+                GameTicker.EndGameRule(ruleUid);
+                entity.Comp.NextRuleTime = Timing.CurTime + PopulationRetryInterval;
+                continue;
+            }
 
             executedRules.Add(ruleUid);
             entity.Comp.SpawnedRules.Add(rule);
@@ -214,6 +235,8 @@ public sealed class DynamicRuleSystem : GameRuleSystem<DynamicRuleComponent>
     private void StartSelection(Entity<DynamicRuleComponent> entity)
     {
         var budget = entity.Comp.Budget;
+        if (GetRulePopulation() >= entity.Comp.MinPlayersForRuleSpawn)
+            budget = MathF.Max(budget, entity.Comp.MinimumBudgetCap);
         var roundstartBudget = MathF.Min(budget, MathF.Max(
             budget * entity.Comp.BudgetPercentageForRoundStart, entity.Comp.MinimumBudgetCap));
         var midroundReserve = budget - roundstartBudget;

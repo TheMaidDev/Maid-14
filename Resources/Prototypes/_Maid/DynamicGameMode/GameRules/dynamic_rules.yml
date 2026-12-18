@@ -21,10 +21,7 @@
     #   min(addStartingBudgetPerReadyPlayerMin * readyPlayerCount, maxAddedStartingBudgetPerReadyPlayer),
     #   min(addStartingBudgetPerReadyPlayerMax * readyPlayerCount, maxAddedStartingBudgetPerReadyPlayer)
     # )
-    # Example (with current settings): for 10 players: random(10, 50) (+ random(0, 30) = [10; 80])
-    #                                  for 20 players: random(20, 70) (+ random(0, 30) = [20; 100])
-    #                                  for 50 players: random(50, 70) (+ random(0, 30) = [50; 100])
-    # (https://www.desmos.com/calculator/9co5vrqyf4)
+    # At 20 ready players the bonus is 10-36, before the budget cap and starting floor.
     addStartingBudgetPerReadyPlayerMin: 0.5
     addStartingBudgetPerReadyPlayerMax: 1.8
     maxAddedStartingBudgetPerReadyPlayer: 70
@@ -228,13 +225,10 @@
   parent: BaseGameRule
   components:
   - type: BasicStationEventScheduler
-    scheduledGameRules: !type:AllSelector
-      children:
-      - !type:NestedSelector
-        tableId: BasicCalmEventsTable
-      - !type:NestedSelector
-        tableId: CargoGiftsTable
-      - !type:NestedSelector
-        tableId: CalmPestEventsTable
-      - id: ClosetSkeleton
-      - id: ParadoxCloneSpawn
+    minimumTimeUntilFirstEvent: 300
+    firstEventVariance: 0
+    minMaxEventTiming:
+      min: 300
+      max: 1500
+    scheduledGameRules: !type:NestedSelector
+      tableId: ArchivedStationEvents

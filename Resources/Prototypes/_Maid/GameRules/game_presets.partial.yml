@@ -1,20 +1,20 @@
 - type: !PartialOnly gamePreset
   id: Extended
   rules: !Clear
-  - BasicStationEventScheduler
+  - ArchivedStationEventScheduler
   - BasicRoundstartVariation
 
 - type: !PartialOnly gamePreset
   id: SecretExtended
   rules: !Clear
-  - BasicStationEventScheduler
+  - ArchivedStationEventScheduler
   - BasicRoundstartVariation
 
 - type: !PartialOnly gamePreset
   id: Traitor
   rules: !Clear
   - Traitor
-  - BasicStationEventScheduler
+  - ArchivedStationEventScheduler
   - BasicRoundstartVariation
 
 - type: !PartialOnly gamePreset
@@ -22,7 +22,7 @@
   showInVote: true
   rules: !Clear
   - Nukeops
-  - BasicStationEventScheduler
+  - ArchivedStationEventScheduler
   - BasicRoundstartVariation
 
 - type: !PartialOnly gamePreset
@@ -32,14 +32,14 @@
   showInVote: true
   rules: !Clear
   - Revolutionary
-  - BasicStationEventScheduler
+  - ArchivedStationEventScheduler
   - BasicRoundstartVariation
 
 - type: !PartialOnly gamePreset
   id: Zombie
   rules: !Clear
   - Zombie
-  - BasicStationEventScheduler
+  - ArchivedStationEventScheduler
   - BasicRoundstartVariation
 
 - type: !PartialOnly gamePreset

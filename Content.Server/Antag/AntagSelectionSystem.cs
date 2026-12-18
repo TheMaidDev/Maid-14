@@ -186,6 +186,9 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
         if (!Exists(rule) || !TryComp<AntagSelectionComponent>(rule, out var select))
             return;
 
+        if (!MeetsAntagRequirements(args.Player, def)) // MAID antagonist eligibility
+            return;
+
         MakeAntag((rule, select), args.Player, def, ignoreSpawner: true);
         args.TookRole = true;
         _ghostRole.UnregisterGhostRole((ent, Comp<GhostRoleComponent>(ent)));
@@ -357,6 +360,9 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
         if (component.RoundstartCandidates is { } candidates)
             players.RemoveAll(player => player.AttachedEntity == null || !candidates.Contains(player));
 
+        if (MetaData(uid).EntityPrototype?.ID == "SleeperAgents") // MAID living sleeper candidates
+            players.RemoveAll(player => player.AttachedEntity is not { } body || !_candidateState.IsAlive(body));
+
         ChooseAntags((uid, component), players, midround: true);
         AssignPreSelectedSessions((uid, component));
     }
@@ -411,6 +417,8 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
         var population = GetTotalPlayerCount(pool);
         if (ent.Comp.AllocateRolesInOrder)
             population = _playerManager.PlayerCount;
+        else if (ent.Comp.RoundstartCandidates is { } starters)
+            population = starters.Length; // MAID count crew before filtering
         else if (ent.Comp.FillWithoutPreferences)
             population = playerPool.Count + existingAntagCount;
         var count = GetTargetAntagCount(ent, population, def) - existingAntagCount;
@@ -488,7 +496,7 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
     {
         _adminLogger.Add(LogType.AntagSelection, $"Start trying to make {session} become the antagonist: {ToPrettyString(ent)}");
 
-        if (checkPref && !HasPrimaryAntagPreference(session, def))
+        if (checkPref && !HasPrimaryAntagPreference(session, def) && !HasFallbackAntagPreference(session, def)) // MAID fallback roles
             return false;
 
         if (!IsSessionValid(ent, session, def) || !IsEntityValid(session?.AttachedEntity, def))
@@ -694,11 +702,11 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
     /// </summary>
     public bool IsSessionValid(Entity<AntagSelectionComponent> ent, ICommonSession? session, AntagSelectionDefinition def, EntityUid? mind = null)
     {
-        // TODO ROLE TIMERS
-        // Check if antag role requirements are met
-
         if (session == null)
             return true;
+
+        if (!MeetsAntagRequirements(session, def)) // MAID antagonist eligibility
+            return false;
 
         if (session.Status is SessionStatus.Disconnected or SessionStatus.Zombie)
             return false;

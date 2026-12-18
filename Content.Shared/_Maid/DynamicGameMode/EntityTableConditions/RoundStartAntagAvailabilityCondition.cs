@@ -21,4 +21,3 @@ public sealed partial class RoundStartAntagAvailabilityCondition : EntityTableCo
             || root is EntSelector selector && canSelect(selector.Id);
     }
 }
-

@@ -1,0 +1,16 @@
+- type: entity
+  parent: PlushieLizard
+  id: PlushieRyanForg
+  name: Ryan plushie
+  components:
+  - type: Sprite
+    sprite: _Maid/Fluff/Forg/ryan.rsi
+    state: icon
+    scale: 0.7, 0.7
+  - type: Item
+    sprite: _Maid/Fluff/Forg/ryan.rsi
+  - type: EmitSoundOnUse
+    sound: &ryanSound
+      path: /Audio/_Maid/Override/Legacy/ryan.ogg
+  - type: EmitSoundOnActivate
+    sound: *ryanSound

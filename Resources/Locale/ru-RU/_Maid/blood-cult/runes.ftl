@@ -1,5 +1,5 @@
 maid-cult-rune-draw-menu = Начертить руну
-maid-cult-rune-teleport-menu = Выбрать место назначения
+maid-cult-rune-teleport-menu = Куда переместиться?
 maid-cult-rune-label = Название руны (необязательно)
 maid-cult-rune-unnamed = Безымянная руна
 maid-cult-rune-needs-floor = Для начертания руны нужен пол.

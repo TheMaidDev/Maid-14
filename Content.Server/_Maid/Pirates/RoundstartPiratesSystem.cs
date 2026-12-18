@@ -1,6 +1,5 @@
 using System.Linq;
 using System.Numerics;
-using Content.Server.Administration.Managers;
 using Content.Server.Antag;
 using Content.Server.Antag.Components;
 using Content.Server.Cargo.Systems;
@@ -26,7 +25,6 @@ public sealed class RoundstartPiratesSystem : GameRuleSystem<RoundstartPiratesCo
     private static readonly EntProtoId PirateBody = "MobHuman";
 
     [Dependency] private readonly AntagSelectionSystem _antags = default!;
-    [Dependency] private readonly IBanManager _bans = default!;
     [Dependency] private readonly MapLoaderSystem _loader = default!;
     [Dependency] private readonly MetaDataSystem _metadata = default!;
     [Dependency] private readonly NamingSystem _naming = default!;
@@ -52,7 +50,6 @@ public sealed class RoundstartPiratesSystem : GameRuleSystem<RoundstartPiratesCo
             var targetCount = Math.Clamp(args.PlayerPool.Count / rule.PlayersPerPirate, 1, rule.MaxPirates);
             var candidates = args.PlayerPool.Where(session =>
                 session.AttachedEntity == null
-                && _bans.GetRoleBans(session.UserId)?.Contains("Job:AntagRole") != true
                 && _antags.IsSessionValid(selection, session, rule.Crew)).ToList();
             if (candidates.Count == 0 || !TryLoadShuttle(rule))
                 continue;

@@ -193,11 +193,19 @@ public sealed class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleComponent>
     /// <returns>Whether the cult meets the requirements and has yet to complete the ritual.</returns>
     public bool CanSummon(Entity<BloodCultRuleComponent> cult)
     {
-        if (cult.Comp.Succeeded ||
-            !TryComp<AntagSelectionComponent>(cult, out var selection) ||
-            selection.AssignedMinds.Count(assigned =>
-                TryComp<MindComponent>(assigned.Item1, out var member) &&
-                HasComp<BloodCultistComponent>(member.OwnedEntity)) < 11)
+        if (cult.Comp.Succeeded)
+            return false;
+
+        var members = GetCultMembers(cult).ToHashSet();
+        var constructs = EntityQueryEnumerator<CultConstructComponent>();
+        while (constructs.MoveNext(out var uid, out var construct))
+        {
+            if (construct.Cult == cult.Owner && _mobState.IsAlive(uid) &&
+                !EntityManager.IsQueuedForDeletion(uid) && _mind.GetMind(uid) != null)
+                members.Add(uid);
+        }
+
+        if (members.Count < 11)
             return false;
 
         return cult.Comp.TargetOffered ||

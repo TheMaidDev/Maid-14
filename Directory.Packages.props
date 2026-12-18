@@ -6,6 +6,10 @@
     -->
     <PackageVersion Remove="Npgsql.EntityFrameworkCore.PostgreSQL" />
     <PackageVersion Remove="Microsoft.EntityFrameworkCore.Design" />
+    <!-- MAID security updates for the EF design-time dependencies. -->
+    <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="9.0.23" />
+    <PackageVersion Include="System.Security.Cryptography.Xml" Version="9.0.23" />
+    <PackageVersion Update="System.Text.Json" Version="10.0.16" />
     <PackageVersion Include="AsmResolver" Version="6.0.0-beta.3" />
     <PackageVersion Include="AsmResolver.DotNet" Version="6.0.0-beta.3" />
     <PackageVersion Include="coverlet.collector" Version="10.0.1">
@@ -24,4 +28,7 @@
     <PackageVersion Include="Veldrid" Version="4.8.0" />
     <PackageVersion Include="Veldrid.SPIRV" Version="1.0.15" />
   </ItemGroup>
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Content.Server.Database'">
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
 </Project>

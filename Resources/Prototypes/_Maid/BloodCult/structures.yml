@@ -87,7 +87,6 @@
   entityWhitelist:
     components: [BloodCultist]
   category: construction-category-structures
-  icon: { sprite: /Textures/_Maid/Cult/cult_girder.rsi, state: cultgirder }
   objectType: Structure
   placementMode: SnapgridCenter
   canBuildInImpassable: false

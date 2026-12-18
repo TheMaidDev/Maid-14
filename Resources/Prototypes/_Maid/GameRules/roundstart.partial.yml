@@ -65,3 +65,10 @@
     - !CombineIndex:2 min: 0
       max: 3
       playerRatio: 10
+
+- type: !PartialOnly entity
+  id: RampingStationEventScheduler
+  components:
+  - type: RampingStationEventScheduler
+    scheduledGameRules: !type:NestedSelector
+      tableId: ArchivedGameRulesTable

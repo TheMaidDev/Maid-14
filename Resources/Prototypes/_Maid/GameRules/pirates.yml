@@ -6,7 +6,7 @@
   showInVote: true
   rules:
   - Pirates
-  - BasicStationEventScheduler
+  - ArchivedStationEventScheduler
 
 - type: entity
   id: Pirates

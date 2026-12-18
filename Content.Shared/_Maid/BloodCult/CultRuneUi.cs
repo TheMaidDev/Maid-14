@@ -10,6 +10,7 @@ public enum CultRuneUiKey : byte
     Draw,
     Teleport,
     Summon,
+    Construct,
 }
 
 [Serializable, NetSerializable]

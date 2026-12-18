@@ -8,6 +8,9 @@ using Content.Server.GameTicking.Presets;
 using Content.Server.Preferences.Managers;
 using Content.Shared._Maid.BloodCult;
 using Content.Shared.Atmos;
+using Content.Shared.Body.Systems;
+using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Tag;
 using Content.Shared.CCVar;
 using Content.Shared.GameTicking;
 using Content.Shared.Inventory;
@@ -133,7 +136,7 @@ public sealed class BloodCultRoundstartTest
             var recruit = candidates[0].AttachedEntity!.Value;
 
             var offering = entities.SpawnAtPosition("OfferingRune", center);
-            ritual = entities.SpawnAtPosition("ApocalypseRune", center);
+
             transform.SetCoordinates(user, invocationPosition);
             transform.SetCoordinates(recruit, center);
 
@@ -178,12 +181,61 @@ public sealed class BloodCultRoundstartTest
             Invoke(user, revival);
             Assert.That(cult.RevivalCharges, Is.EqualTo(3));
 
+            var hands = server.System<SharedHandsSystem>();
+            var dagger = entities.SpawnAtPosition("RitualDagger", center);
+            Assert.That(hands.TryPickupAnyHand(user, dagger), Is.True);
+            var tags = server.System<TagSystem>();
+            Robust.Shared.Prototypes.ProtoId<TagPrototype> instant = "InstantDoAfters";
+            tags.AddTag(user, instant);
+            Assert.That(server.System<CultRuneScribingSystem>().TryDraw(user, dagger, "ApocalypseRune", null), Is.True);
+            tags.RemoveTag(user, instant);
+            ritual = entities.EntityQuery<CultSummoningRuneComponent>().Single().Owner;
             Invoke(user, ritual);
             Assert.That(cult.SummoningRune, Is.Null);
 
+            // Exhaust every charge and confirm an ordinary sacrifice permits one more revival.
+            for (var i = 0; i < 3; i++)
+            {
+                mobState.ChangeMobState(ally, MobState.Critical);
+                Invoke(user, revival);
+                Assert.That(mobState.IsAlive(ally), Is.True);
+            }
+
+            mobState.ChangeMobState(ally, MobState.Critical);
+            Invoke(user, revival);
+            Assert.That(mobState.IsCritical(ally), Is.True);
+            Assert.That(cult.RevivalCharges, Is.Zero);
+
+            var sacrifice = candidates[10];
+            var corpse = sacrifice.AttachedEntity!.Value;
+            var soul = sacrifice.GetMind()!.Value;
+            transform.SetCoordinates(corpse, center);
+            mobState.ChangeMobState(corpse, MobState.Dead);
+            Invoke(user, offering);
+            Assert.That(cult.RevivalCharges, Is.EqualTo(1));
+            var shard = entities.GetComponent<MindComponent>(soul).OwnedEntity!.Value;
+            Assert.That(entities.HasComponent<CultSoulShardComponent>(shard), Is.True);
+            Invoke(user, revival);
+            Assert.That(mobState.IsAlive(ally), Is.True);
+            Assert.That(cult.RevivalCharges, Is.Zero);
+
+            var boil = entities.SpawnAtPosition("BloodBoilRune", center);
+            var blood = server.System<SharedBloodstreamSystem>();
+            var before = blood.GetBloodLevelPercentage(user);
+            Invoke(user, boil);
+            Assert.That(blood.GetBloodLevelPercentage(user), Is.EqualTo(before));
+            var dummy = entities.SpawnAtPosition("MobHuman", remote);
+            Invoke(user, boil);
+            Assert.That(blood.GetBloodLevelPercentage(user), Is.LessThan(before));
+            var bolts = entities.EntityQuery<CultBloodBoltComponent>().ToList();
+            Assert.That(bolts, Has.Count.EqualTo(9));
+            foreach (var bolt in bolts)
+                entities.DeleteEntity(bolt.Owner);
+            entities.DeleteEntity(dummy);
+
             var ringPosition = new EntityCoordinates(map.Grid, new Vector2(0.5f, 0.9f));
             transform.SetCoordinates(recruit, ringPosition);
-            foreach (var candidate in candidates.Skip(1).Take(8))
+            foreach (var candidate in candidates.Skip(1).Take(7))
             {
                 var body = candidate.AttachedEntity!.Value;
                 transform.SetCoordinates(body, center);
@@ -191,7 +243,26 @@ public sealed class BloodCultRoundstartTest
                 transform.SetCoordinates(body, ringPosition);
             }
 
-            Assert.That(selection.AssignedMinds, Has.Count.EqualTo(11));
+            Assert.That(selection.AssignedMinds, Has.Count.EqualTo(10));
+            var rules = server.System<BloodCultRuleSystem>();
+            Assert.That(rules.CanSummon((rule, cult)), Is.False);
+            var altar = entities.SpawnAtPosition("CultBloodAltar", center);
+            Invoke(user, altar);
+            var shell = entities.EntityQuery<CultConstructShellComponent>().Single().Owner;
+            Assert.That(hands.TryPickupAnyHand(user, shard), Is.True);
+            var insert = new InteractUsingEvent(user, shard, shell, center);
+            entities.EventBus.RaiseLocalEvent(shell, insert);
+            Assert.That(insert.Handled, Is.True);
+            var constructs = server.System<CultConstructSystem>();
+            Assert.That(constructs.TryCreate(shell, user, "WraithConstruct"), Is.False);
+            Assert.That(constructs.TryCreate(shell, shard, "Narsie"), Is.False);
+            Assert.That(constructs.TryCreate(shell, shard, "WraithConstruct"), Is.True);
+            Assert.That(constructs.TryCreate(shell, shard, "WraithConstruct"), Is.False);
+            var construct = entities.GetComponent<MindComponent>(soul).OwnedEntity!.Value;
+            Assert.That(entities.HasComponent<CultConstructComponent>(construct), Is.True);
+            Assert.That(rules.CanSummon((rule, cult)), Is.True);
+            transform.SetCoordinates(construct, remote);
+            entities.DeleteEntity(altar);
             Invoke(user, ritual);
             Assert.That(cult.SummoningRune, Is.EqualTo(ritual));
             transform.SetCoordinates(user, new EntityCoordinates(map.Grid, new Vector2(2.5f, 0.5f)));
