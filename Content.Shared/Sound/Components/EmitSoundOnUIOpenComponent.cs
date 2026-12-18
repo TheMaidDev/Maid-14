@@ -59,4 +59,6 @@ public sealed partial class EmitSoundOnUIOpenComponent : BaseEmitSoundComponent
     /// </summary>
     [DataField]
     public EntityWhitelist Blacklist = new();
+
+    [DataField] public bool PlayOnClose; // MAID console keyboard
 }

@@ -8,7 +8,7 @@
 - type: channelSoundSpecifier
   id: Command
   sound:
-    path: /Audio/_Maid/Radio/security.ogg
+    path: /Audio/_Maid/Radio/command.ogg
     params:
       volume: -12
 
@@ -23,6 +23,41 @@
   id: Syndicate
   sound:
     path: /Audio/_Maid/Radio/security.ogg
+    params:
+      volume: -12
+
+- type: channelSoundSpecifier
+  id: Engineering
+  sound:
+    path: /Audio/_Maid/Radio/eng.ogg
+    params:
+      volume: -12
+
+- type: channelSoundSpecifier
+  id: Medical
+  sound:
+    path: /Audio/_Maid/Radio/med.ogg
+    params:
+      volume: -12
+
+- type: channelSoundSpecifier
+  id: Supply
+  sound:
+    path: /Audio/_Maid/Radio/cargo.ogg
+    params:
+      volume: -12
+
+- type: channelSoundSpecifier
+  id: Science
+  sound:
+    path: /Audio/_Maid/Radio/science.ogg
+    params:
+      volume: -12
+
+- type: channelSoundSpecifier
+  id: CentCom
+  sound:
+    path: /Audio/_Maid/Radio/cc.ogg
     params:
       volume: -12
 

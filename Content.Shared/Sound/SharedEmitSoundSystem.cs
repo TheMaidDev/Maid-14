@@ -112,14 +112,43 @@ public abstract class SharedEmitSoundSystem : EntitySystem
         SubscribeLocalEvent<EmitSoundOnDropComponent, DroppedEvent>(OnEmitSoundOnDrop);
         SubscribeLocalEvent<EmitSoundOnInteractUsingComponent, InteractUsingEvent>(OnEmitSoundOnInteractUsing);
         SubscribeLocalEvent<EmitSoundOnUIOpenComponent, AfterActivatableUIOpenEvent>(HandleEmitSoundOnUIOpen);
+        // MAID BEGIN console keyboard
+        SubscribeLocalEvent<EmitSoundOnUIOpenComponent, BoundUIOpenedEvent>(OnConsoleOpened);
+        SubscribeLocalEvent<EmitSoundOnUIOpenComponent, BoundUIClosedEvent>(OnConsoleClosed);
+        // MAID END console keyboard
 
         SubscribeLocalEvent<EmitSoundOnCollideComponent, StartCollideEvent>(OnEmitSoundOnCollide);
 
         SubscribeLocalEvent<SoundWhileAliveComponent, MobStateChangedEvent>(OnMobState);
     }
 
+    // MAID BEGIN console keyboard
+    private void OnConsoleOpened(Entity<EmitSoundOnUIOpenComponent> ent, ref BoundUIOpenedEvent args)
+    {
+        PlayConsoleSound(ent, args.UiKey, args.Actor);
+    }
+
+    private void OnConsoleClosed(Entity<EmitSoundOnUIOpenComponent> ent, ref BoundUIClosedEvent args)
+    {
+        PlayConsoleSound(ent, args.UiKey, args.Actor);
+    }
+
+    private void PlayConsoleSound(Entity<EmitSoundOnUIOpenComponent> ent, Enum key, EntityUid actor)
+    {
+        if (!_netMan.IsServer || !ent.Comp.PlayOnClose || TerminatingOrDeleted(ent.Owner) ||
+            TerminatingOrDeleted(actor) || !TryComp<ActivatableUIComponent>(ent, out var ui) ||
+            !Equals(ui.Key, key) || !_whitelistSystem.IsBlacklistFail(ent.Comp.Blacklist, actor))
+            return;
+
+        TryEmitSound(ent, ent.Comp, actor, predict: false);
+    }
+    // MAID END console keyboard
+
     private void HandleEmitSoundOnUIOpen(EntityUid uid, EmitSoundOnUIOpenComponent component, AfterActivatableUIOpenEvent args)
     {
+        if (component.PlayOnClose) // MAID console keyboard handled on actual UI transitions
+            return;
+
         if (_whitelistSystem.IsBlacklistFail(component.Blacklist, args.User))
         {
             TryEmitSound(uid, component, args.User);
