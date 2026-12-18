@@ -94,7 +94,7 @@
   - type: Item
     storedRotation: 90
   - type: SetSelector # Goobstation
-    spawnedStoragePrototype: ClothingBackpackSatchelSmugglerUnanchored
+    # spawnedStoragePrototype: ClothingBackpackSatchelSmugglerUnanchored # Maid
     # Goobstation
     spawnedStorageContainer: storagebase
     approveSound:
