@@ -51,4 +51,7 @@ public enum AntagSelectionTime : byte
     /// Antag roles get assigned after players have been assigned jobs and have spawned in.
     /// </summary>
     PostPlayerSpawn,
+
+    // MAID: The game rule chooses its own pool after jobs are available.
+    Manual,
 }
