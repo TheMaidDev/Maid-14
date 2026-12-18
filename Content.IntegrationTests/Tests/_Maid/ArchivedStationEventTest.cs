@@ -162,7 +162,7 @@ public sealed class ArchivedStationEventTest
         {
             foreach (var scheduler in new[] { "ArchivedStationEventScheduler", "DynamicStationEventScheduler" })
             {
-                var uid = server.EntMan.SpawnEntity(scheduler, MapCoordinates.Nullspace);
+                var uid = server.EntMan.Spawn(scheduler, MapCoordinates.Nullspace);
                 var settings = server.EntMan.GetComponent<BasicStationEventSchedulerComponent>(uid);
                 Assert.That(settings.MinimumTimeUntilFirstEvent, Is.EqualTo(300));
                 Assert.That(settings.FirstEventVariance, Is.Zero);

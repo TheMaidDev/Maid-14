@@ -122,7 +122,7 @@ public sealed class DynamicRuleSystem : GameRuleSystem<DynamicRuleComponent>
 
     private bool CanSelectAntag(EntProtoId rule, List<ICommonSession> readyPlayers)
     {
-        if (!_prototypes.Index(rule).TryGetComponent(out AntagSelectionComponent? selection, EntityManager.ComponentFactory))
+        if (!_prototypes.Index(rule).TryComp(out AntagSelectionComponent? selection, EntityManager.ComponentFactory))
             return true;
 
         // The pool checks preferences, bans, and antagonists already selected by other rules.
