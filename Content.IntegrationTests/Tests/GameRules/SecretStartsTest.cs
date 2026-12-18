@@ -15,6 +15,7 @@ using Content.Server.Antag.Components; // MAID low population coverage
 using Content.Server.GameTicking;
 using Content.Shared.GameTicking; // MAID low population coverage
 using Content.Shared.GameTicking.Components; // MAID
+using Content.Shared.Random; // MAID secret weights
 using Robust.Shared.Timing; // MAID
 using Robust.Shared.GameObjects;
 
@@ -83,6 +84,8 @@ public sealed class SecretStartsTest
 
         await server.WaitAssertion(() =>
         {
+            var weights = server.ProtoMan.Index<WeightedRandomPrototype>("Secret");
+            Assert.That(weights.Weights["Cult"], Is.EqualTo(0.15f));
             ticker.SetGamePreset("Secret");
             ticker.ToggleReady(pair.Player!, true);
             foreach (var player in players.AsSpan(0, 2))
