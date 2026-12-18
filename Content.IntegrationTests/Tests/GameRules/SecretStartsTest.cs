@@ -60,6 +60,8 @@ public sealed class SecretStartsTest
     }
 
     // MAID BEGIN low population coverage
+    private static readonly Robust.Shared.Prototypes.ProtoId<WeightedRandomPrototype> SecretWeights = "Secret";
+
     [Test]
     public async Task ThreeReadyPlayersGetADelayedTraitorWithoutVolunteers()
     {
@@ -84,7 +86,7 @@ public sealed class SecretStartsTest
 
         await server.WaitAssertion(() =>
         {
-            var weights = server.ProtoMan.Index<WeightedRandomPrototype>("Secret");
+            var weights = server.ProtoMan.Index(SecretWeights);
             Assert.That(weights.Weights["Cult"], Is.EqualTo(0.15f));
             ticker.SetGamePreset("Secret");
             ticker.ToggleReady(pair.Player!, true);

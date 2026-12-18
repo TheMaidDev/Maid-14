@@ -40,7 +40,7 @@ public sealed class CultBarrierSystem : EntitySystem
             return;
 
         args.Handled = true;
-        Spawn(Barrier, Transform(rune.Owner).Coordinates);
+        SpawnAttachedTo(Barrier, Transform(rune.Owner).Coordinates);
         Del(rune.Owner);
         _chat.TrySendInGameICMessage(args.User, "Khari'd! Eske'te tannin!", InGameICChatType.Speak, hideChat: false);
     }

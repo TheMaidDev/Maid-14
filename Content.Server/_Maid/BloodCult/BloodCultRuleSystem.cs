@@ -227,7 +227,7 @@ public sealed class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleComponent>
                 member.OwnedEntity is not { } body || !HasComp<BloodCultistComponent>(body))
                 continue;
 
-            var reaper = Spawn("ReaperConstruct", Transform(body).Coordinates);
+            var reaper = SpawnAttachedTo("ReaperConstruct", Transform(body).Coordinates);
             _mind.TransferTo(mind, reaper, mind: member);
             _body.GibBody(body);
         }

@@ -30,6 +30,7 @@ namespace Content.IntegrationTests.Tests._Maid;
 [TestFixture]
 public sealed class BloodCultRoundstartTest
 {
+    private static readonly Robust.Shared.Prototypes.ProtoId<GamePresetPrototype> CultPreset = "Cult";
     private const string TestSecretWeights = "BloodCultOnly";
 
     [TestPrototypes]
@@ -68,7 +69,7 @@ public sealed class BloodCultRoundstartTest
 
         await server.WaitAssertion(() =>
         {
-            Assert.That(server.ProtoMan.Index<GamePresetPrototype>("Cult").ShowInVote, Is.True);
+            Assert.That(server.ProtoMan.Index(CultPreset).ShowInVote, Is.True);
             server.CfgMan.SetCVar(CCVars.SecretWeightPrototype, TestSecretWeights);
             ticker.SetGamePreset("Secret");
             ticker.ToggleReady(pair.Player!, true);
@@ -186,7 +187,7 @@ public sealed class BloodCultRoundstartTest
             tags.AddTag(user, instant);
             Assert.That(server.System<CultRuneScribingSystem>().TryDraw(user, dagger, "ApocalypseRune", null), Is.True);
             tags.RemoveTag(user, instant);
-            ritual = entities.EntityQuery<CultSummoningRuneComponent>().Single().Owner;
+            ritual = entities.AllEntities<CultSummoningRuneComponent>().Single().Owner;
             Invoke(user, ritual);
             Assert.That(cult.SummoningRune, Is.Null);
 
@@ -224,8 +225,8 @@ public sealed class BloodCultRoundstartTest
             var dummy = entities.SpawnAtPosition("MobHuman", remote);
             Invoke(user, boil);
             Assert.That(blood.GetBloodLevelPercentage(user), Is.LessThan(before));
-            var bolts = entities.EntityQuery<CultBloodBoltComponent>().ToList();
-            Assert.That(bolts, Has.Count.EqualTo(9));
+            var bolts = entities.AllEntities<CultBloodBoltComponent>();
+            Assert.That(bolts, Has.Length.EqualTo(9));
             foreach (var bolt in bolts)
                 entities.DeleteEntity(bolt.Owner);
             entities.DeleteEntity(dummy);
@@ -245,7 +246,7 @@ public sealed class BloodCultRoundstartTest
             Assert.That(rules.CanSummon((rule, cult)), Is.False);
             var altar = entities.SpawnAtPosition("CultBloodAltar", center);
             Invoke(user, altar);
-            var shell = entities.EntityQuery<CultConstructShellComponent>().Single().Owner;
+            var shell = entities.AllEntities<CultConstructShellComponent>().Single().Owner;
             Assert.That(hands.TryPickupAnyHand(user, shard), Is.True);
             var insert = new InteractUsingEvent(user, shard, shell, center);
             entities.EventBus.RaiseLocalEvent(shell, insert);

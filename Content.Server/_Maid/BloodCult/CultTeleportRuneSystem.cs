@@ -97,7 +97,7 @@ public sealed class CultTeleportRuneSystem : EntitySystem
             targets.Add(user);
 
         targets.RemoveWhere(uid => uid == origin.Owner || uid == destination || TerminatingOrDeleted(uid)
-            || HasComp<MapGridComponent>(uid) || !TryComp<TransformComponent>(uid, out var transform) || transform.Anchored);
+            || HasComp<MapGridComponent>(uid) || !TryComp(uid, out TransformComponent? transform) || transform.Anchored);
         if (targets.Count == 0)
             return false;
 

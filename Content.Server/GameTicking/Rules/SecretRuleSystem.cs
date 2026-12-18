@@ -132,12 +132,14 @@ public sealed class SecretRuleSystem : GameRuleSystem<SecretRuleComponent>
     }
 
     // MAID BEGIN secret preset fallback
+    private static readonly ProtoId<GamePresetPrototype> FallbackPreset = "SecretExtended";
+
     private bool TryPickFallback(ProtoId<WeightedRandomPrototype> weights, int players,
         [NotNullWhen(true)] out GamePresetPrototype? preset)
     {
         preset = null;
         return weights.Id == "Secret"
-            && _prototypeManager.TryIndex<GamePresetPrototype>("SecretExtended", out preset)
+            && _prototypeManager.TryIndex(FallbackPreset, out preset)
             && CanPick(preset, players);
     }
     // MAID END secret preset fallback

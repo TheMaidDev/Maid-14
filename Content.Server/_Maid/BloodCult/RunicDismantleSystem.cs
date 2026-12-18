@@ -36,10 +36,10 @@ public sealed class RunicDismantleSystem : EntitySystem
         args.Handled = true;
         var coordinates = Transform(ent.Owner).Coordinates;
         Del(ent.Owner);
-        var sheet = Spawn(RunicSheet, coordinates);
+        var sheet = SpawnAttachedTo(RunicSheet, coordinates);
         if (ent.Comp.Replacement is { } replacement)
         {
-            Spawn(replacement, coordinates);
+            SpawnAttachedTo(replacement, coordinates);
             _hands.PickupOrDrop(args.User, sheet, checkActionBlocker: false);
         }
     }

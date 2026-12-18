@@ -100,7 +100,7 @@ public sealed class CultSummoningSystem : EntitySystem
             return;
         }
 
-        Spawn(NarSie, Transform(rune).Coordinates);
+        SpawnAttachedTo(NarSie, Transform(rune).Coordinates);
         Announce("maid-blood-cult-ritual-complete", Arrived);
         _cult.CompleteSummoning(cult);
     }
