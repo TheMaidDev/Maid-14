@@ -1,0 +1,11 @@
+- type: !PartialOnly entity
+  id: Nukeops
+  components:
+  - type: AntagSelection
+    allocateRolesInOrder: true
+    fillWithoutPreferences: true
+    definitions:
+    - !CombineIndex:1 min: 0
+    - !CombineIndex:2 min: 0
+      max: 3
+      playerRatio: 10
