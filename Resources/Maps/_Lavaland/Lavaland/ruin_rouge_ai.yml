@@ -5993,7 +5993,7 @@ entities:
     - type: Transform
       pos: -5.5,-4.5
       parent: 1
-- proto: WeaponTurretSyndicateDisposable
+- proto: WeaponTurretLavaland
   entities:
   - uid: 910
     components:

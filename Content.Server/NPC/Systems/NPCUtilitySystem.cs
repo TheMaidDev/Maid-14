@@ -36,6 +36,7 @@ using Content.Shared.Foldable;
 using Content.Shared.Wieldable;
 using Content.Shared.Wieldable.Components;
 using Content.Server.Nutrition.EntitySystems;
+using Content.Server._Maid.NPC;
 
 namespace Content.Server.NPC.Systems;
 
@@ -503,10 +504,20 @@ public sealed class NPCUtilitySystem : EntitySystem
             }
             case NearbyHostilesQuery:
             {
+                // MAID BEGIN npc target search event
+                var targets = _entPool.Get();
+                targets.UnionWith(_npcFaction.GetNearbyHostiles(owner, vision));
+                var searchEv = new MaidNpcSearchTargetsEvent(owner, targets);
+                RaiseLocalEvent(owner, ref searchEv, true);
+                entities.UnionWith(targets);
+                _entPool.Return(targets);
+                /*
                 foreach (var ent in _npcFaction.GetNearbyHostiles(owner, vision))
                 {
                     entities.Add(ent);
                 }
+                */
+                // MAID END npc target search event
                 break;
             }
             default:

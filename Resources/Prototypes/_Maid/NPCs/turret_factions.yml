@@ -1,0 +1,62 @@
+# Shoots anyone. Used by Lavaland ruin turrets.
+- type: npcFaction
+  id: MaidHostileToAll
+  hostile:
+  - AllHostile
+  - Assistant
+  - Balloon
+  - Blob
+  - Changeling
+  - DevilFaction
+  - Dragon
+  - Heretic
+  - Lavafauna
+  - Monkey
+  - Mouse
+  - NanoTrasen
+  - Passive
+  - PetsNT
+  - PirateFaction
+  - Revolutionary
+  - Shadowling
+  - SimpleHostile
+  - SimpleNeutral
+  - Syndicate
+  - Wizard
+  - Wraith
+  - Xeno
+  - Xenoborg
+  - Zombie
+  - MaidXenoTurret
+
+# Shoots anyone except xenos. Used by the xeno turret.
+- type: npcFaction
+  id: MaidXenoTurret
+  friendly:
+  - Xeno
+  hostile:
+  - AllHostile
+  - Assistant
+  - Balloon
+  - Blob
+  - Changeling
+  - DevilFaction
+  - Dragon
+  - Heretic
+  - Lavafauna
+  - Monkey
+  - Mouse
+  - NanoTrasen
+  - Passive
+  - PetsNT
+  - PirateFaction
+  - Revolutionary
+  - Shadowling
+  - SimpleHostile
+  - SimpleNeutral
+  - Syndicate
+  - Wizard
+  - Wraith
+  - Xenoborg
+  - Zombie
+  - MaidHostileToAll

@@ -1,0 +1,5 @@
+# NPCs ignore turrets until a turret damages them, then fight back for a while.
+- type: !PartialOnly entity
+  id: BaseWeaponTurret
+  components:
+  - type: RetaliationTurret
