@@ -1,0 +1,24 @@
+- type: soundCollection
+  id: LobbyMusicOld
+  files:
+  - /Audio/_Maid/Override/Lobby/thunderdome.ogg
+  - /Audio/_Maid/Override/Lobby/absconditus.ogg
+  - /Audio/_Maid/Override/Lobby/space_asshole.ogg
+  - /Audio/_Maid/Override/Lobby/endless_space.ogg
+  - /Audio/_Maid/Override/Lobby/atomicamnesiammx.ogg
+  - /Audio/_Maid/Override/Lobby/singuloose.ogg
+  - /Audio/_Maid/Override/Lobby/comet_haley.ogg
+  - /Audio/Lobby/marhaba.ogg
+  - /Audio/_Maid/Override/Lobby/title3.ogg
+  - /Audio/_Maid/Override/Lobby/mod.flip-flap.ogg
+  - /Audio/Lobby/monument.ogg
+  - /Audio/_Maid/Override/Lobby/Spac_Stac.ogg
+  - /Audio/_Maid/Override/Lobby/pwmur.ogg
+  - /Audio/_Maid/Override/Lobby/lasers_rip_apart_the_bulkhead.ogg
+  - /Audio/_Maid/Override/Lobby/every_light_is_blinking_at_once.ogg
+
+- type: soundCollection
+  id: LobbyMusicOld2
+  files:
+  - /Audio/_Maid/Override/Lobby/saveheaven.ogg
+  - /Audio/_Maid/Override/Lobby/roomishere.ogg
