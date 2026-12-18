@@ -679,16 +679,12 @@ namespace Content.Shared.Preferences
             }
 
 
-            string flavortext;
-            var maxFlavorTextLength = configManager.GetCVar(CCVars.MaxFlavorTextLength);
-            if (FlavorText.Length > maxFlavorTextLength)
-            {
-                flavortext = FormattedMessage.RemoveMarkupOrThrow(FlavorText)[..maxFlavorTextLength];
-            }
-            else
-            {
-                flavortext = FormattedMessage.RemoveMarkupOrThrow(FlavorText);
-            }
+            // MAID BEGIN clamp the visible description after removing markup
+            var maxFlavorTextLength = Math.Max(0, configManager.GetCVar(CCVars.MaxFlavorTextLength));
+            var flavortext = FormattedMessage.RemoveMarkupPermissive(FlavorText);
+            if (flavortext.Length > maxFlavorTextLength)
+                flavortext = flavortext[..maxFlavorTextLength];
+            // MAID END
 
             // begin Goobstation: port EE height/width sliders
             var height = Height;
