@@ -12,6 +12,7 @@ namespace Content.IntegrationTests.Tests._Maid;
 [TestFixture]
 public sealed class LegacySpeechEffectsTest
 {
+    private static readonly EntProtoId TimedStutter = "MaidTimedStutter";
     private static readonly ProtoId<TraitPrototype> ArchaicAccent = "ArchaicAccent";
 
     [Test]
@@ -23,7 +24,7 @@ public sealed class LegacySpeechEffectsTest
 
         await server.WaitAssertion(() =>
         {
-            var speaker = server.EntMan.SpawnEntity("MobHuman", map.GridCoords);
+            var speaker = server.EntMan.SpawnAttachedTo("MobHuman", map.GridCoords);
             var trait = server.ProtoMan.Index(ArchaicAccent);
             server.EntMan.AddComponents(speaker, trait.Components, false);
 
@@ -32,6 +33,33 @@ public sealed class LegacySpeechEffectsTest
             Assert.That(speech.Message, Is.EqualTo("Thou."));
         });
 
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task TemporaryStutterPreservesAnExistingAccent()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var speaker = EntityUid.Invalid;
+        var effects = server.System<Content.Shared.StatusEffectNew.StatusEffectsSystem>();
+        StutteringAccentComponent? accent = null;
+        await server.WaitAssertion(() =>
+        {
+            speaker = server.EntMan.SpawnAttachedTo("MobHuman", map.GridCoords);
+            accent = server.EntMan.AddComponent<StutteringAccentComponent>(speaker);
+            var system = server.System<Content.Server.Speech.EntitySystems.StutteringSystem>();
+            system.DoStutter(speaker, TimeSpan.FromSeconds(2), true);
+            Assert.That(effects.HasStatusEffect(speaker, TimedStutter), Is.True);
+            system.DoRemoveStutterTime(speaker, 2);
+        });
+        await pair.RunTicksSync(3);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(effects.HasStatusEffect(speaker, TimedStutter), Is.False);
+            Assert.That(server.EntMan.GetComponent<StutteringAccentComponent>(speaker), Is.SameAs(accent));
+        });
         await pair.CleanReturnAsync();
     }
 
@@ -48,7 +76,7 @@ public sealed class LegacySpeechEffectsTest
 
         await server.WaitAssertion(() =>
         {
-            speaker = server.EntMan.SpawnEntity("MobHuman", map.GridCoords);
+            speaker = server.EntMan.SpawnAttachedTo("MobHuman", map.GridCoords);
             var blood = server.EntMan.GetComponent<BloodstreamComponent>(speaker);
             ticksPerUpdate = (int) Math.Ceiling(blood.AdjustedUpdateInterval.TotalSeconds * tickRate) + 2;
             Assert.That(server.EntMan.HasComponent<StutteringAccentComponent>(speaker), Is.False);

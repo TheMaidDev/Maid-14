@@ -16,6 +16,11 @@ namespace Content.Shared.Speech.EntitySystems;
 
 public abstract class SharedStutteringSystem : EntitySystem
 {
+    // MAID BEGIN timed stuttering
+    protected static readonly EntProtoId TimedStutter = "MaidTimedStutter";
+    [Dependency] protected readonly Content.Shared.StatusEffectNew.StatusEffectsSystem TimedEffects = default!;
+    // MAID END timed stuttering
+
     public static readonly ProtoId<StatusEffectPrototype> StutterKey = "Stutter";
 
     [Dependency] private readonly StatusEffectsSystem _statusEffectsSystem = default!;
@@ -27,11 +32,16 @@ public abstract class SharedStutteringSystem : EntitySystem
 
     public virtual void DoRemoveStutterTime(EntityUid uid, double timeRemoved)
     {
+        // MAID timed stuttering
+        if (timeRemoved > 0 && TimedEffects.TryAddTime(uid, TimedStutter, -TimeSpan.FromSeconds(timeRemoved)))
+            return;
+
         _statusEffectsSystem.TryRemoveTime(uid, StutterKey, TimeSpan.FromSeconds(timeRemoved));
     }
 
     public void DoRemoveStutter(EntityUid uid, double timeRemoved)
     {
+        TimedEffects.TryRemoveStatusEffect(uid, TimedStutter); // MAID timed stuttering
        _statusEffectsSystem.TryRemoveStatusEffect(uid, StutterKey);
     }
 }

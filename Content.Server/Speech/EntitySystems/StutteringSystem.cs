@@ -21,7 +21,6 @@ namespace Content.Server.Speech.EntitySystems
 {
     public sealed class StutteringSystem : SharedStutteringSystem
     {
-        [Dependency] private readonly StatusEffectsSystem _statusEffectsSystem = default!;
         [Dependency] private readonly IRobustRandom _random = default!;
 
         // Regex of characters to stutter.
@@ -41,7 +40,12 @@ namespace Content.Server.Speech.EntitySystems
             if (Terminating(uid))
                 return;
 
-            _statusEffectsSystem.TryAddStatusEffect<StutteringAccentComponent>(uid, StutterKey.Id, time, refresh, status); // MAID: use the same timed effect as blood loss recovery
+            // MAID BEGIN timed stuttering
+            if (refresh)
+                TimedEffects.TryUpdateStatusEffectDuration(uid, TimedStutter, time);
+            else
+                TimedEffects.TryAddStatusEffectDuration(uid, TimedStutter, time);
+            // MAID END timed stuttering
         }
 
         private void OnAccent(EntityUid uid, StutteringAccentComponent component, AccentGetEvent args)
