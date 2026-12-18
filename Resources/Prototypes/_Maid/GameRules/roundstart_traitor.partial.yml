@@ -1,0 +1,14 @@
+- type: !PartialOnly entity
+  id: Traitor
+  components:
+  - type: GameRule
+    minPlayers: 3
+    delay:
+      min: 240
+      max: 420
+  - type: AntagSelection
+    selectionTime: PostPlayerSpawn
+    fillWithoutPreferences: true
+    useRoundstartCandidates: true
+    definitions:
+    - !CombineIndex:0 max: 12
