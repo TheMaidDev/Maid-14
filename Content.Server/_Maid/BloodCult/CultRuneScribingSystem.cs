@@ -70,7 +70,7 @@ public sealed class CultRuneScribingSystem : EntitySystem
         var options = ent.Comp.RunePrototypes.Select(rune =>
         {
             var prototype = _prototypes.Index(rune);
-            var needsLabel = prototype.TryGetComponent(out CultTeleportRuneComponent? _, EntityManager.ComponentFactory);
+            var needsLabel = prototype.TryComp(out CultTeleportRuneComponent? _, EntityManager.ComponentFactory);
             return new CultRuneOption(rune, prototype.Name, needsLabel);
         }).ToList();
         _ui.SetUiState(ent.Owner, CultRuneUiKey.Draw, new CultRuneDrawState(options));
@@ -134,7 +134,7 @@ public sealed class CultRuneScribingSystem : EntitySystem
         }
 
         args.Handled = true;
-        var rune = Spawn(args.Rune, location);
+        var rune = SpawnAttachedTo(args.Rune, location);
         if (TryComp<CultTeleportRuneComponent>(rune, out var teleport))
             teleport.Label = args.Label;
 
