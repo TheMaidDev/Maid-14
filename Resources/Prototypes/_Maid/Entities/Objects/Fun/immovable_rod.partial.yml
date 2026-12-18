@@ -5,3 +5,32 @@
     minSpeed: 10
     maxSpeed: 35
   - !Remove type: PointLight
+
+- type: entity
+  id: MaidStationImmovableRod
+  parent: ImmovableRodKeepTiles
+  components:
+  - type: ImmovableRod
+    minSpeed: 10
+    maxSpeed: 35
+    randomizeVelocity: false
+    hitSound:
+      path: /Audio/_Maid/Override/Effects/bang.ogg
+  - type: PointLight
+    radius: 3
+    color: red
+    energy: 2
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.5
+        density: 1
+        hard: false
+        mask:
+        - Impassable
+        - Opaque
+        layer:
+        - Impassable
+        - Opaque
