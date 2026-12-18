@@ -1,0 +1,163 @@
+- type: entity
+  id: ApocalypseRune
+  parent: CollideRune
+  name: dimensional rending rune
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _Maid/Cult/apocalypse.rsi
+    layers: !Clear
+    - state: apoc
+      color: "#F80000"
+  - type: CultRune
+  - type: CultSummoningRune
+
+- type: entity
+  id: Narsie
+  name: Nar’Sie
+  components:
+  - type: Sprite
+    sprite: _Maid/Cult/narsie.rsi
+    drawdepth: 100
+    scale: 0.6, 0.6
+    layers:
+    - state: narsie_spawn_anim
+      shader: unshaded
+      map: [manifestation]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.BloodCultNarSieVisuals.Manifested:
+        manifestation:
+          True: { state: narsie }
+          False: { state: narsie_spawn_anim }
+  - type: BloodCultNarSie
+  - type: RandomWalk
+  - type: Physics
+    bodyType: Dynamic
+  - type: Fixtures
+    fixtures:
+      body:
+        shape: !type:PhysShapeCircle
+          radius: 0.35
+        density: 1
+        restitution: 0.8
+        mask: [None]
+        layer: [None]
+  - type: Clickable
+  - type: MovementIgnoreGravity
+
+- type: entity
+  id: BaseBloodConstruct
+  abstract: true
+  parent: BaseMob
+  name: construct
+  components:
+  - type: Sprite
+    sprite: _Maid/Cult/mobs.rsi
+    state: harvester
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeCircle
+          radius: 0.35
+        density: 300
+        mask: [FlyingMobMask]
+        layer: [FlyingMobLayer]
+  - type: NpcFactionMember
+    factions: [BloodCult]
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3
+    baseSprintSpeed: 3
+  - type: Damageable
+    damageContainer: Biological
+  - type: MobState
+    allowedStates: [Alive, Dead]
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      150: Dead
+  - type: SpawnLootOnDeath
+    deleteOnDeath: true
+    table: !type:AllSelector
+      children:
+      - id: Ash
+  - type: CombatMode
+    canDisarm: false
+  - type: Puller
+    needsHands: false
+  - type: MeleeWeapon
+    hidden: true
+    angle: 30
+    animation: WeaponArcFist
+    attackRate: 0.9
+
+- type: entity
+  id: ReaperConstruct
+  parent: BaseBloodConstruct
+  name: reaper
+  components:
+  - type: BloodCultist
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 20
+        Slash: 20
+        Structural: 80
+
+- type: entity
+  id: JuggernautConstruct
+  parent: BaseBloodConstruct
+  name: juggernaut
+  components:
+  - type: CultConstruct
+  - type: Sprite
+    state: golem
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2
+    baseSprintSpeed: 2
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 25
+        Structural: 90
+
+- type: entity
+  id: ArtificerConstruct
+  parent: BaseBloodConstruct
+  name: artificer
+  components:
+  - type: CultConstruct
+  - type: Sprite
+    state: boneshaper
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.5
+    baseSprintSpeed: 2.5
+  - type: MobThresholds
+    thresholds: !Clear
+      0: Alive
+      50: Dead
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 5
+        Structural: 60
+
+- type: entity
+  id: WraithConstruct
+  parent: BaseBloodConstruct
+  name: wraith
+  components:
+  - type: CultConstruct
+  - type: Sprite
+    state: envoy_of_death
+  - type: MobThresholds
+    thresholds: !Clear
+      0: Alive
+      65: Dead
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 10
+        Slash: 10

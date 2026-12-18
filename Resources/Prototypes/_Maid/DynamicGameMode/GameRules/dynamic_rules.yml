@@ -217,14 +217,10 @@
   parent: BaseGameRule
   components:
   - type: BasicStationEventScheduler
-    scheduledGameRules: !type:AllSelector
-      children:
-      - !type:NestedSelector
-        tableId: BasicCalmEventsTable
-      - !type:NestedSelector
-        tableId: CargoGiftsTable
-      - !type:NestedSelector
-        tableId: CalmPestEventsTable
-      - id: ClosetSkeleton
-      - id: ParadoxCloneSpawn
-      - id: KingRatMigration
+    minimumTimeUntilFirstEvent: 300
+    firstEventVariance: 0
+    minMaxEventTiming:
+      min: 300
+      max: 1500
+    scheduledGameRules: !type:NestedSelector
+      tableId: ArchivedStationEvents

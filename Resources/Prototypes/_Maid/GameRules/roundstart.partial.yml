@@ -1,0 +1,6 @@
+- type: !PartialOnly entity
+  id: RampingStationEventScheduler
+  components:
+  - type: RampingStationEventScheduler
+    scheduledGameRules: !type:NestedSelector
+      tableId: ArchivedGameRulesTable

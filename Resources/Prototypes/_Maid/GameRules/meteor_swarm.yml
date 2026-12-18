@@ -1,0 +1,20 @@
+- type: entity
+  parent: BaseGameRule
+  id: MaidStationMeteorSwarm
+  components:
+  - type: GameRule
+    delay:
+      min: 30
+      max: 30
+  - type: StationEvent
+    weight: 5
+    earliestStart: 30
+    minimumPlayers: 20
+    startAnnouncement: station-event-meteor-swarm-start-announcement
+    endAnnouncement: station-event-meteor-swarm-end-announcement
+    startAudio:
+      path: /Audio/Announcements/meteors.ogg
+      params:
+        volume: -4
+    duration: null
+  - type: ArchivedMeteorSwarm

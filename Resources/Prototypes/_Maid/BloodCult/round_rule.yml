@@ -1,0 +1,64 @@
+- type: gamePreset
+  id: Cult
+  alias: [cult]
+  name: maid-blood-cult-title
+  description: maid-blood-cult-mode-description
+  showInVote: true
+  rules:
+  - Cult
+  - ArchivedStationEventScheduler
+
+- type: entity
+  parent: BaseGameRule
+  id: Cult
+  components:
+  - type: GameRule
+    minPlayers: 20
+  - type: BloodCultRule
+  - type: AntagSelection
+    selectionTime: Manual
+    fillWithoutPreferences: true
+    definitions:
+    - prefRoles: [Cultist]
+      components:
+      - type: BloodCultist
+      mindRoles: [MindRoleBloodCultist]
+      startingGear: BloodCultStartingGear
+      briefing:
+        text: maid-blood-cult-greeting
+        color: DarkRed
+        sound: /Audio/_Goobstation/Ambience/Antag/bloodcult_gain.ogg
+
+- type: startingGear
+  id: BloodCultStartingGear
+  storage:
+    back:
+    - RitualDagger
+    - CultRunicMetal20
+
+- type: antag
+  id: Cultist
+  name: maid-blood-cult-role
+  antagonist: true
+  setPreference: true
+  objective: maid-blood-cult-objective
+
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleBloodCultist
+  name: Blood Cultist Role
+  components:
+  - type: MindRole
+    antagPrototype: Cultist
+    exclusiveAntag: true
+    roleType: TeamAntagonist
+    subtype: maid-blood-cult-role
+
+- type: npcFaction
+  id: BloodCult
+  hostile:
+  - NanoTrasen
+  - SimpleHostile
+  - Xeno
+  - PetsNT
+  - Syndicate

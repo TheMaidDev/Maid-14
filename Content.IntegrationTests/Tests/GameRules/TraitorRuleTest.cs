@@ -92,6 +92,7 @@ public sealed class TraitorRuleTest
         TraitorRuleComponent traitorRule = null;
         await server.WaitPost(() =>
         {
+            ticker.SetGamePreset("Greenshift"); // MAID isolate the traitor rule under test
             var gameRuleEnt = ticker.AddGameRule(TraitorGameRuleProtoId);
             Assert.That(entMan.TryGetComponent<TraitorRuleComponent>(gameRuleEnt, out traitorRule));
 

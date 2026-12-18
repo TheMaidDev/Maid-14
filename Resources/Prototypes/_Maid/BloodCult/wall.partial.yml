@@ -1,0 +1,34 @@
+- type: !PartialOnly entity
+  id: WallCult
+  components:
+  - type: Tag
+    tags: [Wall]
+  - type: RCDDeconstructable
+    cost: 6
+    delay: 2
+    fx: EffectRCDDeconstruct2
+  - type: Destructible
+    thresholds: !Clear
+    - trigger: !type:DamageTrigger
+        damage: 1200
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/_Maid/Override/Effects/metalbreak.ogg
+      - !type:DoActsBehavior
+        acts: [Destruction]
+    - trigger: !type:DamageTrigger
+        damage: 600
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/_Maid/Override/Effects/metalbreak.ogg
+      - !type:ChangeConstructionNodeBehavior
+        node: girder
+      - !type:DoActsBehavior
+        acts: [Destruction]
+  - type: Construction
+    graph: CultGirder
+    node: wall
+  - type: RunicDismantle
+    replacement: CultGirder

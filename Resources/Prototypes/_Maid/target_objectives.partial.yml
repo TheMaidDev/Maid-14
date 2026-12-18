@@ -1,0 +1,39 @@
+- type: !PartialOnly entity
+  id: RandomTraitorAliveObjective
+  components:
+  - type: PickRandomPerson
+    filters:
+    - !CombineIndex:1 blacklist:
+        components: !Clear
+        - KeepAliveCondition
+        - HelpProgressCondition
+
+- type: !PartialOnly entity
+  id: RandomTraitorProgressObjective
+  components:
+  - type: PickRandomPerson
+    filters:
+    - !CombineIndex:2 blacklist:
+        components: !Clear
+        - KeepAliveCondition
+        - HelpProgressCondition
+
+- type: !PartialOnly entity
+  id: RandomCorporateAliveObjective
+  components:
+  - type: PickRandomPerson
+    filters:
+    - !CombineIndex:1 blacklist:
+        components: !Clear
+        - KeepAliveCondition
+        - HelpProgressCondition
+
+- type: !PartialOnly entity
+  id: RandomCorporateProgressObjective
+  components:
+  - type: PickRandomPerson
+    filters:
+    - !CombineIndex:2 blacklist:
+        components: !Clear
+        - KeepAliveCondition
+        - HelpProgressCondition
