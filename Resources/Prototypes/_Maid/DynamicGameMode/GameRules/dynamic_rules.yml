@@ -14,16 +14,14 @@
     # Maid params
     budgetPercentageForRoundStart: 0.5
     maxPointsPerPlayer: 1.5
+    minimumBudgetCap: 14 # Cost of the roundstart Traitor rule
 
     # formula:
     # random (
     #   min(addStartingBudgetPerReadyPlayerMin * readyPlayerCount, maxAddedStartingBudgetPerReadyPlayer),
     #   min(addStartingBudgetPerReadyPlayerMax * readyPlayerCount, maxAddedStartingBudgetPerReadyPlayer)
     # )
-    # Example (with current settings): for 10 players: random(10, 50) (+ random(0, 30) = [10; 80])
-    #                                  for 20 players: random(20, 70) (+ random(0, 30) = [20; 100])
-    #                                  for 50 players: random(50, 70) (+ random(0, 30) = [50; 100])
-    # (https://www.desmos.com/calculator/9co5vrqyf4)
+    # At 20 ready players the bonus is 10-36, before the budget cap and starting floor.
     addStartingBudgetPerReadyPlayerMin: 0.5
     addStartingBudgetPerReadyPlayerMax: 1.8
     maxAddedStartingBudgetPerReadyPlayer: 70
@@ -40,11 +38,15 @@
           weight: 34
           conditions:
           - !type:RuleHasBudgetCondition
+          - !type:RoundStartAntagAvailabilityCondition
           - !type:MaxRuleOccurenceCondition
+          - !type:PlayerCountCondition
+            min: 3
         - id: Nukeops
           weight: 10
           conditions:
           - !type:RuleHasBudgetCondition
+          - !type:RoundStartAntagAvailabilityCondition
           - !type:MaxRuleOccurenceCondition
           - !type:PlayerCountCondition
             min: 20
@@ -52,18 +54,23 @@
           weight: 7
           conditions:
           - !type:RuleHasBudgetCondition
+          - !type:RoundStartAntagAvailabilityCondition
           - !type:MaxRuleOccurenceCondition
+          - !type:PlayerCountCondition
+            min: 20
         - id: Zombie
           weight: 4
           conditions:
           - !type:RuleHasBudgetCondition
+          - !type:RoundStartAntagAvailabilityCondition
           - !type:MaxRuleOccurenceCondition
           - !type:PlayerCountCondition
-            min: 15
+            min: 20
         - id: Changeling
           weight: 15
           conditions:
           - !type:RuleHasBudgetCondition
+          - !type:RoundStartAntagAvailabilityCondition
           - !type:MaxRuleOccurenceCondition
           - !type:PlayerCountCondition
             min: 15
@@ -92,6 +99,7 @@
           weight: 5
           conditions:
           - !type:RuleHasBudgetCondition
+          - !type:RoundStartAntagAvailabilityCondition
           - !type:MaxRuleOccurenceCondition
           - !type:PlayerCountCondition
             min: 10
@@ -119,9 +127,9 @@
           conditions:
           - !type:RuleHasBudgetCondition
           - !type:MaxRuleOccurenceCondition
-            max: 3
+            max: 1
           - !type:PlayerCountCondition
-            min: 5
+            min: 3
           - !type:RoundDurationCondition
             min: 900
         - id: DragonSpawn

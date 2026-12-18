@@ -92,4 +92,10 @@ public sealed partial class DynamicRuleComponent : Component
 
     [DataField]
     public float MaxPointsPerPlayer = 1.5f;
+
+    /// <summary>
+    /// Budget cap floor that keeps low-cost rules affordable at low population.
+    /// </summary>
+    [DataField]
+    public float MinimumBudgetCap;
 }
