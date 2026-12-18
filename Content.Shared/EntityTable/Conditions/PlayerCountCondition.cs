@@ -21,6 +21,8 @@ public sealed partial class PlayerCountCondition : EntityTableCondition
     [DataField]
     public int Max = int.MaxValue;
 
+    public const string PlayerCountContextKey = "PlayerCount"; // MAID dynamic crew count
+
     private static ISharedPlayerManager? _playerManager;
 
     protected override bool EvaluateImplementation(EntityTableSelector root, IEntityManager entMan, IPrototypeManager proto, EntityTableContext ctx)
@@ -28,7 +30,11 @@ public sealed partial class PlayerCountCondition : EntityTableCondition
         // Don't resolve this repeatedly
         _playerManager ??= IoCManager.Resolve<ISharedPlayerManager>();
 
-        var playerCount = _playerManager.PlayerCount;
+        // MAID BEGIN dynamic crew count
+        var playerCount = ctx.TryGetData<int>(PlayerCountContextKey, out var count)
+            ? count
+            : _playerManager.PlayerCount;
+        // MAID END dynamic crew count
 
         return playerCount >= Min && playerCount <= Max;
     }

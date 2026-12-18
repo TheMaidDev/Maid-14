@@ -1,0 +1,217 @@
+- type: !PartialOnly entity
+  id: AnomalySpawn
+  components:
+  - type: GameRule
+    delay:
+      min: 30
+      max: 30
+  - type: StationEvent
+    weight: 10
+
+- type: !PartialOnly entity
+  id: BluespaceArtifact
+  components:
+  - type: StationEvent
+    weight: 5
+
+- type: !PartialOnly entity
+  id: BluespaceLocker
+  components:
+  - type: StationEvent
+    earliestStart: 1
+    reoccurrenceDelay: 5
+    weight: 0
+
+- type: !PartialOnly entity
+  id: BreakerFlip
+  components:
+  - type: StationEvent
+    weight: 10
+
+- type: !PartialOnly entity
+  id: DragonSpawn
+  components:
+  - type: StationEvent
+    earliestStart: 45
+    minimumPlayers: 20
+    weight: 1
+
+- type: !PartialOnly entity
+  id: GasLeak
+  components:
+  - type: GameRule
+    delay:
+      min: 20
+      max: 20
+  - type: StationEvent
+    earliestStart: 10
+    minimumPlayers: 5
+    weight: 5
+
+- type: !PartialOnly entity
+  id: KudzuGrowth
+  components:
+  - type: GameRule
+    delay:
+      min: 50
+      max: 50
+  - type: StationEvent
+    weight: 5
+
+- type: !PartialOnly entity
+  id: LoneOpsSpawn
+  components:
+  - type: StationEvent
+    earliestStart: 55
+    minimumPlayers: 10
+    reoccurrenceDelay: 25
+    weight: 5
+
+- type: !PartialOnly entity
+  id: MassHallucinations
+  components:
+  - type: StationEvent
+    weight: 10
+
+- type: !PartialOnly entity
+  id: MouseMigration
+  components:
+  - type: StationEvent
+    earliestStart: 30
+    minimumPlayers: 35
+    weight: 5
+    duration: 50
+  - type: GameRule
+    delay:
+      min: 0
+      max: 0
+  - type: VentCrittersRule
+    perVentEntries:
+    - id: MobMouse
+      prob: 0.015
+    - id: MobMouse1
+      prob: 0.015
+    - id: MobMouse2
+      prob: 0.015
+    - id: MobRatServant
+      prob: 0.015
+    specialEntries: !Clear
+    - id: SpawnPointGhostRatKing
+      prob: 0.005
+
+- type: !PartialOnly entity
+  id: PowerGridCheck
+  components:
+  - type: GameRule
+    delay:
+      min: 12
+      max: 12
+  - type: StationEvent
+    weight: 10
+
+- type: !PartialOnly entity
+  id: RandomSentience
+  components:
+  - type: StationEvent
+    weight: 10
+
+- type: !PartialOnly entity
+  id: SlimesSpawn
+  components:
+  - type: StationEvent
+    weight: 5
+    duration: 60
+  - type: GameRule
+    delay:
+      min: 0
+      max: 0
+  - type: VentCrittersRule
+    perVentEntries:
+    - id: MobAdultSlimesBlueAngry
+      prob: 0.02
+    - id: MobAdultSlimesGreenAngry
+      prob: 0.02
+    - id: MobAdultSlimesYellowAngry
+      prob: 0.02
+
+- type: !PartialOnly entity
+  id: SolarFlare
+  components:
+  - type: StationEvent
+    weight: 10
+
+- type: !PartialOnly entity
+  id: SpiderClownSpawn
+  components:
+  - type: StationEvent
+    earliestStart: 20
+    minimumPlayers: 15
+    weight: 2
+    duration: 60
+  - type: GameRule
+    delay:
+      min: 0
+      max: 0
+  - type: VentCrittersRule
+    perVentEntries:
+    - id: MobClownSpider
+      prob: 0.05
+
+- type: !PartialOnly entity
+  id: SpiderSpawn
+  components:
+  - type: StationEvent
+    weight: 5
+    duration: 60
+  - type: GameRule
+    delay:
+      min: 0
+      max: 0
+  - type: VentCrittersRule
+    perVentEntries:
+    - id: MobGiantSpiderAngry
+      prob: 0.05
+
+- type: !PartialOnly entity
+  id: GiftsPizzaPartySmall
+  components:
+  - type: StationEvent
+    weight: 10
+
+- type: !PartialOnly entity
+  id: GiftsPizzaPartyLarge
+  components:
+  - type: StationEvent
+    weight: 6
+    earliestStart: 40
+    minimumPlayers: 50
+
+- type: !PartialOnly entity
+  id: GiftsEngineering
+  components:
+  - type: StationEvent
+    weight: 4
+
+- type: !PartialOnly entity
+  id: GiftsJanitor
+  components:
+  - type: StationEvent
+    weight: 8
+
+- type: !PartialOnly entity
+  id: GiftsSpacingSupplies
+  components:
+  - type: StationEvent
+    weight: 6
+
+- type: !PartialOnly entity
+  id: GiftsFireProtection
+  components:
+  - type: StationEvent
+    weight: 3
+
+- type: !PartialOnly entity
+  id: GiftsSecurityGuns
+  components:
+  - type: StationEvent
+    weight: 2
