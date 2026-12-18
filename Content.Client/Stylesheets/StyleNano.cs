@@ -302,20 +302,20 @@ namespace Content.Client.Stylesheets
 
         // Context menu button colors
         public static readonly Color ButtonColorContext = Color.FromHex("#1119");
-        public static readonly Color ButtonColorContextHover = Color.DarkSlateGray;
-        public static readonly Color ButtonColorContextPressed = Color.LightSlateGray;
+        public static readonly Color ButtonColorContextHover = Color.FromHex("#6E8476"); // MAID archived context menu
+        public static readonly Color ButtonColorContextPressed = Color.FromHex("#878F9B"); // MAID archived context menu
         public static readonly Color ButtonColorContextDisabled = Color.Black;
 
         // Examine button colors
         public static readonly Color ExamineButtonColorContext = Color.Transparent;
-        public static readonly Color ExamineButtonColorContextHover = Color.DarkSlateGray;
-        public static readonly Color ExamineButtonColorContextPressed = Color.LightSlateGray;
+        public static readonly Color ExamineButtonColorContextHover = Color.FromHex("#6E8476"); // MAID archived context menu
+        public static readonly Color ExamineButtonColorContextPressed = Color.FromHex("#878F9B"); // MAID archived context menu
         public static readonly Color ExamineButtonColorContextDisabled = Color.FromHex("#26292E"); // MAID legacy palette
 
         // Fancy Tree elements
         public static readonly Color FancyTreeEvenRowColor = Color.FromHex("#31313B"); // MAID legacy palette
         public static readonly Color FancyTreeOddRowColor = FancyTreeEvenRowColor * new Color(0.8f, 0.8f, 0.8f);
-        public static readonly Color FancyTreeSelectedRowColor = Color.FromHex("#373737");
+        public static readonly Color FancyTreeSelectedRowColor = new Color(55, 69, 75); // MAID archived tree
 
         //Used by the APC and SMES menus
         public const string StyleClassPowerStateNone = "PowerStateNone";
@@ -815,7 +815,7 @@ namespace Content.Client.Stylesheets
             var insetBack = new StyleBoxTexture
             {
                 Texture = buttonTex,
-                Modulate = Color.FromHex("#202020"),
+                Modulate = Color.FromHex("#212723"), // MAID archived inset
             };
             insetBack.SetPatchMargin(StyleBox.Margin.All, 10);
 
@@ -1192,7 +1192,7 @@ namespace Content.Client.Stylesheets
                     new SelectorElement(typeof(LineEdit), new[] {LineEdit.StyleClassLineEditNotEditable}, null, null),
                     new[]
                     {
-                        new StyleProperty("font-color", new Color(192, 192, 192)),
+                        new StyleProperty("font-color", new Color(192, 192, 255)), // MAID archived text
                     }),
 
                 new StyleRule(
@@ -1437,8 +1437,14 @@ namespace Content.Client.Stylesheets
                     [new StyleProperty(PanelContainer.StylePropertyPanel, lobbyPanel)]),
                 // MAID END
 
-                // MAID BEGIN archived admin help background
-                Element<PanelContainer>().Class("MaidAHelpBackground")
+                // MAID BEGIN archived panel backgrounds
+                Element<PanelContainer>().Class("MaidChemBackground")
+                    .Prop(PanelContainer.StylePropertyPanel, new StyleBoxFlat(Color.FromHex("#212723"))),
+                Element<PanelContainer>().Class("MaidDescriptionBackground")
+                    .Prop(PanelContainer.StylePropertyPanel, new StyleBoxFlat(Color.FromHex("#242429"))),
+                Element<PanelContainer>().Class("MaidCargoBackground")
+                    .Prop(PanelContainer.StylePropertyPanel, new StyleBoxFlat(Color.FromHex("#25252A"))),
+                Element<PanelContainer>().Class("MaidAdminBackground")
                     .Prop(PanelContainer.StylePropertyPanel, new StyleBoxFlat(Color.FromHex("#25252A"))),
                 // MAID END
                 // MAID BEGIN archived profile panels
@@ -1827,7 +1833,7 @@ namespace Content.Client.Stylesheets
 
                 Element<PanelContainer>().Class("WindowHeadingBackground")
                     .Prop("panel", new StyleBoxTexture(BaseButtonOpenLeft) { Padding = default })
-                    .Prop(Control.StylePropertyModulateSelf, Color.FromHex("#1F1F23")),
+                    .Prop(Control.StylePropertyModulateSelf, Color.FromHex("#1B1B21")), // MAID archived window
 
                 Element<PanelContainer>().Class("WindowHeadingBackgroundLight")
                     .Prop("panel", new StyleBoxTexture(BaseButtonOpenLeft) { Padding = default }),
@@ -1846,24 +1852,24 @@ namespace Content.Client.Stylesheets
                 //The lengths you have to go through to change a background color smh
                 Element<PanelContainer>().Class("PanelBackgroundBaseDark")
                     .Prop("panel", new StyleBoxTexture(BaseButtonOpenBoth) { Padding = default })
-                    .Prop(Control.StylePropertyModulateSelf, Color.FromHex("#1F1F23")),
+                    .Prop(Control.StylePropertyModulateSelf, Color.FromHex("#1B1B21")), // MAID archived window
 
                 Element<PanelContainer>().Class("PanelBackgroundBaseLight") // Goob Station
                     .Prop("panel", new StyleBoxTexture(BaseButtonOpenBoth) { Padding = default })
-                    .Prop(Control.StylePropertyModulateSelf, Color.FromHex("#2d2d2d")),
+                    .Prop(Control.StylePropertyModulateSelf, Color.FromHex("#292B38")), // MAID panel palette
 
                 Element<PanelContainer>().Class("PanelBackgroundLight")
                     .Prop("panel", new StyleBoxTexture(BaseButtonOpenBoth) { Padding = default })
-                    .Prop(Control.StylePropertyModulateSelf, Color.FromHex("#2f2f2f")),
+                    .Prop(Control.StylePropertyModulateSelf, Color.FromHex("#2F2F3B")), // MAID panel palette
 
                 // Window Footer
                 Element<TextureRect>().Class("NTLogoDark")
                     .Prop(TextureRect.StylePropertyTexture, resCache.GetTexture("/Textures/Interface/Nano/ntlogo.svg.png"))
-                    .Prop(Control.StylePropertyModulateSelf, Color.FromHex("#757575")),
+                    .Prop(Control.StylePropertyModulateSelf, Color.FromHex("#7A7A90")), // MAID archived logo
 
                 Element<Label>().Class("WindowFooterText")
                     .Prop(Label.StylePropertyFont, notoSans8)
-                    .Prop(Label.StylePropertyFontColor, Color.FromHex("#757575")),
+                    .Prop(Label.StylePropertyFontColor, Color.FromHex("#7A7A90")), // MAID archived footer
 
                 // X Texture button ---
                 Element<TextureButton>().Class("CrossButtonRed")
@@ -1871,10 +1877,10 @@ namespace Content.Client.Stylesheets
                     .Prop(Control.StylePropertyModulateSelf, DangerousRedFore),
 
                 Element<TextureButton>().Class("CrossButtonRed").Pseudo(TextureButton.StylePseudoClassHover)
-                    .Prop(Control.StylePropertyModulateSelf, Color.FromHex("#7F3636")),
+                    .Prop(Control.StylePropertyModulateSelf, Color.FromHex("#5C4D51")), // MAID archived close button
 
                 Element<TextureButton>().Class("CrossButtonRed").Pseudo(TextureButton.StylePseudoClassHover)
-                    .Prop(Control.StylePropertyModulateSelf, Color.FromHex("#753131")),
+                    .Prop(Control.StylePropertyModulateSelf, Color.FromHex("#5C4D51")), // MAID archived close button
 
                 //
                 Element<TextureButton>().Class("Refresh")
@@ -2064,7 +2070,7 @@ namespace Content.Client.Stylesheets
                     .Prop(PanelContainer.StylePropertyPanel, AngleBorderRect),
 
                 Element<PanelContainer>().Class("BackgroundDark")
-                    .Prop(PanelContainer.StylePropertyPanel, new StyleBoxFlat(Color.FromHex("#202020"))),
+                    .Prop(PanelContainer.StylePropertyPanel, new StyleBoxFlat(Color.FromHex("#26292E"))), // MAID archived dark background
 
                 //PDA - Buttons
                 Element<PdaSettingsButton>().Pseudo(ContainerButton.StylePseudoClassNormal)
@@ -2095,11 +2101,11 @@ namespace Content.Client.Stylesheets
                 //PDA - Text
                 Element<Label>().Class("PdaContentFooterText")
                     .Prop(Label.StylePropertyFont, notoSans10)
-                    .Prop(Label.StylePropertyFontColor, Color.FromHex("#757575")),
+                    .Prop(Label.StylePropertyFontColor, Color.FromHex("#7A7A90")), // MAID archived footer
 
                 Element<Label>().Class("PdaWindowFooterText")
                     .Prop(Label.StylePropertyFont, notoSans10)
-                    .Prop(Label.StylePropertyFontColor, Color.FromHex("#333d3b")),
+                    .Prop(Label.StylePropertyFontColor, Color.FromHex("#4D535D")), // MAID archived footer
 
                 // Fancy Tree
                 Element<ContainerButton>().Identifier(TreeItem.StyleIdentifierTreeButton)

@@ -10,7 +10,7 @@ SPDX-License-Identifier: MIT
 <!-- basically all of this has been changed by goobstation to a new UI, See PR #4780-->
 <BoxContainer xmlns="https://spacestation14.io"
     HorizontalExpand="True">
-    <PanelContainer HorizontalExpand="True">
+    <PanelContainer HorizontalExpand="True" StyleClasses="MaidCargoBackground"> <!-- MAID archived product row -->
         <!-- Btn position hardcoded (args.Button.Parent?.Parent type) in CargoConsoleBUI 71 line -->
         <Button Name="MainButton"
                 ToolTip=""

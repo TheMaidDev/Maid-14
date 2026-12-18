@@ -9,6 +9,7 @@ using Content.Shared.StationRecords;
 using Content.Shared.VendingMachines;
 using Robust.Shared.Audio.Components;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Input;
 
 namespace Content.IntegrationTests.Tests._Maid;
 
@@ -16,6 +17,28 @@ namespace Content.IntegrationTests.Tests._Maid;
 public sealed class InteractionSoundTest : InteractionTest
 {
     protected override string PlayerPrototype => "MobHuman";
+
+    [TestCase("Window")]
+    [TestCase("WindowDirectional")]
+    [TestCase("PlastitaniumWindow")]
+    public async Task EmptyHandKnockPlaysOnce(string prototype)
+    {
+        const string sound = "/Audio/_Maid/Effects/glass_knock.ogg";
+        await SpawnTarget(prototype);
+        await PressKey(EngineKeyFunctions.Use);
+        await RunTicks(3);
+        await Server.WaitAssertion(() =>
+        {
+            var stream = SEntMan.EntityQuery<AudioComponent>().Single(s => s.FileName == sound);
+            Assert.That(stream.ExcludedEntity, Is.EqualTo(SPlayer));
+        });
+        await Client.WaitAssertion(() =>
+        {
+            var streams = CEntMan.EntityQuery<AudioComponent>().Where(s => s.FileName == sound || s.FileName == "/Audio/Effects/glass_knock.ogg").ToList();
+            Assert.That(streams, Has.Count.EqualTo(1));
+            Assert.That(streams[0].FileName, Is.EqualTo(sound));
+        });
+    }
 
     private const string Vend = "/Audio/_Maid/Machines/machine_vend.ogg";
     private const string Keyboard = "/Audio/Machines/Keyboard/keyboard";

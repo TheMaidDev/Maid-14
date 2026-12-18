@@ -1149,7 +1149,7 @@ namespace Content.Client.Lobby.UI
 
                     category.AddChild(new PanelContainer
                     {
-                        PanelOverride = new StyleBoxFlat { BackgroundColor = Color.FromHex("#414141") },
+                        PanelOverride = new StyleBoxFlat { BackgroundColor = Color.FromHex("#464966") }, // MAID archived category
                         Children =
                         {
                             new Label
