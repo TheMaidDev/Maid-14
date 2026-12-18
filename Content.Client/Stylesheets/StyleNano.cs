@@ -425,6 +425,14 @@ namespace Content.Client.Stylesheets
 
 
             // MAID BEGIN archived profile panels
+            var lobbyPanel = new StyleBoxTexture
+            {
+                Texture = maidTexturedBackgroundTex,
+                Mode = StyleBoxTexture.StretchMode.Tile,
+            };
+            lobbyPanel.SetPatchMargin(StyleBox.Margin.All, 24);
+            lobbyPanel.SetContentMarginOverride(StyleBox.Margin.All, 2);
+
             var profilePanel = new StyleBoxTexture
             {
                 Texture = windowBackgroundTex,
@@ -722,13 +730,13 @@ namespace Content.Client.Stylesheets
             placeholder.SetExpandMargin(StyleBox.Margin.All, -5);
             placeholder.Mode = StyleBoxTexture.StretchMode.Tile;
 
-            var itemListBackgroundSelected = new StyleBoxFlat { BackgroundColor = Color.FromHex("#2a2a2a") };
+            var itemListBackgroundSelected = new StyleBoxFlat { BackgroundColor = new Color(75, 75, 90) }; // MAID archived lists
             itemListBackgroundSelected.SetContentMarginOverride(StyleBox.Margin.Vertical, 2);
             itemListBackgroundSelected.SetContentMarginOverride(StyleBox.Margin.Horizontal, 4);
-            var itemListItemBackgroundDisabled = new StyleBoxFlat { BackgroundColor = Color.FromHex("#323232") };
+            var itemListItemBackgroundDisabled = new StyleBoxFlat { BackgroundColor = new Color(10, 10, 20) }; // MAID archived lists
             itemListItemBackgroundDisabled.SetContentMarginOverride(StyleBox.Margin.Vertical, 2);
             itemListItemBackgroundDisabled.SetContentMarginOverride(StyleBox.Margin.Horizontal, 4);
-            var itemListItemBackground = new StyleBoxFlat { BackgroundColor = Color.FromHex("#4b4b4b") };
+            var itemListItemBackground = new StyleBoxFlat { BackgroundColor = new Color(55, 55, 70) }; // MAID archived lists
             itemListItemBackground.SetContentMarginOverride(StyleBox.Margin.Vertical, 2);
             itemListItemBackground.SetContentMarginOverride(StyleBox.Margin.Horizontal, 4);
             var itemListItemBackgroundTransparent = new StyleBoxFlat { BackgroundColor = Color.Transparent };
@@ -772,19 +780,19 @@ namespace Content.Client.Stylesheets
             var sliderFillBox = new StyleBoxTexture
             {
                 Texture = sliderFillTex,
-                Modulate = Color.FromHex("#19181b")
+                Modulate = Color.FromHex("#31313B") // MAID archived slider fill
             };
 
             var sliderBackBox = new StyleBoxTexture
             {
                 Texture = sliderFillTex,
-                Modulate = PanelDark,
+                Modulate = Color.FromHex("#1B1B21"), // MAID archived slider background
             };
 
             var sliderForeBox = new StyleBoxTexture
             {
                 Texture = sliderOutlineTex,
-                Modulate = Color.FromHex("#494949")
+                Modulate = Color.FromHex("#474C55") // MAID archived slider outline
             };
 
             var sliderGrabBox = new StyleBoxTexture
@@ -998,7 +1006,7 @@ namespace Content.Client.Stylesheets
                     new SelectorElement(typeof(Label), null, null, null)),
                     new[]
                     {
-                        new StyleProperty("font-color", Color.FromHex("#E5E5E581")),
+                        new StyleProperty("font-color", Color.FromHex("#3C484881")), // MAID archived disabled labels
                     }),
 
                 // ItemStatus for hands
@@ -1125,25 +1133,37 @@ namespace Content.Client.Stylesheets
                 Element<ContainerButton>().Class(StyleClassStorageButton)
                     .Pseudo(ContainerButton.StylePseudoClassDisabled)
                     .Prop(Control.StylePropertyModulateSelf, ButtonColorDisabled),
-// ListContainer
+                // MAID BEGIN archived list buttons
                 Element<ContainerButton>().Class(ListContainer.StyleClassListContainerButton)
                     .Prop(ContainerButton.StylePropertyStyleBox, listContainerButton),
 
                 Element<ContainerButton>().Class(ListContainer.StyleClassListContainerButton)
                     .Pseudo(ContainerButton.StylePseudoClassNormal)
-                    .Prop(Control.StylePropertyModulateSelf, ButtonColorDefault),
+                    .Prop(Control.StylePropertyModulateSelf, new Color(55, 68, 80)),
 
                 Element<ContainerButton>().Class(ListContainer.StyleClassListContainerButton)
                     .Pseudo(ContainerButton.StylePseudoClassHover)
-                    .Prop(Control.StylePropertyModulateSelf, ButtonColorHovered),
+                    .Prop(Control.StylePropertyModulateSelf, new Color(75, 86, 90)),
 
                 Element<ContainerButton>().Class(ListContainer.StyleClassListContainerButton)
                     .Pseudo(ContainerButton.StylePseudoClassPressed)
-                    .Prop(Control.StylePropertyModulateSelf, ButtonColorPressed),
+                    .Prop(Control.StylePropertyModulateSelf, new Color(75, 86, 90)),
 
                 Element<ContainerButton>().Class(ListContainer.StyleClassListContainerButton)
                     .Pseudo(ContainerButton.StylePseudoClassDisabled)
-                    .Prop(Control.StylePropertyModulateSelf, ButtonColorDisabled),
+                    .Prop(Control.StylePropertyModulateSelf, new Color(10, 12, 20)),
+
+                Element<ContainerButton>().Class("MaidRecipe")
+                    .Prop(ContainerButton.StylePropertyStyleBox, new StyleBoxFlat(Color.White) { ContentMarginLeftOverride = 10 }),
+                Element<ContainerButton>().Class("MaidRecipe").Pseudo(ContainerButton.StylePseudoClassNormal)
+                    .Prop(Control.StylePropertyModulateSelf, new Color(55, 55, 70)),
+                Element<ContainerButton>().Class("MaidRecipe").Pseudo(ContainerButton.StylePseudoClassHover)
+                    .Prop(Control.StylePropertyModulateSelf, new Color(75, 75, 90)),
+                Element<ContainerButton>().Class("MaidRecipe").Pseudo(ContainerButton.StylePseudoClassPressed)
+                    .Prop(Control.StylePropertyModulateSelf, new Color(75, 75, 90)),
+                Element<ContainerButton>().Class("MaidRecipe").Pseudo(ContainerButton.StylePseudoClassDisabled)
+                    .Prop(Control.StylePropertyModulateSelf, new Color(10, 10, 20)),
+                // MAID END archived list buttons
 
                 // Main menu: Make those buttons bigger.
                 new StyleRule(new SelectorChild(
@@ -1347,7 +1367,7 @@ namespace Content.Client.Stylesheets
                 new StyleRule(new SelectorElement(typeof(ItemList), null, null, null), new[]
                 {
                     new StyleProperty(ItemList.StylePropertyBackground,
-                        new StyleBoxFlat {BackgroundColor = Color.FromHex("#202020")}),
+                        new StyleBoxFlat {BackgroundColor = new Color(32, 32, 40)}), // MAID archived lists
                     new StyleProperty(ItemList.StylePropertyItemBackground,
                         itemListItemBackground),
                     new StyleProperty(ItemList.StylePropertyDisabledItemBackground,
@@ -1412,6 +1432,15 @@ namespace Content.Client.Stylesheets
                     new StyleProperty(Label.StylePropertyFontColor, NanoGold),
                 }),
 
+                // MAID BEGIN use the archived lobby texture without changing the existing layout
+                new StyleRule(new SelectorElement(typeof(PanelContainer), new[] {"MaidLobbyPanel"}, null, null),
+                    [new StyleProperty(PanelContainer.StylePropertyPanel, lobbyPanel)]),
+                // MAID END
+
+                // MAID BEGIN archived admin help background
+                Element<PanelContainer>().Class("MaidAHelpBackground")
+                    .Prop(PanelContainer.StylePropertyPanel, new StyleBoxFlat(Color.FromHex("#25252A"))),
+                // MAID END
                 // MAID BEGIN archived profile panels
                 new StyleRule(new SelectorElement(typeof(PanelContainer), new[] {"ArchivedProfilePanel"}, null, null),
                     [new StyleProperty(PanelContainer.StylePropertyPanel, profilePanel)]),
@@ -2021,7 +2050,7 @@ namespace Content.Client.Stylesheets
                 //PDA - Backgrounds
                 Element<PanelContainer>().Class("PdaContentBackground")
                     .Prop(PanelContainer.StylePropertyPanel, BaseButtonOpenBoth)
-                    .Prop(Control.StylePropertyModulateSelf, Color.FromHex("#25252a")),
+                    .Prop(Control.StylePropertyModulateSelf, Color.FromHex("#26292E")), // MAID archived PDA screen
 
                 Element<PanelContainer>().Class("PdaBackground")
                     .Prop(PanelContainer.StylePropertyPanel, BaseButtonOpenBoth)

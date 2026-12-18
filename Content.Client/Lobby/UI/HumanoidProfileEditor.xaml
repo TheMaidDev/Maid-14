@@ -28,37 +28,51 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         <!-- MAID classic profile layout -->
         <ScrollContainer HScrollEnabled="False" ReturnMeasure="True" VerticalExpand="True" Margin="10">
             <BoxContainer Orientation="Vertical" SeparationOverride="10">
-                <ui:HighlightedContainer>
-                    <BoxContainer Orientation="Vertical" SeparationOverride="4">
-                        <Label Text="{Loc 'humanoid-profile-editor-name-label'}" />
-                        <BoxContainer Orientation="Horizontal" SeparationOverride="5">
-                            <LineEdit Name="NameEdit" MinSize="190 0" HorizontalExpand="True" />
+                <PanelContainer StyleClasses="ArchivedProfilePanel">
+                    <BoxContainer Margin="10" Orientation="Vertical" SeparationOverride="6">
+                        <GridContainer Columns="3" HSeparationOverride="5" VSeparationOverride="5">
+                            <Label Text="{Loc 'humanoid-profile-editor-name-label'}" />
+                            <LineEdit Name="NameEdit" MinWidth="205" HorizontalExpand="True" />
                             <Button Name="NameRandomize" Text="{Loc 'humanoid-profile-editor-name-random-button'}" />
-                        </BoxContainer>
+                            <Label Text="{Loc 'maid-profile-clown-name'}" />
+                            <LineEdit Name="ClownNameEdit" MinWidth="205" HorizontalExpand="True" />
+                            <Button Name="ClownRandomize" Text="{Loc 'humanoid-profile-editor-name-random-button'}" />
+                            <Label Text="{Loc 'maid-profile-mime-name'}" />
+                            <LineEdit Name="MimeNameEdit" MinWidth="205" HorizontalExpand="True" />
+                            <Button Name="MimeRandomize" Text="{Loc 'humanoid-profile-editor-name-random-button'}" />
+                            <Label Text="{Loc 'maid-profile-borg-name'}" />
+                            <LineEdit Name="BorgNameEdit" MinWidth="205" HorizontalExpand="True" />
+                            <Button Name="BorgRandomize" Text="{Loc 'humanoid-profile-editor-name-random-button'}" />
+                        </GridContainer>
                         <Button Name="RandomizeEverythingButton" HorizontalAlignment="Center"
                                 Text="{Loc 'humanoid-profile-editor-randomize-everything-button'}" />
-                        <RichTextLabel Name="WarningLabel" MaxWidth="325" HorizontalAlignment="Left" />
+                        <RichTextLabel Name="WarningLabel" MaxWidth="360" HorizontalAlignment="Left" />
                     </BoxContainer>
-                </ui:HighlightedContainer>
-                <ui:HighlightedContainer Name="ProfileHighlight">
-                    <GridContainer Columns="2">
-                        <Button Name="SaveButton" Access="Public" Text="{Loc 'humanoid-profile-editor-save-button'}" />
-                        <Button Name="ResetButton" Disabled="True" Text="{Loc 'humanoid-profile-editor-reset-button'}" />
-                        <Button Name="ImportButton" Text="{Loc 'humanoid-profile-editor-import-button'}" />
-                        <Button Name="ExportButton" Text="{Loc 'humanoid-profile-editor-export-button'}" />
-                        <Button Name="ExportImageButton" Text="{Loc 'humanoid-profile-editor-export-image-button'}" />
-                        <Button Name="OpenImagesButton" Text="{Loc 'humanoid-profile-editor-open-image-button'}" />
-                    </GridContainer>
-                </ui:HighlightedContainer>
+                </PanelContainer>
+                <PanelContainer StyleClasses="ArchivedProfilePanel" Name="ProfileHighlight">
+                    <BoxContainer Margin="8" Orientation="Vertical" SeparationOverride="4">
+                        <BoxContainer>
+                            <Button Name="SaveButton" Access="Public" Text="{Loc 'humanoid-profile-editor-save-button'}" />
+                            <Button Name="ImportButton" HorizontalExpand="True" Text="{Loc 'humanoid-profile-editor-import-button'}" />
+                            <Button Name="ExportButton" HorizontalExpand="True" Text="{Loc 'humanoid-profile-editor-export-button'}" />
+                            <Button Name="ResetButton" HorizontalExpand="True" Disabled="True" Text="{Loc 'humanoid-profile-editor-reset-button'}" />
+                        </BoxContainer>
+                        <BoxContainer>
+                            <Button Name="ExportImageButton" HorizontalExpand="True" Text="{Loc 'humanoid-profile-editor-export-image-button'}" />
+                            <Button Name="OpenImagesButton" HorizontalExpand="True" Text="{Loc 'humanoid-profile-editor-open-image-button'}" />
+                        </BoxContainer>
+                    </BoxContainer>
+                </PanelContainer>
                 <PanelContainer StyleClasses="ArchivedProfilePanel">
                     <BoxContainer Orientation="Vertical" HorizontalAlignment="Center" SeparationOverride="5">
-                        <SpriteView Name="SpriteView" Scale="4 4" Margin="4" />
+                        <Button Name="ShowClothes" Pressed="True" ToggleMode="True" Text="{Loc 'humanoid-profile-editor-clothing'}" HorizontalAlignment="Center" />
+                        <SpriteView Name="SpriteView" Scale="5 5" Margin="4" />
                         <BoxContainer Orientation="Horizontal" HorizontalAlignment="Center" Margin="0 5">
                             <Button Name="SpriteRotateLeft" Text="◀" StyleClasses="OpenRight" />
                             <cc:VSeparator Margin="2 0 3 0" />
                             <Button Name="SpriteRotateRight" Text="▶" StyleClasses="OpenLeft" />
                         </BoxContainer>
-                        <SpriteView Name="SideSpriteView" Scale="4 4" Margin="4" />
+                        <SpriteView Name="SideSpriteView" Scale="5 5" Margin="4" />
                     </BoxContainer>
                 </PanelContainer>
             </BoxContainer>
@@ -66,57 +80,51 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         <PanelContainer StyleClasses="ArchivedProfilePanel" HorizontalExpand="True" VerticalExpand="True" Margin="0 10 10 10">
             <TabContainer Name="TabContainer" VerticalExpand="True">
                 <BoxContainer Orientation="Vertical">
-                    <ScrollContainer VerticalExpand="True">
+                    <!-- MAID measure wrapping controls against the available width -->
+                    <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
                         <!-- appearanceList -->
                         <BoxContainer Orientation="Vertical">
-                            <BoxContainer Margin="10" Orientation="Vertical" HorizontalExpand="True">
-                                <!-- Species -->
-                                <BoxContainer HorizontalExpand="True">
-                                    <Label Text="{Loc 'humanoid-profile-editor-species-label'}" />
-                                    <Control HorizontalExpand="True"/>
-                                    <TextureButton Name="SpeciesInfoButton" Scale="0.3 0.3"
-                                                   VerticalAlignment="Center"
-                                                   ToolTip="{Loc 'humanoid-profile-editor-guidebook-button-tooltip'}"/>
-                                    <OptionButton Name="SpeciesButton" HorizontalAlignment="Right" />
-                                </BoxContainer>
-                                <!--WD EDIT START-->
-                                <!-- Body Type -->
-                                <BoxContainer HorizontalExpand="True">
-                                    <Label Text="{Loc 'humanoid-profile-editor-body-type-label'}"/>
-                                    <Control HorizontalExpand="True"/>
-                                    <OptionButton Name="CBodyTypesButton" HorizontalAlignment="Right" />
-                                </BoxContainer>
-                                <!--WD EDIT END-->
-                                <!-- Age -->
-                                <BoxContainer HorizontalExpand="True">
-                                    <Label Text="{Loc 'humanoid-profile-editor-age-label'}" />
-                                    <Control HorizontalExpand="True"/>
-                                    <LineEdit Name="AgeEdit" MinSize="40 0" HorizontalAlignment="Right" />
-                                </BoxContainer>
-                                <!-- Sex -->
-                                <BoxContainer HorizontalExpand="True">
-                                    <Label Text="{Loc 'humanoid-profile-editor-sex-label'}" />
-                                    <Control HorizontalExpand="True"/>
-                                    <OptionButton Name="SexButton" HorizontalAlignment="Right" />
-                                </BoxContainer>
-                                <BoxContainer HorizontalExpand="True">
-                                    <Label Text="{Loc 'humanoid-profile-editor-voice-label'}" />
-                                    <Control HorizontalExpand="True"/>
-                                    <OptionButton Name="VoiceButton" HorizontalAlignment="Right" />
-                                    <Button Name="VoicePlayButton" Text="▶" MaxWidth="80" />
-                                </BoxContainer>
-                                <!-- Pronouns -->
-                                <BoxContainer HorizontalExpand="True">
-                                    <Label Text="{Loc 'humanoid-profile-editor-pronouns-label'}" />
-                                    <Control HorizontalExpand="True"/>
-                                    <OptionButton Name="PronounsButton" HorizontalAlignment="Right" />
-                                </BoxContainer>
-                                <!-- Show clothing -->
-                                <BoxContainer HorizontalExpand="True">
-                                    <Label Text="{Loc 'humanoid-profile-editor-clothing'}" />
-                                    <Control HorizontalExpand="True"/>
-                                    <Button Name="ShowClothes" Pressed="True" ToggleMode="True" Text="{Loc 'humanoid-profile-editor-clothing-show'}" HorizontalAlignment="Right" />
-                                </BoxContainer>
+                            <!-- MAID archived character controls -->
+                            <BoxContainer Margin="10" Orientation="Vertical" SeparationOverride="10" HorizontalExpand="True">
+                                <WrapContainer LayoutAxis="Horizontal" SeparationOverride="22" CrossSeparationOverride="6">
+                                    <BoxContainer>
+                                        <Label Text="{Loc 'humanoid-profile-editor-sex-label'}" />
+                                        <OptionButton Name="SexButton" />
+                                    </BoxContainer>
+                                    <BoxContainer>
+                                        <Label Text="{Loc 'maid-profile-body'}" />
+                                        <OptionButton Name="CBodyTypesButton" />
+                                    </BoxContainer>
+                                    <BoxContainer>
+                                        <Label Text="{Loc 'humanoid-profile-editor-age-label'}" />
+                                        <LineEdit Name="AgeEdit" MinWidth="40" />
+                                    </BoxContainer>
+                                    <BoxContainer>
+                                        <Label Text="{Loc 'maid-profile-pronouns'}" />
+                                        <OptionButton Name="PronounsButton" />
+                                    </BoxContainer>
+                                </WrapContainer>
+                                <WrapContainer LayoutAxis="Horizontal" SeparationOverride="16" CrossSeparationOverride="6">
+                                    <BoxContainer>
+                                        <Label Text="{Loc 'humanoid-profile-editor-species-label'}" />
+                                        <OptionButton Name="SpeciesButton" />
+                                        <TextureButton Name="SpeciesInfoButton" Scale="0.3 0.3" VerticalAlignment="Center"
+                                                       ToolTip="{Loc 'humanoid-profile-editor-guidebook-button-tooltip'}"/>
+                                    </BoxContainer>
+                                    <BoxContainer>
+                                        <Label Text="{Loc 'maid-profile-uniform'}" />
+                                        <OptionButton Name="UniformChoice" />
+                                    </BoxContainer>
+                                    <BoxContainer>
+                                        <Label Text="{Loc 'maid-profile-bag'}" />
+                                        <OptionButton Name="BagChoice" />
+                                    </BoxContainer>
+                                    <BoxContainer>
+                                        <Label Text="{Loc 'humanoid-profile-editor-voice-label'}" />
+                                        <OptionButton Name="VoiceButton" />
+                                        <Button Name="VoicePlayButton" Text="▶" MaxWidth="80" />
+                                    </BoxContainer>
+                                </WrapContainer>
                                 <!-- Spawn Priority -->
                                 <!-- MAID BEGIN remove-spawn-priority -->
                                 <!--
@@ -151,15 +159,15 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                                 <Slider HorizontalExpand="True" Name="Skin" MinValue="0" MaxValue="100" Value="20" />
                                 <BoxContainer Name="RgbSkinColorContainer" Visible="False" Orientation="Vertical" HorizontalExpand="True"></BoxContainer>
                             </BoxContainer>
-                            <!-- Hair -->
-                            <BoxContainer Margin="10" Orientation="Horizontal">
-                                <humanoid:SingleMarkingPicker Name="HairStylePicker" Category="Hair" />
-                                <humanoid:SingleMarkingPicker Name="FacialHairPicker" Category="FacialHair" />
-                            </BoxContainer>
                             <!-- Eyes -->
                             <BoxContainer Margin="10" Orientation="Vertical">
                                 <Label Text="{Loc 'humanoid-profile-editor-eyes-label'}" />
                                 <humanoid:EyeColorPicker Name="EyeColorPicker" />
+                            </BoxContainer>
+                            <!-- Hair -->
+                            <BoxContainer Margin="10" Orientation="Horizontal">
+                                <humanoid:SingleMarkingPicker Name="HairStylePicker" Category="Hair" />
+                                <humanoid:SingleMarkingPicker Name="FacialHairPicker" Category="FacialHair" />
                             </BoxContainer>
                         </BoxContainer>
                     </ScrollContainer>
