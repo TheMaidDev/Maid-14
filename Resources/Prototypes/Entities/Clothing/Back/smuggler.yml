@@ -34,27 +34,29 @@
     canCollide: false
     bodyType: Static
 
-- type: entity
-  parent: [ BaseSubfloorAnchorStorageAnchored, ClothingBackpackSatchel, BaseMinorContraband ]
-  id: ClothingBackpackSatchelSmuggler
-  name: smuggler's satchel
-  suffix: Empty
-  description: A handy, suspicious looking satchel. Just flat enough to fit underneath floor tiles.
-  components:
-  - type: Sprite
-    sprite: Clothing/Back/Satchels/smuggler.rsi
-    state: icon
+# Maid start
+# - type: entity
+#   parent: [ BaseSubfloorAnchorStorageAnchored, ClothingBackpackSatchel, BaseMinorContraband ]
+#   id: ClothingBackpackSatchelSmuggler
+#   name: smuggler's satchel
+#   suffix: Empty
+#   description: A handy, suspicious looking satchel. Just flat enough to fit underneath floor tiles.
+#   components:
+#   - type: Sprite
+#     sprite: Clothing/Back/Satchels/smuggler.rsi
+#     state: icon
 
-- type: entity
-  parent: [ BaseSubfloorAnchorStorage, ClothingBackpackSatchel, BaseMinorContraband ]
-  id: ClothingBackpackSatchelSmugglerUnanchored
-  name: smuggler's satchel
-  suffix: Empty, Unanchored
-  description: A handy, suspicious looking satchel. Just flat enough to fit underneath floor tiles.
-  components:
-  - type: Sprite
-    sprite: Clothing/Back/Satchels/smuggler.rsi
-    state: icon
+# - type: entity
+#   parent: [ BaseSubfloorAnchorStorage, ClothingBackpackSatchel, BaseMinorContraband ]
+#   id: ClothingBackpackSatchelSmugglerUnanchored
+#   name: smuggler's satchel
+#   suffix: Empty, Unanchored
+#   description: A handy, suspicious looking satchel. Just flat enough to fit underneath floor tiles.
+#   components:
+#   - type: Sprite
+#     sprite: Clothing/Back/Satchels/smuggler.rsi
+#     state: icon
+# Maid end
 
 - type: entity
   parent: [ BaseSubfloorAnchorStorageAnchored, BriefcaseSyndie, BaseMinorContraband ]
@@ -94,18 +96,20 @@
               range: 1, 2
             weight: 5
 
-- type: entity
-  parent: ClothingBackpackSatchelSmuggler
-  id: ClothingBackpackSatchelSmugglerFilled
-  suffix: Smuggler, Do Not Map
-  components:
-  - type: Sprite
-    sprite: Clothing/Back/Satchels/smuggler.rsi
-    state: icon
-  - type: EntityTableContainerFill
-    containers:
-      storagebase: !type:NestedSelector
-        tableId: FillSmugglerBackpack
+# Maid start
+# - type: entity
+#   parent: ClothingBackpackSatchelSmuggler
+#   id: ClothingBackpackSatchelSmugglerFilled
+#   suffix: Smuggler, Do Not Map
+#   components:
+#   - type: Sprite
+#     sprite: Clothing/Back/Satchels/smuggler.rsi
+#     state: icon
+#   - type: EntityTableContainerFill
+#     containers:
+#       storagebase: !type:NestedSelector
+#         tableId: FillSmugglerBackpack
+# Maid end
 
 - type: entity
   parent: MarkerBase

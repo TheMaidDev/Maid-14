@@ -1,0 +1,11 @@
+- type: entity
+  parent: BaseFigurine
+  id: ToyFigurineSuperMatter
+  name: Super Matter
+  description: A figurine depicting a crystal of supermatter, that appears to be breaking apart?
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Supermatter/supermatter_sliver.rsi
+    state: icon
+  - type: SpeakOnTrigger
+    pack: FigurinesSM
