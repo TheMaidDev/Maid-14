@@ -590,12 +590,12 @@
   # Goobstation
   # MAID BEGIN
   - type: DiseaseProtection
-  incoming:
+    incoming:
     powerModifiers:
       Aerial: 0
     chanceMultipliers:
       Aerial: 0.3
-  outgoing:
+    outgoing:
     powerModifiers:
       Aerial: 0
     chanceMultipliers:
