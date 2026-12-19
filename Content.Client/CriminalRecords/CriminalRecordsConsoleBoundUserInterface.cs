@@ -22,15 +22,15 @@ public sealed class CriminalRecordsConsoleBoundUserInterface : BoundUserInterfac
 {
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    private readonly AccessReaderSystem _accessReader;
+    // [Dependency] private readonly IPlayerManager _playerManager = default!; // MAID server-side login
+    // private readonly AccessReaderSystem _accessReader; // MAID server-side login
 
     private CriminalRecordsConsoleWindow? _window;
     private CrimeHistoryWindow? _historyWindow;
 
     public CriminalRecordsConsoleBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
     {
-        _accessReader = EntMan.System<AccessReaderSystem>();
+        // _accessReader = EntMan.System<AccessReaderSystem>(); // MAID server-side login
     }
 
     protected override void Open()
@@ -39,7 +39,10 @@ public sealed class CriminalRecordsConsoleBoundUserInterface : BoundUserInterfac
 
         var comp = EntMan.GetComponent<CriminalRecordsConsoleComponent>(Owner);
 
-        _window = new(Owner, comp.MaxStringLength, _playerManager, _proto, _random, _accessReader);
+        // MAID BEGIN server-side login
+        _window = new(Owner, comp.MaxStringLength, _proto, _random);
+        _window.LoginButton.OnPressed += _ => SendMessage(new RecordsLoginMessage());
+        // MAID END
         _window.OnKeySelected += key =>
             SendMessage(new SelectStationRecord(key));
         _window.OnFiltersChanged += (type, filterValue) =>
@@ -72,15 +75,14 @@ public sealed class CriminalRecordsConsoleBoundUserInterface : BoundUserInterfac
             _historyWindow.OpenCentered();
     }
 
-    protected override void UpdateState(BoundUserInterfaceState state)
+    // MAID BEGIN records are never stored as shared BUI state
+    protected override void ReceiveMessage(BoundUserInterfaceMessage message)
     {
-        base.UpdateState(state);
-
-        if (state is not CriminalRecordsConsoleState cast)
-            return;
-
-        _window?.UpdateState(cast);
+        base.ReceiveMessage(message);
+        if (message is PrivateRecordsMessage records)
+            _window?.UpdateState(records.State);
     }
+    // MAID END
 
     protected override void Dispose(bool disposing)
     {
