@@ -1,0 +1,5 @@
+- type: startingGear
+  id: ArchivedRevolutionaryGear
+  storage:
+    back:
+    - Flash

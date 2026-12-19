@@ -52,6 +52,10 @@ using Content.Server.Popups;
 using Content.Server.Revolutionary;
 using Content.Server.Revolutionary.Components;
 using Content.Server.Roles;
+using Content.Server.Roles.Jobs; // MAID archive Revolution
+using Content.Shared.Antag; // MAID archive Revolution
+using Content.Shared.GameTicking; // MAID archive Revolution
+using Content.Shared.Players; // MAID archive Revolution
 using Content.Server.RoundEnd;
 using Content.Server.Shuttles.Systems;
 using Content.Server.Station.Systems;
@@ -59,9 +63,12 @@ using Content.Server.Speech.EntitySystems;
 using Content.Server.Speech.Components;
 using Content.Shared.Database;
 using Content.Shared.Flash;
+using Content.Shared.Flash.Components; // MAID archived Revolution
+using Content.Shared.Roles; // MAID archived Revolution
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Humanoid;
 using Content.Shared.IdentityManagement;
+using Content.Shared.Mind; // MAID archived Revolution
 using Content.Shared.Mind.Components;
 using Content.Shared.Mindshield.Components;
 using Content.Shared.Mobs;
@@ -108,6 +115,7 @@ public sealed class RevolutionaryRuleSystem : GameRuleSystem<RevolutionaryRuleCo
     [Dependency] private readonly NpcFactionSystem _npcFaction = default!;
     [Dependency] private readonly PopupSystem _popup = default!;
     [Dependency] private readonly RoleSystem _role = default!;
+    [Dependency] private readonly JobSystem _jobs = default!; // MAID archive Revolution
     [Dependency] private readonly RoundEndSystem _roundEnd = default!;
     [Dependency] private readonly SharedStunSystem _stun = default!;
     [Dependency] private readonly StationSystem _stationSystem = default!;
@@ -128,6 +136,9 @@ public sealed class RevolutionaryRuleSystem : GameRuleSystem<RevolutionaryRuleCo
         SubscribeLocalEvent<HeadRevolutionaryComponent, MobStateChangedEvent>(OnHeadRevMobStateChanged);
 
         SubscribeLocalEvent<RevolutionaryRoleComponent, GetBriefingEvent>(OnGetBriefing);
+        SubscribeLocalEvent<RulePlayerJobsAssignedEvent>(OnArchivedJobsAssigned); // MAID
+        SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnArchivedLateJoin); // MAID
+        SubscribeLocalEvent<HeadRevolutionaryComponent, AfterFlashedEvent>(OnArchivedFlash); // MAID
 
     }
 
@@ -135,11 +146,146 @@ public sealed class RevolutionaryRuleSystem : GameRuleSystem<RevolutionaryRuleCo
     {
         base.Started(uid, component, gameRule, args);
         component.CommandCheck = _timing.CurTime + component.TimerWait;
+
+        // MAID: An admin can also start Revolution after players have spawned.
+        if (GameTicker.RunLevel == GameRunLevel.InRound && TryComp<AntagSelectionComponent>(uid, out var selection))
+            ChooseArchivedHeadRevolutionaries(uid, component, selection, _player.Sessions);
     }
+
+    // MAID BEGIN archive Revolution
+    private void OnArchivedJobsAssigned(RulePlayerJobsAssignedEvent args)
+    {
+        var rules = EntityQueryEnumerator<RevolutionaryRuleComponent, AntagSelectionComponent, ActiveGameRuleComponent>();
+        while (rules.MoveNext(out var uid, out var revolution, out var selection, out _))
+            ChooseArchivedHeadRevolutionaries(uid, revolution, selection, args.Players);
+    }
+
+    private void ChooseArchivedHeadRevolutionaries(
+        EntityUid uid,
+        RevolutionaryRuleComponent revolution,
+        AntagSelectionComponent selection,
+        IEnumerable<ICommonSession> players)
+    {
+        if (selection.SelectionTime != AntagSelectionTime.Manual || selection.AssignmentComplete)
+            return;
+
+        var definition = selection.Definitions[0];
+        var crew = new List<ICommonSession>();
+        var volunteers = new List<ICommonSession>();
+        foreach (var player in players)
+        {
+            if (player.AttachedEntity == null || player.GetMind() is not { } mind ||
+                !_jobs.MindTryGetJob(mind, out var job))
+                continue;
+
+            if (IsCommandJob(job))
+            {
+                revolution.CommandMinds.Add(mind);
+                continue;
+            }
+
+            if (!_antag.IsSessionValid((uid, selection), player, definition) ||
+                !_antag.IsEntityValid(player.AttachedEntity, definition))
+                continue;
+
+            crew.Add(player);
+            if (_antag.HasPrimaryAntagPreference(player, definition))
+                volunteers.Add(player);
+        }
+
+        if (revolution.CommandMinds.Count > 0 && crew.Count > 0)
+        {
+            revolution.ArchivedRules = true;
+            var pool = volunteers.Count > 0 ? volunteers : crew;
+            _antag.ChooseAntags((uid, selection), pool);
+            _antag.AssignPreSelectedSessions((uid, selection));
+            revolution.CommandCheck = _timing.CurTime + TimeSpan.FromMinutes(3);
+            return;
+        }
+
+        GameTicker.EndGameRule(uid);
+        if (GameTicker.IsGameRuleAdded("Traitor"))
+            return;
+
+        var fallback = GameTicker.AddGameRule("Traitor");
+        var backup = Comp<AntagSelectionComponent>(fallback);
+        backup.RoundstartCandidates = players.ToArray();
+        GameTicker.StartGameRule(fallback);
+    }
+
+    private static bool IsCommandJob(JobPrototype job) =>
+        job.Access.Contains("Command") || job.AccessGroups.Contains("AllAccess");
+
+    private void OnArchivedLateJoin(PlayerSpawnCompleteEvent args)
+    {
+        if (!args.LateJoin || args.Player.GetMind() is not { } mind ||
+            !_jobs.MindTryGetJob(mind, out var job) || !IsCommandJob(job))
+            return;
+
+        foreach (var active in GameTicker.GetActiveGameRules())
+        {
+            if (TryComp<RevolutionaryRuleComponent>(active, out var revolution) && revolution.ArchivedRules)
+                revolution.CommandMinds.Add(mind);
+        }
+    }
+
+    private void CheckArchivedOutcome(EntityUid rule, RevolutionaryRuleComponent revolution)
+    {
+        if (_timing.CurTime < revolution.CommandCheck ||
+            !TryComp<AntagSelectionComponent>(rule, out var selection) || !selection.AssignmentComplete)
+            return;
+
+        revolution.CommandCheck = _timing.CurTime + TimeSpan.FromSeconds(30);
+        var headRevolutionaryAlive = selection.AssignedMinds.Any(member =>
+            TryComp<MindComponent>(member.Item1, out var mind) && mind.OwnedEntity is { } body &&
+            HasComp<HeadRevolutionaryComponent>(body) && TryComp<MobStateComponent>(body, out var state) &&
+            state.CurrentState is not (MobState.Dead or MobState.Invalid));
+
+        if (!headRevolutionaryAlive)
+        {
+            revolution.ArchivedOutcome = "rev-lost";
+        }
+        else
+        {
+            var commandAlive = revolution.CommandMinds.Any(member =>
+                TryComp<MindComponent>(member, out var mind) && mind.OwnedEntity is { } body &&
+                _jobs.MindTryGetJob(member, out var job) && IsCommandJob(job) &&
+                TryComp<MobStateComponent>(body, out var state) &&
+                state.CurrentState is not (MobState.Dead or MobState.Invalid) &&
+                _stationSystem.GetOwningStation(body) != null);
+            if (commandAlive)
+                return;
+
+            revolution.ArchivedOutcome = "rev-won";
+        }
+
+        _roundEnd.EndRound();
+    }
+
+    private bool IsArchivedRevolutionActive() => GameTicker.GetActiveGameRules().Any(rule =>
+        TryComp<RevolutionaryRuleComponent>(rule, out var revolution) && revolution.ArchivedRules);
+
+    private void OnArchivedFlash(Entity<HeadRevolutionaryComponent> head, ref AfterFlashedEvent args)
+    {
+        if (args.User != head.Owner || !args.Melee || !HasComp<FlashComponent>(args.Used) ||
+            !IsArchivedRevolutionActive())
+            return;
+
+        var conversion = new AfterRevolutionaryConvertedEvent(args.Target, args.User, args.Used);
+        OnPostConvert(head.Owner, head.Comp, ref conversion);
+    }
+    // MAID END archive Revolution
 
     protected override void ActiveTick(EntityUid uid, RevolutionaryRuleComponent component, GameRuleComponent gameRule, float frameTime)
     {
         base.ActiveTick(uid, component, gameRule, frameTime);
+
+        // MAID: Archive Revolution finishes when either side has lost its leaders.
+        if (component.ArchivedRules)
+        {
+            CheckArchivedOutcome(uid, component);
+            return;
+        }
 
         if (component.CommandCheck <= _timing.CurTime)
         {
@@ -189,12 +335,17 @@ public sealed class RevolutionaryRuleSystem : GameRuleSystem<RevolutionaryRuleCo
     {
         base.AppendRoundEndText(uid, component, gameRule, ref args);
 
-        var revsLost = CheckRevsLose();
-        var commandLost = CheckCommandLose();
-        // This is (revsLost, commandsLost) concatted together
-        // (moony wrote this comment idk what it means)
-        var index = (commandLost ? 1 : 0) | (revsLost ? 2 : 0);
-        args.AddLine(Loc.GetString(Outcomes[index]));
+        if (component.ArchivedRules) // MAID
+        {
+            args.AddLine(Loc.GetString(component.ArchivedOutcome ?? Outcomes[0]));
+        }
+        else
+        {
+            var revsLost = CheckRevsLose();
+            var commandLost = CheckCommandLose();
+            var index = (commandLost ? 1 : 0) | (revsLost ? 2 : 0);
+            args.AddLine(Loc.GetString(Outcomes[index]));
+        }
 
         var sessionData = _antag.GetAntagIdentifiers(uid);
         args.AddLine(Loc.GetString("rev-headrev-count", ("initialCount", sessionData.Count)));
@@ -228,11 +379,11 @@ public sealed class RevolutionaryRuleSystem : GameRuleSystem<RevolutionaryRuleCo
         // GoobStation START - check if headRev's ability enabled
         if (!comp.ConvertAbilityEnabled)
             return;
-        if (!TryComp<RevolutionaryConverterComponent>(ev.Used, out var revconv))
-            return;
-        // Goobstation - Something something check for 30 conditions of mute or otherwise speech impeding shit that makes book pointless
-        if ((HasComp<MumbleAccentComponent>(ev.User) // Muzzles to bypass speech is bad
-            || HasComp<MutedComponent>(ev.User)) && !revconv.BypassMuted) // No speech = No convert but still convert if BYPASS
+        // MAID: A successful melee flash uses the archived conversion rules.
+        var archiveFlash = HasComp<FlashComponent>(ev.Used) && IsArchivedRevolutionActive();
+        if (!archiveFlash &&
+            (!TryComp<RevolutionaryConverterComponent>(ev.Used, out var revconv) ||
+             (HasComp<MumbleAccentComponent>(ev.User) || HasComp<MutedComponent>(ev.User)) && !revconv.BypassMuted))
             return;
         // Goob edit END (for now) of course for now you dumbass
 
@@ -245,6 +396,11 @@ public sealed class RevolutionaryRuleSystem : GameRuleSystem<RevolutionaryRuleCo
             return;
 
         // goob - event instead of whatever the fuck the hascomp obelisk below is (whoever did this needs to be flogged)
+        // MAID: In the archived mode, removing a mindshield does not make command recruitable.
+        if (archiveFlash && (!HasComp<ActorComponent>(ev.Target) ||
+            _jobs.MindTryGetJob(mindId, out var job) && IsCommandJob(job)))
+            return;
+
         var convEv = new BeforeConversionEvent(ev.Target);
         RaiseLocalEvent(ev.Target, ref convEv, true);
 
@@ -335,6 +491,9 @@ public sealed class RevolutionaryRuleSystem : GameRuleSystem<RevolutionaryRuleCo
 
     private void OnHeadRevMobStateChanged(EntityUid uid, HeadRevolutionaryComponent comp, MobStateChangedEvent ev)
     {
+        if (IsArchivedRevolutionActive()) // MAID archived Revolution
+            return;
+
         if (ev.NewMobState == MobState.Dead || ev.NewMobState == MobState.Invalid)
             CheckRevsLose();
     }
@@ -395,6 +554,9 @@ public sealed class RevolutionaryRuleSystem : GameRuleSystem<RevolutionaryRuleCo
     // goob edit - no shuttle call until internal affairs are figured out
     private void OnTryCallEvac(ref CommunicationConsoleCallShuttleAttemptEvent ev)
     {
+        if (IsArchivedRevolutionActive()) // MAID archived Revolution
+            return;
+
         var revs = EntityQuery<RevolutionaryComponent, MobStateComponent>();
         var revenemies = EntityQuery<RevolutionEnemyComponent, MobStateComponent>();
         var minds = EntityQuery<MindContainerComponent>();
