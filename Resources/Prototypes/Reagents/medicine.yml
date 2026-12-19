@@ -589,9 +589,11 @@
         key: Adrenaline # Guess what epinephrine is...
         component: IgnoreSlowOnDamage
         time: 5 # lingers less than hivemind reagent to give it a niche
-      - !type:MovespeedModifier # Goob edit
-        walkSpeedModifier: 1.1
-        sprintSpeedModifier: 1.1
+        # Maid start
+      # - !type:MovespeedModifier # Goob edit
+      #   walkSpeedModifier: 1.1
+      #   sprintSpeedModifier: 1.1
+      # Maid end
       - !type:AdjustConsciousness
         conditions:
         - !type:ReagentThreshold
