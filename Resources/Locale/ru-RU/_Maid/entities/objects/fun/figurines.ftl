@@ -1,2 +1,2 @@
-ent-ToyFigurineSuperMatter = супер материя
+ent-ToyFigurineSuperMatter = суперматерия
   .desc = Фигурка, изображающая кристалл суперматерии, который, по-видимому, раскалывается?
