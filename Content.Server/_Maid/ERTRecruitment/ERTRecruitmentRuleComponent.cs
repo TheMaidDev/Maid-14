@@ -21,8 +21,8 @@ public sealed partial class ERTRecruitmentRuleComponent : Component
     /// </summary>
     [DataField] public TimeSpan OverallPlaytime = TimeSpan.FromHours(0); // TEMP: 10
 
-    public static SoundSpecifier ERTYes = new SoundPathSpecifier("/Audio/Announcements/ert_yes.ogg");
-    public static SoundSpecifier ERTNo = new SoundPathSpecifier("/Audio/Announcements/ert_no.ogg");
+    public static SoundSpecifier ERTYes = new SoundPathSpecifier("/Audio/_Maid/Announcements/ert_yes.ogg");
+    public static SoundSpecifier ERTNo = new SoundPathSpecifier("/Audio/_Maid/Announcements/ert_no.ogg");
 
     [ViewVariables]
     public bool IsBlocked = false;

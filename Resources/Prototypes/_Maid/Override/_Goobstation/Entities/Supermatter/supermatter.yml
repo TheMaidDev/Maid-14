@@ -2,5 +2,11 @@
   id: Supermatter
   components:
   - type: AmbientSound
+    volume: -5
     sound:
-      path: /Audio/_Maid/Override/_Goobstation/Supermatter/calm.ogg
+      path: /Audio/_Maid/Override/White/Supermatter/calm.ogg
+  - type: Supermatter
+    delamSound:
+      path: /Audio/_Maid/Override/White/Supermatter/delamming.ogg
+    dustSound:
+      path: /Audio/_Maid/Override/White/Supermatter/dust.ogg

@@ -1,0 +1,21 @@
+- type: !PartialOnly alertLevels
+  id: stationAlerts
+  levels:
+    gamma:
+      sound:
+        path: /Audio/_Maid/Override/Misc/siren.ogg
+
+- type: !PartialOnly entity
+  id: EmergencyMedipen
+  components:
+  - type: MeleeWeapon
+    soundHit:
+      path: /Audio/_Maid/Override/Weapons/syringe.ogg
+
+- type: !PartialOnly entity
+  id: Revolutionary
+  components:
+  - type: AntagSelection
+    definitions:
+    - !CombineIndex:0 briefing:
+        sound: /Audio/_Maid/Override/White/Revolution/reva_start.ogg
