@@ -2414,3 +2414,9 @@ Entries:
       message: Изменены спрайты декалей на вариант WD2023
   id: 227
   time: '2026-12-19T00:28:01.0000000+00:00'
+- author: TornadoTechnology
+  changes:
+    - type: Tweak
+      message: Изменены треки в лобби на вариант WD2023
+  id: 228
+  time: '2026-12-19T01:33:31.0000000+00:00'
