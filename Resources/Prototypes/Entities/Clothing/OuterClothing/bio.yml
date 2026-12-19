@@ -54,9 +54,6 @@
     sprintModifier: 0.95
   # Goobstation
   # MAID BEGIN
-- type: entity
-  id: ClothingOuterBioGeneral
-  components:
   - type: DiseaseProtection
     incoming:
       powerModifiers:
