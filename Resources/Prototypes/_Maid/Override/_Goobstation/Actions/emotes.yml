@@ -1,0 +1,41 @@
+- type: !PartialOnly emote
+  id: Flip
+  name: chat-emote-name-flip
+  chatMessages: ["chat-emote-msg-flip"]
+  chatTriggers:
+  - flip
+  - flips
+  - flips.
+  - flips!
+  - does a flip
+  - does a flip.
+  - does a flip!
+  - делает сальто # MAID ru emotes
+  - кувыркается # MAID ru emotes
+  - сделал сальто
+  - сделала сальто
+  - устроила сальто
+  - устроил сальто
+  - ебанул сальтуху
+  - ебанула сальтуху
+  - ебашит сальтуху
+  - сальто
+  event: !type:AnimationFlipEmoteEvent
+
+- type: !PartialOnly emote
+  id: Jump
+  name: chat-emote-name-jump
+  chatMessages: ["chat-emote-msg-jump"]
+  chatTriggers:
+  - jump
+  - jumps
+  - jumps.
+  - jumps!
+  - прыгает # MAID ru emotes
+  - подпрыгивает # MAID ru emotes
+  - подскакивает # MAID ru emotes
+  - прыгнула
+  - прыгнул
+  - подпрыгнул
+  - подпрыгнула
+  event: !type:AnimationJumpEmoteEvent
