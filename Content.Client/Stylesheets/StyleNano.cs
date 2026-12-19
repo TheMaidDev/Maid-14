@@ -175,7 +175,10 @@ namespace Content.Client.Stylesheets
                 // Ew, but ok
                 new[]
                 {
-                    $"/Fonts/NotoSans{ds}/NotoSans{ds}-{sv}.ttf",
+                    variation == "Mono-Regular" // MAID legacy typography
+                        ? $"/Fonts/NotoSans{ds}/NotoSans{ds}-{sv}.ttf"
+                        : $"/Fonts/_Maid/IBMPlexSans/IBMPlexSans-{variation}.ttf",
+                    $"/Fonts/NotoSans{ds}/NotoSans{ds}-{sv}.ttf", // MAID glyph fallback
                     $"/Fonts/NotoSans/NotoSansSymbols-{sv}.ttf",
                     "/Fonts/NotoSans/NotoSansSymbols2-Regular.ttf",
                     "/Fonts/NotoSans/NotoSansSC-Regular.ttf",
@@ -258,18 +261,18 @@ namespace Content.Client.Stylesheets
 
         public static readonly Color PanelDark = Color.FromHex("#1E1E22");
 
-        public static readonly Color NanoGold = Color.FromHex("#959595");
-        public static readonly Color GoodGreenFore = Color.FromHex("#31843E");
-        public static readonly Color ConcerningOrangeFore = Color.FromHex("#A5762F");
-        public static readonly Color DangerousRedFore = Color.FromHex("#BB3232");
-        public static readonly Color DisabledFore = Color.FromHex("#5A5A5A");
+        public static readonly Color NanoGold = Color.FromHex("#A2A8B1"); // MAID legacy palette
+        public static readonly Color GoodGreenFore = Color.FromHex("#4D5B5C"); // MAID legacy palette
+        public static readonly Color ConcerningOrangeFore = Color.FromHex("#5C5A4D"); // MAID legacy palette
+        public static readonly Color DangerousRedFore = Color.FromHex("#5C4D5B"); // MAID legacy palette
+        public static readonly Color DisabledFore = Color.FromHex("#26292E"); // MAID legacy palette
 
-        public static readonly Color ButtonColorDefault = Color.FromHex("#4b4b4b");
-        public static readonly Color ButtonColorDefaultRed = Color.FromHex("#D43B3B");
-        public static readonly Color ButtonColorHovered = Color.FromHex("#5d5d5d");
-        public static readonly Color ButtonColorHoveredRed = Color.FromHex("#DF6B6B");
-        public static readonly Color ButtonColorPressed = Color.FromHex("#2a2a2a");
-        public static readonly Color ButtonColorDisabled = Color.FromHex("#323232");
+        public static readonly Color ButtonColorDefault = Color.FromHex("#4D4D5A"); // MAID legacy palette
+        public static readonly Color ButtonColorDefaultRed = Color.FromHex("#992327"); // MAID legacy palette
+        public static readonly Color ButtonColorHovered = Color.FromHex("#59596E"); // MAID legacy palette
+        public static readonly Color ButtonColorHoveredRed = Color.FromHex("#4D5D53"); // MAID legacy palette
+        public static readonly Color ButtonColorPressed = Color.FromHex("#000000"); // MAID legacy palette
+        public static readonly Color ButtonColorDisabled = Color.FromHex("#000000"); // MAID legacy palette
 
         public static readonly Color ButtonColorCautionDefault = Color.FromHex("#ab3232");
         public static readonly Color ButtonColorCautionHovered = Color.FromHex("#cf2f2f");
@@ -299,20 +302,20 @@ namespace Content.Client.Stylesheets
 
         // Context menu button colors
         public static readonly Color ButtonColorContext = Color.FromHex("#1119");
-        public static readonly Color ButtonColorContextHover = Color.DarkSlateGray;
-        public static readonly Color ButtonColorContextPressed = Color.LightSlateGray;
+        public static readonly Color ButtonColorContextHover = Color.FromHex("#6E8476"); // MAID archived context menu
+        public static readonly Color ButtonColorContextPressed = Color.FromHex("#878F9B"); // MAID archived context menu
         public static readonly Color ButtonColorContextDisabled = Color.Black;
 
         // Examine button colors
         public static readonly Color ExamineButtonColorContext = Color.Transparent;
-        public static readonly Color ExamineButtonColorContextHover = Color.DarkSlateGray;
-        public static readonly Color ExamineButtonColorContextPressed = Color.LightSlateGray;
-        public static readonly Color ExamineButtonColorContextDisabled = Color.FromHex("#5A5A5A");
+        public static readonly Color ExamineButtonColorContextHover = Color.FromHex("#6E8476"); // MAID archived context menu
+        public static readonly Color ExamineButtonColorContextPressed = Color.FromHex("#878F9B"); // MAID archived context menu
+        public static readonly Color ExamineButtonColorContextDisabled = Color.FromHex("#26292E"); // MAID legacy palette
 
         // Fancy Tree elements
-        public static readonly Color FancyTreeEvenRowColor = Color.FromHex("#252525");
+        public static readonly Color FancyTreeEvenRowColor = Color.FromHex("#31313B"); // MAID legacy palette
         public static readonly Color FancyTreeOddRowColor = FancyTreeEvenRowColor * new Color(0.8f, 0.8f, 0.8f);
-        public static readonly Color FancyTreeSelectedRowColor = Color.FromHex("#373737");
+        public static readonly Color FancyTreeSelectedRowColor = new Color(55, 69, 75); // MAID archived tree
 
         //Used by the APC and SMES menus
         public const string StyleClassPowerStateNone = "PowerStateNone";
@@ -363,7 +366,7 @@ namespace Content.Client.Stylesheets
             var robotoMonoBold11 = resCache.GetFont("/Fonts/RobotoMono/RobotoMono-Bold.ttf", size: 11);
             var robotoMonoBold12 = resCache.GetFont("/Fonts/RobotoMono/RobotoMono-Bold.ttf", size: 12);
             var robotoMonoBold14 = resCache.GetFont("/Fonts/RobotoMono/RobotoMono-Bold.ttf", size: 14);
-            var windowHeaderTex = resCache.GetTexture("/Textures/Interface/Nano/window_header.png");
+            var windowHeaderTex = resCache.GetTexture("/Textures/_Maid/Interface/Nano/window_header.png"); // MAID archived interface textures
             var windowHeader = new StyleBoxTexture
             {
                 Texture = windowHeaderTex,
@@ -372,7 +375,7 @@ namespace Content.Client.Stylesheets
                 ContentMarginBottomOverride = 0,
                 Mode = StyleBoxTexture.StretchMode.Tile
             };
-            var windowHeaderAlertTex = resCache.GetTexture("/Textures/Interface/Nano/window_header_alert.png");
+            var windowHeaderAlertTex = resCache.GetTexture("/Textures/_Maid/Interface/Nano/window_header_alert.png"); // MAID archived interface textures
             var windowHeaderAlert = new StyleBoxTexture
             {
                 Texture = windowHeaderAlertTex,
@@ -381,24 +384,24 @@ namespace Content.Client.Stylesheets
                 ContentMarginBottomOverride = 0,
                 Mode = StyleBoxTexture.StretchMode.Tile
             };
-            var windowBackgroundTex = resCache.GetTexture("/Textures/Interface/Nano/window_background.png");
+            var windowBackgroundTex = resCache.GetTexture("/Textures/_Maid/Interface/Nano/profile_panel.png"); // MAID archived interface textures
             var windowBackground = new StyleBoxTexture
             {
                 Texture = windowBackgroundTex,
                 Mode = StyleBoxTexture.StretchMode.Tile
             };
-            windowBackground.SetPatchMargin(StyleBox.Margin.All, 6);
+            windowBackground.SetPatchMargin(StyleBox.Margin.All, 2); // MAID archived interface margins
             windowBackground.SetExpandMargin(StyleBox.Margin.All, -1);
 
-            var borderedWindowBackgroundTex = resCache.GetTexture("/Textures/Interface/Nano/window_background_bordered.png");
+            var borderedWindowBackgroundTex = resCache.GetTexture("/Textures/_Maid/Interface/Nano/window_background_bordered.png"); // MAID archived interface textures
             var borderedWindowBackground = new StyleBoxTexture
             {
                 Texture = borderedWindowBackgroundTex,
             };
-            borderedWindowBackground.SetPatchMargin(StyleBox.Margin.All, 3);
+            borderedWindowBackground.SetPatchMargin(StyleBox.Margin.All, 2); // MAID archived interface margins
             borderedWindowBackground.SetContentMarginOverride(StyleBox.Margin.Horizontal, 5);
 
-            var maidTransparentBackgroundTex = resCache.GetTexture("/Textures/Interface/Nano/maid_transparent_background.png");
+            var maidTransparentBackgroundTex = resCache.GetTexture("/Textures/_Maid/Interface/Nano/panel_transparent.png"); // MAID archived interface textures
             var maidTransparentBackground = new StyleBoxTexture
             {
                 Texture = maidTransparentBackgroundTex,
@@ -409,22 +412,41 @@ namespace Content.Client.Stylesheets
             maidTransparentBackground.SetExpandMargin(StyleBox.Margin.All, -4);
             maidTransparentBackground.SetContentMarginOverride(StyleBox.Margin.All, 8);
 
-            var maidTexturedBackgroundTex = resCache.GetTexture("/Textures/Interface/Nano/maid_textured_background.png");
+            var maidTexturedBackgroundTex = resCache.GetTexture("/Textures/_Maid/Interface/Nano/panel_lobby.png"); // MAID archived interface textures
             var maidTexturedBackground = new StyleBoxTexture
             {
                 Texture = maidTexturedBackgroundTex,
                 Mode = StyleBoxTexture.StretchMode.Tile
             };
 
-            maidTexturedBackground.SetPatchMargin(StyleBox.Margin.All, 6);
-            maidTexturedBackground.SetExpandMargin(StyleBox.Margin.All, -2);
+            maidTexturedBackground.SetPatchMargin(StyleBox.Margin.All, 24); // MAID archived interface margins
+            maidTexturedBackground.SetExpandMargin(StyleBox.Margin.All, -4); // MAID archived interface margins
+            maidTexturedBackground.SetContentMarginOverride(StyleBox.Margin.All, 8); // MAID archived interface margins
 
+
+            // MAID BEGIN archived profile panels
+            var lobbyPanel = new StyleBoxTexture
+            {
+                Texture = maidTexturedBackgroundTex,
+                Mode = StyleBoxTexture.StretchMode.Tile,
+            };
+            lobbyPanel.SetPatchMargin(StyleBox.Margin.All, 24);
+            lobbyPanel.SetContentMarginOverride(StyleBox.Margin.All, 2);
+
+            var profilePanel = new StyleBoxTexture
+            {
+                Texture = windowBackgroundTex,
+                Mode = StyleBoxTexture.StretchMode.Tile,
+            };
+            profilePanel.SetPatchMargin(StyleBox.Margin.All, 2);
+            profilePanel.SetExpandMargin(StyleBox.Margin.All, -2);
+            // MAID END archived profile panels
 
             var contextMenuBackground = new StyleBoxTexture
             {
                 Texture = borderedWindowBackgroundTex,
             };
-            contextMenuBackground.SetPatchMargin(StyleBox.Margin.All, 3);
+            contextMenuBackground.SetPatchMargin(StyleBox.Margin.All, 2); // MAID archived interface margins
 
             var invSlotBgTex = resCache.GetTexture("/Textures/Interface/Inventory/inv_slot_background.png");
             var invSlotBg = new StyleBoxTexture
@@ -441,18 +463,18 @@ namespace Content.Client.Stylesheets
             };
             handSlotHighlight.SetPatchMargin(StyleBox.Margin.All, 2);
 
-            var borderedTransparentWindowBackgroundTex = resCache.GetTexture("/Textures/Interface/Nano/transparent_window_background_bordered.png");
+            var borderedTransparentWindowBackgroundTex = resCache.GetTexture("/Textures/_Maid/Interface/Nano/transparent_window_background_bordered.png"); // MAID archived interface textures
             var borderedTransparentWindowBackground = new StyleBoxTexture
             {
                 Texture = borderedTransparentWindowBackgroundTex,
             };
-            borderedTransparentWindowBackground.SetPatchMargin(StyleBox.Margin.All, 3);
+            borderedTransparentWindowBackground.SetPatchMargin(StyleBox.Margin.All, 2); // MAID archived interface margins
 
             var hotbarBackground = new StyleBoxTexture
             {
                 Texture = borderedWindowBackgroundTex,
             };
-            hotbarBackground.SetPatchMargin(StyleBox.Margin.All, 3);
+            hotbarBackground.SetPatchMargin(StyleBox.Margin.All, 2); // MAID archived interface margins
             hotbarBackground.SetExpandMargin(StyleBox.Margin.All, 4);
 
             var buttonStorage = new StyleBoxTexture(BaseButton);
@@ -463,12 +485,12 @@ namespace Content.Client.Stylesheets
 
             var buttonContext = new StyleBoxTexture { Texture = Texture.White };
 
-            var buttonRectTex = resCache.GetTexture("/Textures/Interface/Nano/light_panel_background_bordered.png");
+            var buttonRectTex = resCache.GetTexture("/Textures/_Maid/Interface/Nano/light_panel_background_bordered.png"); // MAID archived interface textures
             var buttonRect = new StyleBoxTexture(BaseButton)
             {
                 Texture = buttonRectTex
             };
-            buttonRect.SetPatchMargin(StyleBox.Margin.All, 3);
+            buttonRect.SetPatchMargin(StyleBox.Margin.All, 2); // MAID archived interface margins
             buttonRect.SetPadding(StyleBox.Margin.All, 2);
             buttonRect.SetContentMarginOverride(StyleBox.Margin.Vertical, 2);
             buttonRect.SetContentMarginOverride(StyleBox.Margin.Horizontal, 2);
@@ -488,13 +510,13 @@ namespace Content.Client.Stylesheets
                 Modulate = ButtonColorDisabled
             };
 
-            var buttonRectActionMenuItemTex = resCache.GetTexture("/Textures/Interface/Nano/black_panel_light_thin_border.png");
+            var buttonRectActionMenuItemTex = resCache.GetTexture("/Textures/_Maid/Interface/Nano/black_panel_light_thin_border.png"); // MAID archived interface textures
             var buttonRectActionMenuRevokedItemTex = resCache.GetTexture("/Textures/Interface/Nano/black_panel_red_thin_border.png");
             var buttonRectActionMenuItem = new StyleBoxTexture(BaseButton)
             {
                 Texture = buttonRectActionMenuItemTex
             };
-            buttonRectActionMenuItem.SetPatchMargin(StyleBox.Margin.All, 3);
+            buttonRectActionMenuItem.SetPatchMargin(StyleBox.Margin.All, 2); // MAID archived interface margins
             buttonRectActionMenuItem.SetPadding(StyleBox.Margin.All, 2);
             buttonRectActionMenuItem.SetContentMarginOverride(StyleBox.Margin.Vertical, 2);
             buttonRectActionMenuItem.SetContentMarginOverride(StyleBox.Margin.Horizontal, 2);
@@ -511,7 +533,7 @@ namespace Content.Client.Stylesheets
                 Modulate = ButtonColorPressed
             };
 
-            var buttonTex = resCache.GetTexture("/Textures/Interface/Nano/button.svg.96dpi.png");
+            var buttonTex = resCache.GetTexture("/Textures/_Maid/Interface/Nano/button.svg.96dpi.png"); // MAID archived interface textures
             var topButtonBase = new StyleBoxTexture
             {
                 Texture = buttonTex,
@@ -572,7 +594,7 @@ namespace Content.Client.Stylesheets
 
             var textureInvertedTriangle = resCache.GetTexture("/Textures/Interface/Nano/inverted_triangle.svg.png");
 
-            var lineEditTex = resCache.GetTexture("/Textures/Interface/Nano/lineedit.png");
+            var lineEditTex = resCache.GetTexture("/Textures/_Maid/Interface/Nano/lineedit.png"); // MAID archived interface textures
             var lineEdit = new StyleBoxTexture
             {
                 Texture = lineEditTex,
@@ -585,34 +607,35 @@ namespace Content.Client.Stylesheets
                 BackgroundColor = ChatBackgroundColor
             };
 
-            var chatSubBGTex = resCache.GetTexture("/Textures/Interface/Nano/chat_sub_background.png");
+            var chatSubBGTex = resCache.GetTexture("/Textures/_Maid/Interface/Nano/chat_sub_background.png"); // MAID archived interface textures
             var chatSubBg = new StyleBoxTexture
             {
                 Texture = chatSubBGTex,
             };
+            chatSubBg.SetPatchMargin(StyleBox.Margin.All, 2); // MAID archived interface margins
             chatSubBg.SetContentMarginOverride(StyleBox.Margin.All, 3);
 
-            var actionSearchBoxTex = resCache.GetTexture("/Textures/Interface/Nano/black_panel_dark_thin_border.png");
+            var actionSearchBoxTex = resCache.GetTexture("/Textures/_Maid/Interface/Nano/black_panel_dark_thin_border.png"); // MAID archived interface textures
             var actionSearchBox = new StyleBoxTexture
             {
                 Texture = actionSearchBoxTex,
             };
-            actionSearchBox.SetPatchMargin(StyleBox.Margin.All, 3);
+            actionSearchBox.SetPatchMargin(StyleBox.Margin.All, 2); // MAID archived interface margins
             actionSearchBox.SetContentMarginOverride(StyleBox.Margin.Horizontal, 5);
 
-            var tabContainerPanelTex = resCache.GetTexture("/Textures/Interface/Nano/tabcontainer_panel.png");
+            var tabContainerPanelTex = resCache.GetTexture("/Textures/_Maid/Interface/Nano/tabcontainer_panel.png"); // MAID archived interface textures
             var tabContainerPanel = new StyleBoxTexture
             {
                 Texture = tabContainerPanelTex,
                 Mode = StyleBoxTexture.StretchMode.Tile
             };
-            tabContainerPanel.SetPatchMargin(StyleBox.Margin.All, 3);
-            tabContainerPanel.SetExpandMargin(StyleBox.Margin.All, -3);
+            tabContainerPanel.SetPatchMargin(StyleBox.Margin.All, 2); // MAID archived interface margins
+            tabContainerPanel.SetExpandMargin(StyleBox.Margin.All, -2); // MAID archived interface margins
 
-            var tabContainerBoxActive = new StyleBoxFlat { BackgroundColor = ButtonColorPressed };
+            var tabContainerBoxActive = new StyleBoxFlat { BackgroundColor = new Color(64, 64, 80) }; // MAID archived interface palette
             tabContainerBoxActive.SetContentMarginOverride(StyleBox.Margin.Horizontal, 5);
 
-            var tabContainerBoxInactive = new StyleBoxFlat { BackgroundColor = Color.FromHex("#202020") };
+            var tabContainerBoxInactive = new StyleBoxFlat { BackgroundColor = new Color(32, 32, 40) }; // MAID archived interface palette
             tabContainerBoxInactive.SetContentMarginOverride(StyleBox.Margin.Horizontal, 5);
 
             var progressBarBackground = new StyleBoxFlat
@@ -677,43 +700,43 @@ namespace Content.Client.Stylesheets
             monotoneFilledButtonOpenBoth.SetPatchMargin(StyleBox.Margin.Horizontal, 0);
 
             // CheckBox
-            var checkBoxTextureChecked = resCache.GetTexture("/Textures/Interface/Nano/checkbox_checked.svg.96dpi.png");
-            var checkBoxTextureUnchecked = resCache.GetTexture("/Textures/Interface/Nano/checkbox_unchecked.svg.96dpi.png");
+            var checkBoxTextureChecked = resCache.GetTexture("/Textures/_Maid/Interface/Nano/checkbox_checked.svg.96dpi.png"); // MAID archived interface textures
+            var checkBoxTextureUnchecked = resCache.GetTexture("/Textures/_Maid/Interface/Nano/checkbox_unchecked.svg.96dpi.png"); // MAID archived interface textures
             var monotoneCheckBoxTextureChecked = resCache.GetTexture("/Textures/Interface/Nano/Monotone/monotone_checkbox_checked.svg.96dpi.png");
             var monotoneCheckBoxTextureUnchecked = resCache.GetTexture("/Textures/Interface/Nano/Monotone/monotone_checkbox_unchecked.svg.96dpi.png");
 
             // Tooltip box
-            var tooltipTexture = resCache.GetTexture("/Textures/Interface/Nano/tooltip.png");
+            var tooltipTexture = resCache.GetTexture("/Textures/_Maid/Interface/Nano/tooltip.png"); // MAID archived interface textures
             var tooltipBox = new StyleBoxTexture
             {
                 Texture = tooltipTexture,
             };
-            tooltipBox.SetPatchMargin(StyleBox.Margin.All, 3);
+            tooltipBox.SetPatchMargin(StyleBox.Margin.All, 2); // MAID archived interface margins
             tooltipBox.SetContentMarginOverride(StyleBox.Margin.Horizontal, 3);
 
             // Whisper box
-            var whisperTexture = resCache.GetTexture("/Textures/Interface/Nano/whisper.png");
+            var whisperTexture = resCache.GetTexture("/Textures/_Maid/Interface/Nano/whisper.png"); // MAID archived interface textures
             var whisperBox = new StyleBoxTexture
             {
                 Texture = whisperTexture,
             };
-            whisperBox.SetPatchMargin(StyleBox.Margin.All, 3);
+            whisperBox.SetPatchMargin(StyleBox.Margin.All, 2); // MAID archived interface margins
             whisperBox.SetContentMarginOverride(StyleBox.Margin.Horizontal, 7);
 
             // Placeholder
-            var placeholderTexture = resCache.GetTexture("/Textures/Interface/Nano/placeholder.png");
+            var placeholderTexture = resCache.GetTexture("/Textures/_Maid/Interface/Nano/placeholder.png"); // MAID archived interface textures
             var placeholder = new StyleBoxTexture { Texture = placeholderTexture };
             placeholder.SetPatchMargin(StyleBox.Margin.All, 19);
             placeholder.SetExpandMargin(StyleBox.Margin.All, -5);
             placeholder.Mode = StyleBoxTexture.StretchMode.Tile;
 
-            var itemListBackgroundSelected = new StyleBoxFlat { BackgroundColor = Color.FromHex("#2a2a2a") };
+            var itemListBackgroundSelected = new StyleBoxFlat { BackgroundColor = new Color(75, 75, 90) }; // MAID archived lists
             itemListBackgroundSelected.SetContentMarginOverride(StyleBox.Margin.Vertical, 2);
             itemListBackgroundSelected.SetContentMarginOverride(StyleBox.Margin.Horizontal, 4);
-            var itemListItemBackgroundDisabled = new StyleBoxFlat { BackgroundColor = Color.FromHex("#323232") };
+            var itemListItemBackgroundDisabled = new StyleBoxFlat { BackgroundColor = new Color(10, 10, 20) }; // MAID archived lists
             itemListItemBackgroundDisabled.SetContentMarginOverride(StyleBox.Margin.Vertical, 2);
             itemListItemBackgroundDisabled.SetContentMarginOverride(StyleBox.Margin.Horizontal, 4);
-            var itemListItemBackground = new StyleBoxFlat { BackgroundColor = Color.FromHex("#4b4b4b") };
+            var itemListItemBackground = new StyleBoxFlat { BackgroundColor = new Color(55, 55, 70) }; // MAID archived lists
             itemListItemBackground.SetContentMarginOverride(StyleBox.Margin.Vertical, 2);
             itemListItemBackground.SetContentMarginOverride(StyleBox.Margin.Horizontal, 4);
             var itemListItemBackgroundTransparent = new StyleBoxFlat { BackgroundColor = Color.Transparent };
@@ -728,7 +751,7 @@ namespace Content.Client.Stylesheets
             };
 
             // NanoHeading
-            var nanoHeadingTex = resCache.GetTexture("/Textures/Interface/Nano/nanoheading.svg.96dpi.png");
+            var nanoHeadingTex = resCache.GetTexture("/Textures/_Maid/Interface/Nano/nanoheading.svg.96dpi.png"); // MAID archived interface textures
             var nanoHeadingBox = new StyleBoxTexture
             {
                 Texture = nanoHeadingTex,
@@ -742,7 +765,7 @@ namespace Content.Client.Stylesheets
             nanoHeadingBox.SetPatchMargin(StyleBox.Margin.Left | StyleBox.Margin.Bottom, 2);
 
             // Stripe background
-            var stripeBackTex = resCache.GetTexture("/Textures/Interface/Nano/stripeback.svg.96dpi.png");
+            var stripeBackTex = resCache.GetTexture("/Textures/_Maid/Interface/Nano/stripeback.svg.96dpi.png"); // MAID archived interface textures
             var stripeBack = new StyleBoxTexture
             {
                 Texture = stripeBackTex,
@@ -750,26 +773,26 @@ namespace Content.Client.Stylesheets
             };
 
             // Slider
-            var sliderOutlineTex = resCache.GetTexture("/Textures/Interface/Nano/slider_outline.svg.96dpi.png");
-            var sliderFillTex = resCache.GetTexture("/Textures/Interface/Nano/slider_fill.svg.96dpi.png");
-            var sliderGrabTex = resCache.GetTexture("/Textures/Interface/Nano/slider_grabber.svg.96dpi.png");
+            var sliderOutlineTex = resCache.GetTexture("/Textures/_Maid/Interface/Nano/slider_outline.svg.96dpi.png"); // MAID archived interface textures
+            var sliderFillTex = resCache.GetTexture("/Textures/_Maid/Interface/Nano/slider_fill.svg.96dpi.png"); // MAID archived interface textures
+            var sliderGrabTex = resCache.GetTexture("/Textures/_Maid/Interface/Nano/slider_grabber.svg.96dpi.png"); // MAID archived interface textures
 
             var sliderFillBox = new StyleBoxTexture
             {
                 Texture = sliderFillTex,
-                Modulate = Color.FromHex("#19181b")
+                Modulate = Color.FromHex("#31313B") // MAID archived slider fill
             };
 
             var sliderBackBox = new StyleBoxTexture
             {
                 Texture = sliderFillTex,
-                Modulate = PanelDark,
+                Modulate = Color.FromHex("#1B1B21"), // MAID archived slider background
             };
 
             var sliderForeBox = new StyleBoxTexture
             {
                 Texture = sliderOutlineTex,
-                Modulate = Color.FromHex("#494949")
+                Modulate = Color.FromHex("#474C55") // MAID archived slider outline
             };
 
             var sliderGrabBox = new StyleBoxTexture
@@ -792,7 +815,7 @@ namespace Content.Client.Stylesheets
             var insetBack = new StyleBoxTexture
             {
                 Texture = buttonTex,
-                Modulate = Color.FromHex("#202020"),
+                Modulate = Color.FromHex("#212723"), // MAID archived inset
             };
             insetBack.SetPatchMargin(StyleBox.Margin.All, 10);
 
@@ -983,7 +1006,7 @@ namespace Content.Client.Stylesheets
                     new SelectorElement(typeof(Label), null, null, null)),
                     new[]
                     {
-                        new StyleProperty("font-color", Color.FromHex("#E5E5E581")),
+                        new StyleProperty("font-color", Color.FromHex("#3C484881")), // MAID archived disabled labels
                     }),
 
                 // ItemStatus for hands
@@ -1110,25 +1133,37 @@ namespace Content.Client.Stylesheets
                 Element<ContainerButton>().Class(StyleClassStorageButton)
                     .Pseudo(ContainerButton.StylePseudoClassDisabled)
                     .Prop(Control.StylePropertyModulateSelf, ButtonColorDisabled),
-// ListContainer
+                // MAID BEGIN archived list buttons
                 Element<ContainerButton>().Class(ListContainer.StyleClassListContainerButton)
                     .Prop(ContainerButton.StylePropertyStyleBox, listContainerButton),
 
                 Element<ContainerButton>().Class(ListContainer.StyleClassListContainerButton)
                     .Pseudo(ContainerButton.StylePseudoClassNormal)
-                    .Prop(Control.StylePropertyModulateSelf, ButtonColorDefault),
+                    .Prop(Control.StylePropertyModulateSelf, new Color(55, 68, 80)),
 
                 Element<ContainerButton>().Class(ListContainer.StyleClassListContainerButton)
                     .Pseudo(ContainerButton.StylePseudoClassHover)
-                    .Prop(Control.StylePropertyModulateSelf, ButtonColorHovered),
+                    .Prop(Control.StylePropertyModulateSelf, new Color(75, 86, 90)),
 
                 Element<ContainerButton>().Class(ListContainer.StyleClassListContainerButton)
                     .Pseudo(ContainerButton.StylePseudoClassPressed)
-                    .Prop(Control.StylePropertyModulateSelf, ButtonColorPressed),
+                    .Prop(Control.StylePropertyModulateSelf, new Color(75, 86, 90)),
 
                 Element<ContainerButton>().Class(ListContainer.StyleClassListContainerButton)
                     .Pseudo(ContainerButton.StylePseudoClassDisabled)
-                    .Prop(Control.StylePropertyModulateSelf, ButtonColorDisabled),
+                    .Prop(Control.StylePropertyModulateSelf, new Color(10, 12, 20)),
+
+                Element<ContainerButton>().Class("MaidRecipe")
+                    .Prop(ContainerButton.StylePropertyStyleBox, new StyleBoxFlat(Color.White) { ContentMarginLeftOverride = 10 }),
+                Element<ContainerButton>().Class("MaidRecipe").Pseudo(ContainerButton.StylePseudoClassNormal)
+                    .Prop(Control.StylePropertyModulateSelf, new Color(55, 55, 70)),
+                Element<ContainerButton>().Class("MaidRecipe").Pseudo(ContainerButton.StylePseudoClassHover)
+                    .Prop(Control.StylePropertyModulateSelf, new Color(75, 75, 90)),
+                Element<ContainerButton>().Class("MaidRecipe").Pseudo(ContainerButton.StylePseudoClassPressed)
+                    .Prop(Control.StylePropertyModulateSelf, new Color(75, 75, 90)),
+                Element<ContainerButton>().Class("MaidRecipe").Pseudo(ContainerButton.StylePseudoClassDisabled)
+                    .Prop(Control.StylePropertyModulateSelf, new Color(10, 10, 20)),
+                // MAID END archived list buttons
 
                 // Main menu: Make those buttons bigger.
                 new StyleRule(new SelectorChild(
@@ -1157,7 +1192,7 @@ namespace Content.Client.Stylesheets
                     new SelectorElement(typeof(LineEdit), new[] {LineEdit.StyleClassLineEditNotEditable}, null, null),
                     new[]
                     {
-                        new StyleProperty("font-color", new Color(192, 192, 192)),
+                        new StyleProperty("font-color", new Color(192, 192, 255)), // MAID archived text
                     }),
 
                 new StyleRule(
@@ -1265,14 +1300,6 @@ namespace Content.Client.Stylesheets
                     new StyleProperty("font", notoSansItalic12),
                 }),
 
-                new StyleRule(new SelectorChild(
-                    new SelectorElement(typeof(PanelContainer), new[] {"speechBox", "emoteBox"}, null, null),
-                    new SelectorElement(typeof(RichTextLabel), null, null, null)),
-                    new[]
-                {
-                    new StyleProperty("font", notoSansItalic12),
-                }),
-
                 new StyleRule(new SelectorElement(typeof(RichTextLabel), new[] {StyleClassLabelKeyText}, null, null), new[]
                 {
                     new StyleProperty(Label.StylePropertyFont, notoSansBold12),
@@ -1340,7 +1367,7 @@ namespace Content.Client.Stylesheets
                 new StyleRule(new SelectorElement(typeof(ItemList), null, null, null), new[]
                 {
                     new StyleProperty(ItemList.StylePropertyBackground,
-                        new StyleBoxFlat {BackgroundColor = Color.FromHex("#202020")}),
+                        new StyleBoxFlat {BackgroundColor = new Color(32, 32, 40)}), // MAID archived lists
                     new StyleProperty(ItemList.StylePropertyItemBackground,
                         itemListItemBackground),
                     new StyleProperty(ItemList.StylePropertyDisabledItemBackground,
@@ -1404,6 +1431,26 @@ namespace Content.Client.Stylesheets
                     new StyleProperty(Label.StylePropertyFont, notoSansBold16),
                     new StyleProperty(Label.StylePropertyFontColor, NanoGold),
                 }),
+
+                // MAID BEGIN use the archived lobby texture without changing the existing layout
+                new StyleRule(new SelectorElement(typeof(PanelContainer), new[] {"MaidLobbyPanel"}, null, null),
+                    [new StyleProperty(PanelContainer.StylePropertyPanel, lobbyPanel)]),
+                // MAID END
+
+                // MAID BEGIN archived panel backgrounds
+                Element<PanelContainer>().Class("MaidChemBackground")
+                    .Prop(PanelContainer.StylePropertyPanel, new StyleBoxFlat(Color.FromHex("#212723"))),
+                Element<PanelContainer>().Class("MaidDescriptionBackground")
+                    .Prop(PanelContainer.StylePropertyPanel, new StyleBoxFlat(Color.FromHex("#242429"))),
+                Element<PanelContainer>().Class("MaidCargoBackground")
+                    .Prop(PanelContainer.StylePropertyPanel, new StyleBoxFlat(Color.FromHex("#25252A"))),
+                Element<PanelContainer>().Class("MaidAdminBackground")
+                    .Prop(PanelContainer.StylePropertyPanel, new StyleBoxFlat(Color.FromHex("#25252A"))),
+                // MAID END
+                // MAID BEGIN archived profile panels
+                new StyleRule(new SelectorElement(typeof(PanelContainer), new[] {"ArchivedProfilePanel"}, null, null),
+                    [new StyleProperty(PanelContainer.StylePropertyPanel, profilePanel)]),
+                // MAID END archived profile panels
 
                 // Bigger Label
                 new StyleRule(new SelectorElement(typeof(Label), new[] {StyleClassLabelHeadingBigger}, null, null),
@@ -1786,7 +1833,7 @@ namespace Content.Client.Stylesheets
 
                 Element<PanelContainer>().Class("WindowHeadingBackground")
                     .Prop("panel", new StyleBoxTexture(BaseButtonOpenLeft) { Padding = default })
-                    .Prop(Control.StylePropertyModulateSelf, Color.FromHex("#1F1F23")),
+                    .Prop(Control.StylePropertyModulateSelf, Color.FromHex("#1B1B21")), // MAID archived window
 
                 Element<PanelContainer>().Class("WindowHeadingBackgroundLight")
                     .Prop("panel", new StyleBoxTexture(BaseButtonOpenLeft) { Padding = default }),
@@ -1805,24 +1852,24 @@ namespace Content.Client.Stylesheets
                 //The lengths you have to go through to change a background color smh
                 Element<PanelContainer>().Class("PanelBackgroundBaseDark")
                     .Prop("panel", new StyleBoxTexture(BaseButtonOpenBoth) { Padding = default })
-                    .Prop(Control.StylePropertyModulateSelf, Color.FromHex("#1F1F23")),
+                    .Prop(Control.StylePropertyModulateSelf, Color.FromHex("#1B1B21")), // MAID archived window
 
                 Element<PanelContainer>().Class("PanelBackgroundBaseLight") // Goob Station
                     .Prop("panel", new StyleBoxTexture(BaseButtonOpenBoth) { Padding = default })
-                    .Prop(Control.StylePropertyModulateSelf, Color.FromHex("#2d2d2d")),
+                    .Prop(Control.StylePropertyModulateSelf, Color.FromHex("#292B38")), // MAID panel palette
 
                 Element<PanelContainer>().Class("PanelBackgroundLight")
                     .Prop("panel", new StyleBoxTexture(BaseButtonOpenBoth) { Padding = default })
-                    .Prop(Control.StylePropertyModulateSelf, Color.FromHex("#2f2f2f")),
+                    .Prop(Control.StylePropertyModulateSelf, Color.FromHex("#2F2F3B")), // MAID panel palette
 
                 // Window Footer
                 Element<TextureRect>().Class("NTLogoDark")
                     .Prop(TextureRect.StylePropertyTexture, resCache.GetTexture("/Textures/Interface/Nano/ntlogo.svg.png"))
-                    .Prop(Control.StylePropertyModulateSelf, Color.FromHex("#757575")),
+                    .Prop(Control.StylePropertyModulateSelf, Color.FromHex("#7A7A90")), // MAID archived logo
 
                 Element<Label>().Class("WindowFooterText")
                     .Prop(Label.StylePropertyFont, notoSans8)
-                    .Prop(Label.StylePropertyFontColor, Color.FromHex("#757575")),
+                    .Prop(Label.StylePropertyFontColor, Color.FromHex("#7A7A90")), // MAID archived footer
 
                 // X Texture button ---
                 Element<TextureButton>().Class("CrossButtonRed")
@@ -1830,10 +1877,10 @@ namespace Content.Client.Stylesheets
                     .Prop(Control.StylePropertyModulateSelf, DangerousRedFore),
 
                 Element<TextureButton>().Class("CrossButtonRed").Pseudo(TextureButton.StylePseudoClassHover)
-                    .Prop(Control.StylePropertyModulateSelf, Color.FromHex("#7F3636")),
+                    .Prop(Control.StylePropertyModulateSelf, Color.FromHex("#5C4D51")), // MAID archived close button
 
                 Element<TextureButton>().Class("CrossButtonRed").Pseudo(TextureButton.StylePseudoClassHover)
-                    .Prop(Control.StylePropertyModulateSelf, Color.FromHex("#753131")),
+                    .Prop(Control.StylePropertyModulateSelf, Color.FromHex("#5C4D51")), // MAID archived close button
 
                 //
                 Element<TextureButton>().Class("Refresh")
@@ -2009,7 +2056,7 @@ namespace Content.Client.Stylesheets
                 //PDA - Backgrounds
                 Element<PanelContainer>().Class("PdaContentBackground")
                     .Prop(PanelContainer.StylePropertyPanel, BaseButtonOpenBoth)
-                    .Prop(Control.StylePropertyModulateSelf, Color.FromHex("#25252a")),
+                    .Prop(Control.StylePropertyModulateSelf, Color.FromHex("#26292E")), // MAID archived PDA screen
 
                 Element<PanelContainer>().Class("PdaBackground")
                     .Prop(PanelContainer.StylePropertyPanel, BaseButtonOpenBoth)
@@ -2023,7 +2070,7 @@ namespace Content.Client.Stylesheets
                     .Prop(PanelContainer.StylePropertyPanel, AngleBorderRect),
 
                 Element<PanelContainer>().Class("BackgroundDark")
-                    .Prop(PanelContainer.StylePropertyPanel, new StyleBoxFlat(Color.FromHex("#202020"))),
+                    .Prop(PanelContainer.StylePropertyPanel, new StyleBoxFlat(Color.FromHex("#26292E"))), // MAID archived dark background
 
                 //PDA - Buttons
                 Element<PdaSettingsButton>().Pseudo(ContainerButton.StylePseudoClassNormal)
@@ -2054,11 +2101,11 @@ namespace Content.Client.Stylesheets
                 //PDA - Text
                 Element<Label>().Class("PdaContentFooterText")
                     .Prop(Label.StylePropertyFont, notoSans10)
-                    .Prop(Label.StylePropertyFontColor, Color.FromHex("#757575")),
+                    .Prop(Label.StylePropertyFontColor, Color.FromHex("#7A7A90")), // MAID archived footer
 
                 Element<Label>().Class("PdaWindowFooterText")
                     .Prop(Label.StylePropertyFont, notoSans10)
-                    .Prop(Label.StylePropertyFontColor, Color.FromHex("#333d3b")),
+                    .Prop(Label.StylePropertyFontColor, Color.FromHex("#4D535D")), // MAID archived footer
 
                 // Fancy Tree
                 Element<ContainerButton>().Identifier(TreeItem.StyleIdentifierTreeButton)

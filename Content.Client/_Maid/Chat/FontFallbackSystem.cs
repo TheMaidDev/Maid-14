@@ -1,4 +1,5 @@
 using System.Text;
+using Content.Client.Stylesheets;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface.RichText;
@@ -37,7 +38,21 @@ public sealed class FontFallbackSystem : EntitySystem
 
     private Font? Hijack(ProtoId<FontPrototype> protoId, int size)
     {
-        if (protoId == FallbackFont || !_prototype.TryIndex(protoId, out var proto))
+        var variation = protoId.Id switch
+        {
+            "Default" => "Regular",
+            "DefaultItalic" => "Italic",
+            "DefaultBold" => "Bold",
+            "DefaultBoldItalic" => "BoldItalic",
+            _ => null,
+        };
+        if (variation is not null)
+            return _resourceCache.NotoStack(variation, size);
+
+        if (protoId.Id == "Bedstead")
+            return StyleBase.GetClassicSpeechFont(_resourceCache, size);
+
+        if (!_prototype.TryIndex(protoId, out var proto))
             return null;
 
         var font = new VectorFont(_resourceCache.GetResource<FontResource>(proto.Path), size);

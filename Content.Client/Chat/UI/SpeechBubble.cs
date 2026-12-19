@@ -99,7 +99,9 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Linq; // MAID classic speech palette
 using System.Numerics;
+using Content.Client.Stylesheets; // MAID legacy typography
 using Content.Shared.CCVar;
 using Content.Shared.Chat;
 using Content.Shared.Speech;
@@ -316,7 +318,19 @@ namespace Content.Client.Chat.UI
                 MaxWidth = SpeechMaxWidth,
             };
 
-            label.SetMessage(FormatSpeech(message.WrappedMessage, fontColor));
+            // MAID BEGIN classic speech bubbles
+            if (message.Channel == ChatChannel.Emotes && !ConfigManager.GetCVar(CCVars.ChatEnableFancyBubbles))
+            {
+                label.StyleClasses.Add(StyleBase.StyleClassClassicSpeech);
+                var emote = FormattedMessage.EscapeText(FormattedMessage.RemoveMarkupOrThrow(message.Message));
+                label.SetMessage(FormatSpeech(emote, fontColor));
+            }
+            else
+            {
+                label.StyleClasses.Add(StyleBase.StyleClassItalic);
+                label.SetMessage(FormatSpeech(message.WrappedMessage, fontColor));
+            }
+            // MAID END classic speech bubbles
 
             var panel = new PanelContainer
             {
@@ -343,10 +357,26 @@ namespace Content.Client.Chat.UI
             {
                 var label = new RichTextLabel
                 {
-                    MaxWidth = SpeechMaxWidth
+                    MaxWidth = SpeechMaxWidth,
+                    StyleClasses = { StyleBase.StyleClassClassicSpeech }, // MAID legacy typography
                 };
 
-                label.SetMessage(ExtractAndFormatSpeechSubstring(message, "BubbleContent", fontColor));
+                // MAID BEGIN classic speech palette
+                var text = SharedChatSystem.GetStringInsideTag(message, "BubbleContent");
+                var header = SharedChatSystem.GetStringInsideTag(message, "BubbleHeader");
+                var speakerColor = FormattedMessage.FromMarkupPermissive(header).Nodes
+                    .FirstOrDefault(node => node.Name == "color")?.Value.ColorValue;
+
+                if (speakerColor is { } color)
+                {
+                    text = text.Replace($"[color={Color.White.ToHex()}]", $"[color={color.ToHex()}]",
+                        StringComparison.OrdinalIgnoreCase);
+                }
+
+                // The unstyled whisper carries a default font tag inside BubbleContent.
+                text = text.Replace("[font=\"Default\"]", "[font=\"Bedstead\"]", StringComparison.Ordinal);
+                label.SetMessage(FormatSpeech(text, fontColor), speakerColor);
+                // MAID END classic speech palette
 
                 var unfanciedPanel = new PanelContainer
                 {

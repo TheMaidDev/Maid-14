@@ -8,7 +8,8 @@ SPDX-License-Identifier: MIT
 <roleBans:RoleBanListControl
     xmlns="https://spacestation14.io"
     xmlns:roleBans="clr-namespace:Content.Client.Administration.UI.BanList.RoleBans">
-    <PanelContainer StyleClasses="BackgroundDark">
+    <!-- MAID archived admin background -->
+    <PanelContainer StyleClasses="MaidAdminBackground">
         <ScrollContainer>
             <BoxContainer Name="RoleBans" Access="Public" Orientation="Vertical">
                 <roleBans:RoleBanListHeader Name="BansHeader"/>

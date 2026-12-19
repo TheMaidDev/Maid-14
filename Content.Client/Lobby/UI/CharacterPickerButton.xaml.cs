@@ -68,6 +68,7 @@ public sealed partial class CharacterPickerButton : ContainerButton
 
         View.SetEntity(_previewDummy);
         DescriptionLabel.Text = description;
+        DescriptionLabel.ToolTip = description; // MAID archived horizontal character cards
 
         ConfirmDeleteButton.OnPressed += _ =>
         {

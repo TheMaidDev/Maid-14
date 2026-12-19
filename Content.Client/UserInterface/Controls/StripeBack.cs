@@ -20,7 +20,7 @@ namespace Content.Client.UserInterface.Controls
     {
         private const float PadSize = 4;
         private const float EdgeSize = 2;
-        private static readonly Color EdgeColor = StyleNano.PanelDark;
+        private static readonly Color EdgeColor = Color.FromHex("#525252ff"); // MAID archived stripe border
 
         private bool _hasTopEdge = true;
         private bool _hasBottomEdge = true;
