@@ -53,27 +53,22 @@
     walkModifier: 0.95
     sprintModifier: 0.95
   # Goobstation
-  # MAID BEGIN: 85% air 85% blood 85% contact
+  # MAID BEGIN
+- type: entity
+  id: ClothingOuterBioGeneral
+  components:
   - type: DiseaseProtection
     incoming:
       powerModifiers:
-        Blood: -0.9
-        Aerial: -0.9
-        Contact: -0.9
+        Aerial: 0
       chanceMultipliers:
-        Blood: 0.15
-        Aerial: 0.15
-        Contact: 0.15
+        Aerial: 0.3
     outgoing:
       powerModifiers:
-        Blood: -0.9
-        Aerial: -0.9
-        Contact: -0.9
+        Aerial: 0
       chanceMultipliers:
-        Blood: 0.15
-        Aerial: 0.15
-        Contact: 0.15
-  # MAID END
+        Aerial: 0.3
+# MAID END
 
 - type: entity
   parent: ClothingOuterBioGeneral

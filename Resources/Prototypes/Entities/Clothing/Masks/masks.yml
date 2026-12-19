@@ -361,22 +361,22 @@
       Steel: 50
       Plastic: 50
   # Goobstation
-    # MAID BEGIN: Mask virus protection (70% aerial, 30% contact)
+    # MAID BEGIN
   - type: DiseaseProtection
     incoming:
       powerModifiers:
-        Aerial: -0.7
-        Contact: -0.3
+        Aerial: 0
+        Blood: 0
       chanceMultipliers:
         Aerial: 0.3
-        Contact: 0.7
+        Blood: 0.15
     outgoing:
       powerModifiers:
-        Aerial: -0.7
-        Contact: -0.3
+        Aerial: 0
+        Blood: 0
       chanceMultipliers:
         Aerial: 0.3
-        Contact: 0.7
+        Blood: 0.15
   # MAID END
 
 - type: entity
@@ -441,22 +441,18 @@
       Plastic: 25
   - type: StaticPrice
     price: 30 # increases in price after decomposed into raw materials
-    # MAID BEGIN: Weak mask protection (10% aerial, 5% contact)
+    # MAID BEGIN
   - type: DiseaseProtection
     incoming:
       powerModifiers:
-        Aerial: -0.1
-        Contact: -0.05
+        Aerial: 0
       chanceMultipliers:
         Aerial: 0.9
-        Contact: 0.95
     outgoing:
       powerModifiers:
-        Aerial: -0.1
-        Contact: -0.05
+        Aerial: 0
       chanceMultipliers:
         Aerial: 0.9
-        Contact: 0.95
   # MAID END
 
 - type: entity
@@ -592,22 +588,18 @@
   - type: StaticPrice
     price: 5
   # Goobstation
-  # MAID BEGIN: Mask virus protection (70% aerial, 30% contact)
+  # MAID BEGIN
   - type: DiseaseProtection
-    incoming:
-      powerModifiers:
-        Aerial: -0.7
-        Contact: -0.3
-      chanceMultipliers:
-        Aerial: 0.3
-        Contact: 0.7
-    outgoing:
-      powerModifiers:
-        Aerial: -0.7
-        Contact: -0.3
-      chanceMultipliers:
-        Aerial: 0.3
-        Contact: 0.7
+  incoming:
+    powerModifiers:
+      Aerial: 0
+    chanceMultipliers:
+      Aerial: 0.3
+  outgoing:
+    powerModifiers:
+      Aerial: 0
+    chanceMultipliers:
+      Aerial: 0.3
   # MAID END
 
 - type: entity
