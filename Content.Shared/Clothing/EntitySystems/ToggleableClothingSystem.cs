@@ -61,6 +61,7 @@ using Content.Shared.Popups;
 using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Strip;
 using Content.Shared.Verbs;
+using Content.Shared.Hands.EntitySystems; // Maid
 using Robust.Shared.Containers;
 using Robust.Shared.Network;
 using Robust.Shared.Serialization;
@@ -86,6 +87,9 @@ public sealed class ToggleableClothingSystem : EntitySystem
     [Dependency] private readonly SharedBodySystem _body = default!;
     [Dependency] private readonly IPrototypeManager _prototypes = default!;
     [Dependency] private readonly ClothingSystem _clothing = default!;
+    // MAID BEGIN dependency for dropping hat on helmet toggle
+    [Dependency] private readonly SharedHandsSystem _handsSystem = default!;
+    // MAID END
 
     public override void Initialize()
     {
@@ -638,19 +642,36 @@ public sealed class ToggleableClothingSystem : EntitySystem
 
         if (_inventorySystem.TryGetSlotEntity(parent, slot, out var currentClothing))
         {
-            // Check if we need to replace current clothing
-            if (!TryComp<AttachedClothingComponent>(clothing, out var attachedComp) || !comp.ReplaceCurrentClothing)
+            // MAID BEGIN: Drop hat to floor/hands on helmet toggle (respecting ReplaceCurrentClothing flag)
+            bool isOwnAttachedPart = TryComp<AttachedClothingComponent>(currentClothing.Value, out var currentAttached)
+                                     && currentAttached.AttachedUid == toggleable.Owner;
+
+            if (isOwnAttachedPart)
+            {
+                if (!TryComp<AttachedClothingComponent>(clothing, out var attachedComp) || !comp.ReplaceCurrentClothing)
+                {
+                    _popupSystem.PopupClient(Loc.GetString("toggleable-clothing-remove-first", ("entity", currentClothing)), user, user);
+                    return false;
+                }
+
+                if (attachedComp.ClothingContainer == null || attachedComp.ClothingContainer.ContainedEntity != null)
+                    return false;
+
+                if (_inventorySystem.TryUnequip(user, parent, slot))
+                    _containerSystem.Insert(currentClothing.Value, attachedComp.ClothingContainer);
+            }
+            else if (comp.ReplaceCurrentClothing)
+            {
+                if (!_inventorySystem.TryUnequip(user, parent, slot, force: true))
+                    return false;
+                _handsSystem.PickupOrDrop(user, currentClothing.Value);
+            }
+            else
             {
                 _popupSystem.PopupClient(Loc.GetString("toggleable-clothing-remove-first", ("entity", currentClothing)), user, user);
-                return false; // Goobstation
+                return false;
             }
-
-            // Check if attached clothing have container or this container not empty
-            if (attachedComp.ClothingContainer == null || attachedComp.ClothingContainer.ContainedEntity != null)
-                return false; // Goobstation
-
-            if (_inventorySystem.TryUnequip(user, parent, slot))
-                _containerSystem.Insert(currentClothing.Value, attachedComp.ClothingContainer);
+            // MAID END
         }
 
         if (_inventorySystem.TryEquip(user, parent, clothing, slot, silent) &&
