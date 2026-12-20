@@ -1148,6 +1148,12 @@ public sealed partial class ShuttleSystem
                 {
                     _logger.Add(LogType.Gib, LogImpact.Extreme, $"{ToPrettyString(ent):player} got gibbed by the shuttle" +
                                                                 $" {ToPrettyString(uid)} arriving from FTL at {xform.Coordinates:coordinates}");
+                    // MAID BEGIN shuttle smash items
+                    // The body is still floating in space under the arrived shuttle: put it on the shuttle first,
+                    // so its items, body parts and blood land on the shuttle floor instead of out of reach under the hull.
+                    _transform.AttachToGridOrMap(ent, childXform);
+                    // MAID END shuttle smash items
+
                     var gibs = _bobby.GibBody(ent, body: mob);
                     _immuneEnts.UnionWith(gibs);
                     continue;
