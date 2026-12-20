@@ -1,5 +1,6 @@
 using Content.Shared.Shuttles.Components;
 using Robust.Shared.Map.Components;
+using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Timing;
@@ -43,6 +44,12 @@ public sealed class FTLLeaveInertiaSystem : EntitySystem
             || !_gridQuery.HasComp(oldParent)
             || !_physicsQuery.TryComp(oldParent, out var shuttleBody)
             || !_physicsQuery.TryComp(args.Entity, out var body))
+            return;
+
+        // Same eligibility as the engine's velocity transfer: only bodies that actually got the shuttle's velocity.
+        if (body.LifeStage != ComponentLifeStage.Running
+            || body.BodyType == BodyType.Static
+            || !body.CanCollide)
             return;
 
         _physics.SetLinearVelocity(args.Entity, body.LinearVelocity - shuttleBody.LinearVelocity, body: body);
