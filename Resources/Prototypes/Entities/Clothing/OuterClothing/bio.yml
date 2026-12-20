@@ -61,10 +61,10 @@
       chanceMultipliers:
         Aerial: 0.3
     outgoing:
-      powerModifiers:
-        Aerial: 0
-      chanceMultipliers:
-        Aerial: 0.3
+       powerModifiers:
+         Aerial: 0
+       chanceMultipliers:
+         Aerial: 0.3
 # MAID END
 
 - type: entity
