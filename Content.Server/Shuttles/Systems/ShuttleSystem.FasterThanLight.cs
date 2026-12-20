@@ -83,6 +83,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Numerics;
 using Content.Server._Maid.FasterThanLight.Components;
+using Content.Server._Maid.Shuttles; // MAID terminator shuttle smash
 using Content.Server._Maid.TradeShuttleConsole;
 using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Events;
@@ -1143,6 +1144,12 @@ public sealed partial class ShuttleSystem
                 {
                     continue;
                 }
+
+                // MAID BEGIN terminator shuttle smash
+                // Lets the smashed mob leave something behind or change how it dies (terminators drop their skull).
+                var smashEv = new ShuttleSmashEvent(uid);
+                RaiseLocalEvent(ent, ref smashEv);
+                // MAID END terminator shuttle smash
 
                 if (_bodyQuery.TryGetComponent(ent, out var mob))
                 {
