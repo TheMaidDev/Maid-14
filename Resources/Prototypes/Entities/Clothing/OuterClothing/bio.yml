@@ -53,19 +53,13 @@
     walkModifier: 0.95
     sprintModifier: 0.95
   # Goobstation
-  # MAID BEGIN
   - type: DiseaseProtection
+    # full prot
     incoming:
       powerModifiers:
-        Aerial: 0
+        Blood: -1 # immune to plague mice
       chanceMultipliers:
-        Aerial: 0.3
-    outgoing:
-       powerModifiers:
-         Aerial: 0
-       chanceMultipliers:
-         Aerial: 0.3
-# MAID END
+        Blood: 0.5
 
 - type: entity
   parent: ClothingOuterBioGeneral

@@ -1,0 +1,48 @@
+- type: !PartialOnly entity
+  id: ClothingMaskBreathMedical
+  components:
+  - type: DiseaseProtection
+    incoming:
+      powerModifiers:
+        Aerial: 0
+        Blood: 0
+      chanceMultipliers:
+        Aerial: 0.3
+        Blood: 0.15
+    outgoing:
+       powerModifiers:
+         Aerial: 0
+         Blood: 0
+       chanceMultipliers:
+         Aerial: 0.3
+         Blood: 0.15
+
+- type: !PartialOnly entity
+  id: ClothingMaskBreath
+  components:
+  - type: DiseaseProtection
+    incoming:
+      powerModifiers:
+        Aerial: 0
+      chanceMultipliers:
+        Aerial: 0.9
+    outgoing:
+       powerModifiers:
+         Aerial: 0
+       chanceMultipliers:
+         Aerial: 0.9
+
+- type: entity
+  id: ClothingMaskSterile
+  components:
+  - type: DiseaseProtection
+    incoming:
+      powerModifiers:
+        Aerial: 0
+      chanceMultipliers:
+        Aerial: 0.3
+    outgoing:
+       powerModifiers:
+         Aerial: 0
+       chanceMultipliers:
+         Aerial: 0.3
