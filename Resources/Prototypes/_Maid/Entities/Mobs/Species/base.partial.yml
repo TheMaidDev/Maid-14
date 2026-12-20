@@ -1,6 +1,7 @@
 # Death phrases like in the old build: every humanoid death, not only after critical state.
+# BaseMobSpecies, not BaseMobSpeciesOrganic: vox, skeletons and abductors sit on it directly.
 - type: !PartialOnly entity
-  id: BaseMobSpeciesOrganic
+  id: BaseMobSpecies
   components:
   - type: Deathgasp
     prototype: MaidSpeciesDeathgasp

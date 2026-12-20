@@ -17,3 +17,11 @@
   chatMessages:
   - maid-death-phrase-limp
   - maid-death-phrase-breath
+
+# Silent death for mobs that inherit a deathgasp but should not show a phrase (skeletons fall apart on death).
+# No chat messages and no sounds keyed to this id, so nothing is shown or played.
+- type: emote
+  id: MaidSilentDeathgasp
+  name: chat-emote-name-deathgasp
+  category: Invalid
+  icon: Interface/Emotes/deathgasp.png

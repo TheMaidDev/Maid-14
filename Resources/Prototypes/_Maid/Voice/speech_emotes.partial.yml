@@ -1,0 +1,14 @@
+# Deathgasps stay out of every emote menu through the hidden category instead of `available: false`:
+# an unavailable emote is also refused when DeathgaspSystem sends it on a real death.
+# Animals get the same two old-build phrases as humanoids.
+- type: !PartialOnly emote
+  id: DefaultDeathgasp
+  available: true
+  category: Invalid
+  chatMessages: !Clear
+  - maid-death-phrase-limp
+  - maid-death-phrase-breath
+
+- type: !PartialOnly emote
+  id: SiliconDeathgasp
+  category: Invalid
