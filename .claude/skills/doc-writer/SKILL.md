@@ -22,6 +22,10 @@ Docs are a reference for a future agent with no conversation history. They conta
 - "How to add X" recipes; describe how the mechanism works instead.
 - ASCII diagrams. Use text; a mermaid diagram only if text truly cannot do it.
 - Unverified claims (see Verification).
+- Snapshot wording that is true only at the time of writing: "currently", "today", "now", "yet", "so far", "for now", counts of things that grow ("two feeds", "none documented"), lists of features that will be extended, and the state of other repos ("upstream is on vX"). Describe the mechanism, or name the file/symbol/folder that holds the current list or value.
+- Hardcoded versions of a dependency the project updates (engine, library). Point to where the version is declared instead. Exception: a doc that describes behaviour read from one version may name that version, so a reader can check whether it changed.
+- History: what something used to be, what was removed, moved or replaced ("the old X is gone"). State only the current shape.
+- Facts about the local setup or workflow (remotes, mirrors, worktrees, paths on one machine); those belong in the project's instruction files.
 
 **Fact vs. filler.** Good: "`save()` is asynchronous; read the file only after `flush()` completes." Bad: "Saving is handled by the persistence layer." A sentence belongs in the docs if a reader could act wrongly without it.
 

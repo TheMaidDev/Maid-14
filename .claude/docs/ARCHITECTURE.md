@@ -17,7 +17,7 @@ Maid-14 = Space Station 14 (SS14) on the **RobustToolbox** engine (C#/.NET 10, Y
 
 | Path | What it is |
 |---|---|
-| `RobustToolbox/` | Engine submodule (currently **v266.0.0**; upstream Goob is on v293). Projects: `Robust.Shared` (ECS, physics, maps, prototypes, serialization, networking), `Robust.Server`, `Robust.Client` (rendering, UI toolkit, audio, input, resources). |
+| `RobustToolbox/` | Engine submodule; its version is in `RobustToolbox/MSBuild/Robust.Engine.Version.props`. Projects: `Robust.Shared` (ECS, physics, maps, prototypes, serialization, networking), `Robust.Server`, `Robust.Client` (rendering, UI toolkit, audio, input, resources). |
 | `Content.Shared/` | Game code that runs on **both** server and client: component definitions, rules that must agree for prediction, events, prototype classes, enums for visuals/UI keys. |
 | `Content.Server/` | Authoritative-only: spawning, persistence, power/atmos simulation, game rules, admin, chat routing, anything hidden from clients. |
 | `Content.Client/` | Presentation: visualizers, UI windows (XAML), overlays, input, audio cues. |
@@ -29,7 +29,7 @@ Maid-14 = Space Station 14 (SS14) on the **RobustToolbox** engine (C#/.NET 10, Y
 | `Resources/Audio`, `Maps`, `Fonts`, `ServerInfo`, `ConfigPresets`, `Changelog` | Assets/config. |
 | `Resources/Locale/<lang>/` | Fluent `.ftl` text. `en-US`, `ru-RU` (the main one for Maid), `nl-NL`. |
 | `Tools/` | Scripts (changelog, REUSE headers, mapping tools). `Tools/_Maid` for Maid's. |
-| `.github/workflows/` | CI. All GitHub PRs are mirrored locally as `origin/pr/<n>`. |
+| `.github/workflows/` | CI. |
 
 **Maid code** lives in `_Maid/` folders (in each Content project, `Resources/Prototypes/_Maid`, `Textures/_Maid`, locale). Other forks' markers seen in upstream files: `// Goobstation`, `// WD EDIT`, `// Shitmed`, `<Trauma>…</Trauma>`, `// DeltaV`, `// MAID …` for Maid's own edits.
 
@@ -71,4 +71,4 @@ Relations between the big pieces, as text:
 - **Power** (server simulation) produces the `Powered` flag, which machines, lights and UIs consume.
 - **Appearance** carries state to client visualizers, which set sprite layers (see `rsi.md`).
 - The same few primitives recur: **attempt event → cancel**, **modifier event → aggregate**, **done event → react**, **relay event → forward to equipment/parts**, **component as capability**, **container as location**, **appearance key as visual state**.
-- The fork adds large vertical subsystems on top of upstream: body/wound model ("Shitmed", complex bodies where damage is applied per body part), antagonists/game modes from Goob, and Maid's economy, mood, adaptive/dynamic game modes, TTS, ghost/ERT recruitment, trade shuttle console. Find them under the relevant `_Maid`/`Goobstation` folders.
+- The fork adds large vertical subsystems on top of upstream: body/wound model ("Shitmed", complex bodies where damage is applied per body part), antagonists/game modes from Goob, and Maid's own features; see the `_Maid` folders (and `_Goobstation` / `Content.Goobstation.*` for Goob's).

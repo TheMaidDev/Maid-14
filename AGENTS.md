@@ -4,12 +4,9 @@
 - Fork of SS14 Goob Station ("upstream").
 - Target SDK: `.NET 10` (RT v294.0.1; solution is `SpaceStation14.slnx`, update it with `dotnet run --project RobustToolbox/Tools/Robust.SolutionGen -- update` after every RT feature update).
 - Engine submodule: `RobustToolbox/` (never modify).
-- Old reference build (commit `87a3ddb4ae`, read-only reference): probably placed at `../ss14-wd-022024`. If not, and you need it - ask user if they want to download it.
+- Old reference build (commit `87a3ddb4ae`, read-only reference): probably placed at `../ss14-wd-022024`. If not, and you need it - ask user if they want to download it, where and remember path to old build to reuse it later.
 
 ## Repository Rules & Boundaries
-- All GitHub PRs are tracked locally under `origin/pr/<number>`.
-- Isolate session work and PR reviews in worktrees under `/home/ebi-claude`.
-- You probably have access to push into the PR branch. If not, request rights from user with @CREAsTIVE ping.
 - Never push to main directly without explicit permission.
 - Never edit `Content.Goobstation.*` or `Content.*.Database` without explicit permission.
 

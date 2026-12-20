@@ -1,6 +1,6 @@
 # Partial prototypes: behaviour specification
 
-Exact behaviour of the engine's partial-prototype merge (`PrototypeManager`, RT v294.0.1), read from `PrototypeManager.YamlLoad.cs` / `YamlValidate.cs` and the data-node classes. Nothing here was executed; items marked *quirk* look unintended but are what the code does. Overview and Maid-side context: [../partial-prototypes.md](../partial-prototypes.md).
+Exact behaviour of the engine's partial-prototype merge (`PrototypeManager`, RT v294.0.4), read from `PrototypeManager.YamlLoad.cs` / `YamlValidate.cs` and the data-node classes. Nothing here was executed; items marked *quirk* look unintended but are what the code does. Overview and Maid-side context: [../partial-prototypes.md](../partial-prototypes.md).
 
 ## 1. Selecting partial files
 - Partial mode is a property of a **file path**, never of YAML content. C# registers it: `PartialDirectory(dir, index)` and `PartialFile(file, index)`, before loading; not retroactive. Paths are VFS paths without `Resources` (`/Prototypes/...`).
