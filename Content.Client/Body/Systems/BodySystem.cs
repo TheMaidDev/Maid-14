@@ -11,6 +11,7 @@
 using Content.Shared.Body.Systems;
 // Shitmed Change Start
 using Content.Shared._Shitmed.Body.Part;
+using Content.Shared._Maid.Body; // MAID skeleton skull
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Robust.Client.GameObjects;
@@ -66,6 +67,12 @@ public sealed class BodySystem : SharedBodySystem
 
         if (component.Color != null)
             sprite.Color = component.Color.Value;
+
+        // MAID BEGIN skeleton skull
+        // A detached skull is drawn as one skull icon: hair and other markings would float around it.
+        if (HasComp<HideMarkingsWhenDetachedComponent>(target))
+            return;
+        // MAID END skeleton skull
 
         foreach (var (visualLayer, markingList) in component.Markings)
             foreach (var marking in markingList)
