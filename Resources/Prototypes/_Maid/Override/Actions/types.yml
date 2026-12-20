@@ -1,0 +1,6 @@
+- type: !PartialOnly entity
+  id: ActionCombatModeToggle
+  components:
+  - type: Action
+    icon: _Maid/Interface/Actions/harmOff.png
+    iconOn: _Maid/Interface/Actions/harm.png
