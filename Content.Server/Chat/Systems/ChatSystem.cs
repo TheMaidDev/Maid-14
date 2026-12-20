@@ -915,11 +915,13 @@ public sealed partial class ChatSystem : SharedChatSystem
         var ent = Identity.Entity(source, EntityManager);
         string name = FormattedMessage.EscapeText(nameOverride ?? Name(ent));
 
+        var shownAction = checkEmote ? LocalizeTypedEmote(source, action) : action; // MAID typed emotes ru
+
         // Emotes use Identity.Name, since it doesn't actually involve your voice at all.
         var wrappedMessage = Loc.GetString("chat-manager-entity-me-wrap-message",
             ("entityName", name),
             ("entity", ent),
-            ("message", FormattedMessage.RemoveMarkupOrThrow(action)));
+            ("message", FormattedMessage.RemoveMarkupOrThrow(shownAction))); // MAID typed emotes ru
 
         if (checkEmote &&
             !TryEmoteChatInput(source, action))
@@ -928,7 +930,7 @@ public sealed partial class ChatSystem : SharedChatSystem
         SendInVoiceRange(
             ChatChannel.Emotes,
             name,
-            action,
+            shownAction, // MAID typed emotes ru
             wrappedMessage,
             obfuscated: "",
             obfuscatedWrappedMessage: "",
