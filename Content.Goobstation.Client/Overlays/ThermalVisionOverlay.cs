@@ -9,7 +9,9 @@
 using System.Linq;
 using System.Numerics;
 using Content.Goobstation.Shared.Overlays;
+using Content.Shared._Maid.BushDisguise; // MAID disguise thermals
 using Content.Shared.Body.Components;
+using Content.Shared.Polymorph.Components; // MAID disguise thermals
 using Content.Shared.Stealth.Components;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
@@ -185,9 +187,25 @@ public sealed class ThermalVisionOverlay : Overlay
 
     private bool CanSee(EntityUid uid, SpriteComponent sprite)
     {
-        return sprite.Visible && (!_entity.TryGetComponent(uid, out StealthComponent? stealth) ||
+        // return sprite.Visible && (!_entity.TryGetComponent(uid, out StealthComponent? stealth) || // MAID disguise thermals
+        return (sprite.Visible || IsHiddenByDisguise(uid)) // MAID disguise thermals
+               && (!_entity.TryGetComponent(uid, out StealthComponent? stealth) || // MAID disguise thermals
                                   !stealth.ThermalsImmune); // Goobstation - thermals ability to see invisible entities
     }
+
+    // MAID BEGIN disguise thermals
+    /// <summary>
+    /// The bush disguise and the chameleon projector hide the player's own sprite and draw a prop instead.
+    /// Thermals still see the body under the prop, unless the player was already hidden before the disguise.
+    /// </summary>
+    private bool IsHiddenByDisguise(EntityUid uid)
+    {
+        if (_entity.TryGetComponent(uid, out BushDisguisedComponent? bush))
+            return bush.WasVisible;
+
+        return _entity.TryGetComponent(uid, out ChameleonDisguisedComponent? chameleon) && chameleon.WasVisible;
+    }
+    // MAID END disguise thermals
 
     public void ResetLight(bool checkFirstTimePredicted = true)
     {
