@@ -133806,7 +133806,6 @@ entities:
     components:
     - type: Transform
       parent: 1270
-    - type: PointLight
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
@@ -133814,7 +133813,6 @@ entities:
     components:
     - type: Transform
       parent: 1270
-    - type: PointLight
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
@@ -133822,7 +133820,6 @@ entities:
     components:
     - type: Transform
       parent: 1279
-    - type: PointLight
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
@@ -133830,7 +133827,6 @@ entities:
     components:
     - type: Transform
       parent: 1279
-    - type: PointLight
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
@@ -133838,7 +133834,6 @@ entities:
     components:
     - type: Transform
       parent: 1288
-    - type: PointLight
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
@@ -133846,7 +133841,6 @@ entities:
     components:
     - type: Transform
       parent: 1288
-    - type: PointLight
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
@@ -133854,7 +133848,6 @@ entities:
     components:
     - type: Transform
       parent: 10894
-    - type: PointLight
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
@@ -133862,7 +133855,6 @@ entities:
     components:
     - type: Transform
       parent: 10902
-    - type: PointLight
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
@@ -133870,7 +133862,6 @@ entities:
     components:
     - type: Transform
       parent: 10910
-    - type: PointLight
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
@@ -133878,7 +133869,6 @@ entities:
     components:
     - type: Transform
       parent: 10918
-    - type: PointLight
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
@@ -133887,31 +133877,26 @@ entities:
     - type: Transform
       pos: -51.15172,-4.975456
       parent: 2
-    - type: PointLight
   - uid: 19416
     components:
     - type: Transform
       pos: -41.462746,5.4779058
       parent: 2
-    - type: PointLight
   - uid: 19417
     components:
     - type: Transform
       pos: 43.986732,-40.538414
       parent: 2
-    - type: PointLight
   - uid: 19418
     components:
     - type: Transform
       pos: -6.0304646,9.451938
       parent: 2
-    - type: PointLight
   - uid: 19419
     components:
     - type: Transform
       pos: -51.15172,-4.850456
       parent: 2
-    - type: PointLight
 - proto: PowerCellMedium
   entities:
   - uid: 19420
@@ -133919,7 +133904,6 @@ entities:
     - type: Transform
       pos: -41.60337,5.7122808
       parent: 2
-    - type: PointLight
 - proto: PowerCellRecharger
   entities:
   - uid: 19421
