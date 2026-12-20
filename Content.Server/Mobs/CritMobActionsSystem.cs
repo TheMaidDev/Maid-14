@@ -37,7 +37,7 @@ public sealed partial class CritMobActionsSystem : EntitySystem
     [Dependency] private readonly PopupSystem _popupSystem = default!;
     [Dependency] private readonly QuickDialogSystem _quickDialog = default!;
 
-    private const int MaxLastWordsLength = 30;
+    private const int MaxLastWordsLength = 100; // MAID longer last words (was 30)
 
     public override void Initialize()
     {
