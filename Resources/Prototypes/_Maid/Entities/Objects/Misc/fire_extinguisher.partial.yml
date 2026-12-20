@@ -1,0 +1,6 @@
+# Refill message from the old build: "Вы заправили огнетушитель" instead of the generic transfer text.
+- type: !PartialOnly entity
+  id: FireExtinguisher
+  components:
+  - type: SolutionTransfer
+    refillPopup: maid-fire-extinguisher-refilled

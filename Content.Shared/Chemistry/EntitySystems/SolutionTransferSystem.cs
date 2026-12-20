@@ -203,6 +203,8 @@ public sealed class SolutionTransferSystem : EntitySystem
                 var msg = toTheBrim
                     ? "comp-solution-transfer-fill-fully"
                     : "comp-solution-transfer-fill-normal";
+                if (comp.RefillPopup is { } refillPopup) // MAID refill popup
+                    msg = refillPopup.Id; // MAID refill popup
 
                 _popup.PopupClient(Loc.GetString(msg, ("owner", args.Target), ("amount", transferred), ("target", uid)), uid, args.User);
                 return;

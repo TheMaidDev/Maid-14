@@ -129,4 +129,13 @@ public sealed partial class SolutionTransferComponent : Component
     [DataField("canChangeTransferAmount")]
     [ViewVariables(VVAccess.ReadWrite)]
     public bool CanChangeTransferAmount { get; set; } = false;
+
+    // MAID BEGIN refill popup
+    /// <summary>
+    ///     Popup shown after this entity takes reagent from a reagent tank, replacing the generic fill popup.
+    ///     Gets the same arguments: "owner" (the tank), "target" (this entity) and "amount".
+    /// </summary>
+    [DataField]
+    public LocId? RefillPopup;
+    // MAID END refill popup
 }
