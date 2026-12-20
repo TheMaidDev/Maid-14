@@ -1,0 +1,4 @@
+# Last words limit raised to 100 characters (MaxLastWordsLength in CritMobActionsSystem).
+- type: !PartialOnly entity
+  id: ActionCritLastWords
+  description: Whisper your last words to anyone nearby, and then succumb to your fate. You only have 100 characters to work with.
