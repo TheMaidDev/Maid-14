@@ -36502,7 +36502,6 @@ entities:
     components:
     - type: Transform
       parent: 6629
-    - type: PointLight
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
@@ -36510,7 +36509,6 @@ entities:
     components:
     - type: Transform
       parent: 6629
-    - type: PointLight
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
@@ -36518,7 +36516,6 @@ entities:
     components:
     - type: Transform
       parent: 6629
-    - type: PointLight
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
@@ -36526,7 +36523,6 @@ entities:
     components:
     - type: Transform
       parent: 6629
-    - type: PointLight
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
@@ -36534,7 +36530,6 @@ entities:
     components:
     - type: Transform
       parent: 6629
-    - type: PointLight
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
@@ -36542,7 +36537,6 @@ entities:
     components:
     - type: Transform
       parent: 6635
-    - type: PointLight
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
@@ -36550,7 +36544,6 @@ entities:
     components:
     - type: Transform
       parent: 6635
-    - type: PointLight
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
@@ -36558,7 +36551,6 @@ entities:
     components:
     - type: Transform
       parent: 6635
-    - type: PointLight
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
@@ -36566,7 +36558,6 @@ entities:
     components:
     - type: Transform
       parent: 6635
-    - type: PointLight
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
@@ -36574,7 +36565,6 @@ entities:
     components:
     - type: Transform
       parent: 6635
-    - type: PointLight
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
@@ -36600,7 +36590,6 @@ entities:
     components:
     - type: Transform
       parent: 2507
-    - type: PointLight
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
@@ -36608,7 +36597,6 @@ entities:
     components:
     - type: Transform
       parent: 2507
-    - type: PointLight
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
@@ -36616,7 +36604,6 @@ entities:
     components:
     - type: Transform
       parent: 2515
-    - type: PointLight
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
@@ -36624,7 +36611,6 @@ entities:
     components:
     - type: Transform
       parent: 2515
-    - type: PointLight
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
@@ -36632,7 +36618,6 @@ entities:
     components:
     - type: Transform
       parent: 2523
-    - type: PointLight
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
@@ -36640,7 +36625,6 @@ entities:
     components:
     - type: Transform
       parent: 2523
-    - type: PointLight
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
@@ -36648,7 +36632,6 @@ entities:
     components:
     - type: Transform
       parent: 2531
-    - type: PointLight
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
@@ -36656,7 +36639,6 @@ entities:
     components:
     - type: Transform
       parent: 2531
-    - type: PointLight
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
@@ -36665,7 +36647,6 @@ entities:
     - type: Transform
       pos: 34.924313,56.487045
       parent: 2
-    - type: PointLight
 - proto: PowerCellHyper
   entities:
   - uid: 4718
@@ -36673,7 +36654,6 @@ entities:
     - type: Transform
       pos: 15.239505,14.481647
       parent: 2
-    - type: PointLight
 - proto: PowerCellRecharger
   entities:
   - uid: 4719

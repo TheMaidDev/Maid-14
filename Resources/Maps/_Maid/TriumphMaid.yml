@@ -231960,7 +231960,6 @@ entities:
     - type: Transform
       pos: -193.49554,51.5572
       parent: 2
-    - type: PointLight
 - proto: PowerCellHighPrinted
   entities:
   - uid: 33813
@@ -231975,19 +231974,16 @@ entities:
     - type: Transform
       pos: 6.3390923,70.14212
       parent: 2
-    - type: PointLight
   - uid: 33815
     components:
     - type: Transform
       pos: 6.669318,69.92197
       parent: 2
-    - type: PointLight
   - uid: 33816
     components:
     - type: Transform
       pos: -81.52977,-68.42577
       parent: 2
-    - type: PointLight
 - proto: PowerCellMediumPrinted
   entities:
   - uid: 33817
@@ -232247,7 +232243,6 @@ entities:
     components:
     - type: Transform
       parent: 3013
-    - type: PointLight
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
@@ -232255,7 +232250,6 @@ entities:
     components:
     - type: Transform
       parent: 33210
-    - type: PointLight
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
@@ -232263,7 +232257,6 @@ entities:
     components:
     - type: Transform
       parent: 33210
-    - type: PointLight
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
