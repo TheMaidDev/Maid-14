@@ -1,4 +1,5 @@
 using Content.Shared._EinsteinEngines.Language.Components;
+using Content.Shared._Maid.Language;
 using Content.Shared.GameTicking;
 using Robust.Shared.Prototypes;
 using System.Text;
@@ -34,6 +35,7 @@ public abstract class SharedLanguageSystem : EntitySystem
 
     [Dependency] protected readonly IPrototypeManager _prototype = default!;
     [Dependency] protected readonly SharedGameTicker _ticker = default!;
+    [Dependency] private readonly AnimalLanguageSystem _animalLanguage = default!; // MAID animal speech
 
     public override void Initialize()
     {
@@ -77,6 +79,9 @@ public abstract class SharedLanguageSystem : EntitySystem
 
     public virtual bool CanUnderstand(Entity<LanguageSpeakerComponent?> ent, ProtoId<LanguagePrototype> language)
     {
+        if (_animalLanguage.IsAnimalLanguage(language)) // MAID animal speech
+            return false; // MAID animal speech
+
         if (language == PsychomanticPrototype || language == UniversalPrototype || TryComp<UniversalLanguageSpeakerComponent>(ent, out var uni) && uni.Enabled)
             return true;
 

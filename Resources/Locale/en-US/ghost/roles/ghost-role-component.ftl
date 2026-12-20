@@ -78,7 +78,7 @@ ghost-role-information-silicon-rules = You are a [color={role-type-silicon-color
 
 ghost-role-information-mouse-name = Mouse
 # Goobstation
-ghost-role-information-mouse-description = A hungry and mischievous mouse. Use +p to talk to other mice.
+ghost-role-information-mouse-description = A hungry and mischievous mouse.
 
 ghost-role-information-mothroach-name = Mothroach
 ghost-role-information-mothroach-description = A cute but mischievous mothroach.

@@ -109,6 +109,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Server._Maid.Language;
 using Content.Goobstation.Shared.Loudspeaker.Events; // goob - loudspeakers
 using System.Collections.Immutable; // Goobstation - Starlight collective mind port
 using System.Globalization;
@@ -191,6 +192,7 @@ public sealed partial class ChatSystem : SharedChatSystem
     [Dependency] private readonly ScryingOrbSystem _scrying = default!; // Goobstation Change
     [Dependency] private readonly CollectiveMindUpdateSystem _collectiveMind = default!; // Goobstation - Starlight collective mind port
     [Dependency] private readonly LanguageSystem _language = default!; // Einstein Engines - Language
+    [Dependency] private readonly AnimalSpeechSystem _animalSpeech = default!; // MAID animal speech
 
     public const int VoiceRange = 10; // how far voice goes in world units
     public const int WhisperClearRange = 2; // how far whisper goes while still being understandable, in world units
@@ -754,6 +756,9 @@ public sealed partial class ChatSystem : SharedChatSystem
         if (!HasComp<ActorComponent>(source) || hideLog)
             return;
 
+        originalMessage = _animalSpeech.LogText(originalMessage, language); // MAID animal speech
+        message = _animalSpeech.LogText(message, language); // MAID animal speech
+
         if (originalMessage == message)
         {
             if (name != Name(source))
@@ -877,6 +882,8 @@ public sealed partial class ChatSystem : SharedChatSystem
 
         var ev = new EntitySpokeEvent(source, message, channel, true, language); // Einstein Engines - Languages
         RaiseLocalEvent(source, ev, true);
+        originalMessage = _animalSpeech.LogText(originalMessage, language); // MAID animal speech
+        message = _animalSpeech.LogText(message, language); // MAID animal speech
         if (!hideLog)
             if (originalMessage == message)
             {

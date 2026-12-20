@@ -1,0 +1,128 @@
+# Animal speech: no translators for animal languages.
+- type: !PartialOnly technology
+  id: AdvancedTranslation
+  recipeUnlocks:
+  - !Remove AnimalTranslator
+  - !Remove ChevalTranslatorImplanter
+
+- type: !PartialOnly latheRecipePack
+  id: Translators
+  recipes:
+  - !Remove AnimalTranslator
+
+- type: !PartialOnly latheRecipePack
+  id: TranslatorImplanters
+  recipes:
+  - !Remove ChevalTranslatorImplanter
+
+- type: !PartialOnly entity
+  id: LibrarianTranslatorImplant
+  components:
+  - type: TranslatorImplant
+    spoken:
+    - !Remove Cheval
+    - !Remove Mouse
+    - !Remove Monkey
+    - !Remove Kobold
+    understood:
+    - !Remove Cheval
+    - !Remove Mouse
+    - !Remove Monkey
+    - !Remove Kobold
+
+# Rat king and his servants talk in their own language, ordinary mice don't understand it.
+- type: !PartialOnly entity
+  id: MobRatKing
+  components:
+  - type: LanguageKnowledge
+    speaks: !Clear
+    - RatTongue
+    - TauCetiBasic
+    understands: !Clear
+    - RatTongue
+    - TauCetiBasic
+
+- type: !PartialOnly entity
+  id: MobRatServant
+  components:
+  - type: LanguageKnowledge
+    speaks: !Clear
+    - RatTongue
+    understands: !Clear
+    - TauCetiBasic
+    - RatTongue
+
+# Space dragon and its pack (rift carps and sharks), wild carps don't understand it.
+- type: !PartialOnly entity
+  id: BaseMobDragon
+  components:
+  - type: LanguageKnowledge
+    speaks: !Clear
+    - DragonPack
+    - TauCetiBasic
+    understands: !Clear
+    - DragonPack
+    - TauCetiBasic
+
+- type: !PartialOnly entity
+  id: MobCarpDragon
+  components:
+  - type: LanguageKnowledge
+    speaks:
+    - DragonPack
+    understands:
+    - DragonPack
+    - TauCetiBasic
+
+- type: !PartialOnly entity
+  id: MobSharkDragon
+  components:
+  - type: LanguageKnowledge
+    speaks:
+    - DragonPack
+    understands:
+    - DragonPack
+    - TauCetiBasic
+
+# Big summons and reinforcements speak the common language.
+- type: !PartialOnly entity
+  id: MobBaseSyndicateMonkey
+  components:
+  - type: LanguageKnowledge
+    speaks:
+    - !Index:0 TauCetiBasic
+
+- type: !PartialOnly entity
+  id: MobBaseSyndicateKobold
+  components:
+  - type: LanguageKnowledge
+    speaks:
+    - TauCetiBasic
+    - Kobold
+    understands:
+    - TauCetiBasic
+    - Kobold
+
+- type: !PartialOnly entity
+  id: MobBatRemilia
+  components:
+  - type: LanguageKnowledge
+    speaks:
+    - !Index:0 TauCetiBasic
+
+- type: !PartialOnly entity
+  id: MobCorgiCerberus
+  components:
+  - type: LanguageKnowledge
+    speaks:
+    - !Index:0 TauCetiBasic
+
+# Changeling's last resort: understands the common language, only hisses itself.
+- type: !PartialOnly entity
+  id: MobHeadcrab
+  components:
+  - type: LanguageKnowledge
+    speaks:
+    - Hissing
+    understands:
+    - TauCetiBasic
