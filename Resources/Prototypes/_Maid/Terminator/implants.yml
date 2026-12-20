@@ -28,12 +28,14 @@
     - SubdermalImplant
     - HideContextMenu
 
-# Copy of MicroBombImplant, but decreased damage and no explosion on gib
+# Self-destruct of the endoskeleton: it is meant to destroy the terminator, not to kill or gib its target.
+# The user is destroyed outright, which runs its usual destruction: a small blast (it hurts bystanders but cannot
+# gib anyone), bone rattle, NT-800 skull. The implant has no blast of its own, so there is only one explosion.
 - type: entity
   parent: BaseSubdermalImplant
   id: TerminatorSelfExplodeImplant
   name: micro-bomb implant
-  description: This implant detonates the user upon activation or upon death.
+  description: This implant destroys the user upon activation.
   categories: [ HideSpawnMenu ]
   components:
   - type: SubdermalImplant
@@ -41,13 +43,12 @@
     permanent: true
     implantAction: ActionActivateMicroBomb
   - type: TriggerOnActivateImplant
-  - type: ExplodeOnTrigger
-  - type: Explosive
-    explosionType: MicroBomb
-    totalIntensity: 120
-    intensitySlope: 5
-    maxIntensity: 30
-    canCreateVacuum: false
+  - type: DamageOnTrigger
+    targetUser: true
+    ignoreResistances: true
+    damage:
+      types:
+        Blunt: 400
   - type: Tag
     tags:
     - SubdermalImplant
