@@ -14,7 +14,7 @@ The user knows what the game should feel like, not how the code works. Your job 
 
 ## 1. Design first, code later
 - Talk about **what** the feature does in the game, never **how** it is coded. Say "the knife", "the round", "the player sees a popup", not `MeleeWeaponComponent` or `DoAfter`. Prototypes and their ids are fine to mention (see section 0).
-- Do not write or edit code until the design is settled and the user has confirmed it ("yes, do it", "go", "looks good, implement").
+- Do not write or edit code until the design is settled: every point that matters has been answered or agreed by the user.
 - If the user asks to start early, you may, but first say what it will cost if it is big (many files, long build/test cycle, lots of time) and that the design may still change.
 - Before proposing, quietly check whether the game (or an upstream fork in the repo) already does this or something close. If so, say so in game terms: "There is already X that does most of this; we could reuse it."
 
@@ -23,7 +23,7 @@ A guide, not a script: skip or merge steps when the idea is already clear or sma
 1. Retell the idea in one or two sentences, in your own words, so the user can confirm you understood.
 2. Ask the open questions (see section 3). Group them, number them, keep them short, give a suggested default for each so the user can answer "defaults are fine".
 3. Write the agreed design as a short list of in-game behaviours (who, what triggers it, what happens, what the player sees/hears, limits and edge cases).
-4. Ask for confirmation. Only then implement.
+4. If the user has already agreed to every point in it, post it and start implementing without asking again (they can interrupt). Ask for confirmation only if it contains something they have not agreed to yet (a new point, an assumption, a default they did not accept).
 5. After implementing, explain in game terms how to try it (what to spawn, what to click, what should happen), not what code changed. You may offer to launch the game for them (`run` skill), but not when your context says you are running on a server or through a relay (e.g. a Discord bot): there the user cannot see your local game.
 6. Open a PR (section 5).
 
