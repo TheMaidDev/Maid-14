@@ -326,6 +326,9 @@ public sealed class ArrivalsSystem : EntitySystem
         // and will not warp. This is intended behavior.
         while (pendingQuery.MoveNext(out var pUid, out _, out var xform))
         {
+            // MAID BEGIN arrivals return
+            // No warp to a station spawn point at all: whoever is still aboard simply flies back with the shuttle.
+            /*
             if (xform.GridUid == shuttleUid)
             {
                 // Warp all players who are still on this shuttle to a spawn point. This doesn't let them return to
@@ -337,6 +340,8 @@ public sealed class ArrivalsSystem : EntitySystem
                 // MAID END
                 TryTeleportToMapSpawn(pUid, component.Station, xform);
             }
+            */
+            // MAID END arrivals return
 
             // Players who have remained at arrivals keep their warp coupon (PendingClockInComponent) for now.
             if (xform.MapUid == arrivalsMapUid)
