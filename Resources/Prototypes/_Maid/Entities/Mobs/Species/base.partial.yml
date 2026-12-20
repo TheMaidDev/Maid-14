@@ -1,0 +1,7 @@
+# Death phrases like in the old build: every humanoid death, not only after critical state.
+- type: !PartialOnly entity
+  id: BaseMobSpeciesOrganic
+  components:
+  - type: Deathgasp
+    prototype: MaidSpeciesDeathgasp
+    needsCritical: false

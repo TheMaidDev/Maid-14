@@ -1,0 +1,19 @@
+# Death phrases from the old build: a dying humanoid shows one of two random lines above itself.
+# Sent only by DeathgaspSystem; category Invalid keeps it out of every emote menu.
+# No emote sounds are keyed to this id, so the deathgasp sound stays off.
+- type: emote
+  id: MaidSpeciesDeathgasp
+  name: chat-emote-name-deathgasp
+  category: Invalid
+  icon: Interface/Emotes/deathgasp.png
+  whitelist:
+    components:
+    - MobState
+  blacklist:
+    components:
+    - Silicon
+    tags:
+    - SiliconEmotes
+  chatMessages:
+  - maid-death-phrase-limp
+  - maid-death-phrase-breath
