@@ -64,17 +64,6 @@
           Quantity: 50
 
 - type: !PartialOnly entity
-  id: DrinkWaterCup # стаканчик воды
-  components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 20
-        reagents: !Clear
-        - ReagentId: Water
-          Quantity: 20
-
-- type: !PartialOnly entity
   id: FleshKudzu # сухожилия
   components:
   - type: SolutionContainerManager
