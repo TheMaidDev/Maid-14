@@ -1426,7 +1426,7 @@
     Drink:
       effects:
       - !type:SatiateThirst
-        factor: 3
+        factor: 4 # MAID WD thirst (was 3)
       - !type:CleanseCult # DeltaV - Cosmic Cult
         conditions:
         - !type:ReagentThreshold
