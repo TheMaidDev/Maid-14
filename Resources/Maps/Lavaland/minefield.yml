@@ -1643,7 +1643,7 @@ entities:
     - type: Transform
       pos: -10.506382,10.208131
       parent: 1
-- proto: WeaponTurretAllHostile
+- proto: WeaponTurretLavaland
   entities:
   - uid: 3
     components:

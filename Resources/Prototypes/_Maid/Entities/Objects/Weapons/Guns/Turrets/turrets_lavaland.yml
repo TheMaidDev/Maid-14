@@ -1,0 +1,8 @@
+- type: entity
+  parent: BaseWeaponBallisticTurret
+  id: WeaponTurretLavaland
+  suffix: Lavaland, Hostile to all
+  components:
+  - type: NpcFactionMember
+    factions:
+    - MaidHostileToAll

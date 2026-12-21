@@ -1188,7 +1188,7 @@ entities:
       parent: 1
     - type: ChamberMagazineAmmoProvider
       boltClosed: True
-- proto: WeaponTurretSyndicate
+- proto: WeaponTurretLavaland
   entities:
   - uid: 155
     components:
