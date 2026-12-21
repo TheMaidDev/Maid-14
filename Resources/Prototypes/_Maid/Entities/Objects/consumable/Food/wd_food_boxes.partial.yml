@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# MAID donk-pocket box as in WD (30.11.2023): 6 donk-pockets, no Donk Co lighter.
+- type: !PartialOnly entity
+  id: FoodBoxDonkpocket
+  components:
+  - type: StorageFill
+    contents: !Clear
+    - id: FoodDonkpocket
+      amount: 6

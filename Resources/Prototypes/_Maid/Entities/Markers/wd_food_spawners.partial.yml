@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# MAID random donk-pocket box as in WD (30.11.2023): gondola-pockets are back, no stonk/moth boxes.
+- type: !PartialOnly entity
+  id: DonkpocketBoxSpawner
+  components:
+  - type: RandomSpawner
+    prototypes: !Clear
+    - FoodBoxDonkpocket
+    - FoodBoxDonkpocketSpicy
+    - FoodBoxDonkpocketTeriyaki
+    - FoodBoxDonkpocketPizza
+    - FoodBoxDonkpocketGondola
+    - FoodBoxDonkpocketBerry
+    - FoodBoxDonkpocketHonk
+    - FoodBoxDonkpocketDink

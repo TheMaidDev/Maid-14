@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# MAID donut vending machine as in WD (30.11.2023).
+- type: !PartialOnly vendingMachineInventory
+  id: DonutInventory
+  startingInventory:
+    FoodDonutPlain: 3
+    FoodDonutPink: 2
+    FoodDonutChocolate: 2
+    FoodDonutCaramel: 2
+    FoodDonutApple: 2
+    FoodDonutBluePumpkin: 2
+    FoodDonutMeat: 2
+    FoodDonutSpaceman: 2
+    FoodDonutBungo: 2
+    FoodDonutJellySlugcat: 1
+  emaggedInventory:
+    FoodDonutPoison: 3
+  contrabandInventory:
+    FoodBagel: !Remove
+    FoodBagelPoppy: !Remove
+    FoodDonutPoison: !Remove
+    FoodDonutHomer: 2
