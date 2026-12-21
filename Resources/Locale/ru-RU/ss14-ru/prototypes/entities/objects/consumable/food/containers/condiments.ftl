@@ -9,8 +9,9 @@ ent-FoodCondimentPacketBbq = соус барбекю
     .desc = Салфетки в комплект не входят.
 ent-FoodCondimentPacketCornoil = кукурузное масло
     .desc = Кукурузное масло. Вкусное масло, используемое в готовке. Изготавливается из кукурузы.
-ent-FoodCondimentPacketColdsauce = холодящий соус
-    .desc = Холодящий соус. Заставляет язык онеметь.
+# MAID WD name (was: холодящий соус)
+ent-FoodCondimentPacketColdsauce = холодный соус
+    .desc = Холодный соус. Заставляет язык онеметь.
 ent-FoodCondimentPacketHorseradish = хрен
     .desc = Пакетик душистого хрена.
 # MAID WD name (was: жгучий соус)
@@ -32,7 +33,8 @@ ent-BaseFoodCondimentBottle = бутылка приправы
     .desc = Тонкостенная стеклянная бутылка, используемая для хранения приправ.
 ent-FoodCondimentBottleVinegar = бутылка уксуса
     .desc = Используется в кулинарии для усиления вкуса.
-ent-FoodCondimentBottleColdsauce = бутылка холодящего соуса
+# MAID WD name (was: бутылка холодящего соуса)
+ent-FoodCondimentBottleColdsauce = бутылка холодного соуса
     .desc = Заставляет язык онеметь.
 ent-FoodCondimentBottleEnzyme = универсальный фермент
     .desc = Используется в приготовлении различных блюд.

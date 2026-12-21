@@ -164,8 +164,9 @@ ent-DrinkGinFizzGlass = { ent-DrinkGlass }
 ent-DrinkGinTonicglass = { ent-DrinkGlass }
     .suffix = Джин-тоник
     .desc = { ent-DrinkGlass.desc }
+# MAID WD name (suffix was: Гильдлагер)
 ent-DrinkGildlagerGlass = { ent-DrinkGlass }
-    .suffix = Гильдлагер
+    .suffix = гольдшлягер
     .desc = { ent-DrinkGlass.desc }
 ent-DrinkGrapeJuice = { ent-DrinkGlass }
     .suffix = Виноградный сок

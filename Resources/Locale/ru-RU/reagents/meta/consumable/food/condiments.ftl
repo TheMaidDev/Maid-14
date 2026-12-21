@@ -4,7 +4,8 @@ reagent-name-bbq-sauce = cоус барбекю
 reagent-desc-bbq-sauce = Салфетки в комплект не входят.
 reagent-name-cornoil = кукурузное масло
 reagent-desc-cornoil = Кукурузное масло. Вкусное масло, используемое в готовке. Изготавливается из кукурузы.
-reagent-name-coldsauce = холодящий соус
+# MAID WD name (was: холодящий соус)
+reagent-name-coldsauce = холодный соус
 reagent-desc-coldsauce = Заставляет язык онеметь.
 reagent-name-horseradish-sauce = хрен
 reagent-desc-horseradish-sauce = Пакетик душистого хрена.

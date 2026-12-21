@@ -20,7 +20,8 @@ ent-DrinkBottleCognac = бутылка от коньяка
     .desc = { ent-DrinkBottleBaseEmpty.desc }
 ent-DrinkBottleGin = бутылка от джина Гриффитер
     .desc = { ent-DrinkBottleBaseEmpty.desc }
-ent-DrinkBottleGildlager = бутылка от гильдлагера
+# MAID WD name (was: бутылка от гильдлагера)
+ent-DrinkBottleGildlager = бутылка от гольдшлягера
     .desc = { ent-DrinkBottleBaseEmpty.desc }
 ent-DrinkBottleCoffeeLiqueur = бутылка от кофейного ликёра
     .desc = { ent-DrinkBottleBaseEmpty.desc }
