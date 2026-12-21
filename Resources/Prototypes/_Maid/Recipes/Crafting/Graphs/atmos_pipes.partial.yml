@@ -1,0 +1,48 @@
+# A straight pipe lying on the floor can be cut into parts of improvised shotgun shells.
+# Elements 4-6 are the straight pipe and its versions for the other two pipe layers.
+- type: !PartialOnly constructionGraph
+  id: GasPipe
+  graph:
+  - !CombineIndex:4 node: straight
+    edges:
+    - to: pipe_cut
+      conditions:
+      - !type:EntityAnchored
+        anchored: false
+      steps:
+      - tool: Cutting
+        doAfter: 1
+      completed:
+      - !type:SpawnPrototype
+        prototype: PipeCut
+        amount: 4
+      - !type:DeleteEntity
+  - !CombineIndex:5 node: straightAlt1
+    edges:
+    - to: pipe_cut
+      conditions:
+      - !type:EntityAnchored
+        anchored: false
+      steps:
+      - tool: Cutting
+        doAfter: 1
+      completed:
+      - !type:SpawnPrototype
+        prototype: PipeCut
+        amount: 4
+      - !type:DeleteEntity
+  - !CombineIndex:6 node: straightAlt2
+    edges:
+    - to: pipe_cut
+      conditions:
+      - !type:EntityAnchored
+        anchored: false
+      steps:
+      - tool: Cutting
+        doAfter: 1
+      completed:
+      - !type:SpawnPrototype
+        prototype: PipeCut
+        amount: 4
+      - !type:DeleteEntity
+  - node: pipe_cut

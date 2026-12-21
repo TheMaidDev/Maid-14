@@ -1,0 +1,41 @@
+- type: entity
+  parent: BaseItem
+  id: PipeCut
+  name: pipe part
+  description: A short piece of a pipe.
+  components:
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: _Maid/Objects/Misc/improvised_shell.rsi
+    state: pipeCut
+  - type: Construction
+    deconstructionTarget: null
+    graph: ImprovisedShellGraph
+    node: pipe_cut
+
+- type: entity
+  parent: PipeCut
+  id: PipeCutClosed
+  description: A short piece of a pipe, closed from one side.
+  components:
+  - type: Sprite
+    state: pipeCutClosed
+  - type: Construction
+    deconstructionTarget: null
+    graph: ImprovisedShellGraph
+    node: pipe_cut_closed
+  - type: SolutionContainerManager
+    solutions:
+      sol:
+        maxVol: 5
+  - type: DrawableSolution
+    solution: sol
+  - type: RefillableSolution
+    solution: sol
+  - type: DrainableSolution
+    solution: sol
+  - type: Spillable
+    solution: sol
+  - type: SolutionTransfer
+    maxTransferAmount: 5

@@ -252,3 +252,15 @@
   components:
     - type: Sprite
       sprite: _Maid/Clothing/Underwear/Socks/gray.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksWeb
+  name: web stockings
+  description: Made of web. For spiders.
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Underwear/Socks/web.rsi
+  - type: Construction
+    graph: WebUnderwear
+    node: socks

@@ -1,0 +1,75 @@
+- type: entity
+  parent: BaseItem
+  id: KeyMetal
+  name: metal key
+  description: A sharpened piece of metal.
+  components:
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/_Maid/Items/Keys/key_pickup.ogg
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/_Maid/Items/Keys/key_drop.ogg
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/_Maid/Items/Keys/key_drop.ogg
+  - type: Sprite
+    sprite: _Maid/Objects/Tools/key.rsi
+    state: icon
+  - type: Item
+    sprite: _Maid/Objects/Tools/key.rsi
+    storedRotation: -180
+  - type: MeleeWeapon
+    wideAnimationRotation: -180
+    attackRate: 1
+    damage:
+      types:
+        Piercing: 1
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 100
+  - type: StaticPrice
+    price: 15
+  - type: Key
+  - type: Construction
+    graph: KeyGraph
+    node: key
+
+- type: entity
+  parent: BaseItem
+  id: KeyForm
+  name: plastic form
+  description: A soft piece of plastic.
+  components:
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/_Maid/Items/Keys/form_pickup.ogg
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/_Maid/Items/Keys/form_hit.ogg
+  - type: Sprite
+    sprite: _Maid/Objects/Tools/form.rsi
+    layers:
+    - state: empty
+      map: [ "enum.KeyformVisuals.Layer" ]
+  - type: Item
+    sprite: _Maid/Objects/Tools/form.rsi
+    storedRotation: -180
+  - type: PhysicalComposition
+    materialComposition:
+      Plastic: 100
+  - type: StaticPrice
+    price: 20
+  - type: Keyform
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.KeyformVisuals.IsUsed:
+        enum.KeyformVisuals.Layer:
+          True: { state: withkey }
+          False: { state: empty }
+  - type: Construction
+    graph: KeyFormGraph
+    node: form

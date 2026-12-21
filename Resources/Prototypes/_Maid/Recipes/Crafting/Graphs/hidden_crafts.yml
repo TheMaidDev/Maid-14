@@ -1,0 +1,228 @@
+# Crafts that are not in the crafting menu: they start by using something on an ordinary item.
+
+- type: constructionGraph
+  id: WeaponFlamethrowerGraph
+  start: welder
+  graph:
+  - node: welder
+    edges:
+    - to: no-igniter
+      steps:
+      - tool: Screwing
+        doAfter: 1
+      - material: MetalRod
+        amount: 5
+        doAfter: 5
+  - node: no-igniter
+    entity: WeaponFlamethrowerUnfinished
+    edges:
+    - to: flamethrower
+      steps:
+      - tag: Igniter
+        name: construction-graph-tag-igniter
+      - tool: Screwing
+        doAfter: 1
+  - node: flamethrower
+    entity: WeaponFlamethrower
+  # Other welders inherit the ordinary one, but cannot be turned into anything.
+  - node: other-welder
+
+- type: constructionGraph
+  id: WeaponPoweredCrossbowGraph
+  start: stock
+  graph:
+  - node: stock
+    edges:
+    - to: unfinished
+      steps:
+      - material: MetalRod
+        amount: 3
+        doAfter: 3
+  - node: unfinished
+    entity: WeaponPoweredCrossbowUnfinished
+    edges:
+    - to: crossbow
+      steps:
+      - tool: Welding
+        doAfter: 5
+      - material: Cable
+        amount: 5
+        doAfter: 0.5
+      - material: Plastic
+        amount: 3
+        doAfter: 0.5
+      - material: Cable
+        amount: 5
+        doAfter: 0.5
+      - tool: Screwing
+        doAfter: 1
+  - node: crossbow
+    entity: WeaponPoweredCrossbow
+
+- type: constructionGraph
+  id: StunprodGraph
+  start: cuffs
+  graph:
+  - node: cuffs
+    edges:
+    - to: unfinished
+      steps:
+      - material: MetalRod
+        amount: 1
+        doAfter: 1
+  - node: unfinished
+    entity: ProdUnfinished
+    edges:
+    - to: igniter
+      steps:
+      - tag: Igniter
+        name: construction-graph-tag-igniter
+    - to: cuffs
+      steps:
+      - tool: Cutting
+        doAfter: 5
+      completed:
+      - !type:SpawnPrototype
+        prototype: PartRodMetal1
+      - !type:DeleteEntity
+  - node: igniter
+    edges:
+    - to: snatcherprod
+      steps:
+      - material: Telecrystal
+    - to: stunprod
+      steps:
+      - tag: CapacitorStockPart
+        name: construction-graph-tag-capacitor
+    - to: cuffs
+      steps:
+      - tool: Cutting
+        doAfter: 5
+      completed:
+      - !type:SpawnPrototype
+        prototype: PartRodMetal1
+      - !type:SpawnPrototype
+        prototype: Igniter
+      - !type:DeleteEntity
+  - node: snatcherprod
+    entity: Snatcherprod
+    edges:
+    - to: cuffs
+      steps:
+      - tool: Cutting
+        doAfter: 5
+      completed:
+      - !type:SpawnPrototype
+        prototype: Telecrystal1
+      - !type:SpawnPrototype
+        prototype: PartRodMetal1
+      - !type:SpawnPrototype
+        prototype: Igniter
+      - !type:EmptyAllContainers
+      - !type:DeleteEntity
+  - node: stunprod
+    entity: Stunprod
+    edges:
+    - to: cuffs
+      steps:
+      - tool: Cutting
+        doAfter: 5
+      completed:
+      - !type:SpawnPrototype
+        prototype: CapacitorStockPart
+      - !type:SpawnPrototype
+        prototype: PartRodMetal1
+      - !type:SpawnPrototype
+        prototype: Igniter
+      - !type:EmptyAllContainers
+      - !type:DeleteEntity
+
+- type: constructionGraph
+  id: ChainsawGraph
+  start: circular
+  graph:
+  - node: circular
+    edges:
+    - to: chainsaw
+      steps:
+      - material: Cable
+        amount: 3
+        doAfter: 0.5
+      - material: Plasteel
+        amount: 5
+        doAfter: 3
+      - tool: Welding
+        doAfter: 5
+  - node: chainsaw
+    entity: Chainsaw
+
+- type: constructionGraph
+  id: SwordGraph
+  start: knife
+  graph:
+  - node: knife
+    edges:
+    - to: machete
+      steps:
+      # A heated knife is either the base or the second ingredient, so it has to be recognisable.
+      - tool: Welding
+        doAfter: 5
+        completed:
+        - !type:AddTag
+          tag: WeldedKnife
+      - tag: WeldedKnife
+        name: construction-graph-tag-welded-knife
+  - node: machete
+    entity: Machete
+    edges:
+    - to: sword
+      steps:
+      - tool: Welding
+        doAfter: 5
+      - tag: WeldedKnife
+        name: construction-graph-tag-welded-knife
+  - node: sword
+    entity: Claymore
+
+- type: constructionGraph
+  id: ToyDoubleSwordGraph
+  start: esword
+  graph:
+  - node: esword
+    edges:
+    - to: desword
+      steps:
+      - tag: ToySword
+        name: construction-graph-tag-toy-sword
+  - node: desword
+    entity: ToySwordDouble
+
+- type: constructionGraph
+  id: ImprovisedShellGraph
+  start: pipe_cut
+  graph:
+  - node: pipe_cut
+    edges:
+    - to: pipe_cut_closed
+      steps:
+      - material: Steel
+        amount: 1
+        doAfter: 0.5
+  - node: pipe_cut_closed
+    entity: PipeCutClosed
+    edges:
+    - to: shell
+      conditions:
+      - !type:MinSolution
+        solution: sol
+        reagent:
+          ReagentId: WeldingFuel
+        quantity: 5
+      steps:
+      - material: Cable
+        amount: 1
+        doAfter: 0.5
+      - tool: Screwing
+        doAfter: 1
+  - node: shell
+    entity: ShellShotgunImprovised
