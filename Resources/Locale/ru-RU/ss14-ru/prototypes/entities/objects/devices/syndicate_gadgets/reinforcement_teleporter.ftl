@@ -1,25 +1,19 @@
-# Corvax-HiddenDesc-Start
-ent-ReinforcementRadio = старое радио
-    .desc = Винтажное радио с незнакомыми частотами.
-    .suffix = радио подкрепления Синдиката
+ent-ReinforcementRadio = радио подкрепления синдиката
+    .desc = Немедленно вызовите агента синдиката сомнительного качества! Предоставляется только базовое оборудование.
 ent-ReinforcementRadioSyndicate = { ent-ReinforcementRadio }
     .desc = { ent-ReinforcementRadio.desc }
-    .suffix = радио подкрепления Синдиката
 ent-ReinforcementRadioSyndicateNukeops = { ent-ReinforcementRadio }
     .desc = { ent-ReinforcementRadio.desc }
-    .suffix = радио подкрепления ядерного оперативника
-ent-ReinforcementRadioSyndicateAncestor = { ent-ReinforcementRadio }
-    .desc = { ent-ReinforcementRadio.desc }
-    .suffix = радио подкрепления генетического предка Синдиката
+    .suffix = Ядерные оперативники
+ent-ReinforcementRadioSyndicateAncestor = радио подкрепления генетического предка синдиката
+    .desc = Вызывает вам на помощь специально обученного предка на ваш выбор.
 ent-ReinforcementRadioSyndicateAncestorNukeops = { ent-ReinforcementRadioSyndicateAncestor }
-    .suffix = радио подкрепления генетического предка Синдиката, Ядерные оперативники
     .desc = { ent-ReinforcementRadioSyndicateAncestor.desc }
-ent-ReinforcementRadioSyndicateSyndiCat = { ent-ReinforcementRadio }
-    .desc = { ent-ReinforcementRadio.desc }
-    .suffix = радио подкрепления синдикота
-ent-ReinforcementRadioSyndicateCyborgAssault = { ent-ReinforcementRadio }
-    .desc = { ent-ReinforcementRadio.desc }
-    .suffix = радио подкрепления штурмового борга Синдиката, Ядерные оперативники
+    .suffix = Ядерные оперативники
+ent-ReinforcementRadioSyndicateSyndiCat = радио подкрепления синдикота
+    .desc = Вызывает вам на помощь верного обученного кота с микробомбой.
+ent-ReinforcementRadioSyndicateCyborgAssault = радио подкрепления штурмового борга синдиката
+    .desc = Немедленно вызовите хорошо вооружённого штурмового борга!
+    .suffix = Ядерные оперативники
 
-# Corvax-HiddenDesc-End
 
