@@ -1,0 +1,203 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# MAID bar and kitchen mixing as in WD (30.11.2023): ingredient amounts and yields are the WD ones.
+# Shaking/stirring requirements of Maid are kept on purpose.
+
+- type: !PartialOnly reaction
+  id: AtomicBomb
+  products:
+    AtomicBomb: 11
+
+- type: !PartialOnly reaction
+  id: CubaLibre
+  reactants:
+    Cola:
+      amount: 1
+    Rum:
+      amount: 2
+
+- type: !PartialOnly reaction
+  id: GinTonic
+  reactants:
+    Gin:
+      amount: 2
+    TonicWater:
+      amount: 1
+
+- type: !PartialOnly reaction
+  id: VodkaTonic
+  reactants:
+    Vodka:
+      amount: 2
+    TonicWater:
+      amount: 1
+
+- type: !PartialOnly reaction
+  id: WhiskeyCola
+  reactants:
+    Cola:
+      amount: 1
+    Whiskey:
+      amount: 2
+
+- type: !PartialOnly reaction
+  id: WhiskeySoda
+  reactants:
+    SodaWater:
+      amount: 1
+    Whiskey:
+      amount: 2
+
+- type: !PartialOnly reaction
+  id: ScrewdriverCocktail
+  reactants:
+    JuiceOrange:
+      amount: 1
+    Vodka:
+      amount: 2
+
+- type: !PartialOnly reaction
+  id: WhiteRussian
+  reactants:
+    BlackRussian:
+      amount: 2
+  products:
+    WhiteRussian: 3
+
+- type: !PartialOnly reaction
+  id: Grog
+  reactants:
+    Water:
+      amount: 1
+    Sugar: !Remove
+  products:
+    Grog: 2
+
+- type: !PartialOnly reaction
+  id: IrishCoffee
+  reactants:
+    Coffee:
+      amount: 2
+    IrishCream:
+      amount: 2
+  products:
+    IrishCoffee: 4
+
+- type: !PartialOnly reaction
+  id: SnowWhite
+  products:
+    SnowWhite: 3
+
+- type: !PartialOnly reaction
+  id: HotRamen
+  reactants:
+    DryRamen:
+      amount: 3
+    Water:
+      amount: 1
+  products:
+    HotRamen: 3
+
+- type: !PartialOnly reaction
+  id: IcedBeerAlt
+  reactants:
+    FrostOil: !Remove
+    Coldsauce:
+      amount: 1
+
+- type: !PartialOnly reaction
+  id: TableSalt
+  minTemp: !Remove
+
+- type: !PartialOnly reaction
+  id: CookingBbqSauce
+  reactants:
+    Ketchup:
+      amount: 5
+    Vinegar:
+      amount: 5
+    Sugar:
+      amount: 5
+  products:
+    BbqSauce: 15
+
+- type: !PartialOnly reaction
+  id: CookingHotsauce
+  reactants:
+    JuiceTomato:
+      amount: 5
+    TableSalt:
+      amount: 5
+    CapsaicinOil:
+      amount: 5
+  products:
+    Hotsauce: 15
+
+- type: !PartialOnly reaction
+  id: CookingKetchunaise
+  reactants:
+    Ketchup:
+      amount: 5
+    Mayo:
+      amount: 5
+  products:
+    Ketchunaise: 10
+
+- type: !PartialOnly reaction
+  id: CookingKetchup
+  reactants:
+    JuiceTomato:
+      amount: 10
+    Sugar:
+      amount: 5
+  products:
+    Ketchup: 15
+
+- type: !PartialOnly reaction
+  id: CookingSoysauce
+  reactants:
+    MilkSoy:
+      amount: 10
+    SulfuricAcid:
+      amount: 5
+  products:
+    Soysauce: 15
+
+- type: !PartialOnly reaction
+  id: CookingVinaigrette
+  reactants:
+    Vinegar:
+      amount: 5
+    OilOlive:
+      amount: 5
+    Blackpepper:
+      amount: 5
+  products:
+    Vinaigrette: 15
+
+- type: !PartialOnly reaction
+  id: CookingVinegar
+  reactants:
+    Ethanol:
+      amount: 5
+    Oxygen:
+      amount: 5
+  products:
+    Vinegar: 10
+
+- type: !PartialOnly reaction
+  id: CreateButter
+  reactants:
+    Milk:
+      amount: 30
+
+- type: !PartialOnly reaction
+  id: CreateCakeBatter
+  reactants:
+    Milk: !Remove
+
+- type: !PartialOnly reaction
+  id: CreateTofu
+  reactants:
+    Enzyme:
+      catalyst: false
