@@ -2,9 +2,11 @@ ent-DrinkBase = { ent-BaseItem }
     .desc = { ent-BaseItem.desc }
 ent-DrinkGlassBase = { ent-DrinkBase }
     .desc = { ent-DrinkBase.desc }
-ent-DrinkGlass = стакан-метаморф
+# MAID WD name (was: стакан-метаморф)
+ent-DrinkGlass = питьевой стакан
     .desc = Стакан-метаморф, который автоматически превращается в ёмкость, соответствующую находящемуся в нём напитку. На донышке виден затёртый номер патента.
-ent-DrinkGlassCoupeShaped = бокал-купе
+# MAID WD name (was: бокал-купе)
+ent-DrinkGlassCoupeShaped = бокал
     .desc = Классический бокал-купе с тонкой ножкой, символ этикеток "не кантовать" на ящиках по всей галактике.
 ent-DrinkAbsintheGlass = { ent-DrinkGlass }
     .suffix = Абсент

@@ -4,6 +4,7 @@ ent-BaseFoodCondimentPacket = пакетик приправы
     .desc = Небольшой пластиковый пакетик с приправами, которые можно добавить в еду.
 ent-FoodCondimentPacketAstrotame = Астротем
     .desc = Слаще тысячи ложек сахара, но без калорий.
+# MAID WD name (was: соус барбекю)
 ent-FoodCondimentPacketBbq = соус барбекю
     .desc = Салфетки в комплект не входят.
 ent-FoodCondimentPacketCornoil = кукурузное масло
@@ -12,7 +13,8 @@ ent-FoodCondimentPacketColdsauce = холодящий соус
     .desc = Холодящий соус. Заставляет язык онеметь.
 ent-FoodCondimentPacketHorseradish = хрен
     .desc = Пакетик душистого хрена.
-ent-FoodCondimentPacketHotsauce = жгучий соус
+# MAID WD name (was: жгучий соус)
+ent-FoodCondimentPacketHotsauce = острый соус
     .desc = Вы почти ощущаете вкус язвы желудка!
 ent-FoodCondimentPacketKetchup = кетчуп
     .desc = Вы чувствуете себя более американцем.
@@ -34,10 +36,12 @@ ent-FoodCondimentBottleColdsauce = бутылка холодящего соус�
     .desc = Заставляет язык онеметь.
 ent-FoodCondimentBottleEnzyme = универсальный фермент
     .desc = Используется в приготовлении различных блюд.
-ent-FoodCondimentBottleHotsauce = бутылка жгучего соуса
+# MAID WD name (was: бутылка жгучего соуса)
+ent-FoodCondimentBottleHotsauce = бутылка острого соуса
     .desc = Вы почти ощущаете вкус язвы желудка!
 ent-FoodCondimentBottleKetchup = бутылка кетчупа
     .desc = Вы чувствуете себя более американцем.
+# MAID WD name (was: бутылка соуса барбекю)
 ent-FoodCondimentBottleBBQ = бутылка соуса барбекю
     .desc = Салфетки в комплект не входят.
 ent-BaseFoodShaker = дозатор специй

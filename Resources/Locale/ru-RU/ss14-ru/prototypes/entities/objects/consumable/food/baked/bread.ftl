@@ -34,9 +34,11 @@ ent-FoodBreadBanana = бананово-ореховый хлеб
     .desc = Райское и сытное угощение.
 ent-FoodBreadBananaSlice = ломтик бананово-орехового хлеба
     .desc = Кусочек вкусного бананового хлеба.
-ent-FoodBreadSausage = сосисочный хлеб
+# MAID WD name (was: сосисочный хлеб)
+ent-FoodBreadSausage = колбасный хлеб
     .desc = Не стоит слишком сильно задумываться о нём.
-ent-FoodBreadSausageSlice = ломтик сосисочного хлеба
+# MAID WD name (was: ломтик сосисочного хлеба)
+ent-FoodBreadSausageSlice = кусок колбасного хлеба
     .desc = Не стоит слишком сильно задумываться о нём.
 ent-FoodBreadTofu = хлеб из тофу
     .desc = Как мясной хлеб, но для вегетарианцев. Хвастайтесь своим товарищам, что это намного лучше.
@@ -60,15 +62,18 @@ ent-FoodBreadBaguetteCottonSlice = хлопковый кростини
     .desc = Бон аз-з-зетит!
 ent-FoodBreadBaguette = багет
     .desc = Бон аппетит!
-ent-FoodBreadFrenchToast = сладкие гренки
+# MAID WD name (was: сладкие гренки)
+ent-FoodBreadFrenchToast = французский тост
     .desc = Также известны как французские тосты. Ломтик хлеба, смоченный во взбитой яичной смеси.
 ent-FoodBreadGarlicSlice = чесночный хлеб
     .desc = Увы, рано или поздно закончится.
 ent-FoodBreadJellySlice = желейный тост
     .desc = Как будто учёные отдадут свои слаймов на тосты!
-ent-FoodBreadButteredToast = тост со сливочным маслом
+# MAID WD name (was: тост со сливочным маслом)
+ent-FoodBreadButteredToast = тост с маслом
     .desc = Хрустящий.
-ent-FoodBreadTwoSlice = два ломтика
+# MAID WD name (was: два ломтика)
+ent-FoodBreadTwoSlice = два кусочка
     .desc = Классика.
 ent-MobBreadDog = хлебака
     .desc = Это хлеб. Это собака. Это... хлебака?
