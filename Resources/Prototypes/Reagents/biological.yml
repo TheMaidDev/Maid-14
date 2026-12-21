@@ -110,11 +110,13 @@
     Drink:
       effects:
       - !type:SatiateThirst
-        factor: 1.0
-        conditions:
-          - !type:OrganType
-            type: Human
-            shouldHave: false
+        factor: 1.5 # MAID WD thirst: quenches everyone, was 1.0 and not for humans
+        # MAID BEGIN WD thirst
+        # conditions:
+        #   - !type:OrganType
+        #     type: Human
+        #     shouldHave: false
+        # MAID END WD thirst
     Food:
       effects:
         - !type:AdjustReagent
@@ -166,7 +168,7 @@
       # Delicious!
       effects:
       - !type:SatiateHunger
-        factor: 1
+        factor: 1.5 # MAID WD hunger (was 1)
   footstepSound:
     collection: FootstepSlime # makes sense
     params:
@@ -262,6 +264,8 @@
   metabolisms:
     Drink:
       effects:
+      - !type:SatiateThirst # MAID WD thirst
+        factor: 1.5 # MAID WD thirst
       - !type:SuppressPain
         amount: 4
         time: 28

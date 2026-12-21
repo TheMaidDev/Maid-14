@@ -159,15 +159,17 @@
   metamorphicMaxFillLevels: 5
   metamorphicFillBaseName: fill-
   metamorphicChangeColor: false
-  metabolisms: #Goobstation start
-    Medicine:
-      effects:
-      - !type:SatiateThirst
-      - !type:ImmunityModifier # 1/3 of immurin
-        gainRateModifier: 0.000211695098702 # sqrt(1/3) * immurin
-        strengthModifier: 0.00256600119637 # sqrt(1/3) * immurin
-        statusLifetime: 3 # 3s per 1u
-        #Goobstation end
+  # MAID BEGIN WD thirst: no extra thirst/immunity from citrus juices
+#  metabolisms: #Goobstation start
+#    Medicine:
+#      effects:
+#      - !type:SatiateThirst
+#      - !type:ImmunityModifier # 1/3 of immurin
+#        gainRateModifier: 0.000211695098702 # sqrt(1/3) * immurin
+#        strengthModifier: 0.00256600119637 # sqrt(1/3) * immurin
+#        statusLifetime: 3 # 3s per 1u
+#        #Goobstation end
+  # MAID END WD thirst
 
 - type: reagent
   id: JuiceLime
@@ -177,15 +179,17 @@
   physicalDesc: reagent-physical-desc-citric
   flavor: sour
   color: "#99bb43"
-  metabolisms: #Goobstation start
-    Medicine:
-      effects:
-      - !type:SatiateThirst
-      - !type:ImmunityModifier # 1/3 of immurin
-        gainRateModifier: 0.000211695098702 # sqrt(1/3) * immurin
-        strengthModifier: 0.00256600119637 # sqrt(1/3) * immurin
-        statusLifetime: 3 # 3s per 1u
-        #Goobstation end
+  # MAID BEGIN WD thirst: no extra thirst/immunity from citrus juices
+#  metabolisms: #Goobstation start
+#    Medicine:
+#      effects:
+#      - !type:SatiateThirst
+#      - !type:ImmunityModifier # 1/3 of immurin
+#        gainRateModifier: 0.000211695098702 # sqrt(1/3) * immurin
+#        strengthModifier: 0.00256600119637 # sqrt(1/3) * immurin
+#        statusLifetime: 3 # 3s per 1u
+#        #Goobstation end
+  # MAID END WD thirst
 
 # /datum/reagent/drink/orangejuice/on_mob_life(var/mob/living/M)
 
@@ -209,15 +213,17 @@
   metamorphicMaxFillLevels: 5
   metamorphicFillBaseName: fill-
   metamorphicChangeColor: false
-  metabolisms: #Goobstation start
-    Medicine:
-      effects:
-      - !type:SatiateThirst
-      - !type:ImmunityModifier # 1/3 of immurin
-        gainRateModifier: 0.000211695098702 # sqrt(1/3) * immurin
-        strengthModifier: 0.00256600119637 # sqrt(1/3) * immurin
-        statusLifetime: 3 # 3s per 1u
-        #Goobstation end
+  # MAID BEGIN WD thirst: no extra thirst/immunity from citrus juices
+#  metabolisms: #Goobstation start
+#    Medicine:
+#      effects:
+#      - !type:SatiateThirst
+#      - !type:ImmunityModifier # 1/3 of immurin
+#        gainRateModifier: 0.000211695098702 # sqrt(1/3) * immurin
+#        strengthModifier: 0.00256600119637 # sqrt(1/3) * immurin
+#        statusLifetime: 3 # 3s per 1u
+#        #Goobstation end
+  # MAID END WD thirst
 
 - type: reagent
   id: JuicePineapple
@@ -227,15 +233,17 @@
   physicalDesc: reagent-physical-desc-tropical
   flavor: pineapple
   color: yellow
-  metabolisms: #Goobstation start
-    Medicine:
-      effects:
-      - !type:SatiateThirst
-      - !type:ImmunityModifier # 1/3 of immurin
-        gainRateModifier: 0.000211695098702 # sqrt(1/3) * immurin
-        strengthModifier: 0.00256600119637 # sqrt(1/3) * immurin
-        statusLifetime: 3 # 3s per 1u
-        #Goobstation end
+  # MAID BEGIN WD thirst: no extra thirst/immunity from citrus juices
+#  metabolisms: #Goobstation start
+#    Medicine:
+#      effects:
+#      - !type:SatiateThirst
+#      - !type:ImmunityModifier # 1/3 of immurin
+#        gainRateModifier: 0.000211695098702 # sqrt(1/3) * immurin
+#        strengthModifier: 0.00256600119637 # sqrt(1/3) * immurin
+#        statusLifetime: 3 # 3s per 1u
+#        #Goobstation end
+  # MAID END WD thirst
 
 - type: reagent
   id: JuicePotato

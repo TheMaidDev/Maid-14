@@ -66,7 +66,7 @@
       metabolismRate: 0.05 # Goobstation: Very slow metabolism
       effects:
       - !type:SatiateThirst
-        factor: 2
+        factor: 0.2 # MAID WD thirst: total hydration per unit as in WD (factor 2 at rate 0.5); was 2 at Goob rate 0.05 = 10x
       - !type:ModifyStatusEffect
         effectProto: StatusEffectDrowsiness
         time: 2
@@ -195,7 +195,7 @@
     Drink:
       effects:
       - !type:SatiateThirst
-        factor: 2
+        factor: 3 # MAID WD thirst (was 2)
       - !type:ModifyStatusEffect
         effectProto: StatusEffectDrowsiness
         time: 2
@@ -251,7 +251,7 @@
     Drink:
       effects:
       - !type:SatiateThirst
-        factor: 2
+        factor: 3 # MAID WD thirst (was 2)
       - !type:ModifyStatusEffect
         effectProto: StatusEffectDrowsiness
         time: 2
@@ -492,7 +492,7 @@
     Drink:
       effects:
       - !type:SatiateThirst
-        factor: 2
+        factor: 3 # MAID WD thirst (was 2)
       - !type:ModifyStatusEffect
         effectProto: StatusEffectDrowsiness
         time: 2

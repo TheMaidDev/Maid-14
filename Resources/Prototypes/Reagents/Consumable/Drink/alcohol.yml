@@ -88,6 +88,8 @@
   metabolisms:
     Drink:
       effects:
+      - !type:SatiateThirst # MAID WD thirst
+        factor: 2 # MAID WD thirst
       - !type:AdjustReagent
         reagent: Ethanol
         amount: 0.3
@@ -1035,6 +1037,8 @@
   metabolisms: # Goobstation - start
     Drink:
       effects:
+      - !type:SatiateThirst # MAID WD thirst
+        factor: 2 # MAID WD thirst
       - !type:GenericStatusEffect
         key: DemonsBlood
         component: DemonsBlood # Goobstation - start
@@ -1056,6 +1060,8 @@
   metabolisms: # Goobstation - start
     Drink:
       effects:
+      - !type:SatiateThirst # MAID WD thirst
+        factor: 2 # MAID WD thirst
       - !type:GenericStatusEffect
         key: DemonsKiss
         component: DemonsKiss # Goobstation - end
@@ -1929,6 +1935,16 @@
   metamorphicFillBaseName: fill-
   metamorphicChangeColor: false
   fizziness: 0.2
+  # MAID BEGIN WD thirst
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 3
+      - !type:AdjustReagent
+        reagent: Ethanol
+        amount: 0.06
+  # MAID END WD thirst
 
 - type: reagent
   id: ThreeMileIsland
