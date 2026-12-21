@@ -545,3 +545,37 @@
         reagents: !Clear
         - ReagentId: Nutriment
           Quantity: 10
+
+# Milk cartons hold 50 like the WD milk containers (were 100).
+- type: !PartialOnly entity
+  id: DrinkMilkCarton # молоко
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 50
+        reagents: !Clear
+        - ReagentId: Milk
+          Quantity: 50
+
+- type: !PartialOnly entity
+  id: DrinkSoyMilkCarton # соевое молоко
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 50
+        reagents: !Clear
+        - ReagentId: MilkSoy
+          Quantity: 50
+
+- type: !PartialOnly entity
+  id: DrinkOatMilkCarton # овсяное молоко
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 50
+        reagents: !Clear
+        - ReagentId: MilkOat
+          Quantity: 50
