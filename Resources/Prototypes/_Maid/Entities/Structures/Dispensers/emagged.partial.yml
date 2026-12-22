@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# What emagged dispensers offer, as in WD (30.11.2023).
+- type: !PartialOnly entity
+  id: ChemDispenserEmpty
+  components:
+  - type: EmagDispenserContainers
+    containers:
+    - JugNapalm
+    - JugToxin
+    - JugEpinephrine
+    - JugUltravasculine
+
+- type: !PartialOnly entity
+  id: BoozeDispenserEmpty
+  components:
+  - type: EmagDispenserContainers
+    containers:
+    - EmagDispenserJugAtomicBomb
+    - EmagDispenserJugEthanol
+    - EmagDispenserJugIron
+
+- type: !PartialOnly entity
+  id: SodaDispenserEmpty
+  components:
+  - type: EmagDispenserContainers
+    containers:
+    - EmagDispenserJugFourteenLoko
+    - EmagDispenserJugEphedrine
+    - EmagDispenserJugHistamine
