@@ -1,0 +1,570 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# MAID food/drink contents as in WD (30.11.2023): reagents and volumes of food and drinks
+# that differ from WD are set back to the WD values. Maid mechanics are kept (dough is still
+# cut into 3, eggs still need cooking); only the contents/nourishment match WD.
+
+- type: !PartialOnly entity
+  id: DrinkAbsintheGlass # { ent-DrinkGlass }
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents: !Clear
+        - ReagentId: Absinthe
+          Quantity: 30
+
+- type: !PartialOnly entity
+  id: DrinkLean # лин
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 20
+        reagents: !Clear
+        - ReagentId: Water
+          Quantity: 20
+
+- type: !PartialOnly entity
+  id: DrinkNukieCan # баночка Блад Ред Брю
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents: !Clear
+        - ReagentId: Stimulants
+          Quantity: 10
+        - ReagentId: NuclearCola
+          Quantity: 15
+        - ReagentId: Ice
+          Quantity: 5
+
+- type: !PartialOnly entity
+  id: DrinkRamen # чашка рамэна
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents: !Clear
+        - ReagentId: DryRamen
+          Quantity: 30
+
+- type: !PartialOnly entity
+  id: DrinkWaterBottleFull # бутылка воды
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 50
+        reagents: !Clear
+        - ReagentId: Water
+          Quantity: 50
+
+- type: !PartialOnly entity
+  id: FleshKudzu # сухожилия
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        reagents: !Clear
+        - ReagentId: Protein
+          Quantity: 2
+
+- type: !PartialOnly entity
+  id: FoodAloe # алоэ
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents: !Clear
+        - ReagentId: Aloe
+          Quantity: 10
+        - ReagentId: Kelotane
+          Quantity: 10
+
+- type: !PartialOnly entity
+  id: FoodBadRecipe # горелое месиво
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 5
+        reagents: !Clear
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Toxin
+          Quantity: 3
+
+- type: !PartialOnly entity
+  id: FoodBakedMuffin # маффин
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 6
+        reagents: !Clear
+        - ReagentId: Nutriment
+          Quantity: 5
+
+- type: !PartialOnly entity
+  id: FoodBakedMuffinBerry # ягодный маффин
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 6
+        reagents: !Clear
+        - ReagentId: Nutriment
+          Quantity: 5
+
+- type: !PartialOnly entity
+  id: FoodBakedMuffinBluecherry # маффин с голубой вишней
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 6
+        reagents: !Clear
+        - ReagentId: Nutriment
+          Quantity: 5
+
+- type: !PartialOnly entity
+  id: FoodBakedMuffinCherry # вишнёвый маффин
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 6
+        reagents: !Clear
+        - ReagentId: Nutriment
+          Quantity: 5
+
+- type: !PartialOnly entity
+  id: FoodBreadMeatSpider # хлеб из паучьего мяса
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 60
+        reagents: !Clear
+        - ReagentId: Nutriment
+          Quantity: 30
+        - ReagentId: Vitamin
+          Quantity: 5
+        - ReagentId: Toxin
+          Quantity: 15
+
+- type: !PartialOnly entity
+  id: FoodBreadMeatSpiderSlice # ломтик хлеба из паучьего мяса
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents: !Clear
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 1.2
+        - ReagentId: Toxin
+          Quantity: 3
+
+- type: !PartialOnly entity
+  id: FoodBurgerCrazy # безумный гамбургер
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents: !Clear
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Protein
+          Quantity: 6
+        - ReagentId: CapsaicinOil
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 6
+
+- type: !PartialOnly entity
+  id: FoodButter # брусок сливочного масла
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 18
+        reagents: !Clear
+        - ReagentId: Nutriment
+          Quantity: 15
+
+- type: !PartialOnly entity
+  id: FoodCakeChocolateSlice # кусок шоколадного торта
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 8
+        reagents: !Clear
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Theobromine
+          Quantity: 1
+        - ReagentId: Vitamin
+          Quantity: 1
+
+- type: !PartialOnly entity
+  id: FoodCakeClownSlice # кусок клоунского торта
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 45
+        reagents: !Clear
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 1
+        - ReagentId: Sugar
+          Quantity: 3
+
+- type: !PartialOnly entity
+  id: FoodCakeSpaceman # космонавтский торт
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 45
+        reagents: !Clear
+        - ReagentId: Nutriment
+          Quantity: 20
+        - ReagentId: Vitamin
+          Quantity: 5
+        - ReagentId: Omnizine
+          Quantity: 15
+
+- type: !PartialOnly entity
+  id: FoodCakeSpacemanSlice # кусок космонавтского торта
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents: !Clear
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 1
+        - ReagentId: Omnizine
+          Quantity: 3
+
+- type: !PartialOnly entity
+  id: FoodCakeVanillaSlice # кусок ванильного торта
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 45
+        reagents: !Clear
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 1
+        - ReagentId: Sugar
+          Quantity: 3
+
+- type: !PartialOnly entity
+  id: FoodCarrot # морковь
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 9
+        reagents: !Clear
+        - ReagentId: JuiceCarrot
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 4
+
+- type: !PartialOnly entity
+  id: FoodCheeseSlice # кусок сыра
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 6
+        reagents: !Clear
+        - ReagentId: Nutriment
+          Quantity: 5
+
+- type: !PartialOnly entity
+  id: FoodDonkpocketHonk # хонк-покет
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents: !Clear
+        - ReagentId: Nutriment
+          Quantity: 5
+        - ReagentId: Omnizine
+          Quantity: 2
+
+- type: !PartialOnly entity
+  id: FoodDonkpocketHonkWarm # тёплый хонк-покет
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents: !Clear
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Omnizine
+          Quantity: 2
+
+- type: !PartialOnly entity
+  id: FoodDonkpocketWarm # тёплый донк-покет
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents: !Clear
+        - ReagentId: Nutriment
+          Quantity: 7
+
+- type: !PartialOnly entity
+  id: FoodDoughSlice # кусок теста
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 18
+        reagents: !Clear
+        - ReagentId: Nutriment
+          Quantity: 15
+
+- type: !PartialOnly entity
+  id: FoodFlyAmanita # мухомор
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents: !Clear
+        - ReagentId: Amatoxin
+          Quantity: 25
+        - ReagentId: Nutriment
+          Quantity: 5
+
+- type: !PartialOnly entity
+  id: FoodMealNachos # начос
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 26
+        reagents: !Clear
+        - ReagentId: Nutriment
+          Quantity: 20
+
+- type: !PartialOnly entity
+  id: FoodMealNachosCuban # Кубинские начос
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents: !Clear
+        - ReagentId: Nutriment
+          Quantity: 7
+        - ReagentId: CapsaicinOil
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 4
+
+- type: !PartialOnly entity
+  id: FoodMeatDragon # драконья плоть
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents: !Clear
+        - ReagentId: Ichor
+          Quantity: 2
+
+- type: !PartialOnly entity
+  id: FoodMeatRotten # тухлое мясо
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents: !Clear
+        - ReagentId: UncookedAnimalProteins
+          Quantity: 20
+
+- type: !PartialOnly entity
+  id: FoodPizzaDank # расслабляющая пицца
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 50
+        reagents: !Clear
+        - ReagentId: Nutriment
+          Quantity: 25
+        - ReagentId: Vitamin
+          Quantity: 5
+        - ReagentId: DoctorsDelight
+          Quantity: 6
+
+- type: !PartialOnly entity
+  id: FoodPizzaDankSlice # кусок расслабляющей пиццы
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents: !Clear
+        - ReagentId: Nutriment
+          Quantity: 4.2
+        - ReagentId: Vitamin
+          Quantity: 0.8
+        - ReagentId: DoctorsDelight
+          Quantity: 1
+
+- type: !PartialOnly entity
+  id: FoodPoppy # мак
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 22
+        reagents: !Clear
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Bicaridine
+          Quantity: 20
+
+- type: !PartialOnly entity
+  id: FoodSnackChocolateBar # плитка шоколада
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents: !Clear
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Theobromine
+          Quantity: 3
+
+- type: !PartialOnly entity
+  id: FoodSnackNutribrickOpen # питательный батончик
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents: !Clear
+        - ReagentId: Nutriment
+          Quantity: 25
+
+- type: !PartialOnly entity
+  id: FoodSoupPea # гороховый суп
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents: !Clear
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 5
+
+- type: !PartialOnly entity
+  id: FoodTomato # помидор
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 14
+        reagents: !Clear
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Vitamin
+          Quantity: 4
+
+- type: !PartialOnly entity
+  id: MonkeyCube # обезьяний кубик
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      cube:
+        maxVol: 11
+        reagents: !Clear
+        - ReagentId: Nutriment
+          Quantity: 10
+
+- type: !PartialOnly entity
+  id: ReagentContainerMayo # майонез
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents: !Clear
+        - ReagentId: Mayo
+          Quantity: 20
+
+- type: !PartialOnly entity
+  id: SyndicateSponge # { ent-MonkeyCube }
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      cube:
+        maxVol: 11
+        reagents: !Clear
+        - ReagentId: Nutriment
+          Quantity: 10
+
+# Milk cartons hold 50 like the WD milk containers (were 100).
+- type: !PartialOnly entity
+  id: DrinkMilkCarton # молоко
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 50
+        reagents: !Clear
+        - ReagentId: Milk
+          Quantity: 50
+
+- type: !PartialOnly entity
+  id: DrinkSoyMilkCarton # соевое молоко
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 50
+        reagents: !Clear
+        - ReagentId: MilkSoy
+          Quantity: 50
+
+- type: !PartialOnly entity
+  id: DrinkOatMilkCarton # овсяное молоко
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 50
+        reagents: !Clear
+        - ReagentId: MilkOat
+          Quantity: 50
