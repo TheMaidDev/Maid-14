@@ -1,9 +1,7 @@
 ent-PersonalAI = персональный ИИ
     .desc = Ваш электронный друг, с которым весело!
-# Corvax-HiddenDesc-Start
-ent-SyndicatePersonalAI = персональный ИИ
-    .desc = Новейшая модель вашего электронного друга! Теперь веселье засияет новыми красками!
-# Corvax-HiddenDesc-End
+ent-SyndicatePersonalAI = персональный ИИ синдиката
+    .desc = Ваш приятель из Синдиката, с которым всегда весело!
 ent-PotatoAI = картофельный ИИ
     .desc = Это картофелина. Вы заставили её быть разумной, вы, монстр.
 ent-ActionPAIOpenShop = Каталог программ
