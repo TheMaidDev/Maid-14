@@ -1,4 +1,5 @@
 #nullable enable
+using System.Collections.Generic;
 using System.Linq;
 using Content.Server.Lathe;
 using Content.IntegrationTests.Tests.Interaction;

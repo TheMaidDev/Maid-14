@@ -4,6 +4,7 @@ using Content.Shared._Maid.MagneticGloves;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Inventory;
 using Content.Shared.Standing;
+using Robust.Shared.GameObjects;
 
 namespace Content.IntegrationTests.Tests._Maid;
 
