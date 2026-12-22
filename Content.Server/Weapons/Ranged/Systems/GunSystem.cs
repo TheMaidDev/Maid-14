@@ -520,6 +520,7 @@ public sealed partial class GunSystem : SharedGunSystem
             RemoveShootable(uid);
             // TODO: Someone can probably yeet this a billion miles so need to pre-validate input somewhere up the call stack.
             // MAID BEGIN crossbow
+            // ThrowingSystem.TryThrow(uid, mapDirection, gun.ProjectileSpeedModified, user);
             var throwEv = new GunThrowAmmoEvent(uid, user, mapDirection);
             RaiseLocalEvent(gunUid, ref throwEv);
             ThrowingSystem.TryThrow(uid, throwEv.Direction, gun.ProjectileSpeedModified, user);

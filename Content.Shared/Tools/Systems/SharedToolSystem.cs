@@ -357,6 +357,7 @@ public abstract partial class SharedToolSystem : EntitySystem
 
         // check if the target allows using the tool
         // MAID BEGIN hidden crafts: a welder that is being worked on does not have to be lit
+        // if (target != null && target != tool)
         if (target != null && target != tool && !HasComp<WelderComponent>(target))
         // MAID END hidden crafts
         {
