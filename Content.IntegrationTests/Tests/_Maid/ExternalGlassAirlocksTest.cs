@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Numerics;
+using Content.Server.Atmos.Components;
 using Content.Shared.Damage;
 using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Shared.GameObjects;
@@ -37,7 +38,11 @@ public sealed class ExternalGlassAirlocksTest
             {
                 var start = map.MapCoords.Offset(new Vector2(0f, 5f * targets.Count));
                 entMan.SpawnEntity(airlock, start.Offset(new Vector2(1.5f, 0f)));
-                targets[airlock] = entMan.SpawnEntity("MobHuman", start.Offset(new Vector2(3f, 0f)));
+
+                var target = entMan.SpawnEntity("MobHuman", start.Offset(new Vector2(3f, 0f)));
+                // The test map has no air, and vacuum burns too
+                entMan.RemoveComponent<BarotraumaComponent>(target);
+                targets[airlock] = target;
 
                 var laser = entMan.SpawnEntity("BulletTrailLaser", start);
                 server.System<SharedGunSystem>().ShootProjectile(laser, Vector2.UnitX, Vector2.Zero, null);
