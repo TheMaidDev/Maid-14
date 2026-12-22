@@ -1,8 +1,10 @@
 #nullable enable
+using System.Collections.Generic;
 using System.Linq;
 using Content.Goobstation.Server.Chemistry.Components;
 using Content.IntegrationTests.Tests.Interaction;
 using Content.Shared.Storage;
+using Robust.Shared.GameObjects;
 
 namespace Content.IntegrationTests.Tests._Maid;
 
