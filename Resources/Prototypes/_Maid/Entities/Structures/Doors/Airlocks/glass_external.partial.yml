@@ -1,0 +1,19 @@
+# External and docking glass airlocks stop lasers like the solid ones, as it was in the old build
+
+- type: !PartialOnly entity
+  id: AirlockExternalGlass
+  components:
+  - type: Fixtures
+    fixtures:
+      fix1:
+        layer:
+        - Opaque # added to GlassAirlockLayer
+
+- type: !PartialOnly entity
+  id: AirlockGlassShuttle
+  components:
+  - type: Fixtures
+    fixtures:
+      fix1:
+        layer:
+        - Opaque # added to GlassAirlockLayer
