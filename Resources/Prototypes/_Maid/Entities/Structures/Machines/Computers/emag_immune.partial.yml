@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# MAID the criminal records console cannot be hacked with an emag or an access breaker, as in WD (30.11.2023).
+- type: !PartialOnly entity
+  id: ComputerCriminalRecords
+  components:
+  - type: Tag
+    tags:
+    - EmagImmune
