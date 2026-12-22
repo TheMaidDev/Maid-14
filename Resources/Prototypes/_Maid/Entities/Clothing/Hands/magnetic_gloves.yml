@@ -1,0 +1,65 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Ported from WD (July 2024).
+- type: entity
+  parent: ClothingHandsBase
+  id: ClothingHandsGlovesMagnetic
+  name: magnetic gloves
+  description: Gloves with magnetic palms. While switched on, they keep items in your hands when you fall.
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Hands/Gloves/magnetic.rsi
+    layers:
+    - state: icon
+      map: [ "enum.ToggleableVisuals.Layer" ]
+  - type: Clothing
+    sprite: _Maid/Clothing/Hands/Gloves/magnetic.rsi
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ToggleableVisuals.Enabled:
+        enum.ToggleableVisuals.Layer:
+          True: { state: icon-on }
+          False: { state: icon }
+  - type: Fiber
+    fiberMaterial: fibers-nanomachines
+  - type: FingerprintMask
+  - type: MagneticGloves
+
+- type: entity
+  parent: ClothingHandsGlovesMagnetic
+  id: ClothingHandsGlovesMagneticAdvanced
+  name: advanced magnetic gloves
+  description: Gloves with powerful magnetic palms. While switched on, they keep items in your hands when you fall and don't let others disarm you or take things out of your hands.
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Hands/Gloves/magnetic_advanced.rsi
+  - type: Clothing
+    sprite: _Maid/Clothing/Hands/Gloves/magnetic_advanced.rsi
+  - type: MagneticGloves
+    advanced: true
+    activeTime: 80
+    action: ActionToggleMagneticGlovesAdvanced
+
+- type: entity
+  parent: BaseAction
+  id: ActionToggleMagneticGloves
+  name: Toggle magnetic gloves
+  description: Keeps items in your hands when you fall.
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    icon: { sprite: _Maid/Clothing/Hands/Gloves/magnetic.rsi, state: icon }
+    iconOn: { sprite: _Maid/Clothing/Hands/Gloves/magnetic.rsi, state: icon-on }
+  - type: InstantAction
+    event: !type:ToggleMagneticGlovesEvent
+
+- type: entity
+  parent: ActionToggleMagneticGloves
+  id: ActionToggleMagneticGlovesAdvanced
+  name: Toggle advanced magnetic gloves
+  description: Keeps items in your hands when you fall and protects you from being disarmed or robbed.
+  components:
+  - type: Action
+    icon: { sprite: _Maid/Clothing/Hands/Gloves/magnetic_advanced.rsi, state: icon }
+    iconOn: { sprite: _Maid/Clothing/Hands/Gloves/magnetic_advanced.rsi, state: icon-on }

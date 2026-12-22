@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Security techfab and emagged protolathe
+- type: latheRecipePack
+  id: MagneticGloves
+  recipes:
+  - ClothingHandsGlovesMagnetic
+  - ClothingHandsGlovesMagneticAdvanced

@@ -168,6 +168,7 @@ using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using System.Numerics;
 using Content.Shared._White.Grab;
+using Content.Shared._Maid.MagneticGloves; // MAID magnetic gloves
 
 namespace Content.Server.Hands.Systems
 {
@@ -183,6 +184,7 @@ namespace Content.Server.Hands.Systems
         [Dependency] private readonly SharedBodySystem _bodySystem = default!; // Shitmed Change
         [Dependency] private readonly GrabThrownSystem _grabThrown = default!; // Goobstation
         [Dependency] private readonly SharedPhysicsSystem _physics = default!; // Goobstation
+        [Dependency] private readonly SharedMagneticGlovesSystem _magneticGloves = default!; // MAID magnetic gloves
 
         private EntityQuery<PhysicsComponent> _physicsQuery;
 
@@ -253,6 +255,9 @@ namespace Content.Server.Hands.Systems
             // Break any pulls
             if (TryComp(uid, out PullerComponent? puller) && TryComp(puller.Pulling, out PullableComponent? pullable))
                 _pullingSystem.TryStopPull(puller.Pulling.Value, pullable, ignoreGrab: true); // Goobstation edit added check for grab
+
+            if (_magneticGloves.PreventsTheft(uid)) // MAID magnetic gloves
+                return;
 
             var offsetRandomCoordinates = _transformSystem.GetMoverCoordinates(args.Target).Offset(_random.NextVector2(1f, 1.5f));
             if (!ThrowHeldItem(args.Target, offsetRandomCoordinates))

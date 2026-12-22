@@ -79,6 +79,7 @@
 
 using System.Linq;
 using Content.Shared._Goobstation.Heretic.Components;
+using Content.Shared._Maid.MagneticGloves; // MAID magnetic gloves
 using Content.Shared.Administration.Logs;
 using Content.Shared.CombatMode;
 using Content.Shared.Cuffs;
@@ -113,6 +114,7 @@ public abstract class SharedStrippableSystem : EntitySystem
     [Dependency] private readonly SharedDoAfterSystem _doAfterSystem = default!;
     [Dependency] private readonly SharedHandsSystem _handsSystem = default!;
     [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
+    [Dependency] private readonly SharedMagneticGlovesSystem _magneticGloves = default!; // MAID magnetic gloves
 
     [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
 
@@ -571,6 +573,14 @@ public abstract class SharedStrippableSystem : EntitySystem
 
         if (heldEntity != item)
             return false;
+
+        // MAID BEGIN magnetic gloves
+        if (_magneticGloves.PreventsTheft(target))
+        {
+            _popupSystem.PopupCursor(Loc.GetString("magnetic-gloves-cant-strip"));
+            return false;
+        }
+        // MAID END magnetic gloves
 
         if (!_handsSystem.CanDropHeld(target, handName, false))
         {
