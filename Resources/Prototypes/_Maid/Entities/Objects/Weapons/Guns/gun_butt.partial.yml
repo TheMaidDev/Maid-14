@@ -1,0 +1,40 @@
+# Butt strike (right click in combat mode). Values follow the upstream pistol and shotgun bases.
+
+# All magnum revolvers. The Russian revolver and the cap guns have other parents and intentionally stay without it.
+- type: !PartialOnly entity
+  id: BaseWeaponRevolver
+  components:
+  - type: AltFireMelee
+    attackType: Heavy
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 8
+    angle: 0
+    wideAnimationRotation: 90
+    soundHit:
+      collection: MetalThud
+
+# Not a child of BaseWeaponShotgun, so it misses the strike the other shotguns have.
+- type: !PartialOnly entity
+  id: WeaponShotgunBulldog
+  components:
+  - type: AltFireMelee
+    attackType: Heavy
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 12
+    angle: 0
+    wideAnimationRotation: 90
+    soundHit:
+      collection: MetalThud
+
+# A toy that inherits the strike from BaseWeaponShotgun. Inherited components can't be removed, so the strike is disabled.
+- type: !PartialOnly entity
+  id: WeaponRifleFoam
+  components:
+  - type: MeleeWeapon
+    canHeavyAttack: false
+    canWideSwing: false
+    hidden: true
