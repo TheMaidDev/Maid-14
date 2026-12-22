@@ -58,8 +58,8 @@ uplink-signaller-desc = Устройство для дистанционного
 
 # bang bang pew pew eat it up i gota go
 
-uplink-miniature-energy-crossbow-name = Миниатюрный энергетический арбалет
-uplink-miniature-energy-crossbow-desc = Энергетический арбалет Синдиката — малый, бесшумный и смертоносный.
+uplink-miniature-energy-crossbow-name = Маленький энергетический арбалет
+uplink-miniature-energy-crossbow-desc = Довольно тихое оружие, которое автоматически перезаряжается и оглушает. Хорошо сочетается с другими видами оружия.
 uplink-hardlight-bow-name = Лук из твёрдого света
 uplink-hardlight-bow-desc = Современный лук, создающий стрелы из твёрдого света, для тихих убийств. 8 режимов стрельбы. Складывается.
 

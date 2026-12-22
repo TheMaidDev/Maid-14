@@ -1,0 +1,23 @@
+# EnergyCrossbowMini takes the place of the Goobstation crossbow, which can only be spawned by admins now
+
+- type: !PartialOnly listing
+  id: UplinkMiniatureEnergyCrossbow
+  icon:
+    sprite: /Textures/_Maid/Objects/Weapons/Guns/Battery/mini-ebow.rsi
+  productEntity: EnergyCrossbowMini
+  cost:
+    Telecrystal: 10
+
+- type: !PartialOnly selectableSet
+  id: SyndicateSusSet
+  content:
+  - !Index:2 EnergyCrossbowMini
+  - !Remove MiniatureEnergyCrossbow
+
+- type: !PartialOnly entity
+  id: SyndicateSpawner
+  components:
+  - type: RandomSpawner
+    prototypes:
+    - !Remove MiniatureEnergyCrossbow
+    - EnergyCrossbowMini
