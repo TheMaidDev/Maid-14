@@ -1,5 +1,6 @@
 #nullable enable
 using System.Linq;
+using Content.Goobstation.Server.Chemistry.Components;
 using Content.IntegrationTests.Tests.Interaction;
 using Content.Shared.Storage;
 
@@ -18,6 +19,19 @@ public sealed class EmaggedDispenserTest : InteractionTest
 
         await InteractUsing("Emag");
         Assert.That(GetStored(), Is.SupersetOf(expected));
+    }
+
+    [Test]
+    public async Task EmagAddsEnergyReagents()
+    {
+        string[] expected = ["Napalm", "Toxin", "Epinephrine", "Ultravasculine"];
+
+        await SpawnTarget("EnergyChemDispenser");
+        var dispenser = SEntMan.GetComponent<EnergyReagentDispenserComponent>(STarget!.Value);
+        Assert.That(dispenser.Reagents.Keys, Has.None.Matches<string>(id => expected.Contains(id)));
+
+        await InteractUsing("Emag");
+        Assert.That(dispenser.Reagents.Keys, Is.SupersetOf(expected));
     }
 
     private List<string?> GetStored()

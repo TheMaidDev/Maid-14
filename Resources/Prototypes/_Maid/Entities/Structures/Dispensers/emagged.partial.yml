@@ -28,3 +28,14 @@
     - EmagDispenserJugFourteenLoko
     - EmagDispenserJugEphedrine
     - EmagDispenserJugHistamine
+
+# Energy cost per unit, the same as radium, the most expensive regular reagent.
+- type: !PartialOnly entity
+  id: EnergyChemDispenser
+  components:
+  - type: EnergyReagentDispenser
+    emagReagents:
+      Napalm: 15
+      Toxin: 15
+      Epinephrine: 15
+      Ultravasculine: 15
