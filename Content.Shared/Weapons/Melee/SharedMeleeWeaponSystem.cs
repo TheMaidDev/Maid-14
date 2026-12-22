@@ -1150,6 +1150,13 @@ public abstract class SharedMeleeWeaponSystem : EntitySystem
     private float CalculateDisarmChance(EntityUid disarmer, EntityUid disarmed, EntityUid? inTargetHand, CombatModeComponent disarmerComp)
     {
         // MAID BEGIN this is the chance to succeed, not to fail
+        /*
+        if (HasComp<DisarmProneComponent>(disarmer))
+            return 1.0f;
+
+        if (HasComp<DisarmProneComponent>(disarmed))
+            return 0.0f;
+        */
         if (HasComp<DisarmProneComponent>(disarmer))
             return 0.0f;
 
