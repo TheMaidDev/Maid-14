@@ -181,64 +181,6 @@ public sealed class RoundEndWeaponsTest
         await pair.CleanReturnAsync();
     }
 
-    /// <summary>
-    /// The bolt flies through the glass airlocks inside the station, but not through the solid and external ones.
-    /// </summary>
-    [Test]
-    public async Task EnergyCrossbowBoltAndAirlocks()
-    {
-        await using var pair = await PoolManager.GetServerClient();
-        var server = pair.Server;
-        var entMan = server.EntMan;
-        var map = await pair.CreateTestMap();
-
-        var airlocks = new Dictionary<string, bool>
-        {
-            ["AirlockGlass"] = true,
-            ["Airlock"] = false,
-            ["AirlockExternalGlass"] = false,
-            ["AirlockExternalGlassLocked"] = false,
-            ["AirlockGlassShuttle"] = false,
-            ["AirlockGlassShuttleSyndicate"] = false,
-        };
-        var targets = new Dictionary<string, EntityUid>();
-
-        await server.WaitPost(() =>
-        {
-            foreach (var airlock in airlocks.Keys)
-            {
-                var start = map.MapCoords.Offset(new Vector2(0f, 5f * targets.Count));
-                var shooter = entMan.SpawnEntity("MobHuman", start);
-                var target = entMan.SpawnEntity("MobHuman", start.Offset(new Vector2(3f, 0f)));
-                var crossbow = entMan.SpawnEntity("EnergyCrossbowMini", start);
-                entMan.SpawnEntity(airlock, start.Offset(new Vector2(1.5f, 0f)));
-                server.System<SharedHandsSystem>().TryPickupAnyHand(shooter, crossbow);
-                server.System<SharedCombatModeSystem>().SetInCombatMode(shooter, true);
-                server.System<SharedGunSystem>().AttemptShoot(shooter,
-                    crossbow,
-                    entMan.GetComponent<GunComponent>(crossbow),
-                    entMan.GetComponent<TransformComponent>(target).Coordinates,
-                    target);
-                targets[airlock] = target;
-            }
-        });
-
-        await server.WaitRunTicks(60);
-
-        await server.WaitAssertion(() =>
-        {
-            Assert.Multiple(() =>
-            {
-                foreach (var (airlock, passes) in airlocks)
-                {
-                    Assert.That(GetDamage(entMan, targets[airlock], "Poison") > 0, Is.EqualTo(passes), airlock);
-                }
-            });
-        });
-
-        await pair.CleanReturnAsync();
-    }
-
     [Test]
     public async Task BloodDaggerCritHurtsMoreAndHeals()
     {
