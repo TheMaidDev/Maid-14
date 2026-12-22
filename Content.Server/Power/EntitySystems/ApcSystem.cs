@@ -117,7 +117,7 @@ public sealed class ApcSystem : EntitySystem
             return;
         }
 
-        if (_accessReader.IsAllowed(args.Actor, uid))
+        if (_accessReader.IsAllowed(args.Actor, uid) || _emag.CheckFlag(uid, EmagType.Interaction)) // MAID emag opens the breaker, as in WD
         {
             ApcToggleBreaker(uid, component);
         }
