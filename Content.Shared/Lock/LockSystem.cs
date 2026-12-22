@@ -94,6 +94,7 @@ using Content.Shared.Examine;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
+using Content.Shared.Silicons.Borgs.Components; // MAID emagged locks
 using Content.Shared.Storage;
 using Content.Shared.Storage.Components;
 using Content.Shared.UserInterface;
@@ -405,6 +406,11 @@ public sealed class LockSystem : EntitySystem
 
         var ev = new LockToggledEvent(false);
         RaiseLocalEvent(uid, ref ev, true);
+
+        // MAID BEGIN the lock is destroyed for good, as in WD; cyborgs only get unlocked
+        if (!HasComp<BorgChassisComponent>(uid))
+            RemComp<LockComponent>(uid);
+        // MAID END the lock is destroyed for good, as in WD; cyborgs only get unlocked
 
         args.Repeatable = true;
         args.Handled = true;
