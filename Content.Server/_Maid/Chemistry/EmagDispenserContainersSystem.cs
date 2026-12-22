@@ -1,6 +1,9 @@
 using Content.Server.Storage.EntitySystems;
 using Content.Shared._Maid.Chemistry;
+using Content.Shared.Containers.ItemSlots;
+using Content.Shared.Emag.Components;
 using Content.Shared.Emag.Systems;
+using Content.Shared.Interaction;
 
 namespace Content.Server._Maid.Chemistry;
 
@@ -14,6 +17,16 @@ public sealed class EmagDispenserContainersSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<EmagDispenserContainersComponent, GotEmaggedEvent>(OnEmagged);
+        SubscribeLocalEvent<EmagDispenserContainersComponent, InteractUsingEvent>(OnInteractUsing, before: [typeof(StorageSystem), typeof(ItemSlotsSystem)]);
+    }
+
+    /// <summary>
+    /// The storage swallows every click with an item, so the emag has to be used before it.
+    /// </summary>
+    private void OnInteractUsing(Entity<EmagDispenserContainersComponent> ent, ref InteractUsingEvent args)
+    {
+        if (!args.Handled && HasComp<EmagComponent>(args.Used))
+            args.Handled = _emag.TryEmagEffect(args.Used, args.User, ent);
     }
 
     private void OnEmagged(Entity<EmagDispenserContainersComponent> ent, ref GotEmaggedEvent args)
