@@ -2,6 +2,7 @@
   id: BaseComputer
   components:
   - type: EmitSoundOnUIOpen
-    playOnClose: true
     sound:
-      params: !Remove
+      collection: Keyboard
+      params:
+        pitch: 1

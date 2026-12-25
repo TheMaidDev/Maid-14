@@ -273,14 +273,7 @@ public abstract partial class SharedVendingMachineSystem : EntitySystem
         Dirty(uid, vendComponent);
         UpdateUI((uid, vendComponent));
         TryUpdateVisualState((uid, vendComponent));
-        // MAID BEGIN confirmed vending sounds
-        // Paid purchases exit early on the client. Include the buyer in the server broadcast.
-        if (_net.IsServer)
-            Audio.PlayPvs(vendComponent.SoundVend, uid);
-        /*
         Audio.PlayPredicted(vendComponent.SoundVend, uid, user);
-        */
-        // MAID END confirmed vending sounds
     }
 
     public void Deny(Entity<VendingMachineComponent?> entity, EntityUid? user = null)
@@ -292,13 +285,7 @@ public abstract partial class SharedVendingMachineSystem : EntitySystem
             return;
 
         entity.Comp.DenyEnd = Timing.CurTime + entity.Comp.DenyDelay;
-        // MAID BEGIN confirmed vending sounds
-        if (_net.IsServer)
-            Audio.PlayPvs(entity.Comp.SoundDeny, entity.Owner, AudioParams.Default.WithVolume(-2f));
-        /*
         Audio.PlayPredicted(entity.Comp.SoundDeny, entity.Owner, user, AudioParams.Default.WithVolume(-2f));
-        */
-        // MAID END confirmed vending sounds
         TryUpdateVisualState(entity);
         Dirty(entity);
     }

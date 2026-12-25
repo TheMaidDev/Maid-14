@@ -1,0 +1,11 @@
+- type: !PartialOnly entity
+  id: RevolutionaryMidround
+  components:
+  - type: AntagSelection
+    definitions:
+    - !CombineIndex:0
+      components:
+      - !CombineIndex:0
+        type: Revolutionary
+        revStartSound:
+          path: /Audio/_Maid/Override/White/Revolution/reva_start.ogg
