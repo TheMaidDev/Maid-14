@@ -3,8 +3,8 @@
   id: RandomSatchelTable
   table: !type:GroupSelector
     children:
-    - id: ClothingBackpackSatchelSmugglerFilled
-      weight: 85
+    # - id: ClothingBackpackSatchelSmugglerFilled # Maid
+    #   weight: 85
     - id: BriefcaseSmugglerCash
       weight: 10
     - id: ClothingBackpackDuffelClownSmuggler
