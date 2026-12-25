@@ -1,0 +1,345 @@
+- type: !PartialOnly soundCollection
+  id: AmbienceMaintenance
+  files: !Clear
+  - /Audio/Ambience/ambimaint1.ogg
+  - /Audio/Ambience/ambimaint2.ogg
+  - /Audio/Ambience/ambimaint3.ogg
+  - /Audio/Ambience/ambimaint4.ogg
+  - /Audio/Ambience/ambimaint5.ogg
+  - /Audio/Ambience/ambitech2.ogg
+  - /Audio/Voice/Misc/lowHiss1.ogg
+  - /Audio/Voice/Misc/lowHiss2.ogg
+  - /Audio/Voice/Misc/lowHiss3.ogg
+  - /Audio/Voice/Misc/lowHiss4.ogg
+  - /Audio/Ambience/maintambience.ogg
+
+- type: !PartialOnly soundCollection
+  id: AmbienceMining
+  files: !Clear
+  - /Audio/Ambience/ambicave.ogg
+  - /Audio/Ambience/ambidanger.ogg
+  - /Audio/Ambience/ambidanger2.ogg
+  - /Audio/Ambience/ambilava1.ogg
+  - /Audio/Ambience/ambilava2.ogg
+  - /Audio/Ambience/ambilava3.ogg
+  - /Audio/Ambience/ambimaint1.ogg
+  - /Audio/Ambience/ambimine.ogg
+  - /Audio/Ambience/ambiruin.ogg
+  - /Audio/Ambience/ambiruin2.ogg
+  - /Audio/Ambience/ambiruin3.ogg
+  - /Audio/Ambience/ambiruin4.ogg
+  - /Audio/Ambience/ambiruin5.ogg
+  - /Audio/Ambience/ambiruin6.ogg
+  - /Audio/Ambience/ambiruin7.ogg
+
+- type: !PartialOnly soundCollection
+  id: AmbienceSpace
+  files: !Clear
+  - /Audio/_Maid/Ambience/starlight.ogg
+  - /Audio/_Maid/Ambience/constellations.ogg
+  - /Audio/_Maid/Ambience/drifting.ogg
+
+- type: !PartialOnly soundCollection
+  id: DeskBell
+  files: !Clear
+  - /Audio/_Maid/Override/Items/desk_bell_ring.ogg
+
+- type: soundCollection
+  id: MaidFelinidMeows
+  files:
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+
+- type: soundCollection
+  id: MaidFelinidPurrs
+  files:
+  - /Audio/_Maid/Override/White/Voice/Felinid/cat_purr1.ogg
+
+- type: !PartialOnly soundCollection
+  id: FelinidScreams
+  files: !Clear
+  - /Audio/_Maid/Override/White/Voice/Felinid/cat_scream1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_scream2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_scream3.ogg
+
+- type: !PartialOnly soundCollection
+  id: GlassBreak
+  files: !Clear
+  - /Audio/_Maid/Override/Effects/glass_break1.ogg
+  - /Audio/_Maid/Override/Effects/glass_break2.ogg
+  - /Audio/_Maid/Override/Effects/glass_break3.ogg
+
+- type: !PartialOnly soundCollection
+  id: HarpyBangs
+  files: !Clear
+  - /Audio/Weapons/Guns/Gunshots/atreides.ogg
+  - /Audio/Weapons/Guns/Gunshots/bang.ogg
+  - /Audio/Weapons/Guns/Gunshots/mk58.ogg
+  - /Audio/Weapons/Guns/Gunshots/pistol.ogg
+  - /Audio/Weapons/Guns/Gunshots/c-20r.ogg
+  - /Audio/Items/snap.ogg
+  - /Audio/Machines/airlock_creaking.ogg
+  - /Audio/Machines/blastdoor.ogg
+  - /Audio/_Maid/Machines/machine_vend.ogg
+  - /Audio/Magic/disintegrate.ogg
+  - /Audio/Magic/fireball.ogg
+  - /Audio/Magic/forcewall.ogg
+  - /Audio/Magic/knock.ogg
+
+- type: !PartialOnly soundCollection
+  id: HarpyBeeps
+  files: !Clear
+  - /Audio/Weapons/Guns/EmptyAlarm/smg_empty_alarm.ogg
+  - /Audio/Weapons/flash.ogg
+  - /Audio/Items/beep.ogg
+  - /Audio/Items/flashlight_pda.ogg
+  - /Audio/Items/locator_beep.ogg
+  - /Audio/Items/toolbox_drop.ogg
+  - /Audio/Items/Defib/defib_charge.ogg
+  - /Audio/Items/Defib/defib_ready.ogg
+  - /Audio/Items/Defib/defib_safety_off.ogg
+  - /Audio/Items/Defib/defib_safety_on.ogg
+  - /Audio/_Maid/Override/Items/Medical/healthscanner.ogg
+  - /Audio/Effects/RingtoneNotes/a.ogg
+  - /Audio/Effects/RingtoneNotes/asharp.ogg
+  - /Audio/Effects/RingtoneNotes/b.ogg
+  - /Audio/Effects/RingtoneNotes/c.ogg
+  - /Audio/Effects/RingtoneNotes/csharp.ogg
+  - /Audio/Effects/RingtoneNotes/d.ogg
+  - /Audio/Effects/RingtoneNotes/dsharp.ogg
+  - /Audio/Effects/RingtoneNotes/e.ogg
+  - /Audio/Effects/RingtoneNotes/f.ogg
+  - /Audio/Effects/RingtoneNotes/fsharp.ogg
+  - /Audio/Effects/RingtoneNotes/g.ogg
+  - /Audio/Effects/RingtoneNotes/gsharp.ogg
+  - /Audio/Effects/Arcade/gameover.ogg
+  - /Audio/Effects/Arcade/win.ogg
+  - /Audio/_Maid/Override/Machines/airlock_deny.ogg
+  - /Audio/Machines/alarm.ogg
+  - /Audio/Machines/beep.ogg
+  - /Audio/Machines/boltsdown.ogg
+  - /Audio/Machines/boltsup.ogg
+  - /Audio/Machines/custom_deny.ogg
+  - /Audio/Machines/high_tech_confirm.ogg
+  - /Audio/Machines/microwave_done_beep.ogg
+  - /Audio/Machines/scan_finish.ogg
+  - /Audio/Machines/vending_jingle.ogg
+
+- type: !PartialOnly soundCollection
+  id: HarpyChirps
+  files: !Clear
+  - /Audio/_Maid/Override/White/Voice/Harpy/chirp1.ogg
+
+- type: !PartialOnly soundCollection
+  id: HarpyChitter
+  files: !Clear
+  - /Audio/Machines/circuitprinter.ogg
+  - /Audio/Machines/diagnoser_printing.ogg
+  - /Audio/Machines/uniformprinter.ogg
+  - /Audio/Machines/vaccinator_running.ogg
+
+- type: !PartialOnly soundCollection
+  id: HarpyGrowls
+  files: !Clear
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_growl1.ogg
+  - /Audio/Animals/bear.ogg
+
+- type: !PartialOnly soundCollection
+  id: HarpyHisses
+  files: !Clear
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_hiss1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_hiss2.ogg
+  - /Audio/Weapons/ebladeon.ogg
+  - /Audio/Weapons/eblade1.ogg
+  - /Audio/Items/hiss.ogg
+  - /Audio/Items/hypospray.ogg
+  - /Audio/Items/ratchet.ogg
+  - /Audio/Items/welder.ogg
+  - /Audio/Machines/airlock_close.ogg
+  - /Audio/Machines/airlock_ext_close.ogg
+  - /Audio/Machines/airlock_ext_open.ogg
+  - /Audio/Machines/airlock_open.ogg
+  - /Audio/Machines/disposalflush.ogg
+  - /Audio/Machines/printer.ogg
+  - /Audio/Machines/windoor_open.ogg
+  - /Audio/Effects/spray.ogg
+  - /Audio/Effects/spray2.ogg
+
+- type: !PartialOnly soundCollection
+  id: HarpyLaugh
+  files: !Clear
+  - /Audio/Voice/Human/manlaugh1.ogg
+  - /Audio/Voice/Human/manlaugh2.ogg
+  - /Audio/Voice/Human/womanlaugh.ogg
+  - /Audio/Voice/Diona/diona_rustle1.ogg
+  - /Audio/Voice/Diona/diona_rustle2.ogg
+  - /Audio/Voice/Diona/diona_rustle3.ogg
+  - /Audio/Animals/lizard_happy.ogg
+  - /Audio/Animals/ferret_happy.ogg
+
+- type: !PartialOnly soundCollection
+  id: HarpyPews
+  files: !Clear
+  - /Audio/Weapons/Guns/Gunshots/silenced.ogg
+  - /Audio/Weapons/Guns/Gunshots/taser.ogg
+  - /Audio/Weapons/Guns/Gunshots/taser2.ogg
+  - /Audio/Weapons/Guns/Gunshots/laser.ogg
+  - /Audio/Weapons/Guns/Gunshots/laser3.ogg
+  - /Audio/Weapons/emitter.ogg
+  - /Audio/Effects/Arcade/player_attack.ogg
+  - /Audio/Effects/Arcade/player_charge.ogg
+  - /Audio/Effects/Arcade/player_heal.ogg
+  - /Audio/Magic/blink.ogg
+  - /Audio/Magic/staff_animation.ogg
+  - /Audio/Magic/staff_change.ogg
+  - /Audio/Magic/staff_chaos.ogg
+  - /Audio/Magic/staff_door.ogg
+  - /Audio/Magic/staff_healing.ogg
+
+- type: !PartialOnly soundCollection
+  id: HarpyPurrs
+  files: !Clear
+  - /Audio/_Maid/Override/White/Voice/Felinid/cat_purr1.ogg
+  - /Audio/Mecha/sound_mecha_hydraulic.ogg
+
+- type: !PartialOnly soundCollection
+  id: HarpyRevs
+  files: !Clear
+  - /Audio/Machines/blender.ogg
+  - /Audio/Machines/juicer.ogg
+  - /Audio/Machines/reclaimer_startup.ogg
+
+- type: !PartialOnly soundCollection
+  id: HarpyRings
+  files: !Clear
+  - /Audio/_Maid/Override/Items/desk_bell_ring.ogg
+  - /Audio/Items/ring.ogg
+  - /Audio/Machines/ding.ogg
+
+- type: !PartialOnly soundCollection
+  id: HarpyScreams
+  files: !Clear
+  - /Audio/_Maid/Override/White/Voice/Felinid/cat_scream1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_scream2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_scream3.ogg
+  - /Audio/Animals/monkey_scream.ogg
+  - /Audio/Voice/Human/malescream_1.ogg
+  - /Audio/Voice/Human/malescream_2.ogg
+  - /Audio/Voice/Human/malescream_3.ogg
+  - /Audio/Voice/Human/malescream_4.ogg
+  - /Audio/Voice/Human/malescream_5.ogg
+  - /Audio/Voice/Human/malescream_6.ogg
+  - /Audio/Voice/Human/femalescream_1.ogg
+  - /Audio/Voice/Human/femalescream_2.ogg
+  - /Audio/Voice/Human/femalescream_3.ogg
+  - /Audio/Voice/Human/femalescream_4.ogg
+  - /Audio/Voice/Human/femalescream_5.ogg
+  - /Audio/Voice/Skeleton/skeleton_scream.ogg
+  - /Audio/Voice/Reptilian/reptilian_scream.ogg
+
+- type: !PartialOnly soundCollection
+  id: HarpySqueak
+  files: !Clear
+  - /Audio/Animals/mouse_squeak.ogg
+
+- type: !PartialOnly soundCollection
+  id: Paracusia
+  files: !Clear
+  - /Audio/Effects/countdown.ogg
+  - /Audio/Effects/explosion1.ogg
+  - /Audio/Effects/explosion2.ogg
+  - /Audio/Effects/explosion3.ogg
+  - /Audio/Effects/explosion4.ogg
+  - /Audio/Effects/explosion5.ogg
+  - /Audio/Effects/explosion6.ogg
+  - /Audio/_Maid/Override/Effects/glass_break1.ogg
+  - /Audio/_Maid/Override/Effects/glass_break2.ogg
+  - /Audio/_Maid/Override/Effects/glass_break3.ogg
+  - /Audio/Effects/bodyfall1.ogg
+  - /Audio/Effects/bodyfall2.ogg
+  - /Audio/Effects/bodyfall3.ogg
+  - /Audio/Effects/bodyfall4.ogg
+  - /Audio/Effects/demon_dies.ogg
+  - /Audio/Effects/demon_attack1.ogg
+  - /Audio/_Maid/Override/Effects/bang.ogg
+  - /Audio/Effects/clang.ogg
+  - /Audio/_Maid/Override/Effects/metalbreak.ogg
+  - /Audio/Effects/minibombcountdown.ogg
+  - /Audio/Effects/sadtrombone.ogg
+  - /Audio/Effects/sparks1.ogg
+  - /Audio/Effects/sparks2.ogg
+  - /Audio/Effects/sparks3.ogg
+  - /Audio/Effects/sparks4.ogg
+  - /Audio/Effects/radpulse1.ogg
+  - /Audio/Effects/radpulse5.ogg
+  - /Audio/Effects/radpulse9.ogg
+  - /Audio/Effects/Chemistry/bubbles.ogg
+  - /Audio/Machines/airlock_close.ogg
+  - /Audio/_Maid/Override/Machines/airlock_deny.ogg
+  - /Audio/Machines/airlock_open.ogg
+  - /Audio/Machines/airlock_ext_open.ogg
+  - /Audio/Machines/anomaly_generate.ogg
+  - /Audio/Machines/phasein.ogg
+  - /Audio/Machines/vending_restock_start.ogg
+  - /Audio/Machines/vending_restock_done.ogg
+  - /Audio/Magic/disintegrate.ogg
+  - /Audio/Magic/staff_animation.ogg
+  - /Audio/Weapons/ebladeon.ogg
+  - /Audio/Weapons/smash.ogg
+  - /Audio/Weapons/bladeslice.ogg
+  - /Audio/Weapons/punch1.ogg
+  - /Audio/Weapons/punch2.ogg
+  - /Audio/Weapons/punch3.ogg
+  - /Audio/Weapons/punch4.ogg
+  - /Audio/Weapons/genhit1.ogg
+  - /Audio/Weapons/Guns/Hits/bullet_hit.ogg
+  - /Audio/Weapons/Guns/Hits/snap.ogg
+  - /Audio/Weapons/Guns/Gunshots/atreides.ogg
+  - /Audio/Weapons/Guns/Gunshots/c-20r.ogg
+  - /Audio/Weapons/Guns/Gunshots/pistol.ogg
+  - /Audio/Items/bikehorn.ogg
+  - /Audio/Items/Toys/weh.ogg
+  - /Audio/Items/Toys/toysqueak1.ogg
+  - /Audio/Items/Toys/toysqueak2.ogg
+  - /Audio/Items/Toys/toysqueak3.ogg
+  - /Audio/_Maid/Override/Voice/Talk/lizard.ogg
+  - /Audio/Voice/Talk/pai.ogg
+  - /Audio/Voice/Talk/speak_1.ogg
+  - /Audio/Voice/Talk/speak_2_ask.ogg
+  - /Audio/Voice/Talk/speak_3_exclaim.ogg
+  - /Audio/Voice/Human/malescream_1.ogg
+  - /Audio/Voice/Human/malescream_6.ogg
+  - /Audio/Voice/Human/femalescream_2.ogg
+  - /Audio/Voice/Human/femalescream_4.ogg
+  - /Audio/Voice/Zombie/zombie-1.ogg
+  - /Audio/Voice/Zombie/zombie-2.ogg
+  - /Audio/Voice/Zombie/zombie-3.ogg
+  - /Audio/Voice/Vox/shriek1.ogg
+
+- type: !PartialOnly soundCollection
+  id: RoundEnd
+  files: !Clear
+  - /Audio/Announcements/RoundEnd/apc_destroyed.ogg
+
+- type: !PartialOnly soundCollection
+  id: Welder
+  files: !Clear
+  - /Audio/Items/welder.ogg
+  - /Audio/_Maid/Override/Items/welder2.ogg
+
+- type: !PartialOnly emoteSounds
+  id: MaleFelinid
+  sounds:
+    Meow:
+      collection: MaidFelinidMeows
+    Purr:
+      collection: MaidFelinidPurrs
+
+- type: !PartialOnly emoteSounds
+  id: FemaleFelinid
+  sounds:
+    Meow:
+      collection: MaidFelinidMeows
+    Purr:
+      collection: MaidFelinidPurrs
