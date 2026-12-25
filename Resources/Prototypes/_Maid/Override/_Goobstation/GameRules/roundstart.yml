@@ -3,9 +3,5 @@
   components:
   - type: AntagSelection
     definitions:
-    - !CombineIndex:0
-      components:
-      - !CombineIndex:0
-        type: Revolutionary
-        revStartSound:
-          path: /Audio/_Maid/Override/White/Revolution/reva_start.ogg
+    - !CombineIndex:0 briefing:
+        sound: /Audio/_Maid/Override/White/Revolution/reva_start.ogg

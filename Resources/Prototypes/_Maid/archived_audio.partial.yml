@@ -11,11 +11,3 @@
   - type: MeleeWeapon
     soundHit:
       path: /Audio/_Maid/Override/Weapons/syringe.ogg
-
-- type: !PartialOnly entity
-  id: Revolutionary
-  components:
-  - type: AntagSelection
-    definitions:
-    - !CombineIndex:0 briefing:
-        sound: /Audio/_Maid/Override/White/Revolution/reva_start.ogg
