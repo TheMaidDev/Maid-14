@@ -117,6 +117,7 @@ public abstract class SharedEmitSoundSystem : EntitySystem
 
         SubscribeLocalEvent<SoundWhileAliveComponent, MobStateChangedEvent>(OnMobState);
     }
+
     private void HandleEmitSoundOnUIOpen(EntityUid uid, EmitSoundOnUIOpenComponent component, AfterActivatableUIOpenEvent args)
     {
         if (_whitelistSystem.IsBlacklistFail(component.Blacklist, args.User))
