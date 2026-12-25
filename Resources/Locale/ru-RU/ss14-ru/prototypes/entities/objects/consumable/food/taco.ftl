@@ -1,8 +1,9 @@
 ent-FoodTacoShell = лепёшка тако
     .desc = Оболочка для тако, которую удобно держать. Падает на бок, если положить.
 
-ent-FoodMealSoftTaco = мягкое тако
-    .desc = Откуси!
+# MAID WD name (was: мягкое тако)
+ent-FoodMealSoftTaco = тако
+    .desc = Закуси!
 
 ent-FoodTacoBeef = тако с говядиной
     .desc = Обычное тако с говядиной, теперь с сыром!

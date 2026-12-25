@@ -36,7 +36,8 @@ ent-TrashBananiumPeel = бананиумовая кожура
     .desc = { ent-TrashBananaPeel.desc }
 ent-FoodCarrot = морковь
     .desc = Полезна для глаз!
-ent-FoodCabbage = кочан капусты
+# MAID WD name (was: кочан капусты)
+ent-FoodCabbage = капуста
     .desc = Фууууу. Капуста.
 ent-FoodGarlic = чеснок
     .desc = Вкусный, но с потенциально ужасным запахом.
@@ -102,6 +103,7 @@ ent-FoodAmbrosiaVulgaris = амброзия вульгарис
     .desc = Лекарственное растение. Может вызывать ощущение лёгкого веселья.
 ent-FoodAmbrosiaDeus = амброзия деус
     .desc = Лекарственное растение, пользующееся огромным спросом. Может оказывать побочные эффекты.
+# MAID WD name (was: галакточертополох)
 ent-FoodGalaxythistle = галакточертополох
     .desc = Лекарственное растение, используемое для получения антитоксина.
 ent-FoodGlasstle = стеклополох

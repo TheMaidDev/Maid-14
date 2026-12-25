@@ -40,7 +40,8 @@ reagent-name-nuclear-cola = ядерная кола
 reagent-desc-nuclear-cola = Кола, кола никогда не меняется.
 reagent-name-hot-cocoa = горячее какао
 reagent-desc-hot-cocoa = Пахнет праздниками!
-reagent-name-soda-water = газировка
+# MAID WD name (was: газировка)
+reagent-name-soda-water = содовая
 reagent-desc-soda-water = Газированная вода. Почему бы не сделать виски с газировкой?
 reagent-name-soy-latte = соевый латте
 reagent-desc-soy-latte = Кофейный напиток, приготовленный из эспрессо и подогретого соевого молока.
