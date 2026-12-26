@@ -1,0 +1,23 @@
+# Skeleton bones disappear with the body when it falls apart; only the skull drops.
+- type: !PartialOnly entity
+  id: PartSkeletonBase
+  components:
+  - type: BodyGibPart
+
+# The skull is kept (dropped and mended) when the skeleton falls apart: it holds the player's mind.
+# It speaks and understands the same languages as a skeleton; without these it spoke Universal and understood nobody.
+# A detached skull is drawn as one icon, so the skeleton's hair is not drawn on it.
+- type: !PartialOnly entity
+  id: HeadSkeleton
+  components:
+  - type: BodyGibPart
+    keep: true
+  - type: HideMarkingsWhenDetached
+  - type: LanguageSpeaker
+  - type: LanguageKnowledge
+    speaks:
+    - TauCetiBasic
+    - Calcic
+    understands:
+    - TauCetiBasic
+    - Calcic
