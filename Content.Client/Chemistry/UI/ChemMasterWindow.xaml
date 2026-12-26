@@ -28,7 +28,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <Button MinSize="80 0" Name="InputEjectButton" Access="Public" Text="{Loc 'chem-master-window-eject-button'}"  Margin="5 0"/>
             </BoxContainer>
 
-            <PanelContainer VerticalExpand="True" MinSize="0 200" StyleClasses="MaidTransparentBackground">
+            <PanelContainer VerticalExpand="True" MinSize="0 200" StyleClasses="MaidChemBackground"> <!-- MAID archived inset -->
                 <ScrollContainer HorizontalExpand="True" MinSize="0 200" Margin="0 -3">
                     <!-- Initially empty, when server sends state data this will have container contents and fill volume.-->
                     <BoxContainer Name="InputContainerInfo" Orientation="Vertical" Margin="4" HorizontalExpand="True">
@@ -47,7 +47,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             </BoxContainer>
 
             <!-- Buffer info -->
-            <PanelContainer VerticalExpand="True" MinSize="0 200" StyleClasses="MaidTransparentBackground">
+            <PanelContainer VerticalExpand="True" MinSize="0 200" StyleClasses="MaidChemBackground"> <!-- MAID archived inset -->
                 <ScrollContainer HorizontalExpand="True" MinSize="0 200" Margin="0 -3">
                     <!-- Buffer reagent list -->
                     <BoxContainer Name="BufferInfo" Orientation="Vertical" Margin="4" HorizontalExpand="True">
@@ -65,7 +65,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <Button MinSize="80 0" Name="OutputEjectButton" Access="Public" Text="{Loc 'chem-master-window-eject-button'}" Margin="5 0"/>
             </BoxContainer>
 
-            <PanelContainer VerticalExpand="True" MinSize="0 200" StyleClasses="MaidTransparentBackground">
+            <PanelContainer VerticalExpand="True" MinSize="0 200" StyleClasses="MaidChemBackground"> <!-- MAID archived inset -->
                 <ScrollContainer HorizontalExpand="True" MinSize="0 200" Margin="0 -3">
                     <!-- Initially empty, when server sends state data this will have container contents and fill volume.-->
                     <BoxContainer Name="OutputContainerInfo" Orientation="Vertical" Margin="4" HorizontalExpand="True">
@@ -83,7 +83,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             </BoxContainer>
 
             <!-- Wrap the packaging info-->
-            <PanelContainer VerticalExpand="True" MinSize="0 200" StyleClasses="MaidTransparentBackground">
+            <PanelContainer VerticalExpand="True" MinSize="0 200" StyleClasses="MaidChemBackground"> <!-- MAID archived inset -->
                 <!-- Packaging Info -->
                 <ScrollContainer HorizontalExpand="True" MinSize="0 200" Margin="0 -3">
                     <BoxContainer Orientation="Vertical" Margin="4" HorizontalExpand="True">

@@ -7,7 +7,8 @@ SPDX-License-Identifier: MIT
 -->
 
 <Popup xmlns="https://spacestation14.io">
-    <PanelContainer StyleClasses="BackgroundDark">
+    <!-- MAID archived admin background -->
+    <PanelContainer StyleClasses="MaidAdminBackground">
         <BoxContainer Orientation="Vertical">
             <Label Name="ID" HorizontalExpand="True"/>
             <Label Name="IP" HorizontalExpand="True"/>
