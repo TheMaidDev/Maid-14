@@ -13,4 +13,6 @@
           - IdCard
   - type: ContainerContainer
     containers:
+      board: !type:Container
+        ents: []
       records_id: !type:ContainerSlot {}
