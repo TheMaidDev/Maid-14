@@ -265,7 +265,7 @@ namespace Content.Client.Stylesheets
         public static readonly Color GoodGreenFore = Color.FromHex("#4D5B5C"); // MAID legacy palette
         public static readonly Color ConcerningOrangeFore = Color.FromHex("#5C5A4D"); // MAID legacy palette
         public static readonly Color DangerousRedFore = Color.FromHex("#5C4D5B"); // MAID legacy palette
-        public static readonly Color DisabledFore = Color.FromHex("#26292E"); // MAID legacy palette
+        public static readonly Color DisabledFore = Color.FromHex("#8F9692"); // MAID legacy palette
 
         public static readonly Color ButtonColorDefault = Color.FromHex("#4D4D5A"); // MAID legacy palette
         public static readonly Color ButtonColorDefaultRed = Color.FromHex("#992327"); // MAID legacy palette
@@ -1160,7 +1160,7 @@ namespace Content.Client.Stylesheets
                 Element<ContainerButton>().Class("MaidRecipe").Pseudo(ContainerButton.StylePseudoClassHover)
                     .Prop(Control.StylePropertyModulateSelf, new Color(75, 75, 90)),
                 Element<ContainerButton>().Class("MaidRecipe").Pseudo(ContainerButton.StylePseudoClassPressed)
-                    .Prop(Control.StylePropertyModulateSelf, new Color(75, 75, 90)),
+                    .Prop(Control.StylePropertyModulateSelf, new Color(86, 98, 128)),
                 Element<ContainerButton>().Class("MaidRecipe").Pseudo(ContainerButton.StylePseudoClassDisabled)
                     .Prop(Control.StylePropertyModulateSelf, new Color(10, 10, 20)),
                 // MAID END archived list buttons

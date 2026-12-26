@@ -346,6 +346,33 @@ namespace Content.Client.Chat.UI
     public sealed class FancyTextSpeechBubble : SpeechBubble
     {
 
+        // MAID BEGIN classic speech palette
+        private static FormattedMessage FormatClassicSpeech(string text, Color? fontColor, Color? speakerColor)
+        {
+            var parsed = FormattedMessage.FromMarkupOrThrow(text);
+            var formatted = new FormattedMessage(parsed.Count + 1);
+            if (fontColor is { } color)
+                formatted.PushColor(color);
+
+            foreach (var node in parsed)
+            {
+                var replacement = node switch
+                {
+                    { Closing: false, Name: "font", Value.StringValue: "Default" } => new MarkupParameter("Bedstead"),
+                    { Closing: false, Name: "color" } when speakerColor.HasValue && node.Value.ColorValue == Color.White
+                        => new MarkupParameter(speakerColor),
+                    _ => node.Value,
+                };
+
+                formatted.PushTag(replacement == node.Value
+                    ? node
+                    : new MarkupNode(node.Name, replacement, node.Attributes));
+            }
+
+            return formatted;
+        }
+        // MAID END classic speech palette
+
         public FancyTextSpeechBubble(ChatMessage message, EntityUid senderEntity, string speechStyleClass, Color? fontColor = null)
             : base(message, senderEntity, speechStyleClass, fontColor)
         {
@@ -367,15 +394,7 @@ namespace Content.Client.Chat.UI
                 var speakerColor = FormattedMessage.FromMarkupPermissive(header).Nodes
                     .FirstOrDefault(node => node.Name == "color")?.Value.ColorValue;
 
-                if (speakerColor is { } color)
-                {
-                    text = text.Replace($"[color={Color.White.ToHex()}]", $"[color={color.ToHex()}]",
-                        StringComparison.OrdinalIgnoreCase);
-                }
-
-                // The unstyled whisper carries a default font tag inside BubbleContent.
-                text = text.Replace("[font=\"Default\"]", "[font=\"Bedstead\"]", StringComparison.Ordinal);
-                label.SetMessage(FormatSpeech(text, fontColor), speakerColor);
+                label.SetMessage(FormatClassicSpeech(text, fontColor, speakerColor), speakerColor);
                 // MAID END classic speech palette
 
                 var unfanciedPanel = new PanelContainer

@@ -679,12 +679,15 @@ namespace Content.Shared.Preferences
             }
 
 
-            // MAID BEGIN clamp the visible description after removing markup
+            // MAID BEGIN normalize character description
             var maxFlavorTextLength = Math.Max(0, configManager.GetCVar(CCVars.MaxFlavorTextLength));
             var flavortext = FormattedMessage.RemoveMarkupPermissive(FlavorText);
             if (flavortext.Length > maxFlavorTextLength)
                 flavortext = flavortext[..maxFlavorTextLength];
-            // MAID END
+
+            // Keep literal brackets escaped across validation and when the examine tooltip parses the description.
+            flavortext = FormattedMessage.EscapeText(flavortext);
+            // MAID END normalize character description
 
             // begin Goobstation: port EE height/width sliders
             var height = Height;

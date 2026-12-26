@@ -217,7 +217,7 @@ namespace Content.Client.Wires.UI
 
             var middle = new PanelContainer
             {
-                PanelOverride = new StyleBoxFlat {BackgroundColor = Color.FromHex("#3C4841")}, // MAID archived inset
+                PanelOverride = new StyleBoxFlat {BackgroundColor = Color.FromHex("#28322D")}, // MAID archived inset
                 Children =
                 {
                     new BoxContainer
