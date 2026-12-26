@@ -1,14 +1,16 @@
-using System.IO;
 using Content.Shared.GameTicking;
 using Content.Shared._Maid.PlayerMusic;
 using Robust.Client.Audio;
 using Robust.Client.Player;
+using Robust.Client.ResourceManagement;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Components;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Configuration;
+using Robust.Shared.ContentPack;
 using Robust.Shared.GameStates;
 using Robust.Shared.Timing;
+using Robust.Shared.Utility;
 
 namespace Content.Client._Maid.PlayerMusic;
 
@@ -19,7 +21,7 @@ namespace Content.Client._Maid.PlayerMusic;
 /// </summary>
 public sealed class PlayerMusicSystem : EntitySystem
 {
-    [Dependency] private readonly IAudioManager _audioManager = default!;
+    [Dependency] private readonly IResourceManager _res = default!;
     [Dependency] private readonly IConfigurationManager _cfg = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly IPlayerManager _player = default!;
@@ -66,11 +68,16 @@ public sealed class PlayerMusicSystem : EntitySystem
     /// </summary>
     private static readonly TimeSpan LimitRetry = TimeSpan.FromSeconds(60);
 
+    private static ulong _shareIdx;
+
+    private readonly MemoryContentRoot _contentRoot = new();
+    private ResPath _prefix;
+    private ulong _fileIdx;
     private TimeSpan _nextCheck;
     private float _uploadBudget;
     private float _userGain = 1f;
 
-    private readonly Dictionary<string, AudioStream> _cache = new();
+    private readonly Dictionary<string, AudioResource> _cache = new();
     private readonly Dictionary<string, long> _cacheSizes = new();
     private readonly Queue<string> _cacheOrder = new();
     private long _cacheBytes;
@@ -98,6 +105,9 @@ public sealed class PlayerMusicSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
+
+        _prefix = ResPath.Root / $"PlayerMusic{_shareIdx++}/";
+        _res.AddRoot(_prefix, _contentRoot);
 
         _cfg.OnValueChanged(PlayerMusicCVars.Volume, OnVolumeChanged, true);
 
@@ -134,9 +144,9 @@ public sealed class PlayerMusicSystem : EntitySystem
 
         _playing.Clear();
 
-        foreach (var stream in _cache.Values)
+        foreach (var resource in _cache.Values)
         {
-            stream.Dispose();
+            resource.AudioStream.Dispose();
         }
 
         _cache.Clear();
@@ -148,6 +158,8 @@ public sealed class PlayerMusicSystem : EntitySystem
         _limitFailed.Clear();
         _incoming.Clear();
         _outgoing.Clear();
+        _contentRoot.Clear();
+        _contentRoot.Dispose();
     }
 
     /// <summary>
@@ -370,7 +382,7 @@ public sealed class PlayerMusicSystem : EntitySystem
             _limitFailed.Remove(songId);
         }
 
-        if (!_cache.TryGetValue(songId, out var stream))
+        if (!_cache.TryGetValue(songId, out var resource))
         {
             StopLocal(ent.Owner);
             RequestFile(ent.Owner, songId);
@@ -388,6 +400,8 @@ public sealed class PlayerMusicSystem : EntitySystem
             // cache must not evict it right before it is started again.
             StopLocal(ent.Owner, evict: false);
         }
+
+        var stream = resource.AudioStream;
 
         var elapsed = _timing.CurTime - startedAt;
         if (elapsed < TimeSpan.Zero)
@@ -570,20 +584,33 @@ public sealed class PlayerMusicSystem : EntitySystem
             return;
         }
 
-        AudioStream stream;
+        var filePath = new ResPath($"{_fileIdx++}.ogg");
+        _contentRoot.AddOrUpdateFile(filePath, data);
+
+        AudioResource? resource = null;
         try
         {
-            using var dataStream = new MemoryStream(data, writable: false);
-            stream = _audioManager.LoadAudioOggVorbis(dataStream, songId);
+            resource = new AudioResource();
+            resource.Load(IoCManager.Instance!, _prefix / filePath);
         }
         catch (Exception e)
         {
             Log.Error($"PlayerMusic: failed to load song {songId}: {e}");
+            resource = null;
+        }
+        finally
+        {
+            // The stream is loaded (or loading failed), the raw bytes must not stay in memory either way
+            _contentRoot.RemoveFile(filePath);
+        }
+
+        if (resource == null)
+        {
             Fail(songId, "decoding failed");
             return;
         }
 
-        _cache[songId] = stream;
+        _cache[songId] = resource;
         _cacheSizes[songId] = info.DecodedBytes;
         _cacheBytes += info.DecodedBytes;
         _cacheOrder.Enqueue(songId);
@@ -643,11 +670,11 @@ public sealed class PlayerMusicSystem : EntitySystem
             }
 
             // Disposing frees the OpenAL buffer, dropping the reference alone would not
-            if (_cache.Remove(old, out var stream))
+            if (_cache.Remove(old, out var resource))
             {
                 _cacheBytes -= _cacheSizes.GetValueOrDefault(old);
                 _cacheSizes.Remove(old);
-                stream.Dispose();
+                resource.AudioStream.Dispose();
             }
         }
     }
