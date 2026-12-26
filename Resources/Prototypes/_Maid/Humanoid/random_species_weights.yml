@@ -1,0 +1,21 @@
+# Species of a new random character (lobby "create new character" and "randomize everything").
+# Humans always get mainShare of the picks; the rest is split by weight between other enabled species.
+# Enabled species missing here get defaultWeight; disabled or missing species are skipped.
+- type: randomSpeciesWeights
+  id: Default
+  mainSpecies: Human
+  mainShare: 0.3333
+  defaultWeight: 3
+  weights:
+    # mid
+    Reptilian: 4
+    SlimePerson: 4
+    Felinid: 4
+    Dwarf: 4
+    Arachnid: 4
+    Diona: 4
+    # low
+    Harpy: 3
+    Moth: 3
+    Plasmaman: 3
+    IPC: 3

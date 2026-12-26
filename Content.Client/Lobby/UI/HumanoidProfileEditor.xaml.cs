@@ -153,6 +153,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared._Maid.Humanoid;
 using System.IO;
 using System.Linq;
 using System.Numerics;
@@ -2084,7 +2085,7 @@ namespace Content.Client.Lobby.UI
 
         private void RandomizeEverything()
         {
-            Profile = HumanoidCharacterProfile.Random();
+            Profile = MaidRandomProfile.Random(); // MAID random species weights
             SetProfile(Profile, CharacterSlot);
             SetDirty();
         }
