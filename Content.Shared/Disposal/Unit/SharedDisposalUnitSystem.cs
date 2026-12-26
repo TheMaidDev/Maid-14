@@ -212,6 +212,7 @@ public abstract class SharedDisposalUnitSystem : EntitySystem
         SubscribeLocalEvent<DisposalUnitComponent, DisposalDoAfterEvent>(OnDoAfter);
 
         SubscribeLocalEvent<DisposalUnitComponent, BeforeThrowInsertEvent>(OnThrowInsert);
+        SubscribeLocalEvent<DisposalUnitComponent, EntInsertedIntoContainerMessage>(OnInserted); // MAID flush thrown items
 
         SubscribeLocalEvent<DisposalUnitComponent, DisposalUnitComponent.UiButtonPressedMessage>(OnUiButtonPressed);
 
@@ -302,6 +303,20 @@ public abstract class SharedDisposalUnitSystem : EntitySystem
         if (!CanInsert(ent, ent, args.ThrownEntity))
             args.Cancelled = true;
     }
+
+    // MAID BEGIN flush thrown items
+    /// <summary>
+    /// Thrown items skip <see cref="AfterInsert"/>, so start the automatic flush for anything that gets inside.
+    /// </summary>
+    private void OnInserted(Entity<DisposalUnitComponent> ent, ref EntInsertedIntoContainerMessage args)
+    {
+        if (GameTiming.ApplyingState || args.Container.ID != DisposalUnitComponent.ContainerId)
+            return;
+
+        QueueAutomaticEngage(ent, ent.Comp);
+        UpdateVisualState(ent, ent.Comp);
+    }
+    // MAID END flush thrown items
 
     public override void Update(float frameTime)
     {
