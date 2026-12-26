@@ -1,0 +1,58 @@
+- type: !PartialOnly entity
+  id: Zombie
+  components:
+  - type: ZombieRule
+    archivedRules: true
+    zombieShuttleCallPercentage: 0.5
+  - type: AntagSelection
+    fillWithoutPreferences: true
+    definitions:
+    - !CombineIndex:0 min: 1
+      max: 6
+      playerRatio: 10
+      jobBlacklist: !Remove
+      blacklist:
+        components: !Clear
+        - ZombieImmune
+        - AntagImmune
+      components:
+      - !CombineIndex:0 type: PendingZombie
+        minInitialInfectedGrace: 750
+        maxInitialInfectedGrace: 900
+        infectionWarningChance: 0.0166
+        damage:
+          types:
+            Blunt: 0.25
+            Poison: 0.1
+
+- type: !PartialOnly entity
+  id: ZombieOutbreak
+  components:
+  - type: StationEvent
+    earliestStart: 50
+    minimumPlayers: 0
+    weight: 2.5
+  - type: GameRule
+    delay:
+      min: 0
+      max: 10
+  - type: ZombieRule
+    archivedRules: true
+    zombieShuttleCallPercentage: 0.5
+  - type: AntagSelection
+    fillWithoutPreferences: true
+    definitions:
+    - !CombineIndex:0 min: 1
+      blacklist:
+        components: !Clear
+        - ZombieImmune
+        - AntagImmune
+      components:
+      - !CombineIndex:0 type: PendingZombie
+        minInitialInfectedGrace: 300
+        maxInitialInfectedGrace: 450
+        infectionWarningChance: 0.0166
+        damage:
+          types:
+            Blunt: 0.25
+            Poison: 0.1
