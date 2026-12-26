@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# MAID kitchen as in WD (30.11.2023): recipes that differ from WD get the WD ingredients/time back.
+# Maid mechanics are kept: liquid egg instead of whole eggs, butter slices, flat dough for pizzas,
+# plates/pie tins, chili pepper.
+
+- type: !PartialOnly microwaveMealRecipe
+  id: RecipeBaconBurger
+  solids:
+    FoodMeatBacon: !Remove
+    FoodMeatCutlet: 3
+
+- type: !PartialOnly microwaveMealRecipe
+  id: RecipeBoiledSpaghetti
+  solids:
+    FoodPlate: 1
+    FoodButter: 1
+  reagents:
+    OilOlive: !Remove
+
+- type: !PartialOnly microwaveMealRecipe
+  id: RecipeSuperBiteBurger
+  solids:
+    FoodMeat: 3
+    FoodCheeseSlice: 3
+    FoodTomato: 3
+
+- type: !PartialOnly microwaveMealRecipe
+  id: RecipeDankPizza
+  solids:
+    LeavesCannabis: !Remove
+    FoodAmbrosiaVulgaris: 3
+
+- type: !PartialOnly microwaveMealRecipe
+  id: RecipeGhostBurger
+  solids:
+    Ectoplasm: !Remove
+    ClothingOuterGhostSheet: 1
+
+- type: !PartialOnly microwaveMealRecipe
+  id: RecipeMimanaBread
+  solids:
+    FoodMimana: !Remove
+    FoodTofu: 1
+  reagents:
+    MilkSoy: 5
+
+- type: !PartialOnly microwaveMealRecipe
+  id: RecipeTomatoBloodSoup
+  solids:
+    FoodBloodTomato: !Remove
+    FoodTomato: 2
+
+- type: !PartialOnly microwaveMealRecipe
+  id: RecipePopcorn
+  time: 5
+
+- type: !PartialOnly microwaveMealRecipe
+  id: RecipeMushroomPizza
+  time: 25

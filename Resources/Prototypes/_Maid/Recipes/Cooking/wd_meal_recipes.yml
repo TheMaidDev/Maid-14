@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Recipes from White Dream (30.11.2023) that Maid did not have.
+
+- type: microwaveMealRecipe
+  id: RecipeDonkpocketGondola
+  name: warm gondola-pocket recipe
+  result: FoodDonkpocketGondolaWarm
+  time: 5
+  group: Savory
+  solids:
+    FoodDonkpocketGondola: 1
