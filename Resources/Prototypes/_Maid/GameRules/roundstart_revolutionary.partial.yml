@@ -1,0 +1,13 @@
+- type: !PartialOnly entity
+  id: Revolutionary
+  components:
+  - type: GameRule
+    minPlayers: 20
+  - type: AntagSelection
+    selectionTime: Manual
+    fillWithoutPreferences: true
+    definitions:
+    - !CombineIndex:0 max: 5
+      playerRatio: 10
+      jobBlacklist: !Remove
+      startingGear: ArchivedRevolutionaryGear
