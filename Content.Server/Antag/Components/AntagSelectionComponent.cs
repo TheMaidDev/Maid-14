@@ -119,6 +119,20 @@ public sealed partial class AntagSelectionComponent : Component
     [DataField]
     public List<AntagSelectionDefinition> Definitions = new();
 
+    // MAID: Archived Nukeops picks the commander, medic and operatives from one team budget.
+    [DataField]
+    public bool AllocateRolesInOrder;
+
+    // MAID: Archived modes could pick eligible players after exhausting role preferences.
+    [DataField]
+    public bool FillWithoutPreferences;
+
+    // MAID: Delayed Traitor starts from the crew who actually received a job at round start.
+    [DataField]
+    public bool UseRoundstartCandidates;
+
+    public ICommonSession[]? RoundstartCandidates;
+
     /// <summary>
     /// The minds and original names of the players assigned to be antagonists.
     /// </summary>

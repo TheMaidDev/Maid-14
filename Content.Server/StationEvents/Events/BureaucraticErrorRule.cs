@@ -37,6 +37,7 @@ namespace Content.Server.StationEvents.Events;
 public sealed class BureaucraticErrorRule : StationEventSystem<BureaucraticErrorRuleComponent>
 {
     [Dependency] private readonly StationJobsSystem _stationJobs = default!;
+    [Dependency] private readonly RampingStationEventSchedulerSystem _ramping = default!; // MAID archived event scaling
     [Dependency] private readonly IAdminLogManager _adminLog = default!; // Goob
     [Dependency] private readonly IChatManager _chat = default!; // Goob
 
@@ -116,7 +117,8 @@ public sealed class BureaucraticErrorRule : StationEventSystem<BureaucraticError
         }
         #endregion
         */
-        if (RobustRandom.Prob(0.25f))
+        var severity = _ramping.GetActiveSeverityModifier();
+        if (RobustRandom.Prob(Math.Min(0.25f * MathF.Sqrt(severity), 1f)))
         {
             var chosenJob = RobustRandom.PickAndTake(jobList);
             _stationJobs.MakeJobUnlimited(chosenStation.Value, chosenJob);
@@ -134,7 +136,9 @@ public sealed class BureaucraticErrorRule : StationEventSystem<BureaucraticError
         }
         else
         {
-            var num = RobustRandom.Next((int) (jobList.Count * 0.2f), (int) (jobList.Count * 0.3f));
+            var lower = (int) (jobList.Count * Math.Min(1f, 0.2f * severity));
+            var upper = (int) (jobList.Count * Math.Min(1f, 0.3f * severity));
+            var num = RobustRandom.Next(lower, upper);
             var changed = 0;
 
             for (var i = 0; i < num; i++)

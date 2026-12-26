@@ -1,0 +1,32 @@
+- type: entity
+  id: RevenantSpawn
+  parent: BaseGameRule
+  components:
+  - type: StationEvent
+    weight: 5
+    duration: 1
+    earliestStart: 45
+    minimumPlayers: 20
+    eventType: HostilesSpawn
+  - type: RandomSpawnRule
+    prototype: MobRevenant
+
+- type: entity
+  id: VentCritters
+  parent: BaseGameRule
+  components:
+  - type: StationEvent
+    duration: 60
+    earliestStart: 15
+    minimumPlayers: 15
+    weight: 5
+  - type: VentCrittersRule
+    table: !type:AllSelector
+      children: []
+    perVentEntries:
+    - id: MobMouse
+      prob: 0.02
+    - id: MobMouse1
+      prob: 0.02
+    - id: MobMouse2
+      prob: 0.02

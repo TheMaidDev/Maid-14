@@ -1,0 +1,49 @@
+- type: !PartialOnly gamePreset
+  id: Extended
+  rules: !Clear
+  - ArchivedStationEventScheduler
+  - BasicRoundstartVariation
+
+- type: !PartialOnly gamePreset
+  id: SecretExtended
+  rules: !Clear
+  - ArchivedStationEventScheduler
+  - BasicRoundstartVariation
+
+- type: !PartialOnly gamePreset
+  id: Traitor
+  rules: !Clear
+  - Traitor
+  - ArchivedStationEventScheduler
+  - BasicRoundstartVariation
+
+- type: !PartialOnly gamePreset
+  id: Nukeops
+  showInVote: true
+  rules: !Clear
+  - Nukeops
+  - ArchivedStationEventScheduler
+  - BasicRoundstartVariation
+
+- type: !PartialOnly gamePreset
+  id: Revolutionary
+  alias:
+  - revolution
+  showInVote: true
+  rules: !Clear
+  - Revolutionary
+  - ArchivedStationEventScheduler
+  - BasicRoundstartVariation
+
+- type: !PartialOnly gamePreset
+  id: Zombie
+  rules: !Clear
+  - Zombie
+  - ArchivedStationEventScheduler
+  - BasicRoundstartVariation
+
+- type: !PartialOnly gamePreset
+  id: Survival
+  rules: !Clear
+  - RampingStationEventScheduler
+  - BasicRoundstartVariation

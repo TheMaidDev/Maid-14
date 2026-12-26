@@ -11,6 +11,8 @@ namespace Content.Shared._Maid.DynamicGameMode.EntityTableConditions;
 /// </summary>
 public sealed partial class RoundDurationCondition : EntityTableCondition
 {
+    public const string DurationContextKey = "RoundDuration";
+
     /// <summary>
     /// Minimum time the round must have gone on for this condition to pass.
     /// </summary>
@@ -29,7 +31,9 @@ public sealed partial class RoundDurationCondition : EntityTableCondition
         EntityTableContext ctx)
     {
         var gameTicker = entMan.System<SharedGameTicker>();
-        var duration = gameTicker.RoundDuration();
+        var duration = ctx.TryGetData<TimeSpan>(DurationContextKey, out var suppliedDuration)
+            ? suppliedDuration
+            : gameTicker.RoundDuration();
 
         return duration >= Min && duration <= Max;
     }
