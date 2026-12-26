@@ -1,0 +1,60 @@
+# Dynamic handles antagonists separately. Keep the original station events
+# isolated from the extra event tables used by other Maid presets.
+- type: entityTable
+  id: ArchivedStationEvents
+  table: !type:AllSelector
+    children:
+    - id: AnomalySpawn
+    - id: BluespaceArtifact
+    - id: BluespaceLocker
+    - id: BreakerFlip
+    - id: BureaucraticError
+    - id: FalseAlarm
+    - id: GasLeak
+    - id: KudzuGrowth
+    - id: MaidStationMeteorSwarm
+    - id: MouseMigration
+    - id: PowerGridCheck
+    - id: RandomSentience
+    - id: SolarFlare
+    - id: VentClog
+    - id: VentCritters
+    - id: SlimesSpawn
+    - id: SpiderSpawn
+    - id: SpiderClownSpawn
+    - id: MassHallucinations
+    - id: ImmovableRodSpawn
+    - id: GiftsPizzaPartySmall
+    - id: GiftsPizzaPartyLarge
+    - id: GiftsEngineering
+    - id: GiftsVendingRestock
+    - id: GiftsJanitor
+    - id: GiftsMedical
+    - id: GiftsSpacingSupplies
+    - id: GiftsFireProtection
+    - id: GiftsSecurityGuns
+    - id: GiftsSecurityRiot
+
+- type: entityTable
+  id: ArchivedGameRulesTable
+  table: !type:AllSelector
+    children:
+    - !type:NestedSelector
+      tableId: ArchivedStationEvents
+    - id: DragonSpawn
+    - id: RevenantSpawn
+    - id: ZombieOutbreak
+    - id: LoneOpsSpawn
+
+- type: entity
+  parent: BaseGameRule
+  id: ArchivedStationEventScheduler
+  components:
+  - type: BasicStationEventScheduler
+    minimumTimeUntilFirstEvent: 300
+    firstEventVariance: 0
+    minMaxEventTiming:
+      min: 300
+      max: 1500
+    scheduledGameRules: !type:NestedSelector
+      tableId: ArchivedGameRulesTable

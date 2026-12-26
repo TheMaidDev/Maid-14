@@ -39,11 +39,24 @@ public sealed class VentClogRule : StationEventSystem<VentClogRuleComponent>
 {
     [Dependency] private readonly SmokeSystem _smoke = default!;
 
+    // MAID BEGIN archived Survival behavior
+    protected override void Added(EntityUid uid, VentClogRuleComponent component, GameRuleComponent gameRule, GameRuleAddedEvent args)
+    {
+        if (GameTicker.IsGameRuleActive("RampingStationEventScheduler"))
+        {
+            ForceEndSelf(uid, gameRule);
+            return;
+        }
+
+        base.Added(uid, component, gameRule, args);
+    }
+    // MAID END archived Survival behavior
+
     protected override void Started(EntityUid uid, VentClogRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {
         base.Started(uid, component, gameRule, args);
 
-        if (!TryGetRandomStation(out var chosenStation))
+        if (GameTicker.IsGameRuleActive("RampingStationEventScheduler") || !TryGetRandomStation(out var chosenStation)) // MAID archived Survival behavior
             return;
 
         // TODO: "safe random" for chems. Right now this includes admin chemicals.

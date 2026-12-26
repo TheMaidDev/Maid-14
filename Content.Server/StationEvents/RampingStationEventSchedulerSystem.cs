@@ -35,6 +35,21 @@ public sealed class RampingStationEventSchedulerSystem : GameRuleSystem<RampingS
         return component.MaxChaos / component.EndTime * roundTime + component.StartingChaos;
     }
 
+    // MAID BEGIN archived event scaling
+    public float GetActiveSeverityModifier()
+    {
+        var modifier = 1f;
+        var schedulers = EntityQueryEnumerator<RampingStationEventSchedulerComponent, GameRuleComponent>();
+        while (schedulers.MoveNext(out var uid, out var scheduler, out var rule))
+        {
+            if (GameTicker.IsGameRuleActive(uid, rule))
+                modifier *= GetChaosModifier(uid, scheduler);
+        }
+
+        return modifier;
+    }
+    // MAID END archived event scaling
+
     protected override void Started(EntityUid uid, RampingStationEventSchedulerComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {
         base.Started(uid, component, gameRule, args);

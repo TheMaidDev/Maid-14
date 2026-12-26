@@ -48,6 +48,12 @@ public sealed partial class VentCrittersRuleComponent : Component
     /// </summary>
     [DataField]
     public float VentRadius = 15f;
+
+    /// <summary>
+    /// If configured, roll these entries independently at every vent on the selected station when the event starts.
+    /// </summary>
+    [DataField]
+    public List<EntitySpawnEntry>? PerVentEntries;
     // MAID END vent critters fix
 
     /// <summary>
