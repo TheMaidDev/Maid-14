@@ -1,0 +1,11 @@
+ent-BloodBoilRune = blood boil rune
+ent-CultBloodBolt = boiling blood
+ent-CultBloodAltar = blood altar
+ent-ConstructShell = construct shell
+ent-SoulShard = soul shard
+ent-JuggernautConstruct = juggernaut
+ent-ArtificerConstruct = artificer
+ent-WraithConstruct = wraith
+maid-cult-construct-menu = Choose a construct form
+maid-cult-altar-desc = Creates a construct shell every four minutes. Insert a soul shard from an offering rune.
+maid-cult-boil-no-targets = There are no suitable targets nearby.

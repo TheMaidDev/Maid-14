@@ -1,0 +1,76 @@
+- type: entity
+  id: SoulShard
+  parent: BaseItem
+  name: soul shard
+  components:
+  - type: CultSoulShard
+  - type: MindContainer
+  - type: Sprite
+    sprite: _Maid/Cult/soulstone.rsi
+    state: soulstone2
+  - type: PointLight
+    color: "#e00000"
+    radius: 2
+
+- type: entity
+  id: ConstructShell
+  parent: BaseStructure
+  name: construct shell
+  components:
+  - type: CultConstructShell
+  - type: Sprite
+    sprite: _Maid/Cult/Entities/construct_cult.rsi
+    state: construct_cult
+  - type: UserInterface
+    interfaces:
+      enum.CultRuneUiKey.Construct:
+        type: CultRuneBoundUserInterface
+
+- type: entity
+  id: CultBloodAltar
+  parent: BaseStructure
+  name: blood altar
+  components:
+  - type: CultBloodAltar
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: Sprite
+    sprite: _Maid/Cult/Structures/blood_altar.rsi
+    state: icon
+  - type: Construction
+    graph: CultBloodAltar
+    node: altar
+
+- type: constructionGraph
+  id: CultBloodAltar
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: altar
+      completed:
+      - !type:SnapToGrid
+        southRotation: true
+      steps:
+      - material: RunicMetalSheets
+        amount: 3
+        doAfter: 1
+  - node: altar
+    entity: CultBloodAltar
+
+- type: construction
+  id: CultBloodAltar
+  name: ent-CultBloodAltar
+  description: maid-cult-altar-desc
+  graph: CultBloodAltar
+  startNode: start
+  targetNode: altar
+  entityWhitelist:
+    components: [BloodCultist]
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked

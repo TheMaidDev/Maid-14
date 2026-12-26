@@ -1,0 +1,12 @@
+materials-runic-metal = рунический металл
+tiles-cult-floor = гравированный пол
+construction-runic-girder-name = руническая балка
+construction-runic-girder-desc = Большая металлическая рама с выгравированной руной.
+ent-CultRunicMetal = рунический металл
+    .desc = Необычный металлический лист с пульсирующей руной.
+ent-CultRunicMetal1 = { ent-CultRunicMetal }
+    .desc = { ent-CultRunicMetal.desc }
+ent-CultRunicMetal20 = { ent-CultRunicMetal }
+    .desc = { ent-CultRunicMetal.desc }
+ent-CultGirder = руническая балка
+    .desc = Большая металлическая рама с выгравированной руной.

@@ -126,6 +126,20 @@ public sealed partial class AntagSelectionSystem
         // antag selection.
         var poolSize = playerCount ?? GetTotalPlayerCount(_playerManager.Sessions);
 
+        // MAID: Earlier roles use their share of the team budget before later roles are considered.
+        if (ent.Comp.AllocateRolesInOrder)
+        {
+            var remaining = poolSize;
+            foreach (var role in ent.Comp.Definitions)
+            {
+                var slots = Math.Clamp(remaining / role.PlayerRatio, role.Min, role.Max);
+                if (role.Equals(def))
+                    return slots;
+
+                remaining = Math.Max(0, remaining - slots * role.PlayerRatio);
+            }
+        }
+
         // factor in other definitions' affect on the count.
         var countOffset = 0;
         foreach (var otherDef in ent.Comp.Definitions)

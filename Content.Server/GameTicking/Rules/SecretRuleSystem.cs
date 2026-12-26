@@ -74,7 +74,7 @@ public sealed class SecretRuleSystem : GameRuleSystem<SecretRuleComponent>
             // if we're pre-round (i.e. will only be added)
             // then just add rules. if we're added in the middle of the round (or at any other point really)
             // then we want to start them as well
-            if (GameTicker.RunLevel <= GameRunLevel.InRound)
+            if (GameTicker.RunLevel == GameRunLevel.PreRoundLobby) // MAID start midround Secret rules
                 ruleEnt = GameTicker.AddGameRule(rule);
             else
                 GameTicker.StartGameRule(rule, out ruleEnt);
@@ -128,9 +128,21 @@ public sealed class SecretRuleSystem : GameRuleSystem<SecretRuleComponent>
                 Log.Info($"Excluding {selectedPreset.ID} from secret preset selection.");
         }
 
-        preset = null;
-        return false;
+        return TryPickFallback(weights, players, out preset); // MAID secret preset fallback
     }
+
+    // MAID BEGIN secret preset fallback
+    private static readonly ProtoId<GamePresetPrototype> FallbackPreset = "SecretExtended";
+
+    private bool TryPickFallback(ProtoId<WeightedRandomPrototype> weights, int players,
+        [NotNullWhen(true)] out GamePresetPrototype? preset)
+    {
+        preset = null;
+        return weights.Id == "Secret"
+            && _prototypeManager.TryIndex(FallbackPreset, out preset)
+            && CanPick(preset, players);
+    }
+    // MAID END secret preset fallback
 
     public bool CanPickAny()
     {
@@ -146,7 +158,8 @@ public sealed class SecretRuleSystem : GameRuleSystem<SecretRuleComponent>
         var ids = _prototypeManager.Index(weightedPresets).Weights.Keys
             .Select(x => new ProtoId<GamePresetPrototype>(x));
 
-        return CanPickAny(ids);
+        return CanPickAny(ids)
+            || TryPickFallback(weightedPresets, GameTicker.ReadyPlayerCount(), out _); // MAID secret preset fallback
     }
 
     /// <summary>

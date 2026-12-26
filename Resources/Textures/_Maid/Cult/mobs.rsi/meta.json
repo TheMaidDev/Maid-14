@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Paradise Station",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "harvester",
+      "directions": 4
+    },
+    {
+      "name": "boneshaper",
+      "directions": 4
+    },
+    {
+      "name": "golem",
+      "directions": 4
+    },
+    {
+      "name": "envoy_of_death",
+      "directions": 4,
+      "delays": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    }
+  ]
+}

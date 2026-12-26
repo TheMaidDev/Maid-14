@@ -1,0 +1,94 @@
+- type: entity
+  id: CultGirder
+  parent: BaseStructureDynamic
+  name: runic girder
+  description: A large metal frame engraved with a rune.
+  components:
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 60
+        mask: [MachineMask]
+        layer: [GlassAirlockLayer]
+  - type: InteractionOutline
+  - type: Sprite
+    sprite: _Maid/Cult/cult_girder.rsi
+    state: cultgirder
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [Destruction]
+    - trigger: !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          CultRunicMetal1: {min: 1, max: 1}
+      - !type:DoActsBehavior
+        acts: [Destruction]
+  - type: StaticPrice
+    price: 10
+  - type: Construction
+    graph: CultGirder
+    node: girder
+  - type: RunicDismantle
+
+- type: constructionGraph
+  id: CultGirder
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: girder
+      completed:
+      - !type:SnapToGrid
+        southRotation: true
+      steps:
+      - material: RunicMetalSheets
+        amount: 1
+        doAfter: 1
+  - node: girder
+    entity: CultGirder
+    edges:
+    - to: wall
+      completed:
+      - !type:SnapToGrid
+        southRotation: true
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - material: RunicMetalSheets
+        amount: 1
+        doAfter: 2
+  - node: wall
+    entity: WallCult
+
+- type: construction
+  id: CultGirder
+  name: construction-runic-girder-name
+  description: construction-runic-girder-desc
+  graph: CultGirder
+  startNode: start
+  targetNode: girder
+  hide: true
+  entityWhitelist:
+    components: [BloodCultist]
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked

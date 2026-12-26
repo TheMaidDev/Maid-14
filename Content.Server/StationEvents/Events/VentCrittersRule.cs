@@ -11,6 +11,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Linq; // MAID vent critter probabilities
 using Content.Server.Antag;
 using Content.Server.GameTicking.Rules.Components;
 using Content.Server.Pinpointer;
@@ -49,6 +50,14 @@ public sealed class VentCrittersRule : StationEventSystem<VentCrittersRuleCompon
 
     protected override void Added(EntityUid uid, VentCrittersRuleComponent comp, GameRuleComponent gameRule, GameRuleAddedEvent args)
     {
+        // MAID BEGIN archived vent events
+        if (comp.PerVentEntries != null)
+        {
+            base.Added(uid, comp, gameRule, args);
+            return;
+        }
+        // MAID END archived vent events
+
         PickLocation(comp);
         if (comp.Location is not {} coords)
         {
@@ -65,6 +74,32 @@ public sealed class VentCrittersRule : StationEventSystem<VentCrittersRuleCompon
 
         base.Added(uid, comp, gameRule, args);
     }
+
+    // MAID BEGIN archived vent events
+    protected override void Started(EntityUid uid, VentCrittersRuleComponent comp, GameRuleComponent gameRule, GameRuleStartedEvent args)
+    {
+        base.Started(uid, comp, gameRule, args);
+
+        if (comp.PerVentEntries is not { } entries || !TryGetRandomStation(out var station))
+            return;
+
+        var vents = new List<EntityCoordinates>();
+        var query = EntityQueryEnumerator<VentCritterSpawnLocationComponent, TransformComponent>();
+        while (query.MoveNext(out _, out var transform))
+        {
+            if (CompOrNull<StationMemberComponent>(transform.GridUid)?.Station == station)
+                vents.Add(transform.Coordinates);
+        }
+
+        foreach (var vent in vents)
+        {
+            foreach (var spawn in EntitySpawnCollection.GetSpawns(entries, RobustRandom))
+                SpawnAttachedTo(spawn, vent);
+        }
+
+        SpawnSpecialEntries(comp, vents);
+    }
+    // MAID END archived vent events
 
     protected override void Ended(EntityUid uid, VentCrittersRuleComponent comp, GameRuleComponent gameRule, GameRuleEndedEvent args)
     {
@@ -115,16 +150,31 @@ public sealed class VentCrittersRule : StationEventSystem<VentCrittersRuleCompon
             foreach (var spawn in _entityTable.GetSpawns(comp.Table))
             {
                 var spawnCoords = RobustRandom.Pick(spawnLocations);
-                Spawn(spawn, spawnCoords);
+                SpawnAttachedTo(spawn, spawnCoords);
             }
         }
 
-        // guaranteed spawn
-        var specialEntry = RobustRandom.Pick(comp.SpecialEntries);
-        var specialCoords = RobustRandom.Pick(spawnLocations);
-        Spawn(specialEntry.PrototypeId, specialCoords);
+        SpawnSpecialEntries(comp, spawnLocations);
         // MAID END vent critters fix
     }
+
+    // MAID BEGIN archive vent spawn handling
+    private void SpawnSpecialEntries(VentCrittersRuleComponent comp, List<EntityCoordinates> spawnLocations)
+    {
+        if (comp.SpecialEntries.Count == 0 || spawnLocations.Count == 0)
+            return;
+
+        var specialEntry = RobustRandom.Pick(comp.SpecialEntries);
+        var specialCoords = RobustRandom.Pick(spawnLocations);
+        SpawnAttachedTo(specialEntry.PrototypeId, specialCoords);
+
+        foreach (var location in spawnLocations.Distinct())
+        {
+            foreach (var spawn in EntitySpawnCollection.GetSpawns(comp.SpecialEntries, RobustRandom))
+                SpawnAttachedTo(spawn, location);
+        }
+    }
+    // MAID END archive vent spawn handling
 
     private void PickLocation(VentCrittersRuleComponent comp)
     {

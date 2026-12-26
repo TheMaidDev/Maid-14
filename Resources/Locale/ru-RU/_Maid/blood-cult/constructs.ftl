@@ -1,0 +1,11 @@
+ent-BloodBoilRune = руна кипящей крови
+ent-CultBloodBolt = кипящая кровь
+ent-CultBloodAltar = алтарь крови
+ent-ConstructShell = оболочка конструкта
+ent-SoulShard = осколок души
+ent-JuggernautConstruct = джаггернаут
+ent-ArtificerConstruct = ремесленник
+ent-WraithConstruct = фантом
+maid-cult-construct-menu = Выберите форму конструкта
+maid-cult-altar-desc = Создаёт оболочку конструкта раз в четыре минуты. Вставьте в неё осколок души с руны подношения.
+maid-cult-boil-no-targets = Поблизости нет подходящих целей.
