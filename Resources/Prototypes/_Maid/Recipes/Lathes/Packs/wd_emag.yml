@@ -1,0 +1,98 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# What emagged lathes print, as in WD (30.11.2023) with the additions from its July 2024 build.
+
+# Shared by the autolathe, the ammo techfab and the security techfab
+- type: latheRecipePack
+  id: EmagSpecialAmmo
+  recipes:
+  - CartridgeAntiMateriel
+  - CartridgeCaselessRifle
+  - CartridgeMagnumAP
+  - MagazineBoxAntiMaterielBig
+  - MagazineBoxCaselessRifle
+  - MagazineBoxMagnumAP
+
+- type: latheRecipePack
+  id: EmagSecurityMagazines
+  recipes:
+  - MagazineLightRifleBox
+  - MagazinePistolCaselessRifle
+
+- type: latheRecipePack
+  id: EmagAutolatheStatic
+  recipes:
+  - CartridgeLightRifle
+  - CartridgeMagnum
+  - CartridgePistol
+  - CartridgeRifle
+  - ShellShotgun
+  - ShellShotgunFlare
+  - ShellShotgunSlug
+  - ShellTranquilizer
+  - MagazineBoxLightRifle
+  - MagazineBoxMagnum
+  - MagazineBoxPistol
+  - MagazineBoxRifle
+  - MagazineLightRifle
+  - MagazinePistol
+  - MagazinePistolSubMachineGun
+  - MagazinePistolSubMachineGunTopMounted
+  - MagazineRifle
+  - MagazineShotgun
+  - MagazineShotgunSlug
+  - SpeedLoaderMagnum
+  - GrenadeBlast
+  - ShinanoGrenadeBeanbagRecipe
+
+- type: latheRecipePack
+  id: EmagAutolatheDynamic
+  recipes:
+  - CartridgeLightRifleIncendiary
+  - CartridgeMagnumIncendiary
+  - CartridgePistolIncendiary
+  - CartridgeRifleIncendiary
+  - ShellShotgunIncendiary
+  - MagazineBoxLightRifleIncendiary
+  - MagazineBoxMagnumIncendiary
+  - MagazineBoxPistolIncendiary
+  - MagazineBoxRifleIncendiary
+  - CartridgeLightRifleUranium
+  - CartridgeMagnumUranium
+  - CartridgePistolUranium
+  - CartridgeRifleUranium
+  - ShellShotgunUranium
+  - MagazineBoxLightRifleUranium
+  - MagazineBoxMagnumUranium
+  - MagazineBoxPistolUranium
+  - MagazineBoxRifleUranium
+  - ShellShotgunBeanbag
+
+# Shared by the autolathe and the protolathe
+- type: latheRecipePack
+  id: EmagShuttleSupplies
+  recipes:
+  - GrenadeEMP
+  - GrenadeFlash
+  - MagazineGrenadeEmpty
+  - PowerCageHigh
+  - PowerCageMedium
+  - PowerCageSmall
+
+- type: latheRecipePack
+  id: EmagProtolatheStatic
+  recipes:
+  - ExplosivePayload
+  - FlashPayload
+
+- type: latheRecipePack
+  id: EmagProtolatheDynamic
+  recipes:
+  - ShinanoGrenadeBeanbagRecipe
+  - TelescopicShield
+  - Truncheon
+  - WeaponAdvancedLaser
+  - WeaponDisablerSMG
+  - WeaponLaserCannon
+  - WeaponLaserCarbine
+  - WeaponXrayCannon

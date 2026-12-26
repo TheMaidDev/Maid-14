@@ -1,0 +1,74 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Command mantles, as in WD (30.11.2023).
+- type: latheRecipe
+  id: ClothingNeckMantleCap
+  result: ClothingNeckMantleCap
+  categories:
+  - Neck
+  - Command
+  completetime: 2.8
+  materials:
+    Cloth: 150
+    Durathread: 150
+
+
+- type: latheRecipe
+  id: ClothingNeckMantleHOP
+  result: ClothingNeckMantleHOP
+  categories:
+  - Neck
+  - Command
+  completetime: 2.8
+  materials:
+    Cloth: 150
+    Durathread: 150
+
+
+- type: latheRecipe
+  id: ClothingNeckMantleHOS
+  result: ClothingNeckMantleHOS
+  categories:
+  - Neck
+  - Command
+  completetime: 2.8
+  materials:
+    Cloth: 150
+    Durathread: 150
+
+
+- type: latheRecipe
+  id: ClothingNeckMantleCE
+  result: ClothingNeckMantleCE
+  categories:
+  - Neck
+  - Command
+  completetime: 2.8
+  materials:
+    Cloth: 150
+    Durathread: 150
+
+
+- type: latheRecipe
+  id: ClothingNeckMantleCMO
+  result: ClothingNeckMantleCMO
+  categories:
+  - Neck
+  - Command
+  completetime: 2.8
+  materials:
+    Cloth: 150
+    Durathread: 150
+
+
+- type: latheRecipe
+  id: ClothingNeckMantleRD
+  result: ClothingNeckMantleRD
+  categories:
+  - Neck
+  - Command
+  completetime: 2.8
+  materials:
+    Cloth: 150
+    Durathread: 150
+
