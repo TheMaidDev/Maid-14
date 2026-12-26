@@ -11,7 +11,16 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
                       Title="{Loc 'criminal-records-console-window-title'}"
                       MinSize="695 440">
-    <BoxContainer Orientation="Vertical">
+    <!-- MAID BEGIN personal ID login -->
+    <Control>
+        <BoxContainer Name="LoginPanel" Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center" SeparationOverride="16">
+            <Label Text="{Loc 'maid-records-login-instructions'}" />
+            <Label Text="{Loc 'maid-records-login-access'}" />
+            <Button Name="LoginButton" Access="Public" Text="{Loc 'maid-records-login'}" HorizontalAlignment="Center" />
+        </BoxContainer>
+    <BoxContainer Name="RecordsPanel" Orientation="Vertical" Visible="False">
+        <Button Name="LogoutButton" Text="{Loc 'maid-records-logout'}" HorizontalAlignment="Right" />
+    <!-- MAID END -->
         <BoxContainer Name="AllList"
                       Orientation="Vertical"
                       VerticalExpand="True"
@@ -147,4 +156,5 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             </BoxContainer>
         </BoxContainer>
     </BoxContainer>
+    </Control> <!-- MAID personal ID login -->
 </controls:FancyWindow>

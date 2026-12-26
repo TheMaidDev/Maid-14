@@ -1,0 +1,18 @@
+- type: !PartialOnly entity
+  id: ComputerCriminalRecords
+  components:
+  - type: ItemSlots
+    slots:
+      records_id:
+        locked: true
+        insertOnInteract: false
+        swap: false
+        ejectOnBreak: true
+        whitelist:
+          components:
+          - IdCard
+  - type: ContainerContainer
+    containers:
+      board: !type:Container
+        ents: []
+      records_id: !type:ContainerSlot {}

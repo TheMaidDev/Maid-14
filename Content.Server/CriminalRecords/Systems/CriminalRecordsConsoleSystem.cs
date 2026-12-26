@@ -51,12 +51,17 @@ public sealed partial class CriminalRecordsConsoleSystem : SharedCriminalRecords
 
     public override void Initialize()
     {
+        SubscribeLocalEvent<CriminalRecordsConsoleComponent, Robust.Shared.Containers.EntRemovedFromContainerMessage>(CardRemoved); // MAID records ID
         SubscribeLocalEvent<CriminalRecordsConsoleComponent, RecordModifiedEvent>(UpdateUserInterface);
         SubscribeLocalEvent<CriminalRecordsConsoleComponent, AfterGeneralRecordCreatedEvent>(UpdateUserInterface);
 
         Subs.BuiEvents<CriminalRecordsConsoleComponent>(CriminalRecordsConsoleKey.Key, subs =>
         {
-            subs.Event<BoundUIOpenedEvent>(UpdateUserInterface);
+            // MAID BEGIN records are private to the operator
+            // subs.Event<BoundUIOpenedEvent>(UpdateUserInterface);
+            subs.Event<RecordsLoginMessage>(Login);
+            subs.Event<BoundUIClosedEvent>(OnRecordsClosed);
+            // MAID END
             subs.Event<SelectStationRecord>(OnKeySelected);
             subs.Event<SetStationRecordFilter>(OnFiltersChanged);
             subs.Event<CriminalRecordChangeStatus>(OnChangeStatus);
@@ -80,18 +85,27 @@ public sealed partial class CriminalRecordsConsoleSystem : SharedCriminalRecords
 
     private void OnKeySelected(Entity<CriminalRecordsConsoleComponent> ent, ref SelectStationRecord msg)
     {
+        if (!Authorized(ent, msg.Actor)) // MAID records ID
+            return;
+
         // no concern of sus client since record retrieval will fail if invalid id is given
         ent.Comp.ActiveKey = msg.SelectedKey;
         UpdateUserInterface(ent);
     }
     private void OnStatusFilterPressed(Entity<CriminalRecordsConsoleComponent> ent, ref CriminalRecordSetStatusFilter msg)
     {
+        if (!Authorized(ent, msg.Actor)) // MAID records ID
+            return;
+
         ent.Comp.FilterStatus = msg.FilterStatus;
         UpdateUserInterface(ent);
     }
 
     private void OnFiltersChanged(Entity<CriminalRecordsConsoleComponent> ent, ref SetStationRecordFilter msg)
     {
+        if (!Authorized(ent, msg.Actor)) // MAID records ID
+            return;
+
         if (ent.Comp.Filter == null ||
             ent.Comp.Filter.Type != msg.Type || ent.Comp.Filter.Value != msg.Value)
         {
@@ -250,12 +264,15 @@ public sealed partial class CriminalRecordsConsoleSystem : SharedCriminalRecords
 
     private void UpdateUserInterface(Entity<CriminalRecordsConsoleComponent> ent)
     {
+        if (ent.Comp.RecordsUser is not { } actor || !Authorized(ent, actor)) // MAID records ID
+            return;
+
         var (uid, console) = ent;
         var owningStation = _station.GetOwningStation(uid);
 
         if (!TryComp<StationRecordsComponent>(owningStation, out var stationRecords))
         {
-            _ui.SetUiState(uid, CriminalRecordsConsoleKey.Key, new CriminalRecordsConsoleState());
+            _ui.ServerSendUiMessage(uid, CriminalRecordsConsoleKey.Key, new PrivateRecordsMessage(new CriminalRecordsConsoleState()), actor); // MAID private records
             return;
         }
 
@@ -284,7 +301,7 @@ public sealed partial class CriminalRecordsConsoleSystem : SharedCriminalRecords
         // Set the Current Tab aka the filter status type for the records list
         state.FilterStatus = console.FilterStatus;
 
-        _ui.SetUiState(uid, CriminalRecordsConsoleKey.Key, state);
+        _ui.ServerSendUiMessage(uid, CriminalRecordsConsoleKey.Key, new PrivateRecordsMessage(state), actor); // MAID private records
     }
 
     /// <summary>
@@ -296,7 +313,7 @@ public sealed partial class CriminalRecordsConsoleSystem : SharedCriminalRecords
     {
         key = null;
         mob = null;
-        if (!_access.IsAllowed(user, ent))
+        if (!Authorized(ent, user)) // MAID records ID
         {
             _popup.PopupEntity(Loc.GetString("criminal-records-permission-denied"), ent, user);
             return false;
