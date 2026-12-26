@@ -1,0 +1,64 @@
+# Animal speech: these languages are understood by nobody (not even other animals, ghosts or admins).
+# Animals understand the common language but speak it only after cognizine.
+- type: animalLanguages
+  id: Default
+  languages:
+  - Cat
+  - Dog
+  - Fox
+  - Monkey
+  - Mouse
+  - Chicken
+  - Duck
+  - Cow
+  - Sheep
+  - Kangaroo
+  - Pig
+  - Crab
+  - Kobold
+  - Hissing
+  - Penguin
+  - Deer
+  - Carptongue
+  - Cheval
+  # A changeling in these bodies (lesser form, hatched from an egg) keeps the common language.
+  changelingCommonBodies:
+  - MobMonkey
+
+# Rat king and his servants. Ordinary mice do not understand it.
+- type: language
+  id: RatTongue
+  obfuscation:
+    !type:SyllableObfuscation
+    minSyllables: 2
+    maxSyllables: 3
+    replacement:
+    - squ
+    - eak
+    - pi
+    - ep
+    - chuu
+    - ee
+    - fwi
+    - he
+
+# Space dragon and its carps. Wild carps do not understand it.
+- type: language
+  id: DragonPack
+  isVisibleLanguage: true
+  speech:
+    color: "#e00d4c"
+  obfuscation:
+    !type:SyllableObfuscation
+    minSyllables: 2
+    maxSyllables: 4
+    replacement:
+    - r
+    - rr
+    - Rr
+    - gr
+    - sr
+    - ss
+    - sSs
+    - rer
+    - row
