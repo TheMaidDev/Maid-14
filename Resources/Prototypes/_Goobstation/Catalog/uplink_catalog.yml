@@ -789,36 +789,38 @@
     - Clown
     - Mime
 
-- type: listing
-  id: UplinkClowncar
-  name: uplink-clowncar-name
-  description: uplink-clowncar-desc
-  icon: { sprite: /Textures/_Goobstation/Objects/Vehicles/clowncar.rsi, state: clowncar }
-  productEntity: CrateFunClownCarUplink
-  cost:
-    Telecrystal: 6 # MAID uplink price rebalance
-  categories:
-  - UplinkJob
-  conditions:
-  - !type:BuyerJobCondition
-    whitelist:
-    - Clown
-
-- type: listing
-  id: UplinkClowncarNukie
-  name: uplink-clowncar-name
-  description: uplink-clowncar-desc
-  icon: { sprite: /Textures/_Goobstation/Objects/Vehicles/clowncar.rsi, state: clowncar }
-  productEntity: CrateFunClownCarNukieUplink
-  cost:
-    Telecrystal: 6 # MAID uplink price rebalance
-  categories:
-  - UplinkPointless
-  conditions:
-  - !type:StoreWhitelistCondition
-    whitelist:
-      tags:
-      - NukeOpsUplink
+# MAID BEGIN remove clowncar
+#- type: listing
+#  id: UplinkClowncar
+#  name: uplink-clowncar-name
+#  description: uplink-clowncar-desc
+#  icon: { sprite: /Textures/_Goobstation/Objects/Vehicles/clowncar.rsi, state: clowncar }
+#  productEntity: CrateFunClownCarUplink
+#  cost:
+#    Telecrystal: 6 # MAID uplink price rebalance
+#  categories:
+#  - UplinkJob
+#  conditions:
+#  - !type:BuyerJobCondition
+#    whitelist:
+#    - Clown
+#
+#- type: listing
+#  id: UplinkClowncarNukie
+#  name: uplink-clowncar-name
+#  description: uplink-clowncar-desc
+#  icon: { sprite: /Textures/_Goobstation/Objects/Vehicles/clowncar.rsi, state: clowncar }
+#  productEntity: CrateFunClownCarNukieUplink
+#  cost:
+#    Telecrystal: 6 # MAID uplink price rebalance
+#  categories:
+#  - UplinkPointless
+#  conditions:
+#  - !type:StoreWhitelistCondition
+#    whitelist:
+#      tags:
+#      - NukeOpsUplink
+# MAID END remove clowncar
 
 # MAID BEGIN rem-uplink-syndiroach
 #- type: listing

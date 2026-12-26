@@ -18,15 +18,17 @@
   cost: 3000
   group: market
 
-- type: cargoProduct
-  id: FunClowncar
-  icon:
-    sprite: _Goobstation/Objects/Vehicles/clowncar.rsi
-    state: clowncar
-  product: CrateFunClownCarCargo
-  cost: 6000
-  category: cargoproduct-category-name-fun
-  group: market
+# MAID BEGIN remove clowncar
+#- type: cargoProduct
+#  id: FunClowncar
+#  icon:
+#    sprite: _Goobstation/Objects/Vehicles/clowncar.rsi
+#    state: clowncar
+#  product: CrateFunClownCarCargo
+#  cost: 6000
+#  category: cargoproduct-category-name-fun
+#  group: market
+# MAID END remove clowncar
 
 - type: cargoProduct
   id: FunBlackCaviar
