@@ -302,3 +302,14 @@
     - type: Sprite
       sprite: _Maid/Clothing/Underwear/Bottom/thong.rsi
 
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomWebLower
+  name: web panties
+  description: Made of web. For spiders.
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Underwear/Bottom/web.rsi
+  - type: Construction
+    graph: WebUnderwear
+    node: panties

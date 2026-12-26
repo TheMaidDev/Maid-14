@@ -1,0 +1,16 @@
+# Operatives who cannot finish the snatcherprod.
+
+- type: !PartialOnly entity
+  id: Honkops
+  components:
+  - type: SyndicateAssemblyBlocked
+
+- type: !PartialOnly randomHumanoidSettings
+  id: SyndieSoldier
+  components:
+  - type: SyndicateAssemblyBlocked
+
+- type: !PartialOnly randomHumanoidSettings
+  id: SyndieSoldierTeamLeader
+  components:
+  - type: SyndicateAssemblyBlocked

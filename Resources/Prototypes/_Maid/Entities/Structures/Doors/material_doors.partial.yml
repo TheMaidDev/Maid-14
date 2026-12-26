@@ -1,0 +1,11 @@
+- type: !PartialOnly entity
+  id: BaseMaterialDoorNavMap
+  components:
+  - type: Keyhole
+
+# A cult door is not something to put a lock on.
+- type: !PartialOnly entity
+  id: DoorCosmicCult
+  components:
+  - type: Keyhole
+    canLock: false

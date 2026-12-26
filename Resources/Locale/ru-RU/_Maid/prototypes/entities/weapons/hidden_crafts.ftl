@@ -1,0 +1,14 @@
+ent-WeaponFlamethrower = огнемёт
+    .desc = Отлично подходит для сжигания био-угроз.
+ent-WeaponFlamethrowerUnfinished = часть огнемёта
+    .desc = Недоделанный огнемёт.
+ent-ProjectileFlamethrower = пламя
+    .desc = { "" }
+ent-WeaponPoweredCrossbow = арбалет
+    .desc = Опасная штука, страшная вещь.
+ent-WeaponPoweredCrossbowUnfinished = часть арбалета
+    .desc = Недоделанный арбалет.
+ent-Snatcherprod = хваталка
+    .desc = Искрится жаждой воровства и коварства.
+ent-ProdUnfinished = обмотанный стержень
+    .desc = Стержень с проводами.

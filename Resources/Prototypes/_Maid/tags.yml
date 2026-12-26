@@ -15,3 +15,9 @@
 
 - type: Tag
   id: IgnoreBalanceChecks
+
+- type: Tag
+  id: WeldedKnife
+
+- type: Tag
+  id: TankPlasma

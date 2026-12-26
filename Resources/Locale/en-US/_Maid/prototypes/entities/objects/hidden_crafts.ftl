@@ -1,0 +1,12 @@
+ent-PipeCut = pipe part
+    .desc = A short piece of a pipe.
+ent-PipeCutClosed = pipe part
+    .desc = A short piece of a pipe, closed from one side.
+ent-ToySwordDouble = double toy sword
+    .desc = New Sandy-Cat plastic sword! Comes with realistic sound and full color! Looks almost like the real one!
+ent-KeyMetal = metal key
+    .desc = A sharpened piece of metal.
+ent-KeyForm = plastic form
+    .desc = A soft piece of plastic.
+ent-PoppyBouquet = poppy bouquet
+    .desc = It's a great way to honor the memory of an assistant who was killed through your fault.
