@@ -122,7 +122,7 @@
       effects:
       - !type:AdjustReagent
         reagent: Protein
-        amount: 1
+        amount: 0.5 # MAID WD hunger: cooked egg nourishes like a WD egg (was 1 = 2x)
 
 - type: reagent
   id: Blackpepper

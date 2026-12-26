@@ -88,32 +88,36 @@
   metabolisms:
     Drink:
       effects:
+      - !type:SatiateThirst # MAID WD thirst
+        factor: 2 # MAID WD thirst
       - !type:AdjustReagent
         reagent: Ethanol
         amount: 0.3
-    Narcotic: # The green fairy
-      metabolismRate : 0.01
-      effects:
-      - !type:AdjustReagent
-        reagent: Ethanol
-        amount: 0.05
-      - !type:ModifyStatusEffect
-        effectProto: StatusEffectSeeingRainbow
-        conditions:
-        - !type:ReagentThreshold
-          min: 10
-        type: Add
-        time: 5
-        refresh: false
-      - !type:PopupMessage
-        type: Local
-        messages:
-        - absinthe-effect-hear-voice
-        - absinthe-effect-feel-tulips
-        probability: 0.02
-        conditions:
-        - !type:ReagentThreshold
-          min: 10
+    # MAID BEGIN WD alcohol: no green fairy, absinthe as in WD
+#    Narcotic: # The green fairy
+#      metabolismRate : 0.01
+#      effects:
+#      - !type:AdjustReagent
+#        reagent: Ethanol
+#        amount: 0.05
+#      - !type:ModifyStatusEffect
+#        effectProto: StatusEffectSeeingRainbow
+#        conditions:
+#        - !type:ReagentThreshold
+#          min: 10
+#        type: Add
+#        time: 5
+#        refresh: false
+#      - !type:PopupMessage
+#        type: Local
+#        messages:
+#        - absinthe-effect-hear-voice
+#        - absinthe-effect-feel-tulips
+#        probability: 0.02
+#        conditions:
+#        - !type:ReagentThreshold
+#          min: 10
+    # MAID END WD alcohol
 
 - type: reagent
   id: Ale
@@ -1032,12 +1036,14 @@
   metamorphicFillBaseName: fill-
   metamorphicChangeColor: true
   fizziness: 0.3
-  metabolisms: # Goobstation - start
-    Drink:
-      effects:
-      - !type:GenericStatusEffect
-        key: DemonsBlood
-        component: DemonsBlood # Goobstation - start
+  # MAID BEGIN WD alcohol: plain alcohol as in WD (no slaughter demon effects)
+#  metabolisms: # Goobstation - start
+#    Drink:
+#      effects:
+#      - !type:GenericStatusEffect
+#        key: DemonsBlood
+#        component: DemonsBlood # Goobstation - start
+  # MAID END WD alcohol
 
 - type: reagent
   id: DevilsKiss
@@ -1053,12 +1059,14 @@
   metamorphicMaxFillLevels: 3
   metamorphicFillBaseName: fill-
   metamorphicChangeColor: true
-  metabolisms: # Goobstation - start
-    Drink:
-      effects:
-      - !type:GenericStatusEffect
-        key: DemonsKiss
-        component: DemonsKiss # Goobstation - end
+  # MAID BEGIN WD alcohol: plain alcohol as in WD (no slaughter demon effects)
+#  metabolisms: # Goobstation - start
+#    Drink:
+#      effects:
+#      - !type:GenericStatusEffect
+#        key: DemonsKiss
+#        component: DemonsKiss # Goobstation - end
+  # MAID END WD alcohol
 
 - type: reagent
   id: DoctorsDelight
@@ -1929,6 +1937,16 @@
   metamorphicFillBaseName: fill-
   metamorphicChangeColor: false
   fizziness: 0.2
+  # MAID BEGIN WD thirst
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 3
+      - !type:AdjustReagent
+        reagent: Ethanol
+        amount: 0.06
+  # MAID END WD thirst
 
 - type: reagent
   id: ThreeMileIsland

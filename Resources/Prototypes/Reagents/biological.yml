@@ -110,11 +110,13 @@
     Drink:
       effects:
       - !type:SatiateThirst
-        factor: 1.0
-        conditions:
-          - !type:OrganType
-            type: Human
-            shouldHave: false
+        factor: 1.5 # MAID WD thirst: quenches everyone, was 1.0 and not for humans
+        # MAID BEGIN WD thirst
+        # conditions:
+        #   - !type:OrganType
+        #     type: Human
+        #     shouldHave: false
+        # MAID END WD thirst
     Food:
       effects:
         - !type:AdjustReagent
@@ -166,7 +168,7 @@
       # Delicious!
       effects:
       - !type:SatiateHunger
-        factor: 1
+        factor: 1.5 # MAID WD hunger (was 1)
   footstepSound:
     collection: FootstepSlime # makes sense
     params:
@@ -259,36 +261,58 @@
   flavor: metallic
   color: "#f4692e"
   recognizable: true
+  # MAID BEGIN WD ichor: thirst and healing as in WD
   metabolisms:
     Drink:
       effects:
-      - !type:SuppressPain
-        amount: 4
-        time: 28
-      - !type:HealthChange # Goobstation - Make Ichor less shit
+      - !type:SatiateThirst
+        factor: 1.5
+    # Dragon doesn't require airloss healing, so omnizine is still best for humans.
+    Medicine:
+      effects:
+      - !type:HealthChange
         damage:
-          types: 
-            Heat: -5
-            Shock: -5
-            Cold: -5
-            Caustic: -5
-            Poison: -5
-            Radiation: -5
-            Asphyxiation: -5
+          groups:
+            Burn: -5
+            Brute: -5
+            Toxin: -2
+          types:
             Bloodloss: -5
-            Blunt: -5
-            Slash: -5
-            Piercing: -5 
-   
-      - !type:ModifyBloodLevel
-            amount: 3
-  
-      - !type:ModifyBleedAmount
-            amount: -1.5
-  # Goobstation, just in case you REALLY  REALLY want to water your plants
+  # Just in case you REALLY want to water your plants
   plantMetabolism:
   - !type:PlantAdjustWater
-    amount: 1
+    amount: 0.5
+#  metabolisms:
+#    Drink:
+#      effects:
+#      - !type:SuppressPain
+#        amount: 4
+#        time: 28
+#      - !type:HealthChange # Goobstation - Make Ichor less shit
+#        damage:
+#          types: 
+#            Heat: -5
+#            Shock: -5
+#            Cold: -5
+#            Caustic: -5
+#            Poison: -5
+#            Radiation: -5
+#            Asphyxiation: -5
+#            Bloodloss: -5
+#            Blunt: -5
+#            Slash: -5
+#            Piercing: -5 
+   
+#      - !type:ModifyBloodLevel
+#            amount: 3
+  
+#      - !type:ModifyBleedAmount
+#            amount: -1.5
+#  # Goobstation, just in case you REALLY  REALLY want to water your plants
+#  plantMetabolism:
+#  - !type:PlantAdjustWater
+#    amount: 1
+  # MAID END WD ichor
   footstepSound:
     collection: FootstepBlood
     params:
