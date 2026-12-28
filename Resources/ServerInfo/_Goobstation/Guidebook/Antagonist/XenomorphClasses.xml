@@ -1,71 +1,71 @@
 <Document>
-## The Xenomorph Life Cycle
+## Жизненный цикл ксеноморфа
 
 <Box>
   <GuideEntityEmbed Entity="XenomorphEgg" Caption=""/>
   <GuideEntityEmbed Entity="MobXenomorphFaceHugger" Caption=""/>
 </Box>
 
-  The lowliest form of Xenomorph is the humble [color=#FFBF00]facehugger[/color], the only type of xenomorph not usually player-controlled.
-  [color=#FFBF00]Facehuggers[/color] hatch from eggs laid by Queens, and on their own simply meander around.
-  If they come close to appropriate prey, typically humans or monkeys, they will launch themselves at their targets, ripping off most (but not all) forms of face protection and aggressively violating their victim's esophagus.
+  Самая примитивная форма ксеноморфа — скромный [color=#FFBF00]лицехват[/color], единственная разновидность ксеноморфов, которой обычно не управляет игрок.
+  [color=#FFBF00]Лицехваты[/color] вылупляются из яиц, отложенных королевами, и, предоставленные сами себе, просто лежат на месте.
+  Когда совсем рядом оказывается подходящая добыча — как правило, люди или обезьяны, — они бросаются на цель: срывают большую часть (но не всю) защиты лица и грубо забираются жертве в горло.
 
-  The facehugger dies afterwards, but their target will have an alien larva planted inside them,
-  which will fatally burst out of their chest after some time.
-  Note that facehuggers act as pseudo-items, and can be picked up by mature xenomorphs to throw at prey.
+  После этого лицехват погибает, но внутри жертвы остаётся инопланетная личинка, которая через некоторое время вырвется наружу, смертельно разорвав её грудь.
+  Обратите внимание: лицехваты ведут себя как псевдопредметы, и взрослые ксеноморфы могут подбирать их, чтобы бросать в добычу.
 
 <Box>
 <GuideEntityEmbed Entity="MobXenomorphLarva" Caption=""/>
 </Box>
 
-  Also known as chestbursters, [color=#E97451]Larva[/color] are violently born from the bodies of those who fall prey to facehuggers.
-  When a larva is born, a random ghost player takes control of it, joining the xenomorphs and adding to their growing army.
+  Также известные как «грудоломы», [color=#E97451]личинки[/color] появляются на свет, разрывая изнутри тела тех, кто стал жертвой лицехватов.
+  Когда рождается личинка, случайный игрок-призрак берёт её под контроль, присоединяясь к ксеноморфам и пополняя их растущую армию.
 
-  [color=#E97451]Larva[/color] are relatively helpless, having no real offensive capability; instead, they must stay alive long enough to grow into an adult xenomorph.
-  They can crawl through vents to escape danger, and hide under tables to avoid detection.
-  Once they've grown enough, they can become one of three types of xeno:
-  - Hunters
-  - Sentinels
-  - Drones
+  [color=#E97451]Личинки[/color] довольно беспомощны и не способны по-настоящему атаковать: их задача — продержаться достаточно долго, чтобы вырасти во взрослого ксеноморфа.
+  Они могут залезать в вентиляцию, спасаясь от опасности, и прятаться под столами, чтобы остаться незамеченными.
+  Когда личинка достаточно вырастет, она может превратиться в одну из трёх каст:
+  - Охотник
+  - Плевальщик
+  - Дрон
 
-  ## The xenomorphs
+  ## Касты ксеноморфов
 <Box>
 <GuideEntityEmbed Entity="MobXenomorphHunter" Caption=""/>
 </Box>
 
-  The offensive backbone of the xenos, [color=#9F2B68]Hunters[/color] move at blistering speed and can tackle down their unlucky opponents for quick stuns.
-  Hunters are typically tasked with securing new prey by ventcrawling through the station, facehuggers in hand, looking for lone crew members to throw them at.
-  They're also the best class for starting new outposts and spreading plasma weeds, due to their speed.
+  Ударная сила ксеносов, [color=#9F2B68]охотники[/color] передвигаются с ошеломляющей скоростью и могут сбивать с ног незадачливых противников, быстро их оглушая.
+  Как правило, охотники отвечают за добычу новых жертв: они пробираются по станции через вентиляцию с лицехватами наготове, высматривая одиноких членов экипажа, чтобы бросить в них лицехвата.
+  Если охотник идёт шагом, он почти невидим, но это тратит плазму.
+  Благодаря своей скорости они также лучше всех подходят для основания новых форпостов и распространения травы ксеноморфов.
 
 <Box>
 <GuideEntityEmbed Entity="MobXenomorphSentinel" Caption=""/>
 </Box>
 
-  Defensive guards of the nest, [color=#5D3FD3]Sentinels[/color] are slower and beefier than Hunters, and can become partially invisible by staying still.
-  Their abilities recharge quicker than Hunters', and they usually stay near nests, keeping any captured humans from escaping and protecting the Drones.
+  Защитники гнезда, [color=#5D3FD3]плевальщики[/color] медленнее и крепче охотников.
+  Их способности восстанавливаются быстрее, чем у охотников; обычно они держатся рядом с гнёздами, не позволяя пленным людям сбежать, и защищают дронов.
 
 <Box>
 <GuideEntityEmbed Entity="MobXenomorphDrone" Caption=""/>
 </Box>
 
-  An important type of xenomorph, second only to the Queen, [color=#871F78]Drones[/color] are the builders of the xenomorphs.
-  They can construct resin walls to block pathways, resin nests to keep prey secured, and other such structures.
-  Drones are also the only adult xenomorph capable of further evolution, into a Praetorian.
+  Важная каста ксеноморфов, уступающая по значимости только королеве, [color=#871F78]дроны[/color] — строители улья.
+  Они могут возводить смоляные стены, чтобы перекрывать проходы, смоляные гнёзда, чтобы удерживать добычу, а также другие подобные сооружения.
+  Кроме того, дроны — единственная взрослая каста ксеноморфов, способная эволюционировать дальше, в преторианца. Преторианец в улье может быть только один, и стать им нельзя, пока жива королева.
 
 <Box>
 <GuideEntityEmbed Entity="MobXenomorphPraetorian" Caption=""/>
 </Box>
 
-  [color=#871F78]Praetorians[/color] share many of the same abilities as Queens, without the ability to lay eggs.
-  If none exist on the station, Praetorians can evolve into Queens themselves.
-  Each xenomorph colony only has one Queen, and each is a massive engine of destruction, though their real power is in the ability to lay eggs. A nest with no Queen is crippled, and a colony with no Queens, Praetorians or Drones is effectively neutered.
-  Both Praetorians and Queens are also incredibly slow, and the only aliens who can't ventcrawl.
+  [color=#871F78]Преторианцы[/color] обладают многими из тех же способностей, что и королевы, но не могут откладывать яйца.
+  Если на станции нет королевы, преторианцы способны сами эволюционировать в неё.
+  В каждом улье ксеноморфов может быть только одна королева — каждая из них представляет собой настоящую машину разрушения, но истинная сила королевы заключается в способности откладывать яйца. Гнездо без королевы обречено, а улей без королевы, преторианцев и дронов фактически обезврежен.
+  Королева к тому же невероятно медлительна. Преторианцы и королевы — единственные ксеноморфы, которые не могут передвигаться через вентиляцию.
 
 <Box>
 <GuideEntityEmbed Entity="MobXenomorphQueen" Caption=""/>
 </Box>
 
-  The [color=#702963]Queen[/color] is the heart of the hive, laying eggs to expand the colony.
+  [color=#702963]Королева[/color] — сердце улья: она откладывает яйца, расширяя его.
 
-  [bold]Also, it should be noted that all xenos have a 3 shove 15 second stun.[/bold]
+  [bold]Также стоит отметить, что три толчка подряд от взрослого ксеноморфа оглушают цель на 7 секунд.[/bold]
 </Document>

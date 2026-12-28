@@ -1,51 +1,80 @@
 <Document>
-  ## Help! I have a slime on my face!
-  Just pull it or ask someone to apply xenovac on you.
-  Otherwise you can just kill it.
+  ## Помогите! У меня на лице слайм!
+  <Box>
+  <GuideEntityEmbed Entity="WeaponXenoVacNozzle"/>
+  </Box>
 
-  # Xenobiology
-  Xenobiology is the breeding and harvesting of slimes and their extracts for scientific purposes.
-  This all takes place in the xenobiology lab where you spawn, and is arguably more dangerous than researching artifacts if you don't know what you are doing.
-  Which is a good reason to read this!
+  Просто оторвите его или попросите кого-нибудь применить на вас ксеновакуум.
+  В крайнем случае его можно просто убить.
 
-  ## What does a xenobiologist do?
-  Shortly speaking: feed slime -> wait for slime to grow -> wait for slime to split -> kill slime -> grind slime -> sell it for profit.
+  # Ксенобиология
+  <Box>
+  <GuideEntityEmbed Entity="MobSlimeXenobioBaby"/>
+  </Box>
 
-  ## Feeding
-  Slimes eat EVERYTHING. Nutribricks, pizza, you name it.
-  And yes, even the Clown.
-  They can latch onto other mobs to start slowly consuming their flesh.
-  One monkey provides enough nutrients for a slime to grow into an adult.
+  Ксенобиология — это разведение слаймов и добыча их экстрактов в научных целях.
+  Всё это происходит в лаборатории ксенобиологии, и, если не знать, что делаешь, это занятие, пожалуй, опаснее исследования артефактов.
+  Хороший повод прочитать этот гайд!
 
-  #### Pro tip: Do NOT enter the pen and bash the monkey, the only thing that will happen is slime will get less food.
+  ## Чем занимается ксенобиолог?
+  Если коротко: покормить слайма -> дождаться, пока он вырастет -> дождаться, пока он разделится -> убить слайма -> перемолоть слайма -> продать с выгодой.
 
-  Once they're fed enough, after a while the adult slime will split in 1-4 baby slimes.
-  And once you've had them split enough to fill two whole departments, you can move onto the next step.
+  ## Кормление
+  <Box>
+  <GuideEntityEmbed Entity="MonkeyCube"/>
+  </Box>
 
-  #### Pro tip: Pet the slime to tame it. Tamed slimes won't try to latch onto you unless VERY hungry. They also retain their tameness after splitting!
+  Слаймы едят ВСЁ. Питательные батончики, пиццу — что угодно.
+  Да, даже Клоуна.
+  Они могут прицепляться к другим существам и медленно пожирать их плоть.
+  Одной обезьяны слайму хватит, чтобы вырасти во взрослую особь.
 
-  ## Culling
-  Time to kill your darlings.
-  Decide which baby slimes you don't want to keep and proceed to apply heavy doses of "fire extinguisher" to their face.
-  Water is most effective in slime murder, but basic head bashing also gets the job done.
-  The sheer amount of shower will almost immediately kill a slime.
-  When they turn into a pancake, they're dead and you can pick them up for the next step.
+  #### Совет: НЕ заходите в загон, чтобы избить обезьяну, — этим вы только лишите слайма еды.
 
-  ## Grinding
-  Drag the dead slimes on top of a slime grinder. It will automatically start and drop a slime core after some time.
-  These cores can be injected with any reagent using a syringe, but will violently react only with specific ones.
-  This is usually plasma, water and blood, but you can check them using your slime scanner.
+  Когда слайм достаточно откормлен, через некоторое время взрослая особь разделится на 1-4 детёнышей.
+  А когда их расплодится достаточно, чтобы заполнить собой два целых отдела, можно переходить к следующему шагу.
 
-  ## Extracts
-  As of now there is no specific official cheat sheet of what all the slime extracts can possibly do, so experiment!
+  #### Совет: Погладьте слайма, чтобы приручить его. Прирученные слаймы не будут пытаться прицепиться к вам, если только не проголодаются ОЧЕНЬ сильно. А ещё они сохраняют приручённость после деления!
 
-  # So, you're a Traitor
-  There's a LOT of extracts that could benefit you. Free EMPs, pacifiers, speed potions and such.
-  This guide does not include an entry on extracts, and probably never will, but here are some hints:
-  - Yellow can cause EMPs and explode.
-  - Red can give you a speed coating for your clothing and make nearby mobs rabid.
-  - Sepia is funny.
-  - Gold extract is just outright evil.
+  ## Отбраковка
+  <Box>
+  <GuideEntityEmbed Entity="FireExtinguisher"/>
+  </Box>
 
-  The rest is up to you to figure out!
+  Время убивать любимцев.
+  Решите, каких детёнышей слаймов вы не хотите оставлять, и щедро окатите их из огнетушителя прямо в морду.
+  Вода эффективнее всего для убийства слаймов, но и обычные удары по голове тоже справляются с задачей.
+  От такого потока воды слайм почти мгновенно погибнет.
+  Когда они превратятся в лепёшку — значит, мертвы, и их можно забирать для следующего этапа.
+
+  ## Измельчение
+  <Box>
+  <GuideEntityEmbed Entity="SlimeGrinder"/>
+  <GuideEntityEmbed Entity="SlimeScannerXenobio"/>
+  </Box>
+
+  Перетащите мёртвых слаймов на дробилку слаймов. Она автоматически запустится и через некоторое время выдаст ядро слайма.
+  В эти ядра можно шприцем вколоть любой реагент, но бурно они отреагируют только на некоторые из них.
+  Обычно это плазма, вода и кровь, но точно проверить можно с помощью сканера слаймов.
+
+  ## Экстракты
+  <Box>
+  <GuideEntityEmbed Entity="GreySlimeExtract"/>
+  <GuideEntityEmbed Entity="YellowSlimeExtract"/>
+  <GuideEntityEmbed Entity="RedSlimeExtract"/>
+  <GuideEntityEmbed Entity="SepiaSlimeExtract"/>
+  <GuideEntityEmbed Entity="GoldSlimeExtract"/>
+  </Box>
+
+  На данный момент официальной шпаргалки о том, на что способны все экстракты слаймов, не существует, так что экспериментируйте!
+
+  # Итак, вы предатель
+  Существует МНОЖЕСТВО экстрактов, которые могут вам пригодиться. Бесплатные ЭМИ, пацификаторы, зелья скорости и прочее.
+  В этом руководстве нет отдельной статьи про экстракты, и вряд ли когда-нибудь появится, но вот несколько подсказок:
+  - Жёлтый может вызывать ЭМИ и взрываться.
+  - Красный может покрыть вашу одежду ускоряющим составом, а существ поблизости довести до бешенства.
+  - Сепиевый — забавный.
+  - Золотой экстракт — это просто воплощение зла.
+
+  Остальное придётся выяснить самим!
 </Document>

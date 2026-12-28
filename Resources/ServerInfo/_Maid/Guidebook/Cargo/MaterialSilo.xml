@@ -1,0 +1,38 @@
+<Document>
+# Сило
+
+<Box>
+<GuideEntityEmbed Entity="MaterialSilo"/>
+</Box>
+
+[color=#a4885c]Сило[/color] - блюспейс-хранилище материалов, общее для всей станции. Сталь, стекло и другие материалы, загруженные в любую подключённую машину, сразу попадают в сило, и ими могут пользоваться все отделы.
+
+## Что подключено
+<Box>
+<GuideEntityEmbed Entity="Autolathe"/>
+<GuideEntityEmbed Entity="Protolathe"/>
+<GuideEntityEmbed Entity="CircuitImprinter"/>
+<GuideEntityEmbed Entity="ExosuitFabricator"/>
+<GuideEntityEmbed Entity="OreProcessor"/>
+</Box>
+
+В начале смены к сило подключены автолаты, протолаты, принтеры схем, ТехФабы отделов, фабрикаторы экзокостюмов и переработчики руды. У подключённой машины в списке материалов написано "Подключено к сило".
+
+## Как пополнить
+<Box>
+<GuideEntityEmbed Entity="SheetSteel"/>
+<GuideEntityEmbed Entity="SheetGlass"/>
+<GuideEntityEmbed Entity="SteelOre"/>
+</Box>
+
+- Примените листы или слитки к сило либо к любой подключённой машине.
+- Загрузите руду в [color=#a4885c]переработчик руды[/color]. Утилизаторы получат за неё [textlink="шахтёрские очки" link="Lavaland"], только если переработчик подключён к сило.
+
+## Как подключить новую машину
+<Box>
+<GuideEntityEmbed Entity="NetworkConfigurator"/>
+</Box>
+
+Машина, собранная во время смены, сама к сило не подключается. Свяжите сило с ней [textlink="сетевым конфигуратором" link="NetworkConfigurator"] в режиме связывания: "Сило материалов" с "Использователем сило". Всё, что уже лежало в машине, перейдёт в сило.
+
+</Document>

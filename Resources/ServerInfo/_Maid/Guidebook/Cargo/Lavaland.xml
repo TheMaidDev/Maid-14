@@ -1,0 +1,75 @@
+<Document>
+# Лаваленд
+Лаваленд - вулканическая планета, на которой утилизаторы добывают руду и ищут сокровища. Туда летает шахтёрский шаттл отдела снабжения.
+
+<Box>
+<GuideEntityEmbed Entity="ComputerShuttleMiningLavaland"/>
+</Box>
+
+Чтобы полететь, откройте [color=#a4885c]консоль управления шахтёрским шаттлом[/color] и выберите пункт назначения. Если шаттла нет на месте, его можно вызвать с этой же консоли.
+
+## Подготовка
+Почти всё нужное лежит в шкафчике утилизатора.
+
+<Box>
+<GuideEntityEmbed Entity="LavalandEquipmentExplorerSuit"/>
+<GuideEntityEmbed Entity="ClothingMaskGasExplorer"/>
+<GuideEntityEmbed Entity="WeaponProtoKineticAccelerator"/>
+<GuideEntityEmbed Entity="WeaponCrusher"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="Pickaxe"/>
+<GuideEntityEmbed Entity="OreBag"/>
+<GuideEntityEmbed Entity="MineralScanner"/>
+<GuideEntityEmbed Entity="ShelterCapsule"/>
+<GuideEntityEmbed Entity="LavalandJaunter"/>
+</Box>
+
+- Дышать на планете нельзя: кислорода в воздухе слишком мало. Возьмите маску и полный баллон.
+- [color=#a4885c]Капсула убежища[/color] разворачивается в укрытие, где можно переждать опасность.
+- [color=#a4885c]Джаунтер[/color] держите при себе: он спасает от падения в пропасть.
+
+## Опасности
+- [color=#EB2D3A]Пепельные бури[/color] случаются каждые 10-15 минут. Когда на горизонте чернеет пепел, у вас есть около полутора минут, чтобы уйти под крышу. Сама буря обжигает всех, кто остался снаружи.
+- День сменяется ночью, полный круг занимает 20 минут. Ночью почти ничего не видно, поэтому берите фонарь.
+- На планете живут враждебные существа. Они выходят из [color=#a4885c]шипов Некрополя[/color].
+
+<Box>
+<GuideEntityEmbed Entity="LavalandTendrilGoliath"/>
+<GuideEntityEmbed Entity="LavalandCrateNecropolisFilled"/>
+</Box>
+
+Разрушив шип, вы получите сундук Некрополя с ценной находкой, но земля вокруг сразу начнёт проваливаться. Отбегайте как можно быстрее!
+
+## Руда
+<Box>
+<GuideEntityEmbed Entity="SteelOre"/>
+<GuideEntityEmbed Entity="GoldOre"/>
+<GuideEntityEmbed Entity="SilverOre"/>
+<GuideEntityEmbed Entity="PlasmaOre"/>
+<GuideEntityEmbed Entity="UraniumOre"/>
+<GuideEntityEmbed Entity="DiamondOre"/>
+</Box>
+
+На Лаваленде встречаются железо, уголь, кварц, золото, серебро, плазма, уран, бананиум, алмазы, блюспейс-кристаллы и фрагменты артефактов. [color=#a4885c]Сканер руды[/color] покажет залежи сквозь породу.
+
+## Шахтёрские очки
+<Box>
+<GuideEntityEmbed Entity="OreProcessor"/>
+<GuideEntityEmbed Entity="SalvageIDCard"/>
+<GuideEntityEmbed Entity="VendingMachineSalvage"/>
+</Box>
+
+1. Загрузите добытую руду в [color=#a4885c]переработчик руды[/color]. Он начислит шахтёрские очки, если подключён к [textlink="рудному сило" link="MaterialSiloGuide"] на той же карте. Иначе в окне переработчика будет предупреждение.
+
+2. Откройте переработчик и нажмите "Забрать Очки". Они запишутся на вашу ID-карту.
+
+3. Потратьте очки в [color=#a4885c]Утильмаге[/color]: там продаются улучшения для ускорителя, скафандры, медипены, буры и многое другое.
+
+<Box>
+<GuideEntityEmbed Entity="MiningVoucher"/>
+</Box>
+
+Утилизаторы начинают смену с [color=#a4885c]шахтёрской картой[/color]. Примените её к Утильмагу и выберите в открывшемся окне один из наборов снаряжения.
+
+</Document>

@@ -1,66 +1,70 @@
 <Document>
-  # Plaguebringer
+  # Чумоносец
   <Box>
     <GuideEntityEmbed Entity="MobWraithPlague" Caption=""/>
   </Box>
 
-  The Plaguebringer is a path focused around curses, diseases and filth. Most of your abilities involve applying debuffs to one of those clueless crewmembers, and then, once the time is right and their soul is ripe, collecting your dues.
+  Чумоносец — путь, сосредоточенный на проклятиях, болезнях и нечистотах. Большинство ваших способностей связаны с наложением дебаффов на какого-нибудь ничего не подозревающего члена экипажа, а когда время придёт и его душа созреет — со сбором положенной вам дани.
 
-  # Curses
+  # Проклятия
 
-  The Plaguebringer has access to four base curses, with one, final curse to rule them all.
+  У Чумоносца есть четыре базовых проклятия — и одно последнее, чтобы властвовать над ними всеми.
 
-  ## Blindness
+  ## Слепота
 
-  - Slowly damages the eyesight of the afflicted until they are rendered fully blind.
+  - Медленно поражает зрение проклятого, пока тот полностью не ослепнет.
 
-  ## Blood
+  ## Кровь
 
-  - Causes them to cough blood, sometimes a little, sometimes a lot. Mostly just an annoyance, but can get serious if left untreated.
-  - In an ideal world, this would also apply Hemophilia to the target, which makes them bleed for longer. However, that is not yet implemented.
+  - Заставляет цель кашлять кровью — иногда немного, иногда сильно. По большей части просто докучает, но без лечения может стать серьёзной проблемой.
+  - В идеальном мире это проклятие также накладывало бы на цель гемофилию, из-за которой кровотечение длилось бы дольше. Однако пока это не реализовано.
 
-  ## Enfeeblement
+  ## Слабость
 
-  - This one has several effects, such as draining the stamina of the afflicted, or making them drowsy and forcing them into a sudden nap.
+  - У этого проклятия несколько эффектов: оно может ненадолго замедлить проклятого, заставить его кашлять или вызвать у него сонливость.
 
-  ## Rot
+  ## Гниль
 
-  - Causes the afflicted to randomly puke and cough all over the place. Great for spreading disease.
-  - Prevents them from eating at all. Combined with the fact that they are slowly puking out all the contents of their stomach, this will eventually leave them starving, unable to do anything about it.
+  - Заставляет проклятого время от времени блевать и кашлять где попало. Отлично подходит для распространения заразы.
+  - Лишает проклятого возможности есть вообще. В сочетании с тем, что его постепенно выворачивает наизнанку, это рано или поздно приведёт к голоду, с которым он ничего не сможет поделать.
 
-  ## Death
+  ## Смерть
 
-  - The final of the curses. Can only be applied once all four other curses have been applied on the same person.
-  - Once applied, the target will have less than a minute to live. They will hear a dreadful song signifying that their end is near.
-  - During that time, they will begin to experience several effects, such as falling to the ground or shaking.
-  - This curse deals damage that ramps up over time. It starts small, but quickly enough, becomes so deadly that no medicine in the world can help them survive it.
-  - Once they die, their corpse will gib, and you will permanently gain increased WP regeneration. This will count as if you had absorbed their corpse.
+  - Последнее из проклятий. Может быть наложено только тогда, когда на человека уже наложены все остальные четыре проклятия.
+  - После наложения у цели остаётся меньше минуты жизни. Она услышит зловещую песнь, возвещающую о приближении конца.
+  - В это время у неё начнут проявляться различные эффекты — например, падение на землю или дрожь.
+  - Это проклятие наносит урон, который со временем нарастает. Поначалу он невелик, но довольно быстро становится настолько смертоносным, что никакая медицина в мире не поможет цели выжить.
+  - После смерти тело цели разорвёт на куски, а вы навсегда получите прирост к восстановлению ОР — это засчитается так, будто вы поглотили её труп.
 
-  Do note that if one curse is used, all other curses will go on cooldown. So there is a limit to how quickly you can reap someone's soul.
-  Also, important to mention, the Chaplain can [color=red]purge all of your curses with their bible by using it on the afflicted[/color], so don't expect this to be easy.
+  Учтите: если применить одно проклятие, все остальные уйдут на перезарядку. Так что как бы быстро вы ни хотели пожинать чужие души, есть предел.
+  Также важно упомянуть, что священник может [color=red]снять все ваши проклятия своей библией, использовав её на проклятом[/color], так что лёгкой жизни ждать не стоит.
 
-  ## Defile
+  ## Осквернение
 
-  This serves to fill up either some sort of drink, or to contaminate food with a chemical of your choosing (It's always poison). First, use the action on yourself to pick the reagent, then use it again on the food/drink to defile it.
+  Эта способность позволяет наполнить напиток или заразить еду выбранным вами химикатом (разумеется, всегда ядовитым). Сначала используйте действие на себе, чтобы выбрать реагент, а затем снова — на еде или напитке, чтобы осквернить их.
 
-  ## Summon Plague Rat
+  ## Поглотить труп
 
-  Creates a diseased rat on your position, a ghost role that can be taken over by someone else. The diseased rat can eat trash to grow into a larger form of itself, gaining new abilities in the process. It starts very weak, but once fully grown, can prove to be a real pain.
+  В отличие от обычного рейфа, вам нужны не свежие трупы, а начавшие разлагаться или сильно отравленные. За такой труп вы сразу получите 150 ОР, а скорость их восстановления вырастет.
 
-  ## Create Rot Hulk
+  ## Призвать чумную крысу
 
-  Uses nearby filth to summon a mass of filth and decay that attacks nearby crew and explodes on death. Try using this action at disposals, or near large amounts of trash if you can find something of the sort.
-  If you manage to find a pile of more than 30 pieces of trash, it will spawn a much stronger version of the rot hulk.
+  Создаёт на вашей позиции чумную крысу — роль призрака, которую может занять кто-то другой. Чумная крыса может поедать мусор, чтобы вырасти в более крупную форму, получая при этом новые способности. Поначалу она очень слаба, но полностью выросшая способна доставить немало проблем.
 
-  # Sick! But how do I do better as this?
+  ## Призвать гнилого громилу
 
-  ## General tips
+  Использует ближайшие нечистоты, чтобы призвать массу грязи и гнили, которая атакует находящийся рядом экипаж и взрывается после смерти. Попробуйте применить эту способность у мусоропровода или в любом другом месте с большим количеством мусора.
+  Нужно не меньше 10 единиц мусора поблизости, а если их наберётся 30 или больше, это призовёт гораздо более сильную версию гнилого громилы.
 
-  It takes some time for you to apply all four curses on someone. And even more so, they still have another full minute before the death curse does them in. Try to use your curses on targets that are far away from the chaplain, to reduce the chances of them wasting all of your effort.
-  
-  Use actions such as Possess object or Spook to create more trash by breaking windows or lightbulbs. This will allow you to summon stronger rot hulks, and can even help diseased rats to evolve faster.
-  
-  Defile leaves a very distinct taste in the mouth of whoever eats the contaminated food. You can use this to frame the chef or the bartender for trying to poison someone.
+  # Жесть! Но как играть эффективнее?
 
-  [textlink="Back to Wraith Evolutions" link="Wraiths"]
+  ## Общие советы
+
+  Чтобы наложить на кого-то все четыре проклятия, потребуется некоторое время. А после этого у цели ещё остаётся целая минута до того, как её прикончит проклятие смерти. Старайтесь накладывать проклятия на тех, кто находится подальше от священника, чтобы снизить риск того, что все ваши труды пойдут прахом.
+
+  Используйте такие способности, как Овладеть предметом или Пугание, чтобы создавать больше мусора, разбивая окна или лампочки. Это позволит призывать более сильных гнилых громил и даже поможет чумным крысам эволюционировать быстрее.
+
+  После Осквернения во рту у того, кто съест заражённую еду, остаётся весьма характерный привкус. Этим можно воспользоваться, чтобы подставить повара или бармена, обвинив их в попытке кого-то отравить.
+
+  [textlink="Назад к эволюциям рейфа" link="Wraith"]
 </Document>

@@ -1,0 +1,13 @@
+guide-entry-dna = DNA
+guide-entry-networkconfigurator = Network Configurator
+guide-entry-lavaland = Lavaland
+guide-entry-expeditions = Expeditions
+guide-entry-economy = Money and banking
+guide-entry-mood = Mood
+guide-entry-injuries = Injuries and first aid
+guide-entry-languages = Languages
+guide-entry-alert-levels = Alert levels and ERT
+guide-entry-station-ai = Station AI
+guide-entry-crew-services = Messaging, sensors and cryosleep
+guide-entry-fax = Fax
+guide-entry-material-silo = Material silo

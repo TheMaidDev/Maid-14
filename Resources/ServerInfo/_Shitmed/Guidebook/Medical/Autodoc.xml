@@ -8,6 +8,11 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 <Document>
 # Автодок Mk.XIV
+<Box>
+<GuideEntityEmbed Entity="Autodoc"/>
+<GuideEntityEmbed Entity="OperatingTable"/>
+<GuideEntityEmbed Entity="Multitool"/>
+</Box>
 
 Собранный по чертежам, спасённым с покинутого KC13, этот мощный механический хирург можно запрограммировать практически на любую операцию.
 

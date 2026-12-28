@@ -1,24 +1,29 @@
 <Document>
-  # The Xenomorphs
+  # Ксеноморфы
 
-  ## Overview
+  ## Общие сведения
+  <Box>
+  <GuideEntityEmbed Entity="MobXenomorphQueen"/>
+  <GuideEntityEmbed Entity="MobXenomorphDrone"/>
+  <GuideEntityEmbed Entity="MobXenomorphFaceHugger"/>
+  </Box>
 
-  Xenomorphs are a mid-round antagonist team of extraterrestrial lifeforms that use hosts to reproduce.
-  Their goal is to build a nest, grow their numbers, and take over the station.
+  Ксеноморфы — это команда антагонистов, появляющаяся в середине раунда и состоящая из внеземных существ, которые размножаются с помощью носителей.
+  Их цель — построить гнездо, увеличить свою численность и захватить станцию.
 
-  [textlink="Learn more about the different xenomorph classes." link="XenomorphClasses"]
+  [textlink="Узнать больше о разных кастах ксеноморфов." link="XenomorphClasses"]
 
-  [textlink="Learn more about how to play as a xenomorph." link="XenomorphPlayGuide"]
+  [textlink="Узнать больше о том, как играть за ксеноморфа." link="XenomorphPlayGuide"]
 
-  ## Fighting the Xenomorphs
+  ## Борьба с ксеноморфами
 
-  To fight xenomorphs, you must weld the vents to stop their movement.
-  Protect your face from facehuggers with riot or hardsuit helmets.
-  Xenomorphs are weak to fire, so use flamethrowers and welders.
-  Use ranged energy weapons and kill weak Larva on sight.
-  If a crewmate is implanted, a surgeon in Medbay can remove the larva quickly.
-  The main priority is to find the nest and kill the Queen to stop their reproduction.
+  Чтобы бороться с ксеноморфами, заваривайте вентиляционные шахты — это лишит их возможности передвигаться.
+  Защищайте лицо от лицехватов противоударным шлемом или шлемом скафандра.
+  Ксеноморфы уязвимы к огню, поэтому используйте огнемёты и сварочные аппараты.
+  Применяйте дальнобойное энергетическое оружие и убивайте слабых личинок, как только их увидите.
+  Если члену экипажа подсажена личинка, хирург в медотсеке может быстро её удалить.
+  Главная задача — найти гнездо и убить королеву, чтобы остановить их размножение.
 
-  (Most of this guide was written by TG wiki)
+  (Большая часть этого руководства основана на материалах вики TG)
 
 </Document>
