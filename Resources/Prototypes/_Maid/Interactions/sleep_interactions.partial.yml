@@ -1,0 +1,8 @@
+# Nobody can be put to sleep through the interaction menu. Falling asleep on a bed is a separate action.
+- type: !PartialOnly Interaction
+  id: MakeSleepOther
+  abstract: true
+
+- type: !PartialOnly Interaction
+  id: MakeSleepSelf
+  abstract: true

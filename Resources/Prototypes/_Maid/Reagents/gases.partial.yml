@@ -1,0 +1,11 @@
+# N2O as strong as in WD: one breath knocks out for at least 10 seconds, so the next breath always comes before waking up.
+# Thick gas also poisons, and the slowness stays for a while after the gas.
+- type: !PartialOnly reagent
+  id: NitrousOxide
+  metabolisms:
+    Gas:
+      ignoreOrganRate: true
+      effects:
+      - !CombineIndex:3 time: 3
+        conditions:
+        - !CombineIndex:1 min: 1.8
