@@ -73,6 +73,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
   Помните, Синдикату нужны мёртвыми только ваши цели. [color=red]Старайтесь избегать массовых убийств или серьёзного ущерба станции,[/color] так как чем больше невинных жизней вы унесёте, тем большей проблемой вы становитесь.
 
+  Иногда целью может оказаться [color=#ff0000]другой предатель[/color], так что не доверяйте союзникам слепо.
+
   ## Уклонение и самоуничтожение
   Ваши задачи могут требовать от вас [italic][color=cyan]добраться до ЦентКома, не будучи убитым или захваченным.[/color][/italic] Не позволяйте [color=#cb0000]Службе Безопасности[/color] остановить вас, выполните другие задачи и [bold]вернитесь живым.[/bold]
 
@@ -84,7 +86,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   Цель может находиться в его офисе или при нём. Возможно, придётся убить того, у кого она находится, если вы не можете у него это стащить.
 
   Некоторые вещи, которые вам могут поручить:
-  - Украсть [color=yellow]у Капитана[/color] его [bold]ID-карту[/bold], [bold]антикварный лазерный пистолет[/bold], [bold]джетпак[/bold] или [bold]диск ядерной аутентификации[/bold].
+  - Украсть [color=yellow]у Капитана[/color] его [bold]ID-карту[/bold], [bold]антикварный лазерный пистолет[/bold], [bold]джетпак[/bold] или [bold]диск ядерной авторизации[/bold].
   <Box>
     <GuideEntityEmbed Entity="CaptainIDCard" Caption=""/>
     <GuideEntityEmbed Entity="WeaponAntiqueLaser" Caption=""/>
@@ -100,11 +102,6 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <Box>
     <GuideEntityEmbed Entity="ClothingOuterHardsuitRd" Caption=""/>
     <GuideEntityEmbed Entity="HandTeleporter" Caption=""/>
-  </Box>
-  - Украсть [color=#cb0000]у Главы Службы Безопасности[/color] его [bold]X-01 "Многофазник"[/bold] или [color=#cb0000]у Смотрителя[/color] его [bold]энергетический дробовик[/bold].
-  <Box>
-    <GuideEntityEmbed Entity="WeaponEnergyGunMultiphase" Caption=""/>
-    <GuideEntityEmbed Entity="WeaponEnergyShotgun" Caption=""/>
   </Box>
   - Украсть [color=#f39f27]у Старшего Инженера[/color] его [bold]продвинутые магнитные ботинки[/bold].
   <Box>

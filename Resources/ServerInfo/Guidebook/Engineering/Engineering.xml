@@ -23,7 +23,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <Box>
     <GuideEntityEmbed Entity="ToyFigurineEngineer" Caption="Инженер"/>
     <GuideEntityEmbed Entity="ToyFigurineAtmosTech" Caption="Атмосник"/>
-    <GuideEntityEmbed Entity="ToyFigurineChiefEngineer" Caption="Главный инженер"/>
+    <GuideEntityEmbed Entity="ToyFigurineChiefEngineer" Caption="Старший инженер"/>
   </Box>
 
   ## Инструменты

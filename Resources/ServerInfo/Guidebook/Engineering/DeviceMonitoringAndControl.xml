@@ -19,17 +19,17 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     ## Воздушные сигнализации
   </Box>
   <Box>
-    [color=#999999][italic]Мониторинг и управление атмосферными устройствами на большой территории[italic][/color]
+    [color=#999999][italic]Мониторинг и управление атмосферными устройствами на большой территории[/italic][/color]
   </Box>
 
   <Box>
     <GuideEntityEmbed Entity="ComputerAlert" Caption=""/>
   </Box>
   <Box>
-    ## Консоль атмосферной сигнализации
+    ## Консоль оповещений
   </Box>
   <Box>
-    [color=#999999][italic]Мониторинг всех воздушных сигнализаций на станции[italic][/color]
+    [color=#999999][italic]Мониторинг всех воздушных сигнализаций на станции[/italic][/color]
   </Box>
 
   <Box>

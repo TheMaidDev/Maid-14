@@ -7,7 +7,7 @@
   <Box>
     <GuideEntityEmbed Entity="Bible"/>
     <GuideEntityEmbed Entity="Nullrod"/>
-    <GuideEntityEmbed Entity="ArmamentsBeacon"/>
+    <GuideEntityEmbed Entity="MaidArmamentsBeacon"/>
   </Box>
 
   ## Религии:

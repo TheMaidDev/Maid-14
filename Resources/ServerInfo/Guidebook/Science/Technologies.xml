@@ -16,9 +16,6 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 ## Промышленность
 <GuideTechDisciplineEmbed Discipline="Industrial"/>
 
-## Биохимия
-<GuideTechDisciplineEmbed Discipline="Biochemical"/>
-
 ## Арсенал
 <GuideTechDisciplineEmbed Discipline="Arsenal"/>
 

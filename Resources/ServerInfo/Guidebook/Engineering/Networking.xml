@@ -18,7 +18,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
   Это реализуется через две системы: систему Соединения и систему Списка.
 
-  Вы можете использовать либо Мультитул, либо Конфигуратор сети для работы с этими системами.
+  Вы можете использовать либо Мультитул, либо Сетевой конфигуратор для работы с этими системами.
   Переключаться между системами можно с помощью [color=yellow][bold][keybind="AltActivateItemInHand"][/bold][/color] или наведя курсор на устройство и используя [color=yellow][bold][keybind="AltActivateItemInWorld"][/bold][/color].
 
   <Box HorizontalAlignment="Stretch">

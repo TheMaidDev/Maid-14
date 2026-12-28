@@ -19,9 +19,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <GuideEntityEmbed Entity="SMESBasic"/>
   </Box>
 
-  Для зарядки СМЭС необходимо подать [color=orange]HV[/color] питание на кабельный терминал, направленный на блок СМЭС. СМЭС будет потреблять энергию с терминала и отдавать её снизу.
+  Для зарядки СМЭС необходимо подать [color=orange]ВВ[/color] питание на кабельный терминал, направленный на блок СМЭС. СМЭС будет потреблять энергию с терминала и отдавать её снизу.
 
-  Терминал гарантирует, что [color=orange]ВВ вход[/color] и [color=orange]СВ выход[/color] не будут соединены.
+  Терминал гарантирует, что [color=orange]ВВ вход[/color] и [color=orange]ВВ выход[/color] не будут соединены.
 
   <Box HorizontalAlignment="Stretch">
     <Box>
