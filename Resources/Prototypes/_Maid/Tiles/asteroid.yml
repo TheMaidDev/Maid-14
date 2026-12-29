@@ -1,0 +1,10 @@
+- type: tile
+  id: FloorAsteroidSandOlive
+  name: tiles-asteroid-floor
+  sprite: /Textures/_Maid/Tiles/Asteroid/asteroid_sand.png
+  baseTurf: Space
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepAsteroid
+  heatCapacity: 10000
+  weather: true

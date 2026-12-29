@@ -1,0 +1,101 @@
+- type: !PartialOnly entity
+  id: MeteorRockCoal
+  components:
+  - type: Sprite
+    layers: !Remove
+  - type: IconSmoothOverlay
+    layers:
+    - sprite: Structures/Walls/rock.rsi
+      state: rock_coal
+
+- type: !PartialOnly entity
+  id: MeteorRockGold
+  components:
+  - type: Sprite
+    layers: !Remove
+  - type: IconSmoothOverlay
+    layers:
+    - sprite: Structures/Walls/rock.rsi
+      state: rock_gold
+
+- type: !PartialOnly entity
+  id: MeteorRockDiamond
+  components:
+  - type: Sprite
+    layers: !Remove
+  - type: IconSmoothOverlay
+    layers:
+    - sprite: Structures/Walls/rock.rsi
+      state: rock_diamond
+
+- type: !PartialOnly entity
+  id: MeteorRockPlasma
+  components:
+  - type: Sprite
+    layers: !Remove
+  - type: IconSmoothOverlay
+    layers:
+    - sprite: Structures/Walls/rock.rsi
+      state: rock_phoron
+
+- type: !PartialOnly entity
+  id: MeteorRockQuartz
+  components:
+  - type: Sprite
+    layers: !Remove
+  - type: IconSmoothOverlay
+    layers:
+    - sprite: Structures/Walls/rock.rsi
+      state: rock_quartz
+
+- type: !PartialOnly entity
+  id: MeteorRockSilver
+  components:
+  - type: Sprite
+    layers: !Remove
+  - type: IconSmoothOverlay
+    layers:
+    - sprite: Structures/Walls/rock.rsi
+      state: rock_silver
+
+- type: !PartialOnly entity
+  id: MeteorRockTin
+  components:
+  - type: Sprite
+    layers: !Remove
+  - type: IconSmoothOverlay
+    layers:
+    - sprite: Structures/Walls/rock.rsi
+      state: rock_tin
+
+- type: !PartialOnly entity
+  id: MeteorRockUranium
+  components:
+  - type: Sprite
+    layers: !Remove
+  - type: IconSmoothOverlay
+    layers:
+    - sprite: Structures/Walls/rock.rsi
+      state: rock_uranium
+
+- type: !PartialOnly entity
+  id: MeteorRockBananium
+  components:
+  - type: Sprite
+    layers: !Remove
+  - type: IconSmoothOverlay
+    layers:
+    - sprite: Structures/Walls/rock.rsi
+      state: rock_bananium
+
+- type: !PartialOnly entity
+  id: MeteorRockBSCrystal
+  components:
+  - type: Sprite
+    layers: !Remove
+  - type: IconSmoothOverlay
+    layers:
+    - sprite: Structures/Walls/rock.rsi
+      state: rock_bluespace_crystal
+      map: [ "enum.MiningScannerVisualLayers.Overlay" ]
+      visible: false

@@ -467,7 +467,7 @@ entities:
     - type: Transform
       pos: 1.5,3.5
       parent: 55
-- proto: AsteroidRock
+- proto: WallRock
   entities:
   - uid: 84
     components:
@@ -514,7 +514,7 @@ entities:
     - type: Transform
       pos: 7.5,-2.5
       parent: 55
-- proto: AsteroidRockBananium
+- proto: WallRockBananium
   entities:
   - uid: 91
     components:
@@ -566,7 +566,7 @@ entities:
     - type: Transform
       pos: 4.5,-0.5
       parent: 55
-- proto: AsteroidRockCoal
+- proto: WallRockCoal
   entities:
   - uid: 29
     components:

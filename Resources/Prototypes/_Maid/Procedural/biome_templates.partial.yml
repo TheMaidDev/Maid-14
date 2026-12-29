@@ -1,0 +1,19 @@
+- type: !PartialOnly biomeTemplate
+  id: Caves
+  layers:
+  - !CombineIndex:0 allowedTiles: !Clear
+    - FloorAsteroidSandOlive
+  - !CombineIndex:1 allowedTiles: !Clear
+    - FloorAsteroidSandOlive
+  - !CombineIndex:2 allowedTiles: !Clear
+    - FloorAsteroidSandOlive
+  - !CombineIndex:4 tile: FloorAsteroidSandOlive
+
+- type: !PartialOnly biomeTemplate
+  id: LowDesert
+  layers:
+  - !CombineIndex:0 allowedTiles: !Clear
+    - FloorLowDesert
+  - !CombineIndex:1 allowedTiles: !Clear
+    - FloorLowDesert
+  - !CombineIndex:3 tile: FloorLowDesert
