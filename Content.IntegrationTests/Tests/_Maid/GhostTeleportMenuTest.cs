@@ -246,7 +246,8 @@ public sealed class GhostTeleportMenuTest
                 foreach (var mob in new[]
                          {
                              "ReagentSlime", "MobFleshJared", "MobLuminousPerson", "MobHuman", "SalvageHumanCorpse",
-                             "MobRandomServiceCorpse", "MobCarp", "MobWatcherLavaland",
+                             "MobRandomServiceCorpse", "MobCarp", "MobWatcherLavaland", "MobMonkey", "MobKobold",
+                             "MobSyndicateFootsoldier", "MobSyndicateFootsoldierPilot",
                          })
                 {
                     foreach (var coords in new[] { station, map.GridCoords })
@@ -348,6 +349,44 @@ public sealed class GhostTeleportMenuTest
             Assert.That(protoMan.Index("NukeDisk").TryGetComponent<WarpPointComponent>(out var disk, factory));
             Assert.That(disk!.Location, Is.EqualTo("Диск ядерной аутентификации"));
             Assert.That(disk.Follow, Is.True);
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    [TestCase("Captain", "Command")]
+    [TestCase("HeadOfPersonnel", "Command")]
+    [TestCase("Quartermaster", "Command")]
+    [TestCase("HeadOfSecurity", "Command")]
+    [TestCase("ChiefMedicalOfficer", "Command")]
+    [TestCase("ERTLeader", "CentralCommand")]
+    [TestCase("SeniorEngineer", "Engineering")]
+    [TestCase("SeniorPhysician", "Medical")]
+    [TestCase("SeniorResearcher", "Science")]
+    [TestCase("SeniorOfficer", "Security")]
+    [TestCase("SeniorSalvageSpecialist", "Cargo")]
+    [TestCase("SecurityOfficer", "Security")]
+    [TestCase("MedicalDoctor", "Medical")]
+    [TestCase("Psychologist", "Medical")]
+    [TestCase("Scientist", "Science")]
+    [TestCase("StationEngineer", "Engineering")]
+    [TestCase("CargoTechnician", "Cargo")]
+    [TestCase("Bartender", "Civilian")]
+    [TestCase("Lawyer", "Lawyer")]
+    public async Task DepartmentIsRight(string job, string department)
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var map = await pair.CreateTestMap();
+
+        await server.WaitAssertion(() =>
+        {
+            var player = SpawnPlayer(entMan, "MobHuman", null, map.GridCoords, job);
+            entMan.System<GhostSystem>().GetPlayerAndAntagonistWarps(EntityUid.Invalid, out var players, out _);
+
+            Assert.That(Find(entMan, players, player)?.DepartmentId, Is.EqualTo(department));
         });
 
         await pair.CleanReturnAsync();

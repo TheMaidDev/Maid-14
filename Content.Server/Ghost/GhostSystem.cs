@@ -203,6 +203,8 @@ namespace Content.Server.Ghost
 
         //Maid edit start
         private static readonly ProtoId<DepartmentPrototype> SpecificDepartment = "Specific";
+        private static readonly ProtoId<DepartmentPrototype> CentralCommandDepartment = "CentralCommand";
+        private static readonly ProtoId<DepartmentPrototype> CommandDepartment = "Command";
         private static readonly ProtoId<AntagonistPrototype> UnknownAntagonist = "globalAntagonistUnknown";
         private static readonly ProtoId<RoleTypePrototype> AnimalRoleType = "SentientAnimal";
         private static readonly ProtoId<NpcFactionPrototype> SyndicateFaction = "Syndicate";
@@ -602,9 +604,7 @@ namespace Content.Server.Ghost
                 if (_jobs.MindTryGetJob(GetJobMind(uid, mind), out var jobPrototype))
                 {
                     jobName = Loc.GetString(jobPrototype.Name);
-
-                    if (_jobs.TryGetDepartment(jobPrototype.ID, out var department))
-                        departmentId = department.ID;
+                    departmentId = GetDepartmentId(jobPrototype.ID);
                 }
                 else if (!isGhost && IsAnimal(uid, mind, isHumanoid, isAnimalSpecies))
                 {
@@ -688,6 +688,18 @@ namespace Content.Server.Ghost
             }
 
             return mind;
+        }
+
+        private string GetDepartmentId(string job)
+        {
+            if (!_jobs.TryGetDepartment(job, out var department))
+                return SpecificDepartment.Id;
+
+            // Every head is with the command, not with the department they lead.
+            return department.ID != CentralCommandDepartment.Id
+                   && _prototypeManager.Index(CommandDepartment).Roles.Contains(job)
+                ? CommandDepartment.Id
+                : department.ID;
         }
 
         private bool IsPlayableCreature(EntityUid uid)
