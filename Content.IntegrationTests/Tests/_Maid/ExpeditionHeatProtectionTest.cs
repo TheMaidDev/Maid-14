@@ -2,6 +2,7 @@
 using System.Numerics;
 using Content.Server._Maid.Salvage;
 using Content.Server.Atmos.EntitySystems;
+using Content.Server.Polymorph.Systems;
 using Content.Server.Salvage.Expeditions;
 using Content.Server.Weapons.Ranged.Systems;
 using Content.Shared.Atmos;
@@ -10,6 +11,7 @@ using Content.Shared.Chemistry;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Damage;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.Polymorph;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -147,6 +149,15 @@ public sealed class ExpeditionHeatProtectionTest
             var visitor = Spawn(entMan, Carp, warm, 3);
             entMan.System<SharedTransformSystem>().SetCoordinates(visitor, new EntityCoordinates(hot, 9.5f, 0.5f));
             Assert.That(IsProtected(visitor), Is.False, "Visitors must not be protected");
+
+            // A player who got turned into a carp feels the real heat, a local carp does not.
+            var heat = entMan.System<ExpeditionHeatProtectionSystem>();
+            var human = Spawn(entMan, "MobHuman", warm, 6);
+            entMan.System<SharedTransformSystem>().SetCoordinates(human, new EntityCoordinates(hot, 10.5f, 0.5f));
+            var polymorphed = entMan.System<PolymorphSystem>().PolymorphEntity(human, new PolymorphConfiguration { Entity = Carp });
+            Assert.That(polymorphed, Is.Not.Null);
+            Assert.That(heat.GetAirTemperature(polymorphed!.Value, HighTemperature, hot), Is.EqualTo(HighTemperature));
+            Assert.That(heat.GetAirTemperature(Spawn(entMan, Carp, hot, 1), HighTemperature, hot), Is.LessThan(HighTemperature));
 
             entMan.DeleteEntity(hot);
             entMan.DeleteEntity(warm);

@@ -1,4 +1,5 @@
 using Content.Server.Atmos.Components;
+using Content.Server.Polymorph.Components;
 using Content.Server.Salvage.Expeditions;
 using Content.Server.Temperature.Components;
 using Content.Shared.Mobs.Components;
@@ -40,11 +41,16 @@ public sealed class ExpeditionHeatProtectionSystem : EntitySystem
 
     /// <summary>
     /// How hot the surrounding air is for the given entity. Differs from the real temperature only for protected
-    /// creatures, and only while they are on an expedition.
+    /// creatures, and only while they are on an expedition. To them it feels like the air they are used to,
+    /// so they also cool down in it after a fire, the same way they would on a station.
     /// </summary>
     public float GetAirTemperature(EntityUid uid, float airTemperature, EntityUid? map)
     {
         if (!TryComp<ExpeditionHeatProtectionComponent>(uid, out var protection) || !HasComp<SalvageExpeditionComponent>(map))
+            return airTemperature;
+
+        // A player turned into a creature on the planet is not local fauna.
+        if (HasComp<PolymorphedEntityComponent>(uid))
             return airTemperature;
 
         return Math.Min(airTemperature, protection.MaxAirTemperature);
