@@ -1,0 +1,35 @@
+- type: entity
+  parent: BaseWall
+  id: MountainRock
+  name: mountain rock
+  description: A craggy mountain wall.
+  components:
+  - type: Transform
+    noRot: true
+  - type: IconSmooth
+    key: walls
+    base: rock_
+  - type: Icon
+    sprite: _Maid/Structures/Walls/mountain_rock.rsi
+    state: full
+  - type: Sprite
+    sprite: _Maid/Structures/Walls/mountain_rock.rsi
+  - type: Gatherable
+    toolWhitelist:
+      tags: []
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Rock
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 120
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Effects/break_stone.ogg
+          params:
+            volume: -6
