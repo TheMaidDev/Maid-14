@@ -22,3 +22,11 @@
     thresholds: !Clear
       0: Alive
       150: Dead
+
+- type: !PartialOnly entity
+  id: MobGiantSpiderAngry
+  components:
+  - type: MobThresholds
+    thresholds: !Clear
+      0: Alive
+      150: Dead
