@@ -78,6 +78,13 @@ public sealed class ToolUseAttemptEvent(EntityUid user, float fuel) : Cancellabl
 {
     public EntityUid User { get; } = user;
     public float Fuel = fuel;
+
+    // MAID BEGIN hidden crafts
+    /// <summary>
+    /// True when the event is raised on the target of the tool, not on the tool itself.
+    /// </summary>
+    public bool OnTarget;
+    // MAID END hidden crafts
 }
 
 /// <summary>

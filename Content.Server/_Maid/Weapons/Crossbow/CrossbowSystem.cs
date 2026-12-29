@@ -18,6 +18,7 @@ public sealed class CrossbowSystem : SharedCrossbowSystem
     [Dependency] private readonly CrossbowBoltSystem _bolt = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
     [Dependency] private readonly ItemSlotsSystem _slots = default!;
+    [Dependency] private readonly RiggableSystem _riggable = default!;
     [Dependency] private readonly StackSystem _stack = default!;
 
     public override void Initialize()
@@ -80,9 +81,9 @@ public sealed class CrossbowSystem : SharedCrossbowSystem
         if (Container.TryGetContainer(ent, ent.Comp.CrystalSlot, out var crystal) && crystal.ContainedEntities.Count > 0)
             multiplier += 1f;
 
-        // A cell rigged with plasma explodes with the force of the charge it has, so touch it before discharging.
+        // A cell rigged with plasma explodes with the force of the charge it has, so it goes off before discharging.
         if (rigged)
-            _battery.SetCharge(cell.Value, battery.CurrentCharge, battery);
+            _riggable.Explode(cell.Value, battery);
 
         _battery.SetCharge(cell.Value, battery.CurrentCharge - charge, battery);
         return charge / ent.Comp.ChargePerShot * multiplier;

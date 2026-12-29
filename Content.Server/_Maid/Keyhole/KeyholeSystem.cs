@@ -1,4 +1,5 @@
 using Content.Server.Construction;
+using Content.Shared.Construction;
 using Content.Shared._Maid.Keyhole;
 using Content.Shared.DoAfter;
 using Content.Shared.IdentityManagement;
@@ -22,6 +23,7 @@ public sealed class KeyholeSystem : SharedKeyholeSystem
         SubscribeLocalEvent<KeyComponent, AfterInteractEvent>(OnKeyUsed);
         SubscribeLocalEvent<KeyholeComponent, KeyInsertDoAfterEvent>(OnKeyTurned);
         SubscribeLocalEvent<KeyholeComponent, InteractUsingEvent>(OnInteractUsing, before: [typeof(ConstructionSystem)]);
+        SubscribeLocalEvent<KeyholeComponent, ConstructionInteractDoAfterEvent>(OnConstructionDoAfter, before: [typeof(ConstructionSystem)]);
     }
 
     private void OnKeyMapInit(Entity<KeyComponent> ent, ref MapInitEvent args)
@@ -81,6 +83,18 @@ public sealed class KeyholeSystem : SharedKeyholeSystem
     private void OnInteractUsing(Entity<KeyholeComponent> ent, ref InteractUsingEvent args)
     {
         if (args.Handled || !ent.Comp.Locked || !HasComp<ToolComponent>(args.Used))
+            return;
+
+        args.Handled = true;
+        Popup.PopupEntity(Loc.GetString("construction-examine-condition-door-locked"), ent, args.User);
+    }
+
+    /// <summary>
+    /// Taking the door apart could start before it was locked: the lock is checked again when the work is done.
+    /// </summary>
+    private void OnConstructionDoAfter(Entity<KeyholeComponent> ent, ref ConstructionInteractDoAfterEvent args)
+    {
+        if (args.Handled || args.Cancelled || !ent.Comp.Locked)
             return;
 
         args.Handled = true;

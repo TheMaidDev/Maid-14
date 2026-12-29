@@ -19,6 +19,8 @@ public abstract class SharedGasAmmoSystem : EntitySystem
 
     private void OnTakeAmmo(Entity<GasAmmoProviderComponent> ent, ref TakeAmmoEvent args)
     {
+        // The tank can lose gas while it is inside (an open valve), so count what is really left.
+        RefreshShots(ent);
         var shots = Math.Min(args.Shots, ent.Comp.Shots);
 
         for (var i = 0; i < shots; i++)
@@ -41,6 +43,13 @@ public abstract class SharedGasAmmoSystem : EntitySystem
     }
 
     protected virtual void FillProjectile(Entity<GasAmmoProviderComponent> ent, EntityUid projectile)
+    {
+    }
+
+    /// <summary>
+    /// Recounts the shots left in the inserted tank. Only the server knows the gas in the tank.
+    /// </summary>
+    protected virtual void RefreshShots(Entity<GasAmmoProviderComponent> ent)
     {
     }
 }

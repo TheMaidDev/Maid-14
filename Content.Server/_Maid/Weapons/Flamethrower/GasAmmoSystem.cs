@@ -4,6 +4,7 @@ using Content.Shared._Maid.Weapons.Flamethrower;
 using Content.Shared.Atmos.Components;
 using Content.Shared.IgnitionSource;
 using Robust.Shared.Containers;
+using Robust.Shared.Timing;
 
 namespace Content.Server._Maid.Weapons.Flamethrower;
 
@@ -13,6 +14,14 @@ public sealed class GasAmmoSystem : SharedGasAmmoSystem
     [Dependency] private readonly GasProjectileSystem _projectile = default!;
     [Dependency] private readonly SharedIgnitionSourceSystem _ignition = default!;
     [Dependency] private readonly GasTankSystem _tank = default!;
+    [Dependency] private readonly IGameTiming _timing = default!;
+
+    /// <summary>
+    /// How often the shots are recounted, so a tank that leaks inside the gun shows the right count.
+    /// </summary>
+    private static readonly TimeSpan RefreshDelay = TimeSpan.FromSeconds(1);
+
+    private TimeSpan _nextRefresh;
 
     public override void Initialize()
     {
@@ -58,17 +67,43 @@ public sealed class GasAmmoSystem : SharedGasAmmoSystem
         UpdateShots(ent);
     }
 
+    protected override void RefreshShots(Entity<GasAmmoProviderComponent> ent)
+    {
+        UpdateShots(ent);
+    }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        if (_timing.CurTime < _nextRefresh)
+            return;
+
+        _nextRefresh = _timing.CurTime + RefreshDelay;
+
+        var query = EntityQueryEnumerator<GasAmmoProviderComponent>();
+        while (query.MoveNext(out var uid, out var comp))
+        {
+            UpdateShots((uid, comp));
+        }
+    }
+
     private void UpdateShots(Entity<GasAmmoProviderComponent> ent)
     {
-        ent.Comp.Shots = 0;
-        ent.Comp.Pressure = 0f;
+        var shots = 0;
+        var pressure = 0f;
 
         if (TryGetTank(ent, out var tank))
         {
-            ent.Comp.Shots = (int) MathF.Ceiling(tank.Value.Comp.Air.TotalMoles / ent.Comp.GasUsage);
-            ent.Comp.Pressure = tank.Value.Comp.Air.Pressure;
+            shots = (int) MathF.Ceiling(tank.Value.Comp.Air.TotalMoles / ent.Comp.GasUsage);
+            pressure = tank.Value.Comp.Air.Pressure;
         }
 
+        if (shots == ent.Comp.Shots && MathF.Abs(pressure - ent.Comp.Pressure) < 0.5f)
+            return;
+
+        ent.Comp.Shots = shots;
+        ent.Comp.Pressure = pressure;
         Dirty(ent);
     }
 

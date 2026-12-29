@@ -3,6 +3,7 @@ using Content.Shared._Maid.Weapons.Prod;
 using Content.Shared._Shitcode.Weapons.Misc;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Inventory.VirtualItem;
 
 namespace Content.Server._Maid.Weapons.Prod;
 
@@ -33,7 +34,12 @@ public sealed class SnatcherprodSystem : EntitySystem
 
         foreach (var held in _hands.EnumerateHeld((victim, hands)).ToArray())
         {
-            if (!_hands.TryDrop((victim, hands), held, checkActionBlocker: false, doDropInteraction: false))
+            // A hand that pulls someone or holds a two-handed item holds a placeholder, not a thing to snatch.
+            if (HasComp<VirtualItemComponent>(held))
+                continue;
+
+            if (!_hands.TryDrop((victim, hands), held, checkActionBlocker: false, doDropInteraction: false)
+                || TerminatingOrDeleted(held))
                 continue;
 
             _hands.PickupOrDrop(user, held, checkActionBlocker: false);

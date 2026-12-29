@@ -78,6 +78,23 @@ public sealed class KeyholeTest : InteractionTest
         Assert.That(Locked);
     }
 
+    /// <summary>
+    /// The door is locked while someone is already taking it apart: the work must not finish.
+    /// </summary>
+    [Test]
+    public async Task DoorLockedDuringDeconstructionStays()
+    {
+        await SpawnTarget("MetalDoor");
+        await InteractUsing(Wrench, awaitDoAfters: false);
+
+        await Server.WaitPost(() => Comp<KeyholeComponent>().Locked = true);
+        await AwaitDoAfters();
+        await RunTicks(5);
+
+        AssertPrototype("MetalDoor");
+        AssertAnchored();
+    }
+
     [Test]
     public async Task FormCopiesKey()
     {

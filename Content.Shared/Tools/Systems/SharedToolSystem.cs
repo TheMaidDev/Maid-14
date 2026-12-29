@@ -356,11 +356,9 @@ public abstract partial class SharedToolSystem : EntitySystem
             return false;
 
         // check if the target allows using the tool
-        // MAID BEGIN hidden crafts: a welder that is being worked on does not have to be lit
-        // if (target != null && target != tool)
-        if (target != null && target != tool && !HasComp<WelderComponent>(target))
-        // MAID END hidden crafts
+        if (target != null && target != tool)
         {
+            beforeAttempt.OnTarget = true; // MAID hidden crafts: a welder that is being worked on does not have to be lit
             RaiseLocalEvent(target.Value, beforeAttempt);
         }
 
