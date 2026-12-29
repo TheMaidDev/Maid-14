@@ -28,7 +28,7 @@ public sealed class DepartmentButtonColorsTest
         ("Medical", DepartmentButtonStyles.Medical),
         ("Engineering", DepartmentButtonStyles.Engineering),
         ("Science", DepartmentButtonStyles.Science),
-        ("Silicon", DepartmentButtonStyles.Science),
+        ("Silicon", DepartmentButtonStyles.Silicon),
         ("Cargo", DepartmentButtonStyles.Cargo),
         ("Civilian", DepartmentButtonStyles.Civilian),
         ("Specific", DepartmentButtonStyles.Specific),

@@ -16,6 +16,7 @@ public static class DepartmentButtonStyles
     public const string Medical = "ButtonColorMedicalDepartment";
     public const string Engineering = "ButtonColorEngineeringDepartment";
     public const string Science = "ButtonColorScienceDepartment";
+    public const string Silicon = "ButtonColorSiliconDepartment";
     public const string Cargo = "ButtonColorCargoDepartment";
     public const string Civilian = "ButtonColorCivilianDepartment";
     public const string Specific = "ButtonColorSpecificDepartment";
@@ -29,6 +30,7 @@ public static class DepartmentButtonStyles
         [Medical] = Color.FromHex("#4494C8"),
         [Engineering] = Color.FromHex("#FDA55E"),
         [Science] = Color.FromHex("#984EB4"),
+        [Silicon] = Color.FromHex("#2FB5A5"),
         [Cargo] = Color.FromHex("#9E6A34"),
         [Civilian] = Color.FromHex("#40A166"),
         [Specific] = Color.FromHex("#969696"),
