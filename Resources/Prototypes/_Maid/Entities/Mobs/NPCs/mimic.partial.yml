@@ -1,0 +1,7 @@
+# The mimic that replaces a vending machine attacks on its own instead of wandering around.
+- type: !PartialOnly entity
+  id: MobMimic
+  components:
+  - type: HTN
+    rootTask:
+      task: SimpleHostileCompound
