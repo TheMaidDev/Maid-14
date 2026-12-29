@@ -1,0 +1,6 @@
+- type: !PartialOnly entity
+  id: EmergencyLight
+  components:
+  - type: PointLight
+    radius: 10
+    energy: 2.5

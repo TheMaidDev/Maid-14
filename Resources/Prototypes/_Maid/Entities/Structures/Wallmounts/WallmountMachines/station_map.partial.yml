@@ -1,0 +1,13 @@
+# The map used to be a computer and glowed like one.
+- type: !PartialOnly entity
+  id: StationMap
+  components:
+  - type: LitOnPowered
+  - type: PointLight
+    radius: 1.5
+    energy: 1.6
+    enabled: false
+    lightMask: ConeSingle
+    autoRot: true
+    offset: "0, 0.4"
+    castShadows: false

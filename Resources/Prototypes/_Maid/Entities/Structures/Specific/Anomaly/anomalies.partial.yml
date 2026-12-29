@@ -1,0 +1,37 @@
+# These lights are too bright for the general light correction (LegacyLightOverlay) to match how they used to look.
+# A light with its own falloff is skipped by it, so the numbers here are fitted by hand.
+- type: !PartialOnly entity
+  id: AnomalyBluespace
+  components:
+  - type: PointLight
+    radius: 2.074
+    energy: 3.201
+    falloff: -0.523
+    curveFactor: 0.543
+
+- type: !PartialOnly entity
+  id: AnomalyElectricity
+  components:
+  - type: PointLight
+    radius: 2.111
+    energy: 2.751
+    falloff: -0.055
+    curveFactor: 0
+
+- type: !PartialOnly entity
+  id: AnomalyFlesh
+  components:
+  - type: PointLight
+    radius: 2.11
+    energy: 4.135
+    falloff: -0.069
+    curveFactor: 0.824
+
+- type: !PartialOnly entity
+  id: AnomalyPyroclastic
+  components:
+  - type: PointLight
+    radius: 2.089
+    energy: 3.458
+    falloff: -0.379
+    curveFactor: 0.435

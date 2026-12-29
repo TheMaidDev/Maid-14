@@ -1,0 +1,13 @@
+# Numbers from before the engine changed how lights fade, LegacyLightOverlay brings the old fading back.
+- type: !PartialOnly entity
+  id: ClothingHeadHelmetHardsuitSpatio
+  components:
+  - type: PointLight
+    radius: 3
+
+- type: !PartialOnly entity
+  id: ClothingHeadHelmetHardsuitWizard
+  components:
+  - type: PointLight
+    radius: 3
+    energy: 2

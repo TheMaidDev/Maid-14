@@ -1,0 +1,12 @@
+# Numbers from before the engine changed how lights fade, LegacyLightOverlay brings the old fading back.
+- type: !PartialOnly entity
+  id: BaseWeaponCrusher
+  components:
+  - type: PointLight
+    radius: 4
+
+- type: !PartialOnly entity
+  id: WeaponCrusherDagger
+  components:
+  - type: PointLight
+    radius: 4

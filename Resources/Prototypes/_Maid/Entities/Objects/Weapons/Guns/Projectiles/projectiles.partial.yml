@@ -1,0 +1,10 @@
+# These lights are too bright for the general light correction (LegacyLightOverlay) to match how they used to look.
+# A light with its own falloff is skipped by it, so the numbers here are fitted by hand.
+- type: !PartialOnly entity
+  id: BaseBulletIncendiary
+  components:
+  - type: PointLight
+    radius: 2.065
+    energy: 2.723
+    falloff: -0.628
+    curveFactor: 0.536
