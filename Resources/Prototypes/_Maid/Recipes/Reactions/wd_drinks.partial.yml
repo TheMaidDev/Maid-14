@@ -106,10 +106,6 @@
       amount: 1
 
 - type: !PartialOnly reaction
-  id: TableSalt
-  minTemp: !Remove
-
-- type: !PartialOnly reaction
   id: CookingBbqSauce
   reactants:
     Ketchup:
