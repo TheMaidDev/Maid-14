@@ -1,0 +1,4 @@
+- type: !PartialOnly salvageFaction
+  id: Xenos
+  configs:
+    Megafauna: CMMobXenoQueenSentient
