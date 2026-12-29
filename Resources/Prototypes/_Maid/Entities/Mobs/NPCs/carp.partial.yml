@@ -1,0 +1,19 @@
+- type: !PartialOnly entity
+  id: BaseMobCarp
+  components:
+  - type: MobThresholds
+    thresholds: !Clear
+      0: Alive
+      100: Dead
+
+- type: !PartialOnly entity
+  id: MobCarpDungeon
+  components:
+  - type: MobThresholds
+    thresholds: !Clear
+      0: Alive
+      100: Dead
+  - type: SlowOnDamage
+    speedModifierThresholds: !Clear
+      60: 0.7
+      80: 0.5

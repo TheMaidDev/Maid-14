@@ -1,0 +1,7 @@
+- type: !PartialOnly entity
+  id: MobCorgiCerberus
+  components:
+  - type: MobThresholds
+    thresholds: !Clear
+      0: Alive
+      160: Dead
