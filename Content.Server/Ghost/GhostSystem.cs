@@ -202,11 +202,15 @@ namespace Content.Server.Ghost
         private EntityQuery<PhysicsComponent> _physicsQuery;
 
         //Maid edit start
+        private static readonly ProtoId<DepartmentPrototype> SiliconDepartment = "Silicon";
         private static readonly ProtoId<DepartmentPrototype> SpecificDepartment = "Specific";
         private static readonly ProtoId<DepartmentPrototype> CentralCommandDepartment = "CentralCommand";
         private static readonly ProtoId<DepartmentPrototype> CommandDepartment = "Command";
         private static readonly ProtoId<AntagonistPrototype> UnknownAntagonist = "globalAntagonistUnknown";
+        private static readonly ProtoId<JobPrototype> BorgJob = "Borg";
+        private static readonly ProtoId<JobPrototype> StationAiJob = "StationAi";
         private static readonly ProtoId<RoleTypePrototype> AnimalRoleType = "SentientAnimal";
+        private static readonly ProtoId<RoleTypePrototype> SiliconRoleType = "Silicon";
         private static readonly ProtoId<NpcFactionPrototype> SyndicateFaction = "Syndicate";
         private static readonly ProtoId<NpcFactionPrototype> CrewFaction = "NanoTrasen";
         private static readonly HashSet<ProtoId<DamageContainerPrototype>> AnimalDamageContainers =
@@ -558,9 +562,13 @@ namespace Content.Server.Ghost
                 var isDead = _mobState.IsDead(uid);
                 var isGhost = _ghostQuery.HasComp(uid);
                 var isHumanoid = TryComp<HumanoidAppearanceComponent>(uid, out var humanoid);
-                // An abandoned body keeps the job of its last player.
-                var mind = mindContainer.Mind ?? (isHumanoid ? mindContainer.LastMind : null);
+                var mind = mindContainer.Mind ?? mindContainer.LastMind;
                 if (Deleted(mind))
+                    mind = null;
+
+                // Only an abandoned body of the crew keeps the job of its last player.
+                var isCrew = isHumanoid || IsCrewSilicon(uid, mind);
+                if (!isCrew && mindContainer.Mind == null)
                     mind = null;
 
                 var isAnimalSpecies = humanoid != null && AnimalSpecies.Contains(humanoid.Species);
@@ -595,13 +603,19 @@ namespace Content.Server.Ghost
                 if (isAnimalSpecies && mind == null)
                     continue;
 
-                if (!isHumanoid && !isGhost && (isDead || mind == null || !IsPlayableCreature(uid)))
+                if (!isCrew && !isGhost && (isDead || mind == null || !IsPlayableCreature(uid)))
                     continue;
 
                 var departmentId = SpecificDepartment.Id;
                 string jobName;
 
-                if (_jobs.MindTryGetJob(GetJobMind(uid, mind), out var jobPrototype))
+                if (!isHumanoid && !isGhost && IsSilicon(uid))
+                {
+                    var isStationSilicon = IsStationSilicon(uid);
+                    departmentId = isStationSilicon ? SiliconDepartment.Id : SpecificDepartment.Id;
+                    jobName = isStationSilicon ? GetSiliconName(uid) : Loc.GetString("ghost-teleport-menu-unknown-job");
+                }
+                else if (_jobs.MindTryGetJob(GetJobMind(uid, mind), out var jobPrototype))
                 {
                     jobName = Loc.GetString(jobPrototype.Name);
                     departmentId = GetDepartmentId(jobPrototype.ID);
@@ -615,10 +629,11 @@ namespace Content.Server.Ghost
                     jobName = Loc.GetString("ghost-teleport-menu-unknown-job");
                 }
 
-                var isLeft = mind != null
-                             && !isDead
-                             && TryComp<SSDIndicatorComponent>(uid, out var indicator)
-                             && indicator.IsSSD;
+                // Silicons have no SSD indicator.
+                var isSsd = TryComp<SSDIndicatorComponent>(uid, out var indicator)
+                    ? indicator.IsSSD
+                    : IsSilicon(uid) && !HasComp<ActorComponent>(uid);
+                var isLeft = mind != null && !isDead && isSsd;
 
                 players.Add(new GhostWarpPlayer(
                     GetNetEntity(uid),
@@ -718,14 +733,49 @@ namespace Content.Server.Ghost
 
             // Not the role of the player: an animal called by a hidden antagonist looks the same as any other.
             return !isHumanoid
-                   && !IsSilicon(uid)
                    && CompOrNull<DamageableComponent>(uid)?.DamageContainerID is { } container
                    && AnimalDamageContainers.Contains(container);
         }
 
         private bool IsSilicon(EntityUid uid)
         {
-            return HasComp<BorgChassisComponent>(uid) || HasComp<StationAiHeldComponent>(uid);
+            return HasComp<BorgChassisComponent>(uid)
+                   || HasComp<StationAiHeldComponent>(uid)
+                   || HasComp<GhostMenuSiliconComponent>(uid);
+        }
+
+        /// <summary>
+        /// Borgs of the syndicate, xenoborgs and other strangers are not listed with those of the station.
+        /// </summary>
+        private bool IsStationSilicon(EntityUid uid)
+        {
+            return IsSilicon(uid) && (!HasComp<BorgChassisComponent>(uid) || _faction.IsMember(uid, CrewFaction));
+        }
+
+        /// <summary>
+        /// By the body and not by the mind, which can be of a crew member turned into a borg.
+        /// </summary>
+        private string GetSiliconName(EntityUid uid)
+        {
+            if (HasComp<BorgChassisComponent>(uid))
+                return Loc.GetString(_prototypeManager.Index(BorgJob).Name);
+
+            if (HasComp<StationAiHeldComponent>(uid))
+                return Loc.GetString(_prototypeManager.Index(StationAiJob).Name);
+
+            return Loc.GetString(_prototypeManager.Index(SiliconRoleType).Name);
+        }
+
+        /// <summary>
+        /// A borg or an AI picked as a job in the lobby, unlike the ones taken as a ghost role.
+        /// </summary>
+        private bool IsCrewSilicon(EntityUid uid, EntityUid? mind)
+        {
+            return mind != null
+                   && IsStationSilicon(uid)
+                   && _jobs.MindTryGetJob(mind, out var job)
+                   && _prototypeManager.Index(SiliconDepartment).Roles.Contains(job.ID)
+                   && !_roles.MindHasRole<GhostRoleMarkerRoleComponent>(mind.Value);
         }
 
         /// <summary>

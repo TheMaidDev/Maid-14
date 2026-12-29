@@ -40,18 +40,46 @@ public sealed class GhostTeleportMenuTest
         ("MobLesserSlaughterDemon", "MindRoleGhostRoleSoloAntagonist", "role-type-sentient-animal-name"),
         ("MobHellspawn", "MindRoleGhostRoleSoloAntagonist", "role-type-sentient-animal-name"),
         ("MobCow", "MindRoleGhostRoleNeutral", "role-type-sentient-animal-name"),
-        ("MobCleanBot", "MindRoleGhostRoleNeutral", "ghost-teleport-menu-unknown-job"),
         ("MobMonkeySyndicateAgent", "MindRoleGhostRoleFamiliar", "role-type-sentient-animal-name"),
         ("MobMonkeySyndicateAgentNukeops", "MindRoleGhostRoleFamiliar", "role-type-sentient-animal-name"),
         ("MobKoboldSyndicateAgent", "MindRoleGhostRoleFamiliar", "role-type-sentient-animal-name"),
         ("MobHumanSyndicateAgent", "MindRoleGhostRoleFamiliar", "ghost-teleport-menu-unknown-job"),
-        ("BorgChassisGeneric", "MindRoleSubvertedSilicon", "ghost-teleport-menu-unknown-job"),
-        ("StationAiBrain", "MindRoleGhostRoleSilicon", "ghost-teleport-menu-unknown-job"),
+        ("PlayerBorgSyndicateAssaultGhostRole", "MindRoleGhostRoleNeutral", "ghost-teleport-menu-unknown-job"),
+        ("PlayerBorgSyndicateSaboteurGhostRole", "MindRoleGhostRoleNeutral", "ghost-teleport-menu-unknown-job"),
+        ("PlayerBorgSyndicateMedicalBattery", "MindRoleGhostRoleNeutral", "ghost-teleport-menu-unknown-job"),
+        ("PlayerBorgDerelictSyndicateAssaultGhostRole", "MindRoleGhostRoleSilicon", "ghost-teleport-menu-unknown-job"),
+        ("XenoborgEngi", "MindRoleGhostRoleSilicon", "ghost-teleport-menu-unknown-job"),
+        ("XenoborgHeavy", "MindRoleGhostRoleSilicon", "ghost-teleport-menu-unknown-job"),
         ("MobHuman", "MindRoleTraitor", "ghost-teleport-menu-unknown-job"),
         ("MobHuman", "MindRoleTerminator", "ghost-teleport-menu-unknown-job"),
         ("MobHuman", "MindRoleAbductorVictim", "ghost-teleport-menu-unknown-job"),
         ("MobHuman", "MindRoleInitialInfected", "ghost-teleport-menu-unknown-job"),
         ("MobHuman", "MindRoleBlob", "ghost-teleport-menu-unknown-job"),
+    ];
+
+    /// <summary>
+    /// Entity, its mind role and the name shown with the silicons.
+    /// </summary>
+    private static readonly (string Mob, string Role, string Name)[] Silicons =
+    [
+        ("BorgChassisGeneric", "MindRoleSubvertedSilicon", "job-name-borg"),
+        ("BorgChassisGeneric", "MindRoleGhostRoleSilicon", "job-name-borg"),
+        ("PlayerBorgDerelictGhostRole", "MindRoleGhostRoleNeutral", "job-name-borg"),
+        ("PlayerBorgUristGhostRole", "MindRoleGhostRoleNeutral", "job-name-borg"),
+        ("StationAiBrain", "MindRoleGhostRoleSilicon", "job-name-station-ai"),
+        ("Drone", "MindRoleGhostRoleSilicon", "role-type-silicon-name"),
+        ("MobCleanBot", "MindRoleGhostRoleNeutral", "role-type-silicon-name"),
+        ("MobFillBot", "MindRoleGhostRoleNeutral", "role-type-silicon-name"),
+        ("MobFireBot", "MindRoleGhostRoleNeutral", "role-type-silicon-name"),
+        ("MobGoidaBot", "MindRoleGhostRoleNeutral", "role-type-silicon-name"),
+        ("MobHonkBot", "MindRoleGhostRoleFreeAgentHarmless", "role-type-silicon-name"),
+        ("MobJonkBot", "MindRoleGhostRoleFreeAgentHarmless", "role-type-silicon-name"),
+        ("MobMedibot", "MindRoleGhostRoleNeutral", "role-type-silicon-name"),
+        ("MobMimeBot", "MindRoleGhostRoleFreeAgentHarmless", "role-type-silicon-name"),
+        ("MobMineBot", "MindRoleGhostRoleNeutral", "role-type-silicon-name"),
+        ("MobPlantbot", "MindRoleGhostRoleNeutral", "role-type-silicon-name"),
+        ("MobSupplyBot", "MindRoleGhostRoleNeutral", "role-type-silicon-name"),
+        ("MobWeldbot", "MindRoleGhostRoleNeutral", "role-type-silicon-name"),
     ];
 
     /// <summary>
@@ -118,9 +146,24 @@ public sealed class GhostTeleportMenuTest
 
                     var warp = Find(entMan, players, uid);
                     Assert.That(warp?.JobName, Is.EqualTo(loc.GetString(job)), $"{mob} with {role}");
+                    Assert.That(warp?.DepartmentId, Is.EqualTo("Specific"), $"{mob} with {role}");
                     Assert.That(warp?.IsAlive, Is.True, $"{mob} with {role}");
                     Assert.That(Find(entMan, antagonists, uid), Is.Null, $"{mob} with {role} is revealed");
                     entMan.DeleteEntity(uid);
+                }
+
+                foreach (var (mob, role, name) in Silicons)
+                {
+                    var empty = entMan.SpawnEntity(mob, map.GridCoords);
+                    var uid = SpawnPlayer(entMan, mob, role, map.GridCoords);
+                    ghosts.GetPlayerAndAntagonistWarps(EntityUid.Invalid, out var players, out var antagonists);
+
+                    Assert.That(Find(entMan, players, uid)?.DepartmentId, Is.EqualTo("Silicon"), $"{mob} with {role}");
+                    Assert.That(Find(entMan, players, uid)?.JobName, Is.EqualTo(loc.GetString(name)), $"{mob} with {role}");
+                    Assert.That(Find(entMan, antagonists, uid), Is.Null, $"{mob} with {role} is revealed");
+                    Assert.That(Find(entMan, players, empty), Is.Null, $"{mob} without a player is listed");
+                    entMan.DeleteEntity(uid);
+                    entMan.DeleteEntity(empty);
                 }
 
                 foreach (var (mob, role, group) in OpenAntagonists)
@@ -387,6 +430,82 @@ public sealed class GhostTeleportMenuTest
             entMan.System<GhostSystem>().GetPlayerAndAntagonistWarps(EntityUid.Invalid, out var players, out _);
 
             Assert.That(Find(entMan, players, player)?.DepartmentId, Is.EqualTo(department));
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>
+    /// Silicons picked in the lobby are remembered like the rest of the crew, those taken as a ghost role are not.
+    /// </summary>
+    [Test]
+    public async Task CrewSiliconIsRemembered()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, Dirty = true });
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var ghosts = entMan.System<GhostSystem>();
+        var minds = entMan.System<SharedMindSystem>();
+        var roles = entMan.System<SharedRoleSystem>();
+        var loc = server.ResolveDependency<ILocalizationManager>();
+
+        var map = await pair.CreateTestMap();
+
+        await server.WaitAssertion(() =>
+        {
+            EntityUid SpawnLeft(string mob, string role, string job)
+            {
+                var uid = SpawnPlayer(entMan, mob, role, map.GridCoords, job);
+                minds.TryGetMind(uid, out var mindId, out _);
+                minds.TransferTo(mindId, entMan.SpawnEntity("MobObserver", map.GridCoords));
+                return uid;
+            }
+
+            var played = entMan.SpawnEntity("PlayerBorgBattery", map.GridCoords);
+            var mind = minds.CreateMind(server.PlayerMan.Sessions.Single().UserId);
+            minds.TransferTo(mind, played);
+            roles.MindAddJobRole(mind, silent: true, jobPrototype: "Borg");
+
+            var left = SpawnLeft("PlayerBorgBattery", null, "Borg");
+            var ai = SpawnLeft("StationAiBrain", null, "StationAi");
+            var dead = SpawnPlayer(entMan, "PlayerBorgBattery", null, map.GridCoords, "Borg");
+            entMan.System<MobStateSystem>().ChangeMobState(dead, MobState.Dead);
+
+            var ghostRole = SpawnPlayer(entMan, "BorgChassisGeneric", "MindRoleGhostRoleSilicon", map.GridCoords, "Borg");
+            var ghostRoleLeft = SpawnLeft("BorgChassisGeneric", "MindRoleGhostRoleSilicon", "Borg");
+            // The brain of an officer put into a borg.
+            var converted = SpawnPlayer(entMan, "BorgChassisGeneric", null, map.GridCoords, "SecurityOfficer");
+            var convertedLeft = SpawnLeft("BorgChassisGeneric", null, "SecurityOfficer");
+            var petLeft = SpawnLeft("MobCorgiIan", "MindRoleGhostRoleFamiliar", null);
+            var empty = entMan.SpawnEntity("PlayerBorgBattery", map.GridCoords);
+
+            ghosts.GetPlayerAndAntagonistWarps(EntityUid.Invalid, out var players, out var antagonists);
+
+            Assert.Multiple(() =>
+            {
+                foreach (var (uid, job) in new[]
+                         {
+                             (played, "job-name-borg"), (left, "job-name-borg"), (dead, "job-name-borg"),
+                             (ghostRole, "job-name-borg"), (converted, "job-name-borg"), (ai, "job-name-station-ai"),
+                         })
+                {
+                    Assert.That(Find(entMan, players, uid)?.JobName, Is.EqualTo(loc.GetString(job)), entMan.ToPrettyString(uid).ToString());
+                    Assert.That(Find(entMan, players, uid)?.DepartmentId, Is.EqualTo("Silicon"), entMan.ToPrettyString(uid).ToString());
+                }
+
+                Assert.That(Find(entMan, players, played)?.IsLeft, Is.False);
+                Assert.That(Find(entMan, players, played)?.IsAlive, Is.True);
+                Assert.That(Find(entMan, players, left)?.IsLeft, Is.True);
+                Assert.That(Find(entMan, players, ai)?.IsLeft, Is.True);
+                Assert.That(Find(entMan, players, dead)?.IsDead, Is.True);
+                Assert.That(Find(entMan, players, dead)?.IsLeft, Is.False);
+
+                foreach (var uid in new[] { ghostRoleLeft, convertedLeft, petLeft, empty })
+                {
+                    Assert.That(Find(entMan, players, uid), Is.Null, $"{entMan.ToPrettyString(uid)} is listed");
+                    Assert.That(Find(entMan, antagonists, uid), Is.Null, $"{entMan.ToPrettyString(uid)} is listed");
+                }
+            });
         });
 
         await pair.CleanReturnAsync();
