@@ -117,7 +117,8 @@ public sealed partial class AccessLevelControl : GridContainer
             AddChild(column);
         }
 
-        Columns = ChildCount;
+        // The console may have no access levels at all, and a grid needs at least one column.
+        Columns = Math.Max(1, ChildCount);
     }
 
     public void Filter(string query)
