@@ -78,9 +78,13 @@ namespace Content.Server.NPC.Systems
             if (_mobState.IsIncapacitated(uid) || TerminatingOrDeleted(uid))
                 return;
 
+            // MAID BEGIN creatures act on their own again when the player leaves, even if the player can still return
+            /*
             // This NPC has an attached mind, so it should not wake up.
             if (TryComp<MindContainerComponent>(uid, out var mindContainer) && mindContainer.HasMind)
                 return;
+            */
+            // MAID END
 
             WakeNPC(uid, component);
         }
