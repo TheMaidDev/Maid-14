@@ -1,0 +1,8 @@
+- type: !PartialOnly department
+  id: CentralCommand
+  roles:
+  - Inspector
+
+- type: !PartialOnly department
+  id: Lawyer
+  buttonStyle: ButtonColorJusticeDepartment
