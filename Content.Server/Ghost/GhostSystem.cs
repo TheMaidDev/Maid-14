@@ -160,7 +160,6 @@ using Content.Shared.NPC.Prototypes;
 using Content.Shared.NPC.Systems;
 using Content.Shared.NukeOps;
 using Content.Shared.Silicons.Borgs.Components;
-using Content.Shared.Silicons.StationAi;
 using Content.Shared.Zombies;
 //Maid edit end
 using Robust.Shared.Utility;
@@ -208,7 +207,6 @@ namespace Content.Server.Ghost
         private static readonly ProtoId<DepartmentPrototype> CommandDepartment = "Command";
         private static readonly ProtoId<AntagonistPrototype> UnknownAntagonist = "globalAntagonistUnknown";
         private static readonly ProtoId<JobPrototype> BorgJob = "Borg";
-        private static readonly ProtoId<JobPrototype> StationAiJob = "StationAi";
         private static readonly ProtoId<RoleTypePrototype> AnimalRoleType = "SentientAnimal";
         private static readonly ProtoId<RoleTypePrototype> SiliconRoleType = "Silicon";
         private static readonly ProtoId<NpcFactionPrototype> SyndicateFaction = "Syndicate";
@@ -603,7 +601,7 @@ namespace Content.Server.Ghost
                 if (isAnimalSpecies && mind == null)
                     continue;
 
-                if (!isCrew && !isGhost && (isDead || mind == null || !IsPlayableCreature(uid)))
+                if (!isCrew && !isGhost && (isDead || mind == null || !HasComp<MobStateComponent>(uid)))
                     continue;
 
                 var departmentId = SpecificDepartment.Id;
@@ -717,12 +715,6 @@ namespace Content.Server.Ghost
                 : department.ID;
         }
 
-        private bool IsPlayableCreature(EntityUid uid)
-        {
-            // The station AI is a brain inside its core and has no mob state.
-            return HasComp<MobStateComponent>(uid) || HasComp<StationAiHeldComponent>(uid);
-        }
-
         private bool IsAnimal(EntityUid uid, EntityUid? mind, bool isHumanoid, bool isAnimalSpecies)
         {
             if (isAnimalSpecies)
@@ -739,9 +731,7 @@ namespace Content.Server.Ghost
 
         private bool IsSilicon(EntityUid uid)
         {
-            return HasComp<BorgChassisComponent>(uid)
-                   || HasComp<StationAiHeldComponent>(uid)
-                   || HasComp<GhostMenuSiliconComponent>(uid);
+            return HasComp<BorgChassisComponent>(uid) || HasComp<GhostMenuSiliconComponent>(uid);
         }
 
         /// <summary>
@@ -760,8 +750,8 @@ namespace Content.Server.Ghost
             if (HasComp<BorgChassisComponent>(uid))
                 return Loc.GetString(_prototypeManager.Index(BorgJob).Name);
 
-            if (HasComp<StationAiHeldComponent>(uid))
-                return Loc.GetString(_prototypeManager.Index(StationAiJob).Name);
+            if (CompOrNull<GhostMenuSiliconComponent>(uid)?.Job is { } job)
+                return Loc.GetString(_prototypeManager.Index(job).Name);
 
             return Loc.GetString(_prototypeManager.Index(SiliconRoleType).Name);
         }

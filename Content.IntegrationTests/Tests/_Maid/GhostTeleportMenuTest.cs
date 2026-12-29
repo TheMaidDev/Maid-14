@@ -14,7 +14,10 @@ using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.NukeOps;
 using Content.Shared.Roles;
+using Content.Shared.Silicons.Laws.Components;
+using Content.Shared.Silicons.StationAi;
 using Content.Shared.Warps;
+using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Localization;
 using Robust.Shared.Map;
@@ -149,7 +152,7 @@ public sealed class GhostTeleportMenuTest
                     Assert.That(warp?.DepartmentId, Is.EqualTo("Specific"), $"{mob} with {role}");
                     Assert.That(warp?.IsAlive, Is.True, $"{mob} with {role}");
                     Assert.That(Find(entMan, antagonists, uid), Is.Null, $"{mob} with {role} is revealed");
-                    entMan.DeleteEntity(uid);
+                    DeleteSilicon(entMan, uid);
                 }
 
                 foreach (var (mob, role, name) in Silicons)
@@ -162,7 +165,7 @@ public sealed class GhostTeleportMenuTest
                     Assert.That(Find(entMan, players, uid)?.JobName, Is.EqualTo(loc.GetString(name)), $"{mob} with {role}");
                     Assert.That(Find(entMan, antagonists, uid), Is.Null, $"{mob} with {role} is revealed");
                     Assert.That(Find(entMan, players, empty), Is.Null, $"{mob} without a player is listed");
-                    entMan.DeleteEntity(uid);
+                    DeleteSilicon(entMan, uid);
                     entMan.DeleteEntity(empty);
                 }
 
@@ -461,6 +464,13 @@ public sealed class GhostTeleportMenuTest
                 return uid;
             }
 
+            void Store(EntityUid brain, string holder)
+            {
+                var containers = entMan.System<SharedContainerSystem>();
+                var slot = containers.GetContainer(entMan.SpawnEntity(holder, map.GridCoords), StationAiHolderComponent.Container);
+                Assert.That(containers.Insert(brain, slot), $"The AI does not fit into {holder}");
+            }
+
             var played = entMan.SpawnEntity("PlayerBorgBattery", map.GridCoords);
             var mind = minds.CreateMind(server.PlayerMan.Sessions.Single().UserId);
             minds.TransferTo(mind, played);
@@ -468,6 +478,11 @@ public sealed class GhostTeleportMenuTest
 
             var left = SpawnLeft("PlayerBorgBattery", null, "Borg");
             var ai = SpawnLeft("StationAiBrain", null, "StationAi");
+            Store(ai, "PlayerStationAiEmpty");
+            var aiInCard = SpawnLeft("StationAiBrain", null, "StationAi");
+            Store(aiInCard, "Intellicard");
+            var playedAi = SpawnPlayer(entMan, "StationAiBrain", null, map.GridCoords, "StationAi");
+            Store(playedAi, "PlayerStationAiEmpty");
             var dead = SpawnPlayer(entMan, "PlayerBorgBattery", null, map.GridCoords, "Borg");
             entMan.System<MobStateSystem>().ChangeMobState(dead, MobState.Dead);
 
@@ -487,6 +502,7 @@ public sealed class GhostTeleportMenuTest
                          {
                              (played, "job-name-borg"), (left, "job-name-borg"), (dead, "job-name-borg"),
                              (ghostRole, "job-name-borg"), (converted, "job-name-borg"), (ai, "job-name-station-ai"),
+                             (aiInCard, "job-name-station-ai"), (playedAi, "job-name-station-ai"),
                          })
                 {
                     Assert.That(Find(entMan, players, uid)?.JobName, Is.EqualTo(loc.GetString(job)), entMan.ToPrettyString(uid).ToString());
@@ -497,6 +513,7 @@ public sealed class GhostTeleportMenuTest
                 Assert.That(Find(entMan, players, played)?.IsAlive, Is.True);
                 Assert.That(Find(entMan, players, left)?.IsLeft, Is.True);
                 Assert.That(Find(entMan, players, ai)?.IsLeft, Is.True);
+                Assert.That(Find(entMan, players, aiInCard)?.IsLeft, Is.True);
                 Assert.That(Find(entMan, players, dead)?.IsDead, Is.True);
                 Assert.That(Find(entMan, players, dead)?.IsLeft, Is.False);
 
@@ -525,6 +542,15 @@ public sealed class GhostTeleportMenuTest
             entMan.System<SharedRoleSystem>().MindAddJobRole(mind, silent: true, jobPrototype: job);
 
         return uid;
+    }
+
+    /// <summary>
+    /// Deleting a subverted silicon together with its laws and its player logs an error.
+    /// </summary>
+    private static void DeleteSilicon(IEntityManager entMan, EntityUid uid)
+    {
+        entMan.RemoveComponent<SiliconLawProviderComponent>(uid);
+        entMan.DeleteEntity(uid);
     }
 
     private static GhostWarpPlayer? Find(IEntityManager entMan, List<GhostWarpPlayer> warps, EntityUid uid)
