@@ -39,11 +39,12 @@ namespace Content.Client.UserInterface.Systems.Ghost.Controls
         private const string AntagonistStyleClass = DepartmentButtonStyles.Antagonist;
         private const string PlaceStyleClass = DepartmentButtonStyles.Specific;
 
-        private static readonly List<ProtoId<DepartmentPrototype>> DepartmentOrder =
-        [
+        // Not a collection expression: for lists it compiles into a method the client sandbox forbids.
+        private static readonly List<ProtoId<DepartmentPrototype>> DepartmentOrder = new()
+        {
             "CentralCommand", "Command", "Security", "Lawyer", "Medical", "Engineering", "Science", "Silicon", "Cargo",
             "Civilian", "Specific",
-        ];
+        };
 
         private List<GhostWarpPlayer> _playerWarps = new();
         private List<GhostWarpPlace> _placeWarps = new();
