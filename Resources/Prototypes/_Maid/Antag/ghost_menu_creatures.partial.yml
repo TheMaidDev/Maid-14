@@ -1,0 +1,172 @@
+- type: !PartialOnly entity
+  id: MobGiantSpiderAngry
+  components:
+  - type: GlobalAntagonist
+    antagonistPrototype: globalAntagonistSpider
+
+- type: !PartialOnly entity
+  id: MobClownSpider
+  components:
+  - type: GlobalAntagonist
+    antagonistPrototype: globalAntagonistSpiderClown
+
+- type: !PartialOnly entity
+  id: MobRatKing
+  components:
+  - type: GlobalAntagonist
+    antagonistPrototype: globalAntagonistRats
+
+- type: !PartialOnly entity
+  id: MobRatServant
+  components:
+  - type: GlobalAntagonist
+    antagonistPrototype: globalAntagonistRats
+
+- type: !PartialOnly entity
+  id: MobMousePlague
+  components:
+  - type: GlobalAntagonist
+    antagonistPrototype: globalAntagonistPlagueRat
+
+- type: !PartialOnly entity
+  id: MobPlagueRatSmall
+  components:
+  - type: GlobalAntagonist
+    antagonistPrototype: globalAntagonistPlagueRat
+
+- type: !PartialOnly entity
+  id: MobCatSyndy
+  components:
+  - type: GlobalAntagonist
+    antagonistPrototype: globalAntagonistSyndiCat
+
+- type: !PartialOnly entity
+  id: MobAdultSlimesBlueAngry
+  components:
+  - type: GlobalAntagonist
+    antagonistPrototype: globalAntagonistSlime
+
+- type: !PartialOnly entity
+  id: MobAdultSlimesGreenAngry
+  components:
+  - type: GlobalAntagonist
+    antagonistPrototype: globalAntagonistSlime
+
+- type: !PartialOnly entity
+  id: MobAdultSlimesYellowAngry
+  components:
+  - type: GlobalAntagonist
+    antagonistPrototype: globalAntagonistSlime
+
+- type: !PartialOnly entity
+  id: MobDragon
+  components:
+  - type: GlobalAntagonist
+    antagonistPrototype: globalAntagonistDragon
+
+- type: !PartialOnly entity
+  id: MobRevenant
+  components:
+  - type: GlobalAntagonist
+    antagonistPrototype: globalAntagonistRevenant
+
+- type: !PartialOnly entity
+  id: LoneOpsSpawn
+  components:
+  - type: AntagSelection
+    definitions:
+    - !CombineIndex:0 components:
+      - type: GlobalAntagonist
+        antagonistPrototype: globalAntagonistLoneops
+
+- type: !PartialOnly entity
+  id: TokenLoneOpsSpawn
+  components:
+  - type: AntagSelection
+    definitions:
+    - !CombineIndex:0 components:
+      - type: GlobalAntagonist
+        antagonistPrototype: globalAntagonistLoneops
+
+- type: !PartialOnly entity
+  id: MindRoleGhostRoleSentientAnimal
+  components:
+  - type: MindRole
+    antag: false
+    antagPrototype: null
+
+- type: !PartialOnly entity
+  id: MobDragonDungeon
+  components:
+  - type: GhostMenuGroup
+    group: globalAntagonistDragon
+
+- type: !PartialOnly entity
+  id: BaseMobCarp
+  components:
+  - type: GhostMenuGroup
+    group: globalAntagonistCarp
+
+- type: !PartialOnly entity
+  id: MobCarpSentient
+  components:
+  - type: GhostMenuGroup
+    group: globalAntagonistCarp
+
+- type: !PartialOnly entity
+  id: CMBaseXeno
+  components:
+  - type: GhostMenuGroup
+    group: globalAntagonistXenomorph
+
+- type: !PartialOnly entity
+  id: BaseMobXenomorph
+  components:
+  - type: GhostMenuGroup
+    group: globalAntagonistXenomorph
+
+- type: !PartialOnly entity
+  id: MobXenomorphFaceHugger
+  components:
+  - type: GhostMenuGroup
+    group: globalAntagonistXenomorph
+
+- type: !PartialOnly entity
+  id: ReagentSlime
+  components:
+  - type: GhostMenuGroup
+    group: globalAntagonistSlime
+
+- type: !PartialOnly entity
+  id: MobSlimeXenobioBaby
+  components:
+  - type: GhostMenuGroup
+    group: globalAntagonistSlime
+
+- type: !PartialOnly entity
+  id: BaseMobFlesh
+  components:
+  - type: GhostMenuGroup
+    group: globalAntagonistFlesh
+
+- type: !PartialOnly entity
+  id: BaseMobFleshSalvage
+  components:
+  - type: GhostMenuGroup
+    group: globalAntagonistFlesh
+
+- type: !PartialOnly entity
+  id: MobLivingLight
+  components:
+  - type: GhostMenuGroup
+    group: globalAntagonistLuminous
+
+- type: !PartialOnly entity
+  id: MobHierophant
+  components:
+  - type: GhostMenuGroup
+
+- type: !PartialOnly entity
+  id: LavalandElitePandora
+  components:
+  - type: GhostMenuGroup

@@ -21,6 +21,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Guidebook;
+using Content.Shared._White.Antag; // MAID ghost teleport menu
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
@@ -74,4 +75,12 @@ public sealed partial class AntagPrototype : IPrototype
     /// </summary>
     [DataField]
     public List<ProtoId<GuideEntryPrototype>>? Guides;
+
+    // MAID BEGIN ghost teleport menu
+    /// <summary>
+    ///     Group of this antag in the ghost teleport menu. Without it the antag is hidden and listed as an ordinary player.
+    /// </summary>
+    [DataField]
+    public ProtoId<AntagonistPrototype>? GlobalAntagonist;
+    // MAID END ghost teleport menu
 }
