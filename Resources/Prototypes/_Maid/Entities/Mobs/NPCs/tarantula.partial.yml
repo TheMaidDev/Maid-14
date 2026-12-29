@@ -1,0 +1,12 @@
+# The ordinary tarantula attacks on its own, like the one from the station event. A spider hatched from a petted egg still ignores its owner.
+- type: !PartialOnly entity
+  id: MobGiantSpider
+  components:
+  - type: NpcFactionMember
+    factions: !Clear
+    - Xeno
+  - type: InputMover
+  - type: MobMover
+  - type: HTN
+    rootTask:
+      task: SimpleHostileCompound
