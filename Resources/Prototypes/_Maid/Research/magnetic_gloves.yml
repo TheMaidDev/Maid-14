@@ -11,7 +11,7 @@
   cost: 7500
   recipeUnlocks:
   - ClothingHandsGlovesMagnetic
-  position: 3,4
+  position: 4,4
   technologyPrerequisites:
   - AdvancedRiotControl
 
@@ -26,6 +26,6 @@
   cost: 10000
   recipeUnlocks:
   - ClothingHandsGlovesMagneticAdvanced
-  position: 4,4
+  position: 5,4
   technologyPrerequisites:
   - LightweightMagnets
