@@ -1,0 +1,43 @@
+# As in the old build, the queen and the dragon are only targets of elimination missions, so there is one boss at most.
+# Everyone except the newcomers costs the same, so the shares do not depend on the difficulty.
+- type: !PartialOnly salvageFaction
+  id: Xenos
+  entries: !Clear
+  - proto: WeaponTurretXeno
+    cost: 2.39
+    prob: 28.8
+  - proto: CMMobXenoBurrower
+    cost: 2.39
+    prob: 19.2
+  - proto: MobXenoPraetorian
+    cost: 2.39
+    prob: 9.6
+  - proto: CMMobXenoRavager
+    cost: 2.39
+    prob: 9.6
+  - proto: MobXenoRouny
+    cost: 2.39
+    prob: 9.6
+  - proto: CMMobXenoDrone
+    cost: 2.39
+    prob: 14.4
+  # Newcomers
+  - proto: CMMobXenoWarrior
+    cost: 5
+    prob: 5
+  - proto: CMMobXenoCrusher
+    cost: 5
+    prob: 4
+
+- type: !PartialOnly salvageFaction
+  id: Carps
+  entries: !Clear
+  - proto: MobCarpDungeon
+    cost: 1.22
+    prob: 4
+  - proto: MobCarpMagic
+    cost: 1.22
+    prob: 3
+  - proto: MobCarpHolo
+    cost: 1.22
+    prob: 2

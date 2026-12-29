@@ -51,5 +51,11 @@ public sealed partial class SalvageDifficultyPrototype : IPrototype
     /// </summary>
     [DataField]
     public int StructureCount = 1;
+
+    /// <summary>
+    /// If not empty, a random one of these is the exact number of creatures to spawn, <see cref="MobBudget"/> is not used then.
+    /// </summary>
+    [DataField]
+    public List<int> MobAmounts = new();
     // MAID END salvage-expeditions
 }

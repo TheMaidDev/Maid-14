@@ -261,6 +261,14 @@ public sealed partial class SpawnSalvageMissionJob : Job<bool> // MAID salvage-e
         var faction = _prototypeManager.Index<SalvageFactionPrototype>(mission.Faction);
         var randomSystem = _entManager.System<RandomSystem>();
 
+        // MAID BEGIN salvage-expeditions
+        if (difficultyProto.MobAmounts.Count > 0)
+        {
+            mobBudget = 0f;
+            await SpawnMobAmount((mapUid, grid), random.Pick(difficultyProto.MobAmounts), faction, dungeon, random);
+        }
+        // MAID END salvage-expeditions
+
         foreach (var entry in faction.MobGroups)
         {
             budgetEntries.Add(entry);

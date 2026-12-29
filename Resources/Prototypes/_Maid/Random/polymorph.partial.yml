@@ -1,0 +1,4 @@
+- type: !PartialOnly weightedRandomEntity
+  id: WabbajackAnimal
+  weights:
+    MobCarpRainbow: !Remove

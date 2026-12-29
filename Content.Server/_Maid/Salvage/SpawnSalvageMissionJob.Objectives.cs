@@ -1,9 +1,11 @@
 using System.Diagnostics.CodeAnalysis;
+using System.Linq;
 using System.Threading.Tasks;
 using Content.Server._Maid.Salvage;
 using Content.Shared._Maid.Salvage;
 using Content.Shared.Physics;
 using Content.Shared.Procedural;
+using Content.Shared.Random;
 using Content.Shared.Salvage;
 using Content.Shared.Salvage.Expeditions;
 using Robust.Shared.Collections;
@@ -59,6 +61,26 @@ public sealed partial class SpawnSalvageMissionJob
         var objective = _entManager.AddComponent<SalvageExpeditionObjectiveComponent>(grid);
         objective.MissionType = type;
         objective.Targets.AddRange(targets);
+    }
+
+    /// <summary>
+    /// Spawns an exact number of faction creatures, whatever they cost.
+    /// </summary>
+    private async Task SpawnMobAmount(
+        Entity<MapGridComponent> grid,
+        int amount,
+        SalvageFactionPrototype faction,
+        Dungeon dungeon,
+        System.Random random)
+    {
+        var randomSystem = _entManager.System<RandomSystem>();
+        var entries = faction.MobGroups.Cast<IBudgetEntry>().ToList();
+        var probSum = entries.Sum(entry => entry.Prob);
+
+        for (var i = 0; i < amount; i++)
+        {
+            await SpawnRandomEntry(grid, (IBudgetEntry) randomSystem.GetProbEntry(entries, probSum, random), dungeon, random);
+        }
     }
 
     private bool TrySpawnInRandomRoom(

@@ -2,6 +2,7 @@
   id: Minimal
   lootBudget: 15
   mobBudget: 5
+  mobAmounts: [ 0, 2 ]
   modifierBudget: 0
   color: "#52B4E996"
   recommendedPlayers: 1
