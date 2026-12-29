@@ -56,7 +56,7 @@ public sealed partial class AccessLevelControl : GridContainer
 
     //Maid edit start
     /// <summary>
-    /// Accesses in the order they are listed, with the color of their department.
+    /// Accesses in the order they are listed, with the color of their department. Every department is a column.
     /// </summary>
     private static readonly Dictionary<ProtoId<AccessLevelPrototype>, string> DepartmentStyles = new()
     {
@@ -103,9 +103,34 @@ public sealed partial class AccessLevelControl : GridContainer
 
         Populate(sorted, prototypeManager);
 
+        foreach (var department in ButtonsList.GroupBy(b => DepartmentStyles.GetValueOrDefault(b.Key, DepartmentButtonStyles.Specific)))
+        {
+            var column = new GridContainer();
+
+            foreach (var (_, button) in department)
+            {
+                button.AddStyleClass(department.Key);
+                button.Orphan();
+                column.AddChild(button);
+            }
+
+            AddChild(column);
+        }
+
+        Columns = ChildCount;
+    }
+
+    public void Filter(string query)
+    {
         foreach (var (access, button) in ButtonsList)
         {
-            button.AddStyleClass(DepartmentStyles.GetValueOrDefault(access, DepartmentButtonStyles.Specific));
+            button.Visible = access.Id.Contains(query, StringComparison.CurrentCultureIgnoreCase)
+                             || button.Text?.Contains(query, StringComparison.CurrentCultureIgnoreCase) == true;
+        }
+
+        foreach (var column in Children)
+        {
+            column.Visible = column.Children.Any(button => button.Visible);
         }
     }
     //Maid edit end

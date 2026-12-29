@@ -102,6 +102,19 @@ public sealed class DepartmentButtonColorsTest
             {
                 Assert.That(control.ButtonsList.Keys, Is.EquivalentTo(accesses));
 
+                // Command, security, medical, engineering, science, cargo and service.
+                Assert.That(control.Columns, Is.EqualTo(7));
+                Assert.That(control.Children.Select(column => column.ChildCount), Is.EqualTo(new[] { 8, 5, 3, 4, 2, 2, 7 }));
+                // The columns fit into the default game window.
+                Assert.That(control.DesiredSize.X, Is.InRange(300, 1250));
+
+                control.Filter(control.ButtonsList["Brig"].Text!);
+                Assert.That(control.ButtonsList.Where(b => b.Value.Visible).Select(b => b.Key.Id), Is.EqualTo(new[] { "Brig" }));
+                Assert.That(control.Children.Count(column => column.Visible), Is.EqualTo(1));
+
+                control.Filter(string.Empty);
+                Assert.That(control.ButtonsList.Values.All(b => b.Visible) && control.Children.All(column => column.Visible));
+
                 foreach (var (access, button) in control.ButtonsList)
                 {
                     Assert.That(IsColored(button.ActualModulateSelf), $"{access} is gray");
