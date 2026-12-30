@@ -115,9 +115,7 @@ uplink-voice-mask-desc = Противогаз, который позволяет
 uplink-clothing-eyes-hud-syndicate-name = Визор Синдиката
 uplink-clothing-eyes-hud-syndicate-desc = Профессиональный дисплей синдиката, предназначенный для лучшего обнаружения гуманоидов и их последующего уничтожения.
 uplink-radio-jammer-name = Глушилка
-# Corvax-HiddenDesc-Start
 uplink-radio-jammer-desc = При активации этого устройства будет нарушена исходящая радиосвязь поблизости.
-# Corvax-HiddenDesc-End
 uplink-syndicate-weapon-module-name = Оружейный модуль киборга
 uplink-syndicate-weapon-module-desc = Этот модуль даст киборгу усовершенствованный лазер и мачете.
 uplink-syndicate-martyr-module-name = Модуль кибернетического мученика
