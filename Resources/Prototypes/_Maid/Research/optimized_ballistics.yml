@@ -1,0 +1,21 @@
+- type: technology
+  id: OptimizedBallistics
+  name: research-technology-optimized-ballistics
+  icon:
+    sprite: _Maid/Objects/Weapons/Guns/Ammunition/HighVelocity/box_pistol.rsi
+    state: hvdisplay
+  discipline: Arsenal
+  tier: 2
+  cost: 7500
+  recipeUnlocks:
+  - CartridgePistolHighVelocity
+  - CartridgeMagnumHighVelocity
+  - CartridgeLightRifleHighVelocity
+  - CartridgeRifleHighVelocity
+  - MagazineBoxPistolHighVelocity
+  - MagazineBoxMagnumHighVelocity
+  - MagazineBoxLightRifleHighVelocity
+  - MagazineBoxRifleHighVelocity
+  position: 3,1
+  technologyPrerequisites:
+  - DraconicMunitions

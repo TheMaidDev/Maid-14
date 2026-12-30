@@ -1,0 +1,69 @@
+- type: entity
+  parent: BoxMagazine
+  id: BoxMagazinePistolCaselessRifleHighVelocity
+  name: box of .25 caseless (high-velocity) magazines
+  components:
+  - type: StorageFill
+    contents:
+    - id: MagazinePistolCaselessRifleHighVelocity
+      amount: 6
+
+- type: entity
+  parent: BoxMagazine
+  id: BoxMagazineLightRifleHighVelocity
+  name: box of .30 rifle (high-velocity) magazines
+  components:
+  - type: StorageFill
+    contents:
+    - id: MagazineLightRifleHighVelocity
+      amount: 6
+
+- type: entity
+  parent: BoxMagazine
+  id: BoxMagazineMagnumSubMachineGunHighVelocity
+  name: box of Vector (high-velocity) magazines
+  components:
+  - type: StorageFill
+    contents:
+    - id: MagazineMagnumSubMachineGunHighVelocity
+      amount: 3
+
+- type: entity
+  parent: BoxMagazine
+  id: BoxMagazinePistolHighVelocity
+  name: box of pistol .35 auto (high-velocity) magazines
+  components:
+  - type: StorageFill
+    contents:
+    - id: MagazinePistolHighVelocity
+      amount: 6
+
+- type: entity
+  parent: BoxMagazine
+  id: BoxMagazinePistolHighCapacityHighVelocity
+  name: box of machine pistol .35 auto (high-velocity) magazines
+  components:
+  - type: StorageFill
+    contents:
+    - id: MagazinePistolHighCapacityHighVelocity
+      amount: 6
+
+- type: entity
+  parent: BoxMagazine
+  id: BoxMagazinePistolSubMachineGunHighVelocity
+  name: box of SMG .35 auto (high-velocity) magazines
+  components:
+  - type: StorageFill
+    contents:
+    - id: MagazinePistolSubMachineGunHighVelocity
+      amount: 3
+
+- type: entity
+  parent: BoxMagazine
+  id: BoxMagazineRifleHighVelocity
+  name: box of .20 rifle (high-velocity) magazines
+  components:
+  - type: StorageFill
+    contents:
+    - id: MagazineRifleHighVelocity
+      amount: 6

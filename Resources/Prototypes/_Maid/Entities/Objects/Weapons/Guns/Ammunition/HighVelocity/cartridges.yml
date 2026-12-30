@@ -1,0 +1,39 @@
+- type: entity
+  parent: BaseCartridgeCaselessRifle
+  id: CartridgeCaselessRifleHighVelocity
+  name: cartridge (.25 caseless high-velocity)
+  components:
+  - type: CartridgeAmmo
+    proto: BulletCaselessRifleHighVelocity
+
+- type: entity
+  parent: BaseCartridgeLightRifle
+  id: CartridgeLightRifleHighVelocity
+  name: cartridge (.30 rifle high-velocity)
+  components:
+  - type: CartridgeAmmo
+    proto: BulletLightRifleHighVelocity
+
+- type: entity
+  parent: BaseCartridgeMagnum
+  id: CartridgeMagnumHighVelocity
+  name: cartridge (.45 magnum high-velocity)
+  components:
+  - type: CartridgeAmmo
+    proto: BulletMagnumHighVelocity
+
+- type: entity
+  parent: BaseCartridgePistol
+  id: CartridgePistolHighVelocity
+  name: cartridge (.35 auto high-velocity)
+  components:
+  - type: CartridgeAmmo
+    proto: BulletPistolHighVelocity
+
+- type: entity
+  parent: BaseCartridgeRifle
+  id: CartridgeRifleHighVelocity
+  name: cartridge (.20 rifle high-velocity)
+  components:
+  - type: CartridgeAmmo
+    proto: BulletRifleHighVelocity

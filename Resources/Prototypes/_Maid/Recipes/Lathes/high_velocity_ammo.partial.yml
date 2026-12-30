@@ -1,0 +1,11 @@
+- type: !PartialOnly latheRecipePack
+  id: SecurityAmmo
+  recipes:
+  - CartridgePistolHighVelocity
+  - CartridgeMagnumHighVelocity
+  - CartridgeLightRifleHighVelocity
+  - CartridgeRifleHighVelocity
+  - MagazineBoxPistolHighVelocity
+  - MagazineBoxMagnumHighVelocity
+  - MagazineBoxLightRifleHighVelocity
+  - MagazineBoxRifleHighVelocity
