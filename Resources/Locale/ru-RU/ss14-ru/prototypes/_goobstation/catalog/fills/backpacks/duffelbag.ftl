@@ -1,4 +1,4 @@
-ent-ClothingBackpackDuffelSyndicateMedicHardsuitBundle = комплект скафандра медика Синдиката
+ent-ClothingBackpackDuffelSyndicateMedicHardsuitBundle = комплект скафандра медика синдиката
     .desc = Скафандр боевого медика из излишков, упакован для вашего ЛАРПа.
 ent-ClothingBackpackDuffelSyndicateStealthHardsuitBundle = комплект скрытного скафандра Киберсан
     .desc = Продвинутый скрытный скафандр Киберсан, собранный в комплект.
@@ -8,7 +8,7 @@ ent-ClothingBackpackDuffelSyndicateM90Bundle = комплект M-90
     .desc = Комплект с штурмовой винтовкой M-90 от Синдиката и двумя запасными магазинами.
 ent-ClothingBackpackDuffelSyndicateFilledWSPR = комплект WSPR
     .desc = Комплект с штурмовой винтовкой WSPR от Синдиката и двумя запасными магазинами.
-ent-ClothingBackpackDuffelSyndicateFilledWhimsy = комплект радости и веселья Синдиката
+ent-ClothingBackpackDuffelSyndicateFilledWhimsy = комплект радости и веселья синдиката
     .desc = Набор всего, что нужно агенту Синдиката для весёлого времяпрепровождения.
 ent-ClothingBackpackDuffelSyndicateFilledCandy = комплект с конфетами
     .desc = Набитый до отказа конфетами комплект. Кто-то явно сладкоежка!

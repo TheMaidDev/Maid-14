@@ -160,5 +160,5 @@ ent-ClothingUniformEnvirosuitColorOrange = оранжевый экокостюм
     .desc = Не носите рядом с параноидальными офицерами безопасности.
 ent-ClothingUniformEnvirosuitColorLightBrown = светло-коричневый экокостюм
     .desc = Универсальный светло-коричневый экокостюм без ранговых знаков.
-ent-ClothingUniformEnvirosuitColorBrown = коричнеый экокостюм
+ent-ClothingUniformEnvirosuitColorBrown = коричневый экокостюм
     .desc = Универсальный коричневый экокостюм без ранговых знаков.

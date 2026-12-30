@@ -8,7 +8,7 @@ ent-ClothingOuterArmorHoSVestWeb = бронежилет главы службы 
     .desc = Высококачественный бронированный жилет из прочного синтетического материала. Несмотря на внушительную защиту, он гибкий и лёгкий.
 ent-ClothingOuterCapJacket = бронированная куртка капитана
     .desc = Чрезвычайно дорогая куртка с дополнительной защитой из дюранити в области груди.
-ent-ClothingOuterWinterCapArmored = парадная зимняя куртка капитана
+ent-ClothingOuterWinterCapArmored = парадное зимнее пальто капитана
     .desc = Богато украшенная зимняя куртка с баллистической защитой, созданная для лучших на станции.
 ent-ClothingBlueshieldArmourVest = бронежилет Синего Щита
     .desc = Бронированный жилет с символикой Синего Щита.
@@ -33,11 +33,11 @@ ent-MonkRobes = монашеские робы
 ent-ClothingOuterArmorQueenCarapace = панцирь королевы
     .desc = Череп древней Ксено королевы, перекован в внушительный нагрудник, превращая её прежнюю угрозу в непробиваемую защиту.
 
-ent-ClothingOuterArmorAdept = одеяния адепта
-    .desc = Идеальный наряд для сожжения неверных.
+ent-ClothingOuterArmorAdept = мантия адепта
+    .desc = Идеальный наряд для сжигания неверных.
 
-ent-ClothingOuterArmorAncient = древняя броня
-    .desc = Защищай сокровище...
+ent-ClothingOuterArmorAncient = древний доспех
+    .desc = Защити сокровище...
 
 ent-ClothingOuterArmorBishop = епископские одеяния
     .desc = Рад видеть, что собранные вами десятилетия потрачены не зря.
@@ -51,8 +51,8 @@ ent-ClothingOuterArmorMonk = монашеская ряса
 ent-ClothingOuterArmorStudent = студенческая мантия
     .desc = Униформа давно ушедшего учебного заведения.
 
-ent-ClothingOuterArmorTemplar = броня крестоносца
-    .desc = Так хочет Бог!
+ent-ClothingOuterArmorTemplar = доспехи крестоносца
+    .desc = Бог желает этого!
 
 ent-ClothingOuterArmorWitchhunter = одеяние охотника на ведьм
     .desc = Эта изношенная одежда многое повидала в своё время.

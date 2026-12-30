@@ -4,92 +4,92 @@ ent-ClothingUnderwearBottomPantiesWhite = трусики
 ent-ClothingUnderwearBottomBoxersWhite = боксеры
     .desc = Белые.
 
-ent-ClothingUnderwearBottomBoxersCap = боксеры
+ent-ClothingUnderwearBottomBoxersCap = капитанские боксеры
     .desc = Боксеры капитана.
 
-ent-ClothingUnderwearBottomBoxersCE = боксеры
+ent-ClothingUnderwearBottomBoxersCE = боксеры старшего инженера
     .desc = Боксеры старшего инженера.
 
-ent-ClothingUnderwearBottomBoxersCMO = боксеры
+ent-ClothingUnderwearBottomBoxersCMO = боксеры главного врача
     .desc = Боксеры главного врача.
 
-ent-ClothingUnderwearBottomBoxersHOP = боксеры
+ent-ClothingUnderwearBottomBoxersHOP = боксеры главы персонала
     .desc = Боксеры главы персонала.
 
-ent-ClothingUnderwearBottomBoxersHOS = боксеры
+ent-ClothingUnderwearBottomBoxersHOS = боксеры главы службы безопасности
     .desc = Боксеры главы службы безопасности.
 
-ent-ClothingUnderwearBottomBoxersQM = боксеры
+ent-ClothingUnderwearBottomBoxersQM = боксеры квартирмейстера
     .desc = Боксеры квартирмейстера.
 
-ent-ClothingUnderwearBottomBoxersRD = боксеры
+ent-ClothingUnderwearBottomBoxersRD = боксеры научного руководителя
     .desc = Боксеры научного руководителя.
 
-ent-ClothingUnderwearBottomPantiesCap = трусики
+ent-ClothingUnderwearBottomPantiesCap = капитанские трусики
     .desc = Трусики капитана.
 
-ent-ClothingUnderwearBottomPantiesCE = трусики
+ent-ClothingUnderwearBottomPantiesCE = трусики старшего инженера
     .desc = Трусики старшего инженера.
 
-ent-ClothingUnderwearBottomPantiesCMO = трусики
+ent-ClothingUnderwearBottomPantiesCMO = трусики главного врача
     .desc = Трусики главного врача.
 
-ent-ClothingUnderwearBottomPantiesHOP = трусики
+ent-ClothingUnderwearBottomPantiesHOP = трусики главы персонала
     .desc = Трусики главы персонала.
 
-ent-ClothingUnderwearBottomPantiesHOS = трусики
+ent-ClothingUnderwearBottomPantiesHOS = трусики главы службы безопасности
     .desc = Трусики главы службы безопасности.
 
-ent-ClothingUnderwearBottomPantiesQM = трусики
+ent-ClothingUnderwearBottomPantiesQM = трусики квартирмейстера
     .desc = Трусики квартирмейстера.
 
-ent-ClothingUnderwearBottomPantiesRD = трусики
+ent-ClothingUnderwearBottomPantiesRD = трусики научного руководителя
     .desc = Трусики научного руководителя.
 
-ent-ClothingUnderwearBottomBeeShorts = шорты
-    .desc = Пчелки...
+ent-ClothingUnderwearBottomBeeShorts = шорты пчёлки
+    .desc = Пчёлки...
 
-ent-ClothingUnderwearBottomBoxersHeart = боксеры
+ent-ClothingUnderwearBottomBoxersHeart = боксеры с сердечками
     .desc = С сердечками.
 
-ent-ClothingUnderwearBottomBoxersStriped = боксеры
+ent-ClothingUnderwearBottomBoxersStriped = полосатые боксеры
     .desc = В полосочку.
 
-ent-ClothingUnderwearBottomBriefs = трусики
+ent-ClothingUnderwearBottomBriefs = брифы
     .desc = Брифы.
 
-ent-ClothingUnderwearBottomFishnetLower = трусики
+ent-ClothingUnderwearBottomFishnetLower = сетчатые трусики
     .desc = В сеточку.
 
-ent-ClothingUnderwearBottomJockstrap = трусы
+ent-ClothingUnderwearBottomJockstrap = джоки
     .desc = Джоки.
 
 ent-ClothingUnderwearBottomMankini = манкини
     .desc = Удобное.
 
-ent-ClothingUnderwearBottomPantiesBeeKini = трусики
-    .desc = Пчелки.
+ent-ClothingUnderwearBottomPantiesBeeKini = трусики пчёлки
+    .desc = Пчёлки.
 
 
-ent-ClothingUnderwearBottomPantiesKinky = трусики
+ent-ClothingUnderwearBottomPantiesKinky = соблазнительные трусики
     .desc = Эксцентричное...
 
-ent-ClothingUnderwearBottomPantiesNeko = трусики
+ent-ClothingUnderwearBottomPantiesNeko = неко трусики
     .desc = Мяу...
 
-ent-ClothingUnderwearBottomPantiesSlim = трусики
+ent-ClothingUnderwearBottomPantiesSlim = узкие трусики
     .desc = Узкие.
 
-ent-ClothingUnderwearBottomPantiesSwimming = трусики
+ent-ClothingUnderwearBottomPantiesSwimming = купальник
     .desc = Для плаванья.
 
-ent-ClothingUnderwearBottomPantiesThin = трусики
+ent-ClothingUnderwearBottomPantiesThin = тонкие трусики
     .desc = Тоненькие.
 
-ent-ClothingUnderwearBottomPantiesStripped = трусики
+ent-ClothingUnderwearBottomPantiesStripped = полосатые трусики
     .desc = В полосочку.
 
-ent-ClothingUnderwearBottomPantiesThong = трусики
+ent-ClothingUnderwearBottomPantiesThong = стринги
     .desc = Стринги.
 
 

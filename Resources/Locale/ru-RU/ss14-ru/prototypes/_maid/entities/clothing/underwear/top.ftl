@@ -1,3 +1,3 @@
-ent-ClothingUnderwearTopCow = коровье бельё
+ent-ClothingUnderwearTopCow = коровье бра
     .desc = Коровье бельё.
 
