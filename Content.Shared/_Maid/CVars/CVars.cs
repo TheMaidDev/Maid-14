@@ -63,8 +63,12 @@ public sealed class MaidCVars
     /// <summary>
     ///     Controls detailed examine panel style.
     /// </summary>
+    /// <remarks>
+    ///     Was "maid.detailed_examine_style": renamed together with the new default, so that everyone starts with it
+    ///     and the choice saved under the old name is dropped.
+    /// </remarks>
     public static readonly CVarDef<int> DetailedExamineStyle =
-        CVarDef.Create("maid.detailed_examine_style", (int)DetailedExamineType.Fancy, CVar.ARCHIVE | CVar.REPLICATED | CVar.CLIENT);
+        CVarDef.Create("maid.examine_chat_style", (int)DetailedExamineType.Partial, CVar.ARCHIVE | CVar.REPLICATED | CVar.CLIENT);
 
     /// <summary>
     ///     Do generate Ert map on round start or not

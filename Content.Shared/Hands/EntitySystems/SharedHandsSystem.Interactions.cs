@@ -47,7 +47,7 @@ public abstract partial class SharedHandsSystem : EntitySystem
         SubscribeAllEvent<RequestHandAltInteractEvent>(HandleHandAltInteract);
 
         SubscribeLocalEvent<HandsComponent, GetUsedEntityEvent>(OnGetUsedEntity);
-        SubscribeLocalEvent<HandsComponent, ExaminedEvent>(HandleExamined);
+        // SubscribeLocalEvent<HandsComponent, ExaminedEvent>(HandleExamined); // MAID see _Maid/Hands/HandsExamineSystem
 
         CommandBinds.Builder
             .Bind(ContentKeyFunctions.UseItemInHand, InputCmdHandler.FromDelegate(HandleUseItem, handle: false, outsidePrediction: false))

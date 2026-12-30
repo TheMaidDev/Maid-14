@@ -75,6 +75,7 @@ public sealed class PartStatusSystem : EntitySystem
 
         var completedEvent = new ExamineCompletedEvent(markup, entity, entity, isSecondaryInfo: true);
         RaiseLocalEvent(entity, completedEvent);
+        RaiseLocalEvent(entity, new Content.Server._Maid.Examine.BodyFigureExaminedEvent(markup));
         //Maid edit end
     }
 
