@@ -52,7 +52,7 @@ ent-DrinkNukieCan = банка кроваво-красного самогона
 # MAID WD name (was: баночка энергетика Ред Булеан)
 ent-DrinkEnergyDrinkCan = банка энергетика Ред Булеан
     .desc = Банка Ред Булеан, как известно, убивает лошадь.
-ent-DrinkCanPack = держатель для напитков
+ent-DrinkCanPack = стяжка для банок
     .desc = Служит для удобного хранения сразу нескольких банок напитков.
 # MAID WD name (was: баночка сока Шемблер)
 ent-DrinkShamblersJuiceCan = банка сока Шамблера

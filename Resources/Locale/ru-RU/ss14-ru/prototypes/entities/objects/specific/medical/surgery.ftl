@@ -1,6 +1,6 @@
 ent-BaseToolSurgery = { ent-BaseItem }
     .desc = { ent-BaseItem.desc }
-ent-Cautery = термокаутер
+ent-Cautery = прибор для прижигания
     .desc = Хирургический инструмент, используемый для прижигания открытых ран.
 ent-Drill = дрель
     .desc = Хирургическая дрель для проделывания отверстий в твёрдом материале.
