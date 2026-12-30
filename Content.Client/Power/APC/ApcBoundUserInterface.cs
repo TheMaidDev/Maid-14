@@ -26,7 +26,6 @@
 
 using Content.Client.Power.APC.UI;
 using Content.Shared.Access.Systems;
-using Content.Shared.Emag.Systems; // MAID emag opens the breaker
 using Content.Shared.APC;
 using JetBrains.Annotations;
 using Robust.Client.UserInterface;
@@ -54,8 +53,7 @@ namespace Content.Client.Power.APC
             if (PlayerManager.LocalEntity != null)
             {
                 var accessReader = EntMan.System<AccessReaderSystem>();
-                hasAccess = accessReader.IsAllowed((EntityUid)PlayerManager.LocalEntity, Owner)
-                    || EntMan.System<EmagSystem>().CheckFlag(Owner, EmagType.Interaction); // MAID emag opens the breaker, as in WD
+                hasAccess = accessReader.IsAllowed((EntityUid)PlayerManager.LocalEntity, Owner);
             }
             _menu?.SetAccessEnabled(hasAccess);
         }

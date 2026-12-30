@@ -110,7 +110,7 @@ namespace Content.Server.Communications
             // On console init, set cooldown
             SubscribeLocalEvent<CommunicationsConsoleComponent, MapInitEvent>(OnCommunicationsConsoleMapInit);
 
-            SubscribeLocalEvent<CommunicationsConsoleComponent, GotEmaggedEvent>(OnEmagged); // Goobstation
+            // SubscribeLocalEvent<CommunicationsConsoleComponent, GotEmaggedEvent>(OnEmagged); // Goobstation // MAID the emag no longer turns on the Honk alert level: WD had no such thing
         }
 
         public override void Update(float frameTime)
@@ -232,9 +232,6 @@ namespace Content.Server.Communications
 
         private bool CanUse(EntityUid user, EntityUid console)
         {
-            if (_emag.CheckFlag(console, EmagType.Interaction)) // MAID emag opens the console, as in WD
-                return true;
-
             if (TryComp<AccessReaderComponent>(console, out var accessReaderComponent))
             {
                 return _accessReaderSystem.IsAllowed(user, console, accessReaderComponent);
@@ -406,8 +403,6 @@ namespace Content.Server.Communications
             if (args.Handled)
                 return;
 
-            // MAID BEGIN emag opens the console, as in WD
-            /*
             var (uid, comp) = ent;
             args.Repeatable = true;
 
@@ -417,10 +412,6 @@ namespace Content.Server.Communications
             var stationUid = _stationSystem.GetOwningStation(uid);
             if (stationUid != null)
                 _alertLevelSystem.SetLevel(stationUid.Value, comp.AlertLevelOnEmag, true, true);
-            */
-            if (!_emag.CompareFlag(args.Type, EmagType.Interaction) || _emag.CheckFlag(ent, EmagType.Interaction))
-                return;
-            // MAID END emag opens the console, as in WD
 
             args.Handled = true;
         }
