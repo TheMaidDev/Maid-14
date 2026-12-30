@@ -1,4 +1,4 @@
-ent-GrenadeMPAPERS = MP-APERS снаряд (40-мм)
+ent-GrenadeMPAPERS = граната MP-APERS
     .desc = { ent-BaseGrenade.desc }
-ent-GrenadeTeargas = слезоточивый снаряд (40-мм)
+ent-GrenadeTeargas = слезоточивая граната
     .desc = { ent-BaseGrenade.desc }

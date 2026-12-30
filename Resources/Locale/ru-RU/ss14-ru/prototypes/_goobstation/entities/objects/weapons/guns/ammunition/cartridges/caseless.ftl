@@ -1,2 +1,2 @@
-ent-CartridgeCaselessRifleSAPHE = патрон (9.5mm бронебойные)
+ent-CartridgeCaselessRifleSAPHE = патрон (.25 безгильзовый бронебойный)
     .desc = { ent-BaseCartridgeCaselessRifle.desc }

@@ -1,8 +1,8 @@
 ent-BaseMagazineNailgun = { ent-BaseItem }
     .desc = { ent-BaseItem.desc }
-ent-MagazineNailgun = магазин гвоздемета
+ent-MagazineNailgun = магазин гвоздемёта
     .desc = { ent-BaseMagazineNailgun.desc }
-ent-MagazineNailgunEmpty = магазин гвоздемета (любой)
+ent-MagazineNailgunEmpty = магазин гвоздемёта
     .desc = { ent-BaseMagazineNailgun.desc }
-ent-MagazineNailgunArmorPiercing = магазин гвоздемета (бронебойный)
+ent-MagazineNailgunArmorPiercing = магазин гвоздемёта (бронебойные)
     .desc = { ent-BaseMagazineNailgun.desc }
