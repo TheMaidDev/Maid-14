@@ -3,12 +3,14 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using Content.Client._Maid.PlayerMusic;
+using Content.IntegrationTests.Pair;
 using Content.Server._Maid.PlayerMusic;
 using Content.Shared._Maid.PlayerMusic;
 using Content.Shared.Containers.ItemSlots;
 using Robust.Shared.Audio.Components;
 using Robust.Shared.ContentPack;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Network;
 using Robust.Shared.Utility;
 
 // The client and the server systems have the same name
@@ -147,6 +149,61 @@ public sealed class PlayerMusicTest
         });
 
         await pair.CleanReturnAsync();
+    }
+
+    /// <summary>
+    /// Every connection registers a new numbered folder for downloaded songs, and the engine never forgets the old ones.
+    /// The engine compares folder names by their beginning, so a song in "/PlayerMusic10" is looked up in "/PlayerMusic1" too:
+    /// a folder left over from an earlier connection must not break the loading.
+    /// </summary>
+    [Test]
+    public async Task SongLoadsAfterReconnects()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true });
+        var client = pair.Client;
+        var sRes = pair.Server.ResolveDependency<IResourceManager>();
+
+        byte[] songBytes = [];
+        await pair.Server.WaitPost(() =>
+        {
+            using var file = sRes.ContentFileRead(new ResPath(SongPath));
+            using var memory = new MemoryStream();
+            file.CopyTo(memory);
+            songBytes = memory.ToArray();
+        });
+
+        var nextNumber = typeof(PlayerMusicClientSystem).GetField("_shareIdx", BindingFlags.NonPublic | BindingFlags.Static)!;
+        var loadSong = typeof(PlayerMusicClientSystem).GetMethod("OnFileComplete", BindingFlags.NonPublic | BindingFlags.Instance)!;
+
+        // The client was connected before this, so its new number is at least 1
+        await Reconnect(pair);
+        var oldPrefix = GetField(client.System<PlayerMusicClientSystem>(), "_prefix")!.ToString()!;
+        var oldNumber = ulong.Parse(string.Concat(oldPrefix.Where(char.IsDigit)));
+
+        // Skip to a number that begins with the old one instead of reconnecting that many times.
+        // Three spare digits: clients of parallel tests may take a few numbers in between.
+        await client.WaitPost(() => nextNumber.SetValue(null, oldNumber * 1000));
+        await Reconnect(pair);
+
+        var cSys = client.System<PlayerMusicClientSystem>();
+        await client.WaitPost(() => loadSong.Invoke(cSys, ["song", songBytes]));
+
+        Assert.That(((ICollection) GetField(cSys, "_cache")!).Count, Is.EqualTo(1),
+            $"the song was not loaded from {GetField(cSys, "_prefix")} after {oldPrefix} was abandoned");
+
+        await pair.CleanReturnAsync();
+    }
+
+    private static async Task Reconnect(TestPair pair)
+    {
+        var netManager = pair.Client.ResolveDependency<IClientNetManager>();
+
+        await pair.Client.WaitPost(() => netManager.ClientDisconnect("For testing"));
+        await pair.ReallyBeIdle();
+
+        pair.Client.SetConnectTarget(pair.Server);
+        await pair.Client.WaitPost(() => netManager.ClientConnect(null!, 0, null!));
+        await pair.ReallyBeIdle();
     }
 
     [Test]
