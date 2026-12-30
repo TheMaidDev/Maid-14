@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 01/07/2026 09:31:39
-  entityCount: 32505
+  entityCount: 32504
 maps:
 - 1
 grids:
@@ -82824,13 +82824,6 @@ entities:
         - 0
         - 0
         - 0
-- proto: CrateFunClownCarCargo
-  entities:
-  - uid: 2067
-    components:
-    - type: Transform
-      pos: -22.5,39.5
-      parent: 2
 - proto: CrateFunToyBox
   entities:
   - uid: 13031
