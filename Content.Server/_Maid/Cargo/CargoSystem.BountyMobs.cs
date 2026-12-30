@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Shared.Cargo.Prototypes;
 using Content.Shared.Mobs;
 
@@ -9,7 +10,7 @@ public sealed partial class CargoSystem
     /// Mobs that leave with a completed bounty, no matter how deep inside the crate they are:
     /// the counted ones and the dead ones above the needed amount. Only the bounty reward is paid for them.
     /// </summary>
-    /// <returns>Null if this is not a crate with a completed bounty that takes extra mobs.</returns>
+    /// <returns>Null if this is not a crate with a completed bounty that takes extra mobs, or if there are extra mobs and live ones.</returns>
     public HashSet<EntityUid>? GetBountyMobs(EntityUid container)
     {
         if (!TryGetBountyLabel(container, out _, out var label) ||
@@ -22,7 +23,13 @@ public sealed partial class CargoSystem
             return null;
         }
 
-        mobs.UnionWith(GetExtraBountyMobs(container, bounty, mobs));
+        var extra = GetExtraBountyMobs(container, bounty, mobs);
+
+        // Which mobs are counted depends on their order in the crate, so extra ones leave only if none of the counted is alive.
+        if (extra.Count > 0 && mobs.Any(mob => _mobQuery.TryComp(mob, out var state) && state.CurrentState != MobState.Dead))
+            return null;
+
+        mobs.UnionWith(extra);
         return mobs;
     }
 

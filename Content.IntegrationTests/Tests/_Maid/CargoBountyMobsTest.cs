@@ -24,15 +24,20 @@ public sealed class CargoBountyMobsTest
     /// Dead mobs above the needed amount leave with a completed bounty for no extra pay, everything else still blocks the crate.
     /// </summary>
     [Test]
-    [TestCase("BountyMouse", "MobMouse", 5, 0, 0, 0, null, true, 2400)]
-    [TestCase("BountyMouse", "MobMouse", 5, 3, 0, 0, null, true, 2400)]
-    [TestCase("BountyMouse", "MobMouse", 5, 0, 2, 0, null, true, 2400)]
-    [TestCase("BountyMouse", "MobMouse", 0, 0, 6, 0, null, true, 2400)]
-    [TestCase("BountyCarp", "MobCarp", 1, 1, 0, 0, null, true, 12500)]
-    [TestCase("BountyMouse", "MobMouse", 4, 0, 0, 0, null, false, null)]
-    [TestCase("BountyMouse", "MobMouse", 5, 0, 0, 1, null, false, null)]
-    [TestCase("BountyMouse", "MobMouse", 5, 1, 0, 0, "MobHamster", false, null)]
-    [TestCase(null, "MobMouse", 5, 1, 0, 0, null, false, null)]
+    [TestCase("BountyMouse", "MobMouse", 5, 0, 0, 0, false, null, true, 2400)]
+    [TestCase("BountyMouse", "MobMouse", 5, 3, 0, 0, false, null, true, 2400)]
+    [TestCase("BountyMouse", "MobMouse", 5, 0, 2, 0, false, null, true, 2400)]
+    [TestCase("BountyMouse", "MobMouse", 0, 0, 6, 0, false, null, true, 2400)]
+    [TestCase("BountyCarp", "MobCarp", 1, 1, 0, 0, false, null, true, 12500)]
+    [TestCase("BountyMouse", "MobMouse", 4, 0, 0, 0, false, null, false, null)]
+    [TestCase("BountyMouse", "MobMouse", 5, 0, 0, 1, false, null, false, null)]
+    [TestCase("BountyMouse", "MobMouse", 5, 0, 0, 1, true, null, false, null)]
+    [TestCase("BountyMouse", "MobMouse", 4, 0, 0, 2, false, null, false, null)]
+    [TestCase("BountyMouse", "MobMouse", 4, 0, 0, 2, true, null, false, null)]
+    [TestCase("BountyMouse", "MobMouse", 4, 0, 0, 1, false, null, true, 2400)]
+    [TestCase("BountyMouse", "MobMouse", 4, 0, 0, 1, true, null, true, 2400)]
+    [TestCase("BountyMouse", "MobMouse", 5, 1, 0, 0, false, "MobHamster", false, null)]
+    [TestCase(null, "MobMouse", 5, 1, 0, 0, false, null, false, null)]
     public async Task ExtraDeadMobsDoNotBlockBounty(
         string? bounty,
         string mob,
@@ -40,6 +45,7 @@ public sealed class CargoBountyMobsTest
         int extra,
         int inBag,
         int alive,
+        bool aliveFirst,
         string? foreign,
         bool canSell,
         int? price)
@@ -69,7 +75,10 @@ public sealed class CargoBountyMobsTest
                 Assert.That(containers.Insert(label, containers.GetContainer(crate, LabelSystem.ContainerName)));
             }
 
-            // The live ones are put in last, the first ones are counted.
+            // The first ones are counted, the order must not matter.
+            if (aliveFirst)
+                PutAlive();
+
             for (var i = 0; i < needed + extra; i++)
                 Put(mob, crate, CrateContainer, MobState.Dead);
 
@@ -81,8 +90,8 @@ public sealed class CargoBountyMobsTest
                     Put(mob, bag, BagContainer, MobState.Dead);
             }
 
-            for (var i = 0; i < alive; i++)
-                Put(mob, crate, CrateContainer, MobState.Alive);
+            if (!aliveFirst)
+                PutAlive();
 
             if (foreign != null)
                 Put(foreign, crate, CrateContainer, MobState.Dead);
@@ -94,6 +103,12 @@ public sealed class CargoBountyMobsTest
 
             entMan.DeleteEntity(crate);
             entMan.DeleteEntity(station);
+
+            void PutAlive()
+            {
+                for (var i = 0; i < alive; i++)
+                    Put(mob, crate, CrateContainer, MobState.Alive);
+            }
         });
 
         await pair.CleanReturnAsync();
