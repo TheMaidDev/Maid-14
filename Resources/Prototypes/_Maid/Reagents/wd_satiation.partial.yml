@@ -1,0 +1,220 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Reagents of food and drinks satiate hunger and thirst as in WD (30.11.2023).
+
+# Drinks
+
+# WD has factor 2 at the usual rate of 0.5. Coffee is metabolised ten times slower here, so the factor is ten times lower.
+- type: !PartialOnly reagent
+  id: Coffee
+  metabolisms:
+    Drink:
+      effects: !Clear
+      - !type:SatiateThirst
+        factor: 0.2
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectDrowsiness
+        time: 2
+        type: Remove
+      - !type:AdjustReagent
+        reagent: Theobromine
+        amount: 0.05
+      - !type:Jitter
+        conditions:
+        - !type:ReagentThreshold
+          reagent: Coffee
+          min: 25
+      - !type:MovespeedModifier
+        walkSpeedModifier: 1.1
+        sprintSpeedModifier: 1.1
+        conditions:
+        - !type:ReagentThreshold
+          reagent: Coffee
+          min: 25
+          max: 99
+      - !type:GenericStatusEffect
+        key: Stutter
+        component: StutteringAccent
+        conditions:
+        - !type:ReagentThreshold
+          reagent: Coffee
+          min: 75
+      - !type:MovespeedModifier
+        walkSpeedModifier: 0.70
+        sprintSpeedModifier: 0.70
+        conditions:
+        - !type:ReagentThreshold
+          reagent: Coffee
+          min: 100
+      - !type:PopupMessage
+        visualType: Medium
+        messages: ["ephedrine-effect-tight-pain", "ephedrine-effect-heart-pounds"]
+        type: Local
+        probability: 0.1
+        conditions:
+        - !type:ReagentThreshold
+          reagent: Coffee
+          min: 100
+
+- type: !PartialOnly reagent
+  id: CafeLatte
+  metabolisms:
+    Drink:
+      effects: !Clear
+      - !type:SatiateThirst
+        factor: 3
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectDrowsiness
+        time: 2
+        type: Remove
+
+- type: !PartialOnly reagent
+  id: IcedCoffee
+  metabolisms:
+    Drink:
+      effects: !Clear
+      - !type:SatiateThirst
+        factor: 3
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectDrowsiness
+        time: 2
+        type: Remove
+
+- type: !PartialOnly reagent
+  id: SoyLatte
+  metabolisms:
+    Drink:
+      effects: !Clear
+      - !type:SatiateThirst
+        factor: 3
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectDrowsiness
+        time: 2
+        type: Remove
+
+- type: !PartialOnly reagent
+  id: Holywater
+  metabolisms:
+    Drink:
+      effects: !Clear
+      - !type:SatiateThirst
+        factor: 4
+      - !type:CleanseCult
+        conditions:
+        - !type:ReagentThreshold
+          min: 10
+      - !type:HealthChange
+        conditions:
+        - !type:TotalDamage
+          max: 50
+        damage:
+          types:
+            Blunt: -0.2
+            Poison: -0.2
+            Heat: -0.2
+            Shock: -0.2
+            Cold: -0.2
+
+# Citrus juices: only the thirst of an ordinary juice, without a second portion of it and immunity.
+
+- type: !PartialOnly reagent
+  id: JuiceLemon
+  metabolisms: !Remove
+
+- type: !PartialOnly reagent
+  id: JuiceLime
+  metabolisms: !Remove
+
+- type: !PartialOnly reagent
+  id: JuiceOrange
+  metabolisms: !Remove
+
+- type: !PartialOnly reagent
+  id: JuicePineapple
+  metabolisms: !Remove
+
+# Alcohol
+
+# No green fairy.
+- type: !PartialOnly reagent
+  id: Absinthe
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+    Narcotic: !Remove
+
+- type: !PartialOnly reagent
+  id: TheMartinez
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 3
+      - !type:AdjustReagent
+        reagent: Ethanol
+        amount: 0.06
+
+# Ordinary alcohol, without the effects against a slaughter demon.
+
+- type: !PartialOnly reagent
+  id: DemonsBlood
+  metabolisms: !Remove
+
+- type: !PartialOnly reagent
+  id: DevilsKiss
+  metabolisms: !Remove
+
+# Food
+
+# A cooked egg is as nourishing as a WD egg.
+- type: !PartialOnly reagent
+  id: EggCooked
+  metabolisms:
+    Food:
+      effects: !Clear
+      - !type:AdjustReagent
+        reagent: Protein
+        amount: 0.5
+
+# Biological
+
+# Quenches the thirst of everyone, including humans.
+- type: !PartialOnly reagent
+  id: Blood
+  metabolisms:
+    Drink:
+      effects: !Clear
+      - !type:SatiateThirst
+        factor: 1.5
+
+- type: !PartialOnly reagent
+  id: Slime
+  metabolisms:
+    Food:
+      effects: !Clear
+      - !type:SatiateHunger
+        factor: 1.5
+
+- type: !PartialOnly reagent
+  id: Ichor
+  metabolisms:
+    Drink:
+      effects: !Clear
+      - !type:SatiateThirst
+        factor: 1.5
+    # Dragon doesn't require airloss healing, so omnizine is still best for humans.
+    Medicine:
+      effects:
+      - !type:HealthChange
+        damage:
+          groups:
+            Burn: -5
+            Brute: -5
+            Toxin: -2
+          types:
+            Bloodloss: -5
+  plantMetabolism: !Clear
+  - !type:PlantAdjustWater
+    amount: 0.5
