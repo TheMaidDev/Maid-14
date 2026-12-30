@@ -73,6 +73,10 @@
   parent: BulletTrailLaser
   categories: [ HideSpawnMenu ]
   components:
+  - type: Projectile
+    damage:
+      types:
+        Heat: 35
   - type: BulletTrail
     scale: 0.11, 0.0
     gradient:
@@ -80,11 +84,15 @@
     - 1, 0, 0, 0
 
 - type: entity
-  name: laser bolt
+  name: pulse bolt
   id: BulletTrailPulse
   parent: BulletTrailLaser
   categories: [ HideSpawnMenu ]
   components:
+  - type: Projectile
+    damage:
+      types:
+        Heat: 35
   - type: BulletTrail
     scale: 0.10, 0.0
     gradient:
@@ -92,4 +100,41 @@
     - 0, 0, 1, 0
   - type: PointLight
     color: blue
+
+- type: entity
+  name: heavy pulse bolt
+  id: BulletTrailPulseHeavy
+  parent: BulletTrailPulse
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Heat: 35
+        Structural: 80
+
+- type: entity
+  name: light pulse bolt
+  id: BulletTrailPulseLight
+  parent: BulletTrailPulse
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Heat: 20
+        Blunt: 5
+
+- type: entity
+  name: stun pulse bolt
+  id: BulletTrailPulseStun
+  parent: BulletTrailPulse
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StaminaDamageOnCollide
+    damage: 80
+  - type: Projectile
+    damage:
+      types:
+        Heat: 0
 #Maid edit end
