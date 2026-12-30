@@ -34,6 +34,28 @@ public sealed class DepartmentButtonColorsTest
         ("Specific", DepartmentButtonStyles.Specific),
     ];
 
+    /// <summary>
+    /// Without a job the mind of the Inspector ghost role has no department, and the ghost menu shows it as unknown.
+    /// </summary>
+    [Test]
+    public async Task InspectorGhostRoleHasJob()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+
+        await server.WaitAssertion(() =>
+        {
+            var settings = server.ProtoMan.Index<Content.Shared.Humanoid.Prototypes.RandomHumanoidSettingsPrototype>("InspectorGear");
+            Assert.That(settings.Components, Is.Not.Null);
+            Assert.That(settings.Components!.TryGetValue("GhostRole", out var entry));
+            var ghostRole = (Content.Server.Ghost.Roles.Components.GhostRoleComponent) entry!.Component;
+            Assert.That(ghostRole.JobProto?.Id, Is.EqualTo("Inspector"));
+            Assert.That(server.ProtoMan.Index<DepartmentPrototype>("CentralCommand").Roles, Does.Contain(new ProtoId<JobPrototype>("Inspector")));
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
     [Test]
     public async Task GhostMenuIsColored()
     {
