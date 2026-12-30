@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: [ClothingHeadsetAlt, BaseSecurityContraband]
+  id: ClothingHeadsetAltBrigmedic
+  name: brigmedic over-ear headset
+  description: A headset that helps to hear the death cries.
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyMedical
+      - EncryptionKeySecurity
+      - EncryptionKeyCommon
+  - type: Sprite
+    sprite: _Maid/Clothing/Ears/Headsets/brigmedic_alt.rsi
+  - type: Clothing
+    sprite: _Maid/Clothing/Ears/Headsets/brigmedic_alt.rsi
