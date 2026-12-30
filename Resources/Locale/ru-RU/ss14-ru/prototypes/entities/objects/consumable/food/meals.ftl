@@ -1,6 +1,7 @@
 ent-FoodMealBase = { ent-FoodInjectableBase }
     .desc = Вкусное блюдо, приготовленное с любовью.
-ent-FoodMealPotatoLoaded = печёный картофель с начинкой
+# MAID WD name (was: печёный картофель с начинкой)
+ent-FoodMealPotatoLoaded = печеный картофель с начинкой
     .desc = Совершенно запечённый.
 ent-FoodMealFries = космический фри
     .desc = Они же французские фри, фри свободы, и т.д.
@@ -40,7 +41,8 @@ ent-FoodMealMilkape = молочная обезьяна
     .desc = Король густых джунглей.
 ent-FoodMealMemoryleek = лукотечка памяти
     .desc = Это должно освежить твою память.
-ent-DisgustingSweptSoup = солёно-сладкий мисо-кольный суп
+# MAID WD name (was: солёно-сладкий мисо-кольный суп)
+ent-DisgustingSweptSoup = солено-сладкий мисо-кольный суп
     .desc = Господи Иисусе.
 ent-FoodMealQueso = кесо
     .desc = Классический соус для обмакивания, с которым невозможно ошибиться.
@@ -48,7 +50,8 @@ ent-FoodMealSashimi = сашими
     .desc = Его вкус можно описать только как "экзотический". А отравления? Довольно частое явление.
 ent-FoodMealEnchiladas = энчилада
     .desc = Вива Ля Мексика!
-ent-FoodSaladWatermelonFruitBowl = фруктовый арбузный боул
+# MAID WD name (was: фруктовый арбузный боул)
+ent-FoodSaladWatermelonFruitBowl = ваза с фруктами из арбуза
     .desc = Единственный салат, в котором можно съесть миску.
 ent-FoodMealCornInButter = кукуруза в сливочном масле
     .desc = Маслянистенько.
