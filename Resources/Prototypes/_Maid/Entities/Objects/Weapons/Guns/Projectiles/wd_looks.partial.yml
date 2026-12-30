@@ -96,6 +96,18 @@
   - !Remove type: Trail
   - !Remove type: PointLight
 
+- type: !PartialOnly entity
+  id: ProjectileDeathBolt
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+    layers: !Clear
+    - state: bullet
+      shader: unshaded
+  - type: BulletTrail
+    enabled: false
+  - !Remove type: Trail
+
 # Projectiles that had no trail on WD
 
 - type: !PartialOnly entity
