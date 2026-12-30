@@ -1,0 +1,36 @@
+- type: entity
+  parent: BaseComputerAiAccess
+  id: ComputerCargoShuttle
+  name: cargo shuttle computer
+  description: Shows the orders the cargo shuttle brings on its next trip.
+  components:
+  - type: Sprite
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      state: supply
+    - map: ["computerLayerKeys"]
+      state: tech_key
+    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+      state: generic_panel_open
+  - type: CargoShuttleConsole
+  - type: ActivatableUI
+    key: enum.CargoConsoleUiKey.Shuttle
+  - type: UserInterface
+    interfaces:
+      enum.CargoConsoleUiKey.Shuttle:
+        type: CargoShuttleConsoleBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: Computer
+    board: CargoShuttleComputerCircuitboard
+  - type: PointLight
+    radius: 1.5
+    energy: 1.6
+    color: "#b89f25"
+  - type: GuideHelp
+    guides:
+    - Cargo

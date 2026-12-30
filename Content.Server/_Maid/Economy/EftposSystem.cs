@@ -30,6 +30,7 @@ public sealed class EftposSystem : EntitySystem
             || ent.Comp.BankAccountId is not { } receiver
             || ent.Comp.Amount <= 0
             || !TryComp<BankCardComponent>(args.Used, out var bankCard)
+            || bankCard.CommandBudgetCard
             || bankCard.AccountId is not { } payer
             || payer == receiver)
             return;

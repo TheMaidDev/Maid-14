@@ -170,6 +170,7 @@ namespace Content.Client.Cargo.BUI
             _menu.ProductCatalogue = cState.Products;
 
             _menu?.UpdateStation(station);
+            _menu?.UpdateCargoCapacity(OrderCount, OrderCapacity); // MAID wd cargo delivery
             Populate(cState.Orders);
         }
 

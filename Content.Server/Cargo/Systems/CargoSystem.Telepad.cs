@@ -79,13 +79,15 @@ public sealed partial class CargoSystem
     private void InitializeTelepad()
     {
         SubscribeLocalEvent<CargoTelepadComponent, ComponentInit>(OnInit);
-        SubscribeLocalEvent<CargoTelepadComponent, ComponentShutdown>(OnShutdown);
+        // SubscribeLocalEvent<CargoTelepadComponent, ComponentShutdown>(OnShutdown); // MAID wd cargo delivery
         SubscribeLocalEvent<CargoTelepadComponent, PowerChangedEvent>(OnTelepadPowerChange);
         // Shouldn't need re-anchored event
         SubscribeLocalEvent<CargoTelepadComponent, AnchorStateChangedEvent>(OnTelepadAnchorChange);
-        SubscribeLocalEvent<FulfillCargoOrderEvent>(OnTelepadFulfillCargoOrder);
+        // SubscribeLocalEvent<FulfillCargoOrderEvent>(OnTelepadFulfillCargoOrder); // MAID wd cargo delivery
     }
 
+    // MAID BEGIN wd cargo delivery
+    /*
     private void OnTelepadFulfillCargoOrder(ref FulfillCargoOrderEvent args)
     {
         if (args.Handled) // MAID trade shuttle
@@ -117,6 +119,8 @@ public sealed partial class CargoSystem
             return;
         }
     }
+    */
+    // MAID END wd cargo delivery
 
     private bool TryGetLinkedConsole(Entity<CargoTelepadComponent> ent,
         [NotNullWhen(true)] out Entity<CargoOrderConsoleComponent>? console)
@@ -160,6 +164,8 @@ public sealed partial class CargoSystem
                 continue;
             }
 
+            // MAID BEGIN wd cargo delivery
+            /*
             if (comp.CurrentOrders.Count == 0 || !TryGetLinkedConsole((uid, comp), out var console))
             {
                 comp.Accumulator += comp.Delay;
@@ -169,12 +175,30 @@ public sealed partial class CargoSystem
             var currentOrder = comp.CurrentOrders.First();
             if (FulfillOrder(currentOrder, console.Value.Comp.Account, xform.Coordinates, comp.PrinterOutput))
             {
+            */
+            if (!this.IsPowered(uid, EntityManager) ||
+                !TryGetLinkedConsole((uid, comp), out var console) ||
+                _station.GetOwningStation(console.Value) is not { } station ||
+                !TryComp<StationCargoOrderDatabaseComponent>(station, out var orderDatabase))
+            {
+                comp.Accumulator += comp.Delay;
+                continue;
+            }
+
+            if (FulfillNextApprovedOrder((station, orderDatabase), xform.Coordinates, comp.PrinterOutput))
+            {
+            // MAID END wd cargo delivery
                 _audio.PlayPvs(_audio.ResolveSound(comp.TeleportSound), uid, AudioParams.Default.WithVolume(-8f));
 
+                // MAID BEGIN wd cargo delivery
+                /*
                 if (_station.GetOwningStation(uid) is { } station)
                     UpdateOrders(station);
 
                 comp.CurrentOrders.Remove(currentOrder);
+                */
+                UpdateOrders(station);
+                // MAID END wd cargo delivery
                 comp.CurrentState = CargoTelepadState.Teleporting;
                 _appearance.SetData(uid, CargoTelepadVisuals.State, CargoTelepadState.Teleporting, appearance);
             }
@@ -188,6 +212,8 @@ public sealed partial class CargoSystem
         _linker.EnsureSinkPorts(uid, telepad.ReceiverPort);
     }
 
+    // MAID BEGIN wd cargo delivery
+    /*
     private void OnShutdown(Entity<CargoTelepadComponent> ent, ref ComponentShutdown args)
     {
         if (ent.Comp.CurrentOrders.Count == 0)
@@ -213,6 +239,8 @@ public sealed partial class CargoSystem
             TryFulfillOrder((station, data), console.Value.Comp.Account, order, db);
         }
     }
+    */
+    // MAID END wd cargo delivery
 
     private void SetEnabled(EntityUid uid, CargoTelepadComponent component, ApcPowerReceiverComponent? receiver = null,
         TransformComponent? xform = null)

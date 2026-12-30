@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseComputer
   id: ComputerTradeShuttleConsole
-  name: trade shuttle console
-  description: Used to control and call the trade shuttle.
+  name: cargo shuttle dispatch console
+  description: Sends the cargo shuttle for the orders and calls it back to the station.
   components:
   - type: Sprite
     layers:

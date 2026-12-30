@@ -154,7 +154,7 @@
     children:
     - id: BoxFolderQmClipboard
     - id: CargoRequestComputerCircuitboard
-    #    - id: CargoShuttleComputerCircuitboard
+    - id: CargoShuttleComputerCircuitboard # MAID wd cargo delivery
     - id: CargoShuttleConsoleCircuitboard
     - id: SalvageShuttleConsoleCircuitboard
     - id: CargoBountyComputerCircuitboard
@@ -242,6 +242,8 @@
     - id: JetpackCaptainFilled
     - id: MedalCase
     - id: ClothingHeadsetAltCommand
+    - id: CommandBudgetCard
+    - id: CommandBudgetPinPaper
 # Maid edit end
 
 # No laser table + Laser table
@@ -263,6 +265,8 @@
     - id: RubberStampCaptain
     - id: JetpackCaptainFilled
     - id: MedalCase
+    - id: CommandBudgetCard
+    - id: CommandBudgetPinPaper
     # Maid edit end
     - id: WeaponAntiqueLaser
     - id: WeaponEgun # MAID

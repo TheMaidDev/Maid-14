@@ -296,7 +296,12 @@ namespace Content.Server.Cargo.Systems
                 return;
             }
 
+            // MAID BEGIN wd cargo delivery
+            /*
             var amount = GetOutstandingOrderCount((station.Value, orderDatabase), order.Account);
+            */
+            var amount = GetOutstandingOrderCount((station.Value, orderDatabase), component.Account);
+            // MAID END wd cargo delivery
             var capacity = orderDatabase.Capacity;
 
             // Too many orders, avoid them getting spammed in the UI.
@@ -347,6 +352,8 @@ namespace Content.Server.Cargo.Systems
                 }
             }
 
+            // MAID BEGIN wd cargo delivery
+            /*
             var ev = new FulfillCargoOrderEvent((station.Value, stationData), order, (uid, component));
             RaiseLocalEvent(ref ev);
             ev.FulfillmentEntity ??= station.Value;
@@ -362,6 +369,8 @@ namespace Content.Server.Cargo.Systems
                     return;
                 }
             }
+            */
+            // MAID END wd cargo delivery
 
             // GoobStation - cooldown on Cargo Orders (specifically gamba)
             if (order.Cooldown > 0)
@@ -388,18 +397,20 @@ namespace Content.Server.Cargo.Systems
                     _radio.SendRadioMessage(uid, message, CargoOrderConsoleComponent.BaseAnnouncementChannel, uid, escapeMarkup: false);
             }
 
-            ConsolePopup(args.Actor, Loc.GetString("cargo-console-trade-station", ("destination", MetaData(ev.FulfillmentEntity.Value).EntityName)));
+            ConsolePopup(args.Actor, Loc.GetString("cargo-console-trade-station", ("destination", MetaData(station.Value).EntityName))); // MAID wd cargo delivery
 
             // Log order approval
             _adminLogger.Add(LogType.Action,
                 LogImpact.Low,
                 $"{ToPrettyString(player):user} approved order [orderId:{order.OrderId}, quantity:{order.OrderQuantity}, product:{order.ProductId}, requester:{order.Requester}, reason:{order.Reason}] on account {order.Account} with balance at {accountBalance}");
 
-            orderDatabase.Orders[component.Account].Remove(order);
+            // orderDatabase.Orders[component.Account].Remove(order); // MAID wd cargo delivery
             UpdateBankAccount((station.Value, bank), -cost, order.Account);
             UpdateOrders(station.Value);
         }
 
+        // MAID BEGIN wd cargo delivery
+        /*
         private EntityUid? TryFulfillOrder(Entity<StationDataComponent> stationData, ProtoId<CargoAccountPrototype> account, CargoOrderData order, StationCargoOrderDatabaseComponent orderDatabase)
         {
             // No slots at the trade station
@@ -447,6 +458,8 @@ namespace Content.Server.Cargo.Systems
                 ents.Add(gridUid);
             }
         }
+        */
+        // MAID END wd cargo delivery
 
         private void OnRemoveOrderMessage(EntityUid uid, CargoOrderConsoleComponent component, CargoConsoleRemoveOrderMessage args)
         {
@@ -457,6 +470,11 @@ namespace Content.Server.Cargo.Systems
 
             if (!TryGetOrderDatabase(station, out var orderDatabase))
                 return;
+
+            // MAID BEGIN wd cargo delivery
+            if (orderDatabase.Orders[component.Account].Any(order => order.OrderId == args.OrderId && order.Approved))
+                return;
+            // MAID END wd cargo delivery
 
             RemoveOrder(station.Value, component.Account, args.OrderId, orderDatabase);
         }
@@ -663,6 +681,8 @@ namespace Content.Server.Cargo.Systems
 
                 UpdateOrderState(uid, station);
             }
+
+            UpdateShuttleConsoles(dbUid); // MAID wd cargo delivery
         }
 
         public bool AddAndApproveOrder(
@@ -695,7 +715,7 @@ namespace Content.Server.Cargo.Systems
                 $"AddAndApproveOrder {description} added order [orderId:{order.OrderId}, quantity:{order.OrderQuantity}, product:{order.ProductId}, requester:{order.Requester}, reason:{order.Reason}]");
 
             // Add it to the list
-            return TryAddOrder(dbUid, account, order, component) && TryFulfillOrder(stationData, account, order, component).HasValue;
+            return TryAddOrder(dbUid, account, order, component); // MAID wd cargo delivery
         }
 
         public bool TryAddOrder(EntityUid dbUid, ProtoId<CargoAccountPrototype> account, CargoOrderData data, StationCargoOrderDatabaseComponent component)

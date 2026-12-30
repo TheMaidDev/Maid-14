@@ -1,21 +1,11 @@
-using System.Numerics;
 using Content.Server.Cargo.Components;
 using Content.Server.Cargo.Systems;
-using Content.Server.Paper;
-using Content.Server.Station.Components;
 using Content.Shared._Maid.TradeShuttleConsole;
-using Content.Shared.Cargo;
 using Content.Shared.Cargo.Components;
 using Content.Shared.Cargo.Prototypes;
 using Content.Shared.CCVar;
-using Content.Shared.Containers.ItemSlots;
-using Content.Shared.Labels.Components;
 using Content.Shared.Mobs.Components;
-using Content.Shared.Paper;
-using Robust.Server.GameObjects;
-using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Utility;
 
 namespace Content.Server._Maid.TradeShuttleConsole;
 
@@ -25,10 +15,6 @@ public sealed partial class TradeShuttleConsoleSystem
 {
     [Dependency] private readonly PricingSystem _pricing = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly PaperSystem _paperSystem = default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly ItemSlotsSystem _itemSlots = default!;
 
     private EntityQuery<TransformComponent> transformQuery;
     private EntityQuery<MobStateComponent> _mobQuery;
@@ -42,21 +28,6 @@ public sealed partial class TradeShuttleConsoleSystem
         transformQuery = GetEntityQuery<TransformComponent>();
         _mobQuery = GetEntityQuery<MobStateComponent>();
         _blacklistQuery = GetEntityQuery<CargoSellBlacklistComponent>();
-
-        SubscribeLocalEvent<FulfillCargoOrderEvent>(OnFulfillCargoOrder);
-    }
-
-    private void OnFulfillCargoOrder(ref FulfillCargoOrderEvent args)
-    {
-        if (args.Handled)
-            return;
-
-        if (!TryComp<AttachedTradeMapComponent>(args.Station, out var tradeMapComp))
-            return;
-
-        tradeMapComp.ApprovedOrders.Add(args.Order);
-        args.Handled = true;
-        args.FulfillmentEntity = args.Station;
     }
 
     private void SellSoldThings(Entity<TradeShuttleComponent> ent)
@@ -176,56 +147,6 @@ public sealed partial class TradeShuttleConsoleSystem
         return true;
     }
 
-    private void FillBoughtThings(Entity<TradeShuttleComponent> ent)
-    {
-        if (!TryComp<TradeMapComponent>(Transform(ent).MapUid, out var tradeMap) || !tradeMap.AttachedStation.IsValid())
-            return;
-
-        var station = tradeMap.AttachedStation;
-        if (!TryComp<AttachedTradeMapComponent>(station, out var attachedTradeMap) || attachedTradeMap.ApprovedOrders.Count == 0)
-            return;
-
-        EntProtoId printerOutput = "PaperCargoInvoice";
-        if (TryComp<StationCargoOrderDatabaseComponent>(station, out var orderDb))
-            printerOutput = orderDb.PrinterOutput;
-        var buyPallets = GetCargoPallets(ent.Owner, BuySellType.All);
-        _random.Shuffle(buyPallets);
-
-        var freePallets = GetFreeCargoPallets(ent.Owner, buyPallets);
-
-        if (freePallets.Count == 0)
-            return;
-
-        var palletIndex = 0;
-        var fulfilledCount = 0;
-
-        foreach (var orderData in attachedTradeMap.ApprovedOrders)
-        {
-            if (palletIndex >= freePallets.Count)
-                break;
-
-            while (orderData.NumDispatched < orderData.OrderQuantity && palletIndex < freePallets.Count)
-            {
-                var pad = freePallets[palletIndex++];
-                var coords = new EntityCoordinates(ent.Owner, pad.Transform.LocalPosition);
-                if (FulfillOrder(orderData, orderData.Account, coords, printerOutput))
-                {
-                    orderData.NumDispatched++;
-                }
-            }
-
-            if (orderData.NumDispatched < orderData.OrderQuantity)
-                break;
-
-            fulfilledCount++;
-        }
-
-        if (fulfilledCount > 0)
-        {
-            attachedTradeMap.ApprovedOrders.RemoveRange(0, fulfilledCount);
-        }
-    }
-
     private List<(EntityUid Entity, CargoPalletComponent Component, TransformComponent PalletXform)> GetCargoPallets(EntityUid gridUid, BuySellType requestType = BuySellType.All)
     {
         _pads.Clear();
@@ -245,63 +166,5 @@ public sealed partial class TradeShuttleConsoleSystem
         }
 
         return _pads;
-    }
-
-    private List<(EntityUid Entity, CargoPalletComponent Component, TransformComponent Transform)>
-        GetFreeCargoPallets(EntityUid gridUid,
-            List<(EntityUid Entity, CargoPalletComponent Component, TransformComponent Transform)> pallets)
-    {
-        var outList = new List<(EntityUid Entity, CargoPalletComponent Component, TransformComponent Transform)>();
-
-        foreach (var pallet in pallets)
-        {
-            var aabb = _lookup.GetAABBNoContainer(pallet.Entity, pallet.Transform.LocalPosition, pallet.Transform.LocalRotation);
-
-            if (_lookup.AnyLocalEntitiesIntersecting(gridUid, aabb, LookupFlags.Dynamic))
-                continue;
-
-            outList.Add(pallet);
-        }
-
-        return outList;
-    }
-
-    private bool FulfillOrder(CargoOrderData order, ProtoId<CargoAccountPrototype> account, EntityCoordinates spawn, string? paperProto)
-    {
-        // Create the item itself
-        var item = Spawn(order.ProductId, spawn);
-
-        // Ensure the item doesn't start anchored
-        _transform.Unanchor(item, Transform(item));
-
-        // Create a sheet of paper to write the order details on
-        var printed = Spawn(paperProto, spawn);
-        if (TryComp<PaperComponent>(printed, out var paper))
-        {
-            // fill in the order data
-            var val = Loc.GetString("cargo-console-paper-print-name", ("orderNumber", order.OrderId));
-            _metaData.SetEntityName(printed, val);
-
-            var accountProto = _prototypeManager.Index(account);
-            _paperSystem.SetContent((printed, paper),
-                Loc.GetString(
-                    "cargo-console-paper-print-text",
-                    ("orderNumber", order.OrderId),
-                    ("itemName", MetaData(item).EntityName),
-                    ("orderQuantity", order.OrderQuantity),
-                    ("requester", order.Requester),
-                    ("reason", string.IsNullOrWhiteSpace(order.Reason) ? Loc.GetString("cargo-console-paper-reason-default") : order.Reason),
-                    ("account", Loc.GetString(accountProto.Name)),
-                    ("accountcode", Loc.GetString(accountProto.Code)),
-                    ("approver", string.IsNullOrWhiteSpace(order.Approver) ? Loc.GetString("cargo-console-paper-approver-default") : order.Approver)));
-
-            // attempt to attach the label to the item
-            if (TryComp<PaperLabelComponent>(item, out var label))
-            {
-                _itemSlots.TryInsert(item, label.LabelSlot, printed, null);
-            }
-        }
-
-        return true;
     }
 }

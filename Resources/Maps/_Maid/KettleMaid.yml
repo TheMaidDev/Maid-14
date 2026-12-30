@@ -68494,6 +68494,13 @@ entities:
       parent: 2
       rot: 1.5707963267948966 rad
       pos: 45.5,13.5
+- proto: ComputerCargoShuttle
+  entities:
+  - uid: 10170
+    components:
+    - type: Transform
+      parent: 2
+      pos: 46.5,30.5
 - proto: ComputerComms
   entities:
   - uid: 10139
@@ -68700,11 +68707,6 @@ entities:
       pos: 22.5,87.5
 - proto: ComputerShuttleCargo
   entities:
-  - uid: 10170
-    components:
-    - type: Transform
-      parent: 2
-      pos: 46.5,30.5
   - uid: 10171
     components:
     - type: Transform

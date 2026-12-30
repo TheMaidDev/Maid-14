@@ -1,14 +1,17 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Server.Access.Systems;
+using Content.Server.Cargo.Systems;
 using Content.Server.CartridgeLoader;
 using Content.Server.Chat.Systems;
 using Content.Server.GameTicking;
 using Content.Server.GameTicking.Events;
 using Content.Server.Roles;
 using Content.Server.Roles.Jobs;
+using Content.Server.Station.Systems;
 using Content.Shared._Maid.CVars;
 using Content.Shared._Maid.Economy;
+using Content.Shared.Cargo.Components;
 using Content.Shared.GameTicking;
 using Content.Shared.Inventory;
 using Content.Shared.Mind;
@@ -28,6 +31,7 @@ namespace Content.Server._Maid.Economy;
 public sealed class BankAccountSystem : EntitySystem
 {
     [Dependency] private readonly BankCartridgeSystem _bankCartridge = default!;
+    [Dependency] private readonly CargoSystem _cargo = default!;
     [Dependency] private readonly CartridgeLoaderSystem _cartridgeLoader = default!;
     [Dependency] private readonly ChatSystem _chat = default!;
     [Dependency] private readonly GameTicker _gameTicker = default!;
@@ -41,6 +45,7 @@ public sealed class BankAccountSystem : EntitySystem
     [Dependency] private readonly JobSystem _job = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
     [Dependency] private readonly SharedMindSystem _mind = default!;
+    [Dependency] private readonly StationSystem _station = default!;
 
     private static readonly ProtoId<SalaryPrototype> Salaries = "Salaries";
 
@@ -93,9 +98,39 @@ public sealed class BankAccountSystem : EntitySystem
         return _accounts.TryGetValue(accountId, out account);
     }
 
+    /// <summary>
+    /// Gets the account of the station budget, creates it if the station doesn't have one yet.
+    /// </summary>
+    public bool TryGetBudgetAccount(EntityUid uid, [NotNullWhen(true)] out BankAccount? account)
+    {
+        account = null;
+
+        if (_station.GetOwningStation(uid) is not { } station || !HasComp<StationBankAccountComponent>(station))
+            return false;
+
+        account = _accounts.Values.FirstOrDefault(existing => existing.BudgetStation == station);
+        if (account != null)
+            return true;
+
+        account = CreateAccount();
+        account.BudgetStation = station;
+        account.Name = Loc.GetString("command-budget");
+        return true;
+    }
+
     public int GetBalance(int accountId)
     {
-        return TryGetAccount(accountId, out var account) ? account.Balance : 0;
+        return TryGetAccount(accountId, out var account) ? GetBalance(account) : 0;
+    }
+
+    private int GetBalance(BankAccount account)
+    {
+        if (account.BudgetStation == null)
+            return account.Balance;
+
+        return TryComp<StationBankAccountComponent>(account.BudgetStation, out var budget)
+            ? _cargo.GetBalanceFromAccount((account.BudgetStation.Value, budget), budget.PrimaryAccount)
+            : 0;
     }
 
     /// <summary>
@@ -103,8 +138,17 @@ public sealed class BankAccountSystem : EntitySystem
     /// </summary>
     public bool TryChangeBalance(int accountId, int amount)
     {
-        if (!TryGetAccount(accountId, out var account) || account.Balance + amount < 0)
+        if (!TryGetAccount(accountId, out var account) || GetBalance(account) + amount < 0)
             return false;
+
+        if (account.BudgetStation != null)
+        {
+            if (!TryComp<StationBankAccountComponent>(account.BudgetStation, out var budget))
+                return false;
+
+            _cargo.UpdateBankAccount((account.BudgetStation.Value, budget), amount, budget.PrimaryAccount);
+            return true;
+        }
 
         account.Balance += amount;
 
@@ -133,7 +177,9 @@ public sealed class BankAccountSystem : EntitySystem
 
     private void OnCardStartup(Entity<BankCardComponent> ent, ref ComponentStartup args)
     {
-        var account = CreateAccount(ent.Comp.AccountId, ent.Comp.StartingBalance);
+        if (!ent.Comp.CommandBudgetCard || !TryGetBudgetAccount(ent, out var account))
+            account = CreateAccount(ent.Comp.AccountId, ent.Comp.StartingBalance);
+
         ent.Comp.AccountId = account.AccountId;
         Dirty(ent);
     }
