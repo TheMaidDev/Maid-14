@@ -8,10 +8,27 @@
     damage:
       types:
         Heat: 23
+  - type: Sprite
+    layers:
+    - state: heavylaser
+      visible: false
+  - type: Ammo
+    muzzleFlash: null
+  - type: BulletTrail
+    enabled: true
+    splineIteratorType: Linear
+    scale: 0.05, 0.0
+    lifetime: 0.1
+    randomWalk: 0.001, 0.001
+    gravity: 0, 0
+    gradient:
+    - 1, 0, 0, 1
+    - 1, 0, 0, 0
+    optionsConcealable: false
   - type: PointLight
-    radius: 1.4
+    radius: 3.5
     color: red
-    energy: 0.7
+    energy: 1
 #Maid edit start
 #  - type: Trail
 #    color: "#FF0033DD"
@@ -42,4 +59,37 @@
         Heat: 10
         Radiation: 10
         Ion: 15
+  - type: BulletTrail
+    scale: 0.11, 0.0
+    gradient:
+    - 0, 1, 0, 1
+    - 0, 1, 0, 0
+  - type: PointLight
+    color: green
+
+- type: entity
+  name: laser bolt
+  id: BulletTrailLaserHeavy
+  parent: BulletTrailLaser
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BulletTrail
+    scale: 0.11, 0.0
+    gradient:
+    - 1, 0, 0, 1
+    - 1, 0, 0, 0
+
+- type: entity
+  name: laser bolt
+  id: BulletTrailPulse
+  parent: BulletTrailLaser
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BulletTrail
+    scale: 0.10, 0.0
+    gradient:
+    - 0, 0, 1, 1
+    - 0, 0, 1, 0
+  - type: PointLight
+    color: blue
 #Maid edit end

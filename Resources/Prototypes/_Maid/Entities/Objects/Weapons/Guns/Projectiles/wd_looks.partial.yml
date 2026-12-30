@@ -1,0 +1,165 @@
+# Looks of projectiles as on WD: sprites and trails
+
+- type: !PartialOnly entity
+  id: BaseBullet
+  components:
+  - type: BulletTrail
+    scale: 0.05, 0.0
+    lifetime: 1
+
+- type: !PartialOnly entity
+  id: EmitterBolt
+  components:
+  - type: Sprite
+    sprite: _Maid/Structures/Power/Generation/Singularity/emitter.rsi
+
+# Disabler bolts
+
+- type: !PartialOnly entity
+  id: BulletDisabler
+  components:
+  - type: Sprite
+    sprite: _Maid/Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
+
+- type: !PartialOnly entity
+  id: BulletDisablerPractice
+  components:
+  - type: Sprite
+    sprite: _Maid/Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
+
+- type: !PartialOnly entity
+  id: BulletDisablerSmg
+  components:
+  - type: Sprite
+    sprite: _Maid/Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
+
+- type: !PartialOnly entity
+  id: BulletEnergyTurretDisabler
+  components:
+  - type: Sprite
+    sprite: _Maid/Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
+
+- type: !PartialOnly entity
+  id: RifleBulletEnergyGunDisabler
+  components:
+  - type: Sprite
+    sprite: _Maid/Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
+
+- type: !PartialOnly entity
+  id: WatcherBolt
+  components:
+  - type: Sprite
+    sprite: _Maid/Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
+
+# Magic
+
+- type: !PartialOnly entity
+  id: ProjectilePolyboltBase
+  components:
+  - type: Sprite
+    layers: !Clear
+    - state: spell
+      color: '#00FF00'
+  - type: BulletTrail
+    enabled: false
+  - !Remove type: Trail
+
+- type: !PartialOnly entity
+  id: ProjectileHealingBolt
+  components:
+  - type: Sprite
+    layers: !Clear
+    - state: spell
+      color: white
+  - type: BulletTrail
+    enabled: false
+  - !Remove type: Trail
+
+- type: !PartialOnly entity
+  id: ProjectileMagicMissile
+  components:
+  - type: Sprite
+    layers: !Clear
+    - state: spell
+      color: pink
+  - type: BulletTrail
+    randomWalk: 0.1, 0.001
+    gravity: 0.0, 0.0
+    gradient: !Clear
+    - 1, 0, 0, 1
+    - 1, 1, 0, 0.85
+    - 0, 1, 0, 0.7
+    - 0, 1, 1, 0.55
+    - 0, 0, 1, 0.4
+    - 1, 0, 1, 0.25
+    - 1, 0, 0, 0.1
+  - !Remove type: Trail
+  - !Remove type: PointLight
+
+# Projectiles that had no trail on WD
+
+- type: !PartialOnly entity
+  id: ProjectileFireball
+  components:
+  - type: BulletTrail
+    enabled: false
+
+- type: !PartialOnly entity
+  id: ProjectileIcicle
+  components:
+  - type: BulletTrail
+    enabled: false
+
+- type: !PartialOnly entity
+  id: BulletInstakillMagic
+  components:
+  - type: BulletTrail
+    enabled: false
+
+- type: !PartialOnly entity
+  id: BulletCap
+  components:
+  - type: BulletTrail
+    enabled: false
+
+- type: !PartialOnly entity
+  id: BulletAcid
+  components:
+  - type: BulletTrail
+    enabled: false
+
+- type: !PartialOnly entity
+  id: BulletCannonBall
+  components:
+  - type: BulletTrail
+    enabled: false
+
+- type: !PartialOnly entity
+  id: ParticlesProjectile
+  components:
+  - type: BulletTrail
+    enabled: false
+
+- type: !PartialOnly entity
+  id: AntiParticlesProjectile
+  components:
+  - type: BulletTrail
+    enabled: false
+
+- type: !PartialOnly entity
+  id: BulletKinetic
+  components:
+  - type: BulletTrail
+    enabled: false
+
+- type: !PartialOnly entity
+  id: BulletKineticShuttle
+  components:
+  - type: BulletTrail
+    enabled: false
+
+- type: !PartialOnly entity
+  id: BulletCharge
+  components:
+  - type: BulletTrail
+    enabled: false
