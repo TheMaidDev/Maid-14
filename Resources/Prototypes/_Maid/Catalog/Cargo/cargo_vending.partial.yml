@@ -1,6 +1,6 @@
 - type: !PartialOnly cargoProduct
   id: CrateVendingMachineRestockBooze
-  cost: 9000
+  cost: 10700
 
 - type: !PartialOnly cargoProduct
   id: CrateVendingMachineRestockClothes
@@ -49,3 +49,11 @@
 - type: !PartialOnly cargoProduct
   id: CrateVendingMachineRestockDonut
   cost: 2000
+
+- type: !PartialOnly cargoProduct
+  id: CrateVendingMachineRestockChefvend
+  cost: 900
+
+- type: !PartialOnly cargoProduct
+  id: CrateVendingMachineRestockCondimentStation
+  cost: 450

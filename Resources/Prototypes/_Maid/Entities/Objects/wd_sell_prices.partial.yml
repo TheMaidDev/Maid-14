@@ -1,0 +1,276 @@
+# Sale prices of the WD build of 30.11.2023
+- type: !PartialOnly entity
+  id: DrinkBase
+  components:
+  - type: StaticPrice
+    price: 30
+
+- type: !PartialOnly entity
+  id: DrinkBottlePlasticBaseFull
+  components:
+  - type: StaticPrice
+    price: 80
+
+- type: !PartialOnly entity
+  id: DrinkBottlePlasticSmallBaseFull
+  components:
+  - type: StaticPrice
+    price: 80
+
+- type: !PartialOnly entity
+  id: DrinkCartonBaseFull
+  components:
+  - type: StaticPrice
+    price: 80
+
+- type: !PartialOnly entity
+  id: DrinkCanBaseFull
+  components:
+  - type: StaticPrice
+    price: 20
+
+- type: !PartialOnly entity
+  id: DrinkBaseCup
+  components:
+  - type: StaticPrice
+    price: 20
+
+- type: !PartialOnly entity
+  id: BaseFoodCondiment
+  components:
+  - type: StaticPrice
+    price: 5
+
+- type: !PartialOnly entity
+  id: BaseSmokable
+  components:
+  - type: StaticPrice
+    price: 5
+
+- type: !PartialOnly entity
+  id: BaseSmokingPipe
+  components:
+  - type: StaticPrice
+    price: 20
+
+- type: !PartialOnly entity
+  id: CigarGold
+  components:
+  - type: StaticPrice
+    price: 10
+
+- type: !PartialOnly entity
+  id: BaseVape
+  components:
+  - type: StaticPrice
+    price: 20
+
+- type: !PartialOnly entity
+  id: CigPackBase
+  components:
+  - type: StaticPrice
+    price: 10
+
+- type: !PartialOnly entity
+  id: CigarCase
+  components:
+  - type: StaticPrice
+    price: 40
+
+- type: !PartialOnly entity
+  id: CigarGoldCase
+  components:
+  - type: StaticPrice
+    price: 80
+
+- type: !PartialOnly entity
+  id: PackPaperRolling
+  components:
+  - type: StaticPrice
+    price: 5
+
+- type: !PartialOnly entity
+  id: PackPaperRollingFilters
+  components:
+  - type: StaticPrice
+    price: 5
+
+- type: !PartialOnly entity
+  id: CheapLighter
+  components:
+  - type: StaticPrice
+    price: 5
+
+- type: !PartialOnly entity
+  id: Lighter
+  components:
+  - type: StaticPrice
+    price: 10
+
+- type: !PartialOnly entity
+  id: Matchbox
+  components:
+  - type: StaticPrice
+    price: 5
+
+- type: !PartialOnly entity
+  id: DrinkRamen
+  components:
+  - type: StaticPrice
+    price: 30
+
+- type: !PartialOnly entity
+  id: DrinkHellRamen
+  components:
+  - type: StaticPrice
+    price: 30
+
+- type: !PartialOnly entity
+  id: FoodDonutPoison
+  components:
+  - type: StaticPrice
+    price: 10
+
+- type: !PartialOnly entity
+  id: BoxMouthSwab
+  components:
+  - type: StaticPrice
+    price: 10
+
+- type: !PartialOnly entity
+  id: OrganSlimeLungs
+  components:
+  - type: StaticPrice
+    price: 20
+
+# No sale price: inherits a drink, but WD did not buy buckets, and jugs only refill the dispensers
+- type: !PartialOnly entity
+  id: Bucket
+  components:
+  - type: StaticPrice
+    price: 0
+
+- type: !PartialOnly entity
+  id: BorgBucket
+  components:
+  - type: StaticPrice
+    price: 0
+
+- type: !PartialOnly entity
+  id: DrinkSugarJug
+  components:
+  - type: StaticPrice
+    price: 0
+
+- type: !PartialOnly entity
+  id: DrinkLemonLimeJug
+  components:
+  - type: StaticPrice
+    price: 0
+
+- type: !PartialOnly entity
+  id: DrinkMeadJug
+  components:
+  - type: StaticPrice
+    price: 0
+
+- type: !PartialOnly entity
+  id: DrinkIceJug
+  components:
+  - type: StaticPrice
+    price: 0
+
+- type: !PartialOnly entity
+  id: DrinkCoconutWaterJug
+  components:
+  - type: StaticPrice
+    price: 0
+
+- type: !PartialOnly entity
+  id: DrinkCoffeeJug
+  components:
+  - type: StaticPrice
+    price: 0
+
+- type: !PartialOnly entity
+  id: DrinkTeaJug
+  components:
+  - type: StaticPrice
+    price: 0
+
+- type: !PartialOnly entity
+  id: DrinkGreenTeaJug
+  components:
+  - type: StaticPrice
+    price: 0
+
+- type: !PartialOnly entity
+  id: DrinkIcedTeaJug
+  components:
+  - type: StaticPrice
+    price: 0
+
+- type: !PartialOnly entity
+  id: DrinkDrGibbJug
+  components:
+  - type: StaticPrice
+    price: 0
+
+- type: !PartialOnly entity
+  id: DrinkRootBeerJug
+  components:
+  - type: StaticPrice
+    price: 0
+
+- type: !PartialOnly entity
+  id: DrinkWaterMelonJuiceJug
+  components:
+  - type: StaticPrice
+    price: 0
+
+- type: !PartialOnly entity
+  id: DrinkEnergyDrinkJug
+  components:
+  - type: StaticPrice
+    price: 0
+
+- type: !PartialOnly entity
+  id: CustomDrinkJug
+  components:
+  - type: StaticPrice
+    price: 0
+
+- type: !PartialOnly entity
+  id: BaseEmagDispenserJug
+  components:
+  - type: StaticPrice
+    price: 0
+
+# Materials cost more than on WD, so these things hold less of them, otherwise recycling would pay better than selling
+- type: !PartialOnly entity
+  id: FlaskBase
+  components:
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 200
+
+- type: !PartialOnly entity
+  id: Pitcher
+  components:
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 200
+
+- type: !PartialOnly entity
+  id: BaseFoodCondimentBottle
+  components:
+  - type: PhysicalComposition
+    materialComposition:
+      Glass: 33
+
+- type: !PartialOnly entity
+  id: BaseFoodCondimentPacket
+  components:
+  - type: PhysicalComposition
+    materialComposition:
+      Plastic: 25
