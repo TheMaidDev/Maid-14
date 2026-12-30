@@ -301,7 +301,16 @@ public sealed partial class SleepingSystem : EntitySystem
         if (args.NewMobState == MobState.Dead)
         {
             RemComp<SpamEmitSoundComponent>(ent);
+            // MAID BEGIN death ends sleep properly
+            /*
             RemComp<SleepingComponent>(ent);
+            */
+            var wakeAction = ent.Comp.WakeAction;
+            RemComp<SleepingComponent>(ent);
+            _actionsSystem.RemoveAction(ent.Owner, wakeAction);
+            _stun.TryUnstun(ent.Owner);
+            _blindableSystem.UpdateIsBlind(ent.Owner);
+            // MAID END death ends sleep properly
             return;
         }
         if (TryComp<SpamEmitSoundComponent>(ent, out var spam))
