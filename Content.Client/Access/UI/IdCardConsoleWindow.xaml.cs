@@ -101,7 +101,28 @@ namespace Content.Client.Access.UI
             };
             JobTitleSaveButton.OnPressed += _ => SubmitData();
             // Goobstation Start
-            SearchLineEdit.OnTextChanged += args => _accessButtons.Filter(args.Text.Trim()); // Maid edit
+            // Maid edit start: accesses are in department columns, so the search hides buttons instead of moving them
+            /*
+            SearchLineEdit.OnTextChanged += args =>
+            {
+                var query = args.Text.Trim();
+                var containerChild = AccessLevelControlContainer.GetChild(0);
+                containerChild.RemoveAllChildren();
+
+                if (string.IsNullOrEmpty(query))
+                {
+                    foreach (var button in _accessButtons.ButtonsList.Values)
+                        containerChild.AddChild(button);
+                    return;
+                }
+
+                foreach (var (id, button) in _accessButtons.ButtonsList)
+                    if (id.Id.Contains(query, StringComparison.CurrentCultureIgnoreCase))
+                        containerChild.AddChild(button);
+            };
+            */
+            SearchLineEdit.OnTextChanged += args => _accessButtons.Filter(args.Text.Trim());
+            // Maid edit end
             // Goobstation End
 
             var jobs = _prototypeManager.EnumeratePrototypes<JobPrototype>().ToList();
