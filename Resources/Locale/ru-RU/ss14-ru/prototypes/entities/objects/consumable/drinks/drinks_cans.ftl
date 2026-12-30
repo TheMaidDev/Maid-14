@@ -1,47 +1,64 @@
 ent-DrinkCanBaseFull = { ent-BaseItem }
     .desc = { ent-BaseItem.desc }
-ent-DrinkColaCan = баночка Спейс Кола
+# MAID WD name (was: баночка Спейс Кола)
+ent-DrinkColaCan = космическая кола
     .desc = Сладкий газированный безалкогольный напиток.
 ent-DrinkColaCanEmpty = { ent-DrinkColaCan }
     .suffix = Пустой
     .desc = { ent-DrinkColaCan.desc }
-ent-DrinkIcedTeaCan = баночка холодного чая
+# MAID WD name (was: баночка холодного чая)
+ent-DrinkIcedTeaCan = банка холодного чая
     .desc = Освежающая баночка холодного чая.
-ent-DrinkLemonLimeCan = баночка Смайт
+# MAID WD name (was: баночка Смайт)
+ent-DrinkLemonLimeCan = банка лимон-лайма
     .desc = Вы хотели АПЕЛЬСИН. А он выдал вам лимон-лайм.
 ent-DrinkLemonLimeCranberryCan = баночка клюквенного Смайт
     .desc = Вы хотите клюквенный Смайт? Любимый администраторами повсюду. Пейте в меру. Ограниченный тираж к праздникам!
-ent-DrinkGrapeCan = баночка виноградной газировки
+# MAID WD name (was: баночка виноградной газировки)
+ent-DrinkGrapeCan = банка виноградной газировки
     .desc = Подслащённый напиток с виноградным вкусом и глубоким фиолетовым цветом.
-ent-DrinkRootBeerCan = баночка рутбира
+# MAID WD name (was: баночка рутбира)
+ent-DrinkRootBeerCan = банка рутбира
     .desc = Вкуснейший рутбир, теперь в компактной банке!
-ent-DrinkSodaWaterCan = баночка газированной воды
+# MAID WD name (was: баночка газированной воды)
+ent-DrinkSodaWaterCan = банка содовой
     .desc = Она же содовая. Почему бы не сделать виски с содовой?
-ent-DrinkSpaceMountainWindCan = баночка Спейс Солар Вайнд
+# MAID WD name (was: баночка Спейс Солар Вайнд)
+ent-DrinkSpaceMountainWindCan = банка космического маунтин винда
     .desc = Проходит сквозь, словно солнечный ветер.
-ent-DrinkSpaceUpCan = баночка Спейс-Ап
+# MAID WD name (was: баночка Спейс-Ап)
+ent-DrinkSpaceUpCan = банка спейс-ап
     .desc = На вкус как пробоина в корпусе у вас во рту.
 ent-DrinkSolDryCan = баночка Сол Драй
     .desc = Сладкая имбирная газировка из космоса!
-ent-DrinkStarkistCan = баночка Старкист
+# MAID WD name (was: баночка Старкист)
+ent-DrinkStarkistCan = банка старкист
     .desc = Вкус жидкой звезды. И, немного тунца...?
-ent-DrinkTonicWaterCan = баночка тоника
+# MAID WD name (was: баночка тоника)
+ent-DrinkTonicWaterCan = банка тоника
     .desc = У хинина смешной вкус, но по крайней мере он убережёт от космической малярии.
-ent-DrinkFourteenLokoCan = баночка Фоуртин Локо
+# MAID WD name (was: баночка Фоуртин Локо)
+ent-DrinkFourteenLokoCan = банка Фоуртин Локо
     .desc = Этикетка гласит, что употребление Фоуртин Локо может вызвать судороги, слепоту, опьянение, или даже смерть. Пожалуйста, пейте ответственно.
-ent-DrinkChangelingStingCan = баночка Жало генокрада
+# MAID WD name (was: баночка Жало генокрада)
+ent-DrinkChangelingStingCan = банка Жала генокрада
     .desc = Вы делаете маленький глоток и чувствуете жжение...
-ent-DrinkDrGibbCan = баночка доктора Гибба
+# MAID WD name (was: баночка доктора Гибба)
+ent-DrinkDrGibbCan = банка доктора Гибба
     .desc = Восхитительная смесь из 42 различных вкусов.
-ent-DrinkNukieCan = баночка Блад Ред Брю
+# MAID WD name (was: баночка Блад Ред Брю)
+ent-DrinkNukieCan = банка кроваво-красного самогона
     .desc = Бодрящий напиток... очень бодрящий. Заполнен зелёной жидкостью, после употребления рекомендуется обратиться к врачу.
-ent-DrinkEnergyDrinkCan = баночка энергетика Ред Булеан
+# MAID WD name (was: баночка энергетика Ред Булеан)
+ent-DrinkEnergyDrinkCan = банка энергетика Ред Булеан
     .desc = Банка Ред Булеан, как известно, убивает лошадь.
 ent-DrinkCanPack = держатель для напитков
     .desc = Служит для удобного хранения сразу нескольких банок напитков.
-ent-DrinkShamblersJuiceCan = баночка сока Шемблер
+# MAID WD name (was: баночка сока Шемблер)
+ent-DrinkShamblersJuiceCan = банка сока Шамблера
     .desc = ~Встряхните мне немного этого сока Шемблер!~
-ent-DrinkPwrGameCan = баночка ПВР Гейм
+# MAID WD name (was: баночка ПВР Гейм)
+ent-DrinkPwrGameCan = банка геймер энерджи
     .desc = Единственный напиток, обладающий СИЛОЙ, которую жаждут настоящие геймеры. Когда геймеры говорят о геймерском топливе, они имеют в виду именно это.
 ent-DrinkBeerCan = баночка пива
     .desc = Маленькая радость, яркий вкус, никаких забот!

@@ -32,21 +32,28 @@ ent-FoodDonutSweetpea = пончик из душистого горошка
     .desc = Отлично сочетается с бутылкой "Бастион Бурбон"!
 ent-FoodDonutJellyHomer = желейный пончик
     .desc = Ты желе?
-ent-FoodDonutJellyPink = желейный розовый пончик
+# MAID WD name (was: желейный розовый пончик)
+ent-FoodDonutJellyPink = розовый желейный пончик
     .desc = Отлично сочетается с соевым латте.
-ent-FoodDonutJellySpaceman = желейный космонавтский пончик
+# MAID WD name (was: желейный космонавтский пончик)
+ent-FoodDonutJellySpaceman = космонавтский желейный пончик
     .desc = Отлично сочетается с холодным стаканом солода.
-ent-FoodDonutJellyApple = желейный яблочный пончик
+# MAID WD name (was: желейный яблочный пончик)
+ent-FoodDonutJellyApple = яблочный желейный пончик
     .desc = Отлично сочетается с рюмкой коричного шнапса.
-ent-FoodDonutJellyCaramel = желейный карамельный пончик
+# MAID WD name (was: желейный карамельный пончик)
+ent-FoodDonutJellyCaramel = карамельный желейный пончик
     .desc = Отлично сочетается с кружкой горячего какао.
 ent-FoodDonutJellyBluePumpkin = синетыквенный желейный пончик
     .desc = Отлично сочетается с кружкой успокаивающего напитка из синей тыквы.
-ent-FoodDonutJellyChocolate = желейный шоколадный пончик
+# MAID WD name (was: желейный шоколадный пончик)
+ent-FoodDonutJellyChocolate = шоколадный желейный пончик
     .desc = Отлично сочетается со стаканом тёплого молока.
-ent-FoodDonutJellyBungo = желейный бунго пончик
+# MAID WD name (was: желейный бунго пончик)
+ent-FoodDonutJellyBungo = бунго желейный пончик
     .desc = Отлично сочетается с закаточной банкой "Восторга хиппи".
-ent-FoodDonutJelly = желейный матча пончик
+# MAID WD name (was: желейный матча пончик)
+ent-FoodDonutJelly = матча желейный пончик
     .desc = L-теанин в этом пончике расслабляет, но не вызывает эйфории. Отлично сочетается с чашечкой чая.
 ent-FoodDonutJellySweetpea = желейный пончик из душистого горошка
     .desc = Отлично сочетается с бутылкой "Бастион Бурбон"!

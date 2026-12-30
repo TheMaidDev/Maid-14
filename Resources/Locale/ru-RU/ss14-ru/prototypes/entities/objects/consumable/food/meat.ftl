@@ -4,7 +4,8 @@ ent-FoodMeatRawBase = { ent-FoodMeatBase }
     .desc = { ent-FoodMeatBase.desc }
 ent-FoodMeat = сырое мясо
     .desc = Кусок сырого мяса.
-ent-FoodMeatHuman = сырое мясо человека
+# MAID WD name (was: сырое мясо человека)
+ent-FoodMeatHuman = сырое человеческое мясо
     .desc = Мерзость.
 ent-FoodMeatFish = сырое филе карпа
     .desc = Ваши последние слова "Вау, какая экзотика!" не стоят того. Хотя сам вкус? Может быть.
@@ -24,7 +25,8 @@ ent-FoodMeatCrab = сырое крабовое мясо
     .desc = Куча сырого крабового мяса.
 ent-FoodMeatGoliath = сырое мясо голиафа
     .desc = Кусок мяса голиафа. Сейчас оно не очень съедобно, но отлично готовится в лаве.
-ent-FoodMeatDragon = драконья плоть
+# MAID WD name (was: драконья плоть)
+ent-FoodMeatDragon = плоть дракона
     .desc = Жёсткое мясо хищника космической эры сочится мифическим ихором. По иронии судьбы, его лучше всего есть сырым.
 ent-FoodMeatRat = сырое мясо крысы
     .desc = Первосортное мясо из технических тоннелей!
@@ -62,7 +64,8 @@ ent-FoodMeatSnail = сырое мясо улитки
     .desc = Лучше с солью.
 ent-FoodMeatAnomaly = масса аномального мяса
     .desc = Невероятно плотный кусок мяса. От одного взгляда на него становится не по себе.
-ent-MaterialSmileExtract = экстракт Смайла
+# MAID WD name (was: экстракт Смайла)
+ent-MaterialSmileExtract = экстракт Улыбкина
     .desc = Это настоящая панацея. Но какой ценой?
 ent-FoodMeatCooked = стейк
     .desc = Зажаренный кусок мяса. Аромат первобытности.

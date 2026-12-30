@@ -106,7 +106,8 @@ reagent-name-gin-fizz = шипучий джин
 reagent-desc-gin-fizz = Освежающе лимонный, восхитительно сухой.
 reagent-name-gin-tonic = джин-тоник
 reagent-desc-gin-tonic = Классический мягкий коктейль всех времен и народов.
-reagent-name-gildlager = Гильдлагер
+# MAID WD name (was: Гильдлагер)
+reagent-name-gildlager = гольдшлягер
 reagent-desc-gildlager = 50-градусный коричный шнапс, созданный для девочек-подростков на весенних каникулах.
 reagent-name-grog = грог
 reagent-desc-grog = Ром, разбавленный водой, одобрено пиратами!
