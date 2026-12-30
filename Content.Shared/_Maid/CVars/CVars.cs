@@ -39,6 +39,12 @@ public sealed class MaidCVars
         CVarDef.Create("tts.volume", 1f, CVar.CLIENTONLY | CVar.ARCHIVE);
 
     /// <summary>
+    /// Whether the player was already told that their TTS volume is 0%.
+    /// </summary>
+    public static readonly CVarDef<bool> TTSMutedNoticeShown =
+        CVarDef.Create("tts.muted_notice_shown", false, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
     /// Count of in-memory cached tts voice lines.
     /// </summary>
     public static readonly CVarDef<int> TTSMaxCache =
