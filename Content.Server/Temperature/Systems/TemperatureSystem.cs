@@ -117,6 +117,7 @@ using Robust.Shared.Prototypes;
 using Content.Shared.Projectiles;
 using Content.Goobstation.Shared.Temperature;
 using Content.Goobstation.Common.Temperature; // goob edit
+using Content.Server._Maid.Salvage; // MAID expedition heat protection
 
 namespace Content.Server.Temperature.Systems;
 
@@ -128,6 +129,7 @@ public sealed class TemperatureSystem : EntitySystem
     [Dependency] private readonly IAdminLogManager _adminLogger = default!;
     [Dependency] private readonly TemperatureSystem _temperature = default!;
     [Dependency] private readonly SpellbladeSystem _spellblade = default!; // Goobstation
+    [Dependency] private readonly ExpeditionHeatProtectionSystem _expeditionHeat = default!; // MAID expedition heat protection
 
     /// <summary>
     ///     All the components that will have their damage updated at the end of the tick.
@@ -328,7 +330,13 @@ public sealed class TemperatureSystem : EntitySystem
         if (transform.MapUid == null)
             return;
 
+        // MAID BEGIN expedition heat protection
+        /*
         var temperatureDelta = args.GasMixture.Temperature - temperature.CurrentTemperature;
+        */
+        var airTemperature = _expeditionHeat.GetAirTemperature(uid, args.GasMixture.Temperature, transform.MapUid);
+        var temperatureDelta = airTemperature - temperature.CurrentTemperature;
+        // MAID END expedition heat protection
         var airHeatCapacity = _atmosphere.GetHeatCapacity(args.GasMixture, false);
         var heatCapacity = GetHeatCapacity(uid, temperature);
         var heat = temperatureDelta * (airHeatCapacity * heatCapacity /
