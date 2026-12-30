@@ -1,13 +1,13 @@
-ent-WeaponPistolDebug = bang, ded
+ent-WeaponPistolDebug = бах, и мёртв
     .desc = ded
     .suffix = DEBUG
-ent-MagazinePistolDebug = bang, ded mag
+ent-MagazinePistolDebug = магазин (бах, и мёртв)
     .suffix = DEBUG
     .desc = { ent-BaseMagazinePistol.desc }
-ent-BulletDebug = bang, ded bullet
+ent-BulletDebug = пуля (бах, и мёртв)
     .suffix = DEBUG
     .desc = { ent-BaseBullet.desc }
-ent-CartridgeDebug = bang, ded cartridge
+ent-CartridgeDebug = патрон (бах, и мёртв)
     .suffix = DEBUG
     .desc = { ent-BaseCartridgePistol.desc }
 ent-MeleeDebugGib = bang stick gibber

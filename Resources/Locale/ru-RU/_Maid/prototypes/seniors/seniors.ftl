@@ -1,12 +1,12 @@
 # Пояса
-ent-ClothingBeltSeniorSecurityFilled = { ent-ClothingBeltSecurity }
-    .desc = { ent-ClothingBeltSecurity.desc }
+ent-ClothingBeltSeniorSecurityFilled = пояс ветерана СБ
+    .desc = Прошедший многое пояс офицера станции.
     .suffix = Заполненный, Сеньор
-ent-ClothingBeltSeniorPhysicianFilled = { ent-ClothingBeltMedical }
-    .desc = { ent-ClothingBeltMedical.desc }
+ent-ClothingBeltSeniorPhysicianFilled = пояс медицинского офицера
+    .desc = Может вмещать различное медицинское снаряжение. На вид большой, но везде вмещается.
     .suffix = Заполненный, Сеньор
-ent-ClothingBeltUtilitySeniorEngineerFilled = { ent-ClothingBeltUtility }
-    .desc = { ent-ClothingBeltUtility.desc }
+ent-ClothingBeltUtilitySeniorEngineerFilled = пояс бригадира
+    .desc = Держит инструменты под рукой. Выглядит старым.
     .suffix = Заполненный, Сеньор
 
 # Шкафы
@@ -44,8 +44,8 @@ ent-LockerLeadResearcherFilled = { ent-LockerLeadResearcher }
 # Охотник карго
 ent-ClothingUniformJumpsuitSeniorSalvageSpecialist = комбинезон охотника карго
     .desc = Знак мастерства и престижа в отделе снабжения.
-ent-ClothingUniformJumpskirtSeniorSalvageSpecialist = юбка-комбинезон охотника карго
-    .desc = Знак мастерства и престижа в отделе снабжения.
+ent-ClothingUniformJumpskirtSeniorSalvageSpecialist = юбка охотника карго
+    .desc = Знак мастерства и престижа в каргонии.
 ent-SeniorSalvageSpecialistIDCard = ID карта охотника карго
     .desc = { ent-IDCardStandard.desc }
 ent-SeniorSalvageSpecialistPDA = КПК охотника карго
@@ -84,12 +84,12 @@ ent-ClothingBeltUtilityImproved = { ent-ClothingBeltUtility }
     .suffix = Бригадир
 
 # Прочее снаряжение сеньоров
-ent-ExperimentalStunbaton = экспериментальная электродубинка
-    .desc = Мяук!
+ent-ExperimentalStunbaton = экспериментальная дубинка-шокер
+    .desc = Новейшая электрошоковая дубинка для обездвиживания людей. Медленнее разряжается, дольше заряжается.
 ent-ExpandedMedkit = расширенная аптечка
     .desc = Аптечка побольше - для тех, у кого проблемы посерьёзнее разбитых коленок.
 ent-ExpandedMedkitFilled = { ent-ExpandedMedkit }
     .desc = { ent-ExpandedMedkit.desc }
     .suffix = Заполненная
-ent-ClothingOuterHardsuitImprovedSpatio = улучшенный скафандр спационавта
-    .desc = { ent-ClothingOuterHardsuitSpatio.desc }
+ent-ClothingOuterHardsuitImprovedSpatio = скафандр охотника карго
+    .desc = Переживший многие экспедиции скафандр.

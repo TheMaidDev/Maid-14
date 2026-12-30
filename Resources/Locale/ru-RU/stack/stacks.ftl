@@ -51,7 +51,7 @@ stack-reinforced-glass =
         [1] лист
         [few] листа
        *[other] листов
-    } бронестекла
+    } усиленного стекла
 stack-plasma-glass =
     { $amount ->
         [1] лист
@@ -81,13 +81,13 @@ stack-reinforced-plasma-glass =
         [1] лист
         [few] листа
        *[other] листов
-    } плазменного бронестекла
+    } усиленного плазменного стекла
 stack-reinforced-uranium-glass =
     { $amount ->
         [1] лист
         [few] листа
        *[other] листов
-    } уранового бронестекла
+    } усиленного уранового стекла
 stack-gunpowder =
     { $amount ->
         [1] порох
