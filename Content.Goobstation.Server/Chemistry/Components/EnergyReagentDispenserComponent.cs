@@ -88,5 +88,13 @@ namespace Content.Goobstation.Server.Chemistry.Components
 
         [DataField]
         public Dictionary<string, float> Reagents = [];
+
+        // MAID BEGIN emag reagents
+        /// <summary>
+        /// Added to <see cref="Reagents"/> when emagged.
+        /// </summary>
+        [DataField]
+        public Dictionary<string, float> EmagReagents = [];
+        // MAID END emag reagents
     }
 }

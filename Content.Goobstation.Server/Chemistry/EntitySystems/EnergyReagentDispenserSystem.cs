@@ -59,6 +59,7 @@ using Robust.Shared.Player;
 using Robust.Shared.Utility;
 using Content.Server.Power.EntitySystems;
 using Content.Shared.Power.Components;
+using Content.Shared.Emag.Systems; // MAID emag reagents
 
 namespace Content.Goobstation.Server.Chemistry.EntitySystems
 {
@@ -75,6 +76,7 @@ namespace Content.Goobstation.Server.Chemistry.EntitySystems
         [Dependency] private readonly UserInterfaceSystem _userInterfaceSystem = default!;
         [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
         [Dependency] private readonly BatterySystem _battery = default!;
+        [Dependency] private readonly EmagSystem _emag = default!; // MAID emag reagents
 
         public override void Initialize()
         {
@@ -92,7 +94,25 @@ namespace Content.Goobstation.Server.Chemistry.EntitySystems
             SubscribeLocalEvent<EnergyReagentDispenserComponent, PowerChangedEvent>(OnPowerChanged);
 
             SubscribeLocalEvent<EnergyReagentDispenserComponent, MapInitEvent>(OnMapInit, before: [typeof(ItemSlotsSystem)]);
+            SubscribeLocalEvent<EnergyReagentDispenserComponent, GotEmaggedEvent>(OnEmagged); // MAID emag reagents
         }
+
+        // MAID BEGIN emag reagents
+        private void OnEmagged(Entity<EnergyReagentDispenserComponent> ent, ref GotEmaggedEvent args)
+        {
+            if (ent.Comp.EmagReagents.Count == 0
+                || !_emag.CompareFlag(args.Type, EmagType.Interaction)
+                || _emag.CheckFlag(ent, EmagType.Interaction))
+                return;
+
+            args.Handled = true;
+
+            foreach (var (reagent, cost) in ent.Comp.EmagReagents)
+                ent.Comp.Reagents.TryAdd(reagent, cost);
+
+            UpdateUiState(ent);
+        }
+        // MAID END emag reagents
 
         private void SubscribeUpdateUiState<T>(Entity<EnergyReagentDispenserComponent> ent, ref T ev) => UpdateUiState(ent);
 

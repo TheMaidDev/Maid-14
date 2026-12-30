@@ -10,7 +10,8 @@ ent-ReagentContainerFlourSmall = пачка муки
     .desc = Пакет муки. Отлично подходит для выпечки!
 ent-ReagentContainerCornmeal = мешок кукурузной муки
     .desc = Большой мешок кукурузной муки. Отлично подходит для выпечки!
-ent-ReagentContainerCornmealSmall = пачка кукурузной муки
+# MAID WD name (was: пачка кукурузной муки)
+ent-ReagentContainerCornmealSmall = пакет кукурузной муки
     .desc = Пакет кукурузной муки. Отлично подходит для выпечки!
 ent-ReagentContainerRice = мешок риса
     .desc = Большой мешок риса. Отлично подходит для готовки!
@@ -34,7 +35,8 @@ ent-FoodDoughRope = косичка теста
     .desc = Тонкая верёвка теста. Может быть превращена в бублик.
 ent-FoodDoughCornmeal = кукурузное тесто
     .desc = Большой кусок кукурузного теста.
-ent-FoodDoughCornmealSlice = кусок кукурузного теста
+# MAID WD name (was: кусок кукурузного теста)
+ent-FoodDoughCornmealSlice = кусочек кукурузного теста
     .desc = Кусок кукурузного теста.
 ent-FoodDoughTortilla = тесто тортильи
     .desc = Большой кусок теста тортильи.
@@ -62,7 +64,8 @@ ent-FoodDoughPizzaBaked = основа для пиццы
     .desc = Добавьте ингредиенты для приготовления пиццы.
 ent-FoodCakeBatter = тесто для торта
     .desc = Приготовьте его, чтобы получить торт.
-ent-FoodButter = брусок сливочного масла
+# MAID WD name (was: брусок сливочного масла)
+ent-FoodButter = брусок масла
     .desc = Брусок вкусного, золотистого, жирного лакомства.
 ent-FoodButterSlice = ломтик масла
     .desc = Вкусный, золотистый, жирный кусочек.
@@ -72,13 +75,16 @@ ent-FoodCheese = головка сыра
     .desc = Большое колесо восхитительного Чеддера.
 ent-FoodCheeseSlice = кусок сыра
     .desc = Клин восхитительного Чеддера. Сырная головка, от которой его отрезали, не могла уйти далеко.
-ent-FoodChevre = брусок козьего сыра
+# MAID WD name (was: брусок козьего сыра)
+ent-FoodChevre = полено Шевра
     .desc = Мягкий брусок сливочного козьего сыра.
-ent-FoodChevreSlice = кружок козьего сыра
+# MAID WD name (was: кружок козьего сыра)
+ent-FoodChevreSlice = диск Шевра
     .desc = Маленький кружок сливочного козьего сыра. Идеальное дополнение к французским гарнирам.
 ent-FoodTofu = тофу
     .desc = Твёрдый белый брусок почти без вкуса.
-ent-FoodTofuSlice = кусок тофу
+# MAID WD name (was: кусок тофу)
+ent-FoodTofuSlice = ломтик тофу
     .desc = Кусок тофу. Ингредиент различных вегетарианских блюд.
 ent-FoodBadRecipe = горелое месиво
     .desc = За это кого-то следует понизить с должности повара.
