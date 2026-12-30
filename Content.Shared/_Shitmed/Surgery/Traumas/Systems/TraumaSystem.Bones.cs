@@ -4,6 +4,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared._Maid.Body; // MAID crawl without legs
 using Content.Shared._Shitmed.DoAfter;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
@@ -15,6 +16,7 @@ using Content.Goobstation.Maths.FixedPoint;
 using Content.Shared.Movement.Components;
 using Content.Shared.Popups;
 using Content.Shared.Standing;
+using Content.Shared.Stunnable; // MAID crawl without legs
 using Robust.Shared.Audio;
 using Robust.Shared.Utility;
 using Robust.Shared.Random;
@@ -88,7 +90,8 @@ public partial class TraumaSystem
         {
             case BodyPartType.Leg:
             case BodyPartType.Foot:
-                ProcessLegsState(bodyComp.Body.Value);
+                if (!HasComp<CrawlerComponent>(bodyComp.Body.Value)) // MAID crawl without legs
+                    ProcessLegsState(bodyComp.Body.Value);
 
                 break;
         }
@@ -274,13 +277,21 @@ public partial class TraumaSystem
             RaiseLocalEvent(bone, ref ev, true);
         }
 
+        var broken = nearestSeverity == BoneSeverity.Broken && boneComp.BoneSeverity != BoneSeverity.Broken; // MAID crawl without legs
         boneComp.BoneSeverity = nearestSeverity;
         Dirty(bone, boneComp);
 
         if (boneComp.BoneWoundable != null
             && TryComp<BodyPartComponent>(boneComp.BoneWoundable.Value, out var bodyPartComp)
             && bodyPartComp.Body is { } body)
+        // MAID BEGIN crawl without legs
+        {
             UpdateBodyBoneAlert(body);
+
+            var limbsEv = new BodyLimbsChangedEvent(broken);
+            RaiseLocalEvent(body, ref limbsEv);
+        }
+        // MAID END crawl without legs
     }
 
 
