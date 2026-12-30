@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Emagged lathes print what they did in WD, see Recipes/Lathes/Packs/wd_emag.yml.
+# The hyper convection lathes inherit these lists.
+- type: !PartialOnly entity
+  id: Autolathe
+  components:
+  - type: EmagLatheRecipes
+    emagStaticPacks: !Clear
+    - EmagSpecialAmmo
+    - EmagSecurityMagazines
+    - EmagAutolatheStatic
+    emagDynamicPacks: !Clear
+    - EmagAutolatheDynamic
+    - EmagShuttleSupplies
+
+- type: !PartialOnly entity
+  id: Protolathe
+  components:
+  - type: EmagLatheRecipes
+    emagStaticPacks: !Clear
+    - EmagProtolatheStatic
+    emagDynamicPacks: !Clear
+    - EmagProtolatheDynamic
+    - EmagShuttleSupplies
+    - SecurityBoards
+    - MagneticGloves
+
+- type: !PartialOnly entity
+  id: SecurityTechFab
+  components:
+  - type: Lathe
+    dynamicPacks:
+    - MagneticGloves
+  - type: EmagLatheRecipes
+    emagStaticPacks: !Clear
+    - EmagSpecialAmmo
+    - EmagSecurityMagazines
+
+- type: !PartialOnly entity
+  id: AmmoTechFab
+  components:
+  - type: EmagLatheRecipes
+    emagStaticPacks: !Clear
+    - EmagSpecialAmmo
+
+# Captain, HoP and grey uniforms and command mantles are printed without an emag, as in WD.
+- type: !PartialOnly entity
+  id: UniformPrinter
+  components:
+  - type: Lathe
+    staticPacks:
+    - WdUniformPrinter

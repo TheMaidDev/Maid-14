@@ -194,7 +194,7 @@ public sealed class PlayerMusicTest
         await pair.CleanReturnAsync();
     }
 
-    private static async Task Reconnect(TestPair pair)
+    internal static async Task Reconnect(TestPair pair)
     {
         var netManager = pair.Client.ResolveDependency<IClientNetManager>();
 
