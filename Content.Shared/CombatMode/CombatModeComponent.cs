@@ -51,7 +51,7 @@ namespace Content.Shared.CombatMode
         public SoundSpecifier DisarmSuccessSound = new SoundPathSpecifier("/Audio/Effects/thudswoosh.ogg");
 
         [DataField("disarmFailChance")]
-        public float BaseDisarmFailChance = 0.75f;
+        public float BaseDisarmFailChance = 0.6f; // MAID disarm chance as in WD, was 0.75
 
         #endregion
 

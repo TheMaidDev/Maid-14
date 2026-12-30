@@ -1,0 +1,168 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Containers that appear in emagged dispensers, reagents as in WD (30.11.2023).
+
+- type: entity
+  parent: Jug
+  suffix: napalm
+  id: JugNapalm
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    currentLabel: reagent-name-napalm
+  - type: SolutionContainerManager
+    solutions:
+      beaker:
+        reagents:
+        - ReagentId: Napalm
+          Quantity: 200
+
+- type: entity
+  parent: Jug
+  suffix: toxin
+  id: JugToxin
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    currentLabel: reagent-name-toxin
+  - type: SolutionContainerManager
+    solutions:
+      beaker:
+        reagents:
+        - ReagentId: Toxin
+          Quantity: 200
+
+- type: entity
+  parent: Jug
+  suffix: epinephrine
+  id: JugEpinephrine
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    currentLabel: reagent-name-epinephrine
+  - type: SolutionContainerManager
+    solutions:
+      beaker:
+        reagents:
+        - ReagentId: Epinephrine
+          Quantity: 200
+
+- type: entity
+  parent: Jug
+  suffix: ultravasculine
+  id: JugUltravasculine
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    currentLabel: reagent-name-ultravasculine
+  - type: SolutionContainerManager
+    solutions:
+      beaker:
+        reagents:
+        - ReagentId: Ultravasculine
+          Quantity: 200
+
+- type: entity
+  abstract: true
+  parent: [DrinkBottleVisualsOpenable, DrinkBottlePlasticBaseFull]
+  id: BaseEmagDispenserJug
+  name: suspicious jug
+  description: The safety label has been scratched off.
+  components:
+  - type: Drink
+
+- type: entity
+  parent: BaseEmagDispenserJug
+  suffix: Atomic bomb
+  id: EmagDispenserJugAtomicBomb
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 300
+        reagents:
+        - ReagentId: AtomicBomb
+          Quantity: 300
+  - type: Label
+    currentLabel: reagent-name-atomic-bomb
+
+- type: entity
+  parent: BaseEmagDispenserJug
+  suffix: Ethanol
+  id: EmagDispenserJugEthanol
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 300
+        reagents:
+        - ReagentId: Ethanol
+          Quantity: 300
+  - type: Label
+    currentLabel: reagent-name-ethanol
+
+- type: entity
+  parent: BaseEmagDispenserJug
+  suffix: Iron
+  id: EmagDispenserJugIron
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 300
+        reagents:
+        - ReagentId: Iron
+          Quantity: 300
+  - type: Label
+    currentLabel: reagent-name-iron
+
+- type: entity
+  parent: BaseEmagDispenserJug
+  suffix: Fourteen Loko
+  id: EmagDispenserJugFourteenLoko
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 300
+        reagents:
+        - ReagentId: FourteenLoko
+          Quantity: 300
+  - type: Label
+    currentLabel: reagent-name-fourteen-loko
+
+- type: entity
+  parent: BaseEmagDispenserJug
+  suffix: Ephedrine
+  id: EmagDispenserJugEphedrine
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 300
+        reagents:
+        - ReagentId: Ephedrine
+          Quantity: 300
+  - type: Label
+    currentLabel: reagent-name-ephedrine
+
+- type: entity
+  parent: BaseEmagDispenserJug
+  suffix: Histamine
+  id: EmagDispenserJugHistamine
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 300
+        reagents:
+        - ReagentId: Histamine
+          Quantity: 300
+  - type: Label
+    currentLabel: reagent-name-histamine

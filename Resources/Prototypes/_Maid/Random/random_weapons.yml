@@ -1,78 +1,90 @@
+# One of these two lists is picked for the whole round end, see RoundEndWeaponsSystem
+
 - type: weightedRandomEntity
-  id: EndOfRoundWeapons
+  id: EndOfRoundWeaponsRanged
   weights:
-    # Guns
+    # Energy
     WeaponLaserGun: 1
     WeaponMakeshiftLaser: 1
-    WeaponTeslaGun: 1
     WeaponLaserCarbine: 1
     WeaponLaserCannon: 1
     WeaponXrayCannon: 1
     WeaponAntiqueLaser: 1
     WeaponAdvancedLaser: 1
     WeaponEnergyShotgun: 1
+    WeaponTeslaGun: 1
+    WeaponEgun: 1
+    EnergyCrossbowMini: 1
+    # Rifles
     WeaponRifleAk: 1
     WeaponRifleM90GrenadeLauncher: 1
     WeaponRifleLecter: 1
-    WeaponRifleEstoc: 1
+    WeaponSniperMosin: 1
+    WeaponSniperHristov: 1
+    Musket: 1
+    # Shotguns
     WeaponShotgunBulldog: 1
     WeaponShotgunDoubleBarreled: 1
     WeaponShotgunEnforcer: 1
     WeaponShotgunKammerer: 1
     WeaponShotgunSawn: 1
-    WeaponSniperMosin: 1
-    WeaponSniperHristov: 1
-    Musket: 1
-    WeaponPistolFlintlock: 1
-    BowHardlight: 1
-    WeaponLightMachineGunL6: 1
-    WeaponHeadOfSecurityRifle: 1
-    WeaponHeadOfSecuritySMG: 1
-    WeaponHeadOfSecurityShotgun: 1
-    WeaponHeadOfSecuritySniper: 1
-    WeaponMinigun: 1
+    WeaponShotgunBlunderbuss: 1
+    WeaponShotgunImprovisedLoaded: 1
+    # Submachine guns
+    MaidWeaponSubMachineGunVector: 1
+    WeaponSubMachineGunC20r: 1
+    WeaponSubMachineGunDrozd: 1
+    WeaponSubMachineGunAtreides: 1
+    WeaponSubMachineGunWt550: 1
+    # Revolvers and pistols
     WeaponRevolverDeckard: 1
     WeaponRevolverInspector: 1
     WeaponRevolverMateba: 1
     WeaponRevolverPython: 1
     WeaponRevolverPirate: 1
-    WeaponShotgunCombat: 1
-    WeaponLeverChester: 1
-    WeaponSubMachineSmart: 1
-    WeaponRifleAnnie: 1
-    WeaponRifleWSPR: 1
-    WeaponRifleBurner: 1
-    WeaponSubMachineGunC20r: 1
-    WeaponSubMachineGunDrozd: 1
-    WeaponSubMachineGunAtreides: 1
-    WeaponSubMachineGunWt550: 1
+    RevolverCapGunFake: 1
     WeaponPistolViper: 1
     WeaponPistolCobra: 1
     WeaponPistolMk58: 1
+    WeaponPistolFlintlock: 1
+    # Heavy
+    WeaponLightMachineGunL6: 1
+    WeaponMinigun: 1
     WeaponLauncherRocket: 1
-    # Melee
+    WeaponLauncherPirateCannon: 1
+
+- type: weightedRandomEntity
+  id: EndOfRoundWeaponsMelee
+  weights:
+    # Swords
     CaptainSabre: 1
-    Terminus: 1
     Katana: 1
     EnergyKatana: 1
+    Claymore: 1
     Machete: 1
     Cutlass: 1
-    Truncheon: 1
+    EnergySword: 1
+    EnergySwordDouble: 1
+    EnergyCutlass: 1
+    # Knives
+    ButchCleaver: 1
+    CombatKnife: 1
+    SurvivalKnife: 1
+    EnergyDagger: 1
+    BloodSuckerDagger: 1
+    BetrayalKnife: 1
+    # Spears
+    Spear: 1
+    SpearReinforced: 1
+    SpearPlasma: 1
+    SpearUranium: 1
+    # Axes, clubs and the rest
     FireAxe: 1
     FireAxeFlaming: 1
     Sledgehammer: 1
     Chainsaw: 1
+    BaseBallBat: 1
+    Stunbaton: 1
+    Truncheon: 1
     ToolboxSyndicate: 1
     WeaponMeleeToolboxRobust: 1
-    EnergySword: 1
-    EnergyDagger: 1
-    EnergyCutlass: 1
-    EnergySwordDouble: 1
-    SupermatterHalberd: 1
-    HighFrequencyBlade: 1
-    Spellblade: 1
-    EchoKatana: 1
-    Mjollnir: 1
-    SingularityHammer: 1
-    BetrayalKnife: 1
-    CburnSpear: 1

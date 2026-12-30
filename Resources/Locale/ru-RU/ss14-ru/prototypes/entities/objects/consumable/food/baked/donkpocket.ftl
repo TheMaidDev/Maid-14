@@ -2,31 +2,38 @@ ent-FoodDonkpocketBase = { ent-FoodInjectableBase }
     .desc = { ent-FoodInjectableBase.desc }
 ent-FoodDonkpocket = донк-покет
     .desc = Еда опытного предателя.
-ent-FoodDonkpocketWarm = тёплый донк-покет
+# MAID WD name (was: тёплый донк-покет)
+ent-FoodDonkpocketWarm = теплый донк-покет
     .desc = Разогретая еда опытного предателя.
 ent-FoodDonkpocketDank = данк-покет
     .desc = Еда опытного ботаника.
-ent-FoodDonkpocketDankWarm = тёплый данк-покет
+# MAID WD name (was: тёплый данк-покет)
+ent-FoodDonkpocketDankWarm = теплый данк-покет
     .desc = Разогретая еда опытного ботаника.
 ent-FoodDonkpocketSpicy = спайси-покет
     .desc = Классическая закуска, теперь с активируемым при нагревании острым вкусом.
-ent-FoodDonkpocketSpicyWarm = тёплый спайси-покет
+# MAID WD name (was: тёплый спайси-покет)
+ent-FoodDonkpocketSpicyWarm = теплый спайси-покет
     .desc = Классическая закуска, теперь слишком острая.
 ent-FoodDonkpocketTeriyaki = терияки-покет
     .desc = Восточноазиатский вариант классической станционной закуски.
-ent-FoodDonkpocketTeriyakiWarm = тёплый терияки-покет
+# MAID WD name (was: тёплый терияки-покет)
+ent-FoodDonkpocketTeriyakiWarm = теплый терияки-покет
     .desc = Восточноазиатский вариант классической станционной закуски, горячий и распаренный.
 ent-FoodDonkpocketPizza = пицца-покет
     .desc = Вкусные, сырные и удивительно сытные.
-ent-FoodDonkpocketPizzaWarm = тёплый пицца-покет
+# MAID WD name (was: тёплый пицца-покет)
+ent-FoodDonkpocketPizzaWarm = теплый пицца-покет
     .desc = Тёплый сырный наполнитель — очень вкусный.
 ent-FoodDonkpocketHonk = хонк-покет
     .desc = Отмеченный наградами донк-покет, который завоевал сердца как клоунов, так и людей.
-ent-FoodDonkpocketHonkWarm = тёплый хонк-покет
+# MAID WD name (was: тёплый хонк-покет)
+ent-FoodDonkpocketHonkWarm = теплый хонк-покет
     .desc = Отмеченный наградами донк-покет, теперь горячий и аппетитный.
 ent-FoodDonkpocketBerry = ягодный покет
     .desc = Бескомпромиссно сладкий донк-покет. На 100% состоит из искусственных ароматизаторов.
-ent-FoodDonkpocketBerryWarm = тёплый ягодный покет
+# MAID WD name (was: тёплый ягодный покет)
+ent-FoodDonkpocketBerryWarm = теплый ягодный покет
     .desc = Бескомпромиссно сладкий донк-покет, теперь горячий и аппетитный.
 ent-FoodDonkpocketStonk = стонк-покет
     .desc = Вкусное, но грустное напоминание о великом биржевом крахе 24-го года.
