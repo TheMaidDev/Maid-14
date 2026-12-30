@@ -1,9 +1,6 @@
 salary-pay-announcement = Внимание! Экипажу станции была выплачена заработная плата.
 bank-account-briefing = Банковский счёт №{ $account }, PIN-код: { $pin }
 
-command-budget = Командный бюджет
-command-budget-pin-message = PIN-код станционного бюджета: { $pin }
-
 atm-ui-title = Банкомат
 atm-ui-enter-pin = Введите PIN
 atm-ui-withdraw = Снять

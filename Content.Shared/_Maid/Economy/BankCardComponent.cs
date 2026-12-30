@@ -16,10 +16,4 @@ public sealed partial class BankCardComponent : Component
 
     [DataField]
     public int StartingBalance;
-
-    /// <summary>
-    /// The card is linked to the budget of its station instead of a personal account.
-    /// </summary>
-    [DataField]
-    public bool CommandBudgetCard;
 }

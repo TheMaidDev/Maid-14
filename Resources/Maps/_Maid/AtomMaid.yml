@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 07/08/2026 21:08:12
-  entityCount: 6364
+  entityCount: 6358
 maps:
 - 1
 grids:
@@ -6998,33 +6998,6 @@ entities:
     components:
     - type: Transform
       pos: -35.5,32.5
-      parent: 2
-- proto: ATM
-  entities:
-  - uid: 6360
-    components:
-    - type: Transform
-      pos: -7.5,44.5
-      parent: 2
-  - uid: 6361
-    components:
-    - type: Transform
-      pos: -7.5,26.5
-      parent: 2
-  - uid: 6362
-    components:
-    - type: Transform
-      pos: 7.5,14.5
-      parent: 2
-  - uid: 6363
-    components:
-    - type: Transform
-      pos: 13.5,18.5
-      parent: 2
-  - uid: 6364
-    components:
-    - type: Transform
-      pos: 20.5,14.5
       parent: 2
 - proto: AtmosDeviceFanTiny
   entities:
@@ -17993,14 +17966,6 @@ entities:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: 9.5,18.5
-      parent: 2
-- proto: ComputerCargoShuttle
-  entities:
-  - uid: 6359
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: 7.5,23.5
       parent: 2
 - proto: ComputerCloningConsole
   entities:

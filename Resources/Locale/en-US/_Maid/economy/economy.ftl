@@ -1,9 +1,6 @@
 salary-pay-announcement = Attention! Salaries have been paid to the station crew.
 bank-account-briefing = Bank account #{ $account }, PIN: { $pin }
 
-command-budget = Command budget
-command-budget-pin-message = Station budget PIN: { $pin }
-
 atm-ui-title = ATM
 atm-ui-enter-pin = Enter PIN
 atm-ui-withdraw = Withdraw
