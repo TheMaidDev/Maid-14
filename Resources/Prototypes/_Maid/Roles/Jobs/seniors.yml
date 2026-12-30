@@ -169,7 +169,6 @@
   canBeAntag: false
   guides:
   - Security
-  - CorporateJudo
   access:
   - Security
   - Brig

@@ -32,15 +32,4 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     [color=#999999][italic]Мониторинг всех воздушных сигнализаций на станции[italic][/color]
   </Box>
 
-  <Box>
-    <GuideEntityEmbed Entity="ComputerAtmosMonitoring" Caption=""/>
-    <GuideEntityEmbed Entity="GasPipeSensor" Caption=""/>
-  </Box>
-  <Box>
-    ## Консоль мониторинга всей атмосферной сети
-  </Box>
-  <Box>
-    [color=#999999][italic]Мониторинг всей сети труб[italic][/color]
-  </Box>
-
 </Document>

@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Single rounds and .30 boxes for the emagged autolathe.
+- type: !PartialOnly technology
+  id: DraconicMunitions
+  recipeUnlocks:
+  - CartridgeLightRifleIncendiary
+  - CartridgeMagnumIncendiary
+  - CartridgePistolIncendiary
+  - CartridgeRifleIncendiary
+  - ShellShotgunIncendiary
+  - MagazineBoxLightRifleIncendiary
+
+- type: !PartialOnly technology
+  id: UraniumMunitions
+  recipeUnlocks:
+  - CartridgeLightRifleUranium
+  - CartridgeMagnumUranium
+  - CartridgePistolUranium
+  - CartridgeRifleUranium
+  - ShellShotgunUranium
+  - MagazineBoxLightRifleUranium
+
+- type: !PartialOnly technology
+  id: NonlethalAmmunition
+  recipeUnlocks:
+  - ShellShotgunBeanbag
