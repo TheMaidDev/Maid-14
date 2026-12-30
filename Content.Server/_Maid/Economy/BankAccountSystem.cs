@@ -57,6 +57,7 @@ public sealed class BankAccountSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<BankCardComponent, ComponentStartup>(OnCardStartup);
+        SubscribeLocalEvent<BankCardComponent, MapInitEvent>(OnCardMapInit);
         SubscribeLocalEvent<JobRoleComponent, GetBriefingEvent>(OnGetBriefing);
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawned);
         SubscribeLocalEvent<RoundStartingEvent>(OnRoundStarted);
@@ -177,9 +178,24 @@ public sealed class BankAccountSystem : EntitySystem
 
     private void OnCardStartup(Entity<BankCardComponent> ent, ref ComponentStartup args)
     {
-        if (!ent.Comp.CommandBudgetCard || !TryGetBudgetAccount(ent, out var account))
+        // The station of the budget card is known only after the map is initialized.
+        if (!ent.Comp.CommandBudgetCard)
+            LinkCard(ent, CreateAccount(ent.Comp.AccountId, ent.Comp.StartingBalance));
+    }
+
+    private void OnCardMapInit(Entity<BankCardComponent> ent, ref MapInitEvent args)
+    {
+        if (!ent.Comp.CommandBudgetCard)
+            return;
+
+        if (!TryGetBudgetAccount(ent, out var account))
             account = CreateAccount(ent.Comp.AccountId, ent.Comp.StartingBalance);
 
+        LinkCard(ent, account);
+    }
+
+    private void LinkCard(Entity<BankCardComponent> ent, BankAccount account)
+    {
         ent.Comp.AccountId = account.AccountId;
         Dirty(ent);
     }
