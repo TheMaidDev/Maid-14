@@ -242,6 +242,8 @@
     - id: JetpackCaptainFilled
     - id: MedalCase
     - id: ClothingHeadsetAltCommand
+    - id: CommandBudgetCard # MAID station budget card
+    - id: CommandBudgetPinPaper # MAID station budget card
 # Maid edit end
 
 # No laser table + Laser table
@@ -263,6 +265,8 @@
     - id: RubberStampCaptain
     - id: JetpackCaptainFilled
     - id: MedalCase
+    - id: CommandBudgetCard # MAID station budget card
+    - id: CommandBudgetPinPaper # MAID station budget card
     # Maid edit end
     - id: WeaponAntiqueLaser
     - id: WeaponEgun # MAID

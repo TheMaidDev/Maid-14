@@ -23,4 +23,9 @@ public sealed class BankAccount(int accountId, int pin, int balance)
     /// Bank program linked to this account, updated whenever the balance changes.
     /// </summary>
     public EntityUid? CartridgeUid;
+
+    /// <summary>
+    /// Station whose budget this account gives access to. The money itself is stored in the cargo budget of the station.
+    /// </summary>
+    public EntityUid? BudgetStation;
 }
