@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# An emagged defibrillator can shock the living.
+- type: !PartialOnly entity
+  id: BaseDefibrillator
+  components:
+  - type: EmaggableDefibrillator

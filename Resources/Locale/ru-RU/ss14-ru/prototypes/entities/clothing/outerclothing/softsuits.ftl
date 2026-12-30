@@ -1,11 +1,9 @@
 ent-ClothingOuterHardsuitEVA = скафандр ЕВА
     .desc = Лёгкий космический скафандр, способный защитить владельца от космического вакуума во время аварийной ситуации.
-ent-ClothingOuterEVASuitSyndicate = кроваво-красный скафандр ЕВА
+ent-ClothingOuterEVASuitSyndicate = скафандр EVA синдиката
     .desc = На бирке написано 'Совершенно не собственность вражеской корпорации, честно!'.
-# Corvax-HiddenDesc-Start
-ent-ClothingOuterHardsuitSyndicate = кроваво-красный скафандр ЕВА
+ent-ClothingOuterHardsuitSyndicate = скафандр EVA синдиката
     .desc = На бирке написано 'Совершенно не собственность вражеской корпорации, честно!'.
-# Corvax-HiddenDesc-End
 ent-ClothingOuterSuitEmergency = аварийный скафандр ЕВА
     .desc = Аварийный скафандр EVA со встроенным шлемом. Он ужасно медленный и не имеет температурной защиты, но его достаточно, чтобы выиграть время в жёстком вакууме космоса.
 ent-ClothingOuterHardsuitEVAPrisoner = тюремный скафандр ЕВА

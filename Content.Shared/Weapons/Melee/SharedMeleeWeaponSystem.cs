@@ -175,6 +175,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using ItemToggleMeleeWeaponComponent = Content.Shared.Item.ItemToggle.Components.ItemToggleMeleeWeaponComponent;
+using Content.Shared.Wieldable.Components; // MAID wielded disarm
 
 namespace Content.Shared.Weapons.Melee;
 
@@ -1144,13 +1145,24 @@ public abstract class SharedMeleeWeaponSystem : EntitySystem
         return highestDamageType;
     }
 
+    private const float WieldedDisarmModifier = 0.1f; // MAID wielded disarm
+
     private float CalculateDisarmChance(EntityUid disarmer, EntityUid disarmed, EntityUid? inTargetHand, CombatModeComponent disarmerComp)
     {
+        // MAID BEGIN this is the chance to succeed, not to fail
+        /*
         if (HasComp<DisarmProneComponent>(disarmer))
             return 1.0f;
 
         if (HasComp<DisarmProneComponent>(disarmed))
             return 0.0f;
+        */
+        if (HasComp<DisarmProneComponent>(disarmer))
+            return 0.0f;
+
+        if (HasComp<DisarmProneComponent>(disarmed))
+            return 1.0f;
+        // MAID END this is the chance to succeed, not to fail
 
         var chance = 1 - disarmerComp.BaseDisarmFailChance;
 
@@ -1166,6 +1178,12 @@ public abstract class SharedMeleeWeaponSystem : EntitySystem
 
         if (TryComp<ShovingComponent>(disarmer, out var shoving))
             chance *= 1 + shoving.DisarmBonus; // Goob - Shove Rework edit
+
+        // MAID BEGIN items held in both hands are hard to knock out, as in WD
+        var held = TryComp<VirtualItemComponent>(inTargetHand, out var virtualItem) ? virtualItem.BlockingEntity : inTargetHand;
+        if (TryComp<WieldableComponent>(held, out var wieldable) && wieldable.Wielded)
+            chance *= WieldedDisarmModifier;
+        // MAID END items held in both hands are hard to knock out, as in WD
 
         return chance;
 
