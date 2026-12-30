@@ -1,0 +1,7 @@
+- type: !PartialOnly cargoBounty
+  id: BountyCarp
+  sellExtraMobs: true
+
+- type: !PartialOnly cargoBounty
+  id: BountyMouse
+  sellExtraMobs: true

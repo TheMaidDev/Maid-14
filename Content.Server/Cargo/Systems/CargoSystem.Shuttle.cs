@@ -221,7 +221,12 @@ public sealed partial class CargoSystem
         }
     }
 
+    // MAID BEGIN extra bounty mobs
+    /*
     private bool CanSell(EntityUid uid, TransformComponent xform)
+    */
+    public bool CanSell(EntityUid uid, TransformComponent xform, HashSet<EntityUid>? bountyMobs = null)
+    // MAID END extra bounty mobs
     {
         if (_mobQuery.HasComponent(uid))
         {
@@ -229,6 +234,7 @@ public sealed partial class CargoSystem
         }
 
         var complete = IsBountyComplete(uid, out var bountyEntities);
+        bountyMobs = GetBountyMobs(uid) ?? bountyMobs; // MAID extra bounty mobs
 
         // Recursively check for mobs at any point.
         var children = xform.ChildEnumerator;
@@ -237,7 +243,15 @@ public sealed partial class CargoSystem
             if (complete && bountyEntities.Contains(child))
                 continue;
 
+            // MAID BEGIN extra bounty mobs
+            if (bountyMobs != null && bountyMobs.Contains(child))
+                continue;
+            // MAID END extra bounty mobs
+
+            /* MAID extra bounty mobs
             if (!CanSell(child, _xformQuery.GetComponent(child)))
+            */
+            if (!CanSell(child, _xformQuery.GetComponent(child), bountyMobs)) // MAID extra bounty mobs
                 return false;
         }
 

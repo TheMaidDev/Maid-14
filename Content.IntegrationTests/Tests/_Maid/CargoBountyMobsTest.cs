@@ -1,0 +1,108 @@
+#nullable enable
+
+using System.Linq;
+using Content.Server.Cargo.Components;
+using Content.Server.Cargo.Systems;
+using Content.Shared.Cargo.Components;
+using Content.Shared.Labels.EntitySystems;
+using Content.Shared.Mobs;
+using Content.Shared.Mobs.Systems;
+using Robust.Shared.Containers;
+using Robust.Shared.GameObjects;
+
+namespace Content.IntegrationTests.Tests._Maid;
+
+[TestFixture]
+public sealed class CargoBountyMobsTest
+{
+    private const string Crate = "CrateGenericSteel";
+    private const string CrateContainer = "entity_storage";
+    private const string Bag = "ClothingBackpack";
+    private const string BagContainer = "storagebase";
+
+    /// <summary>
+    /// Dead mobs above the needed amount leave with a completed bounty and are paid for, everything else still blocks the crate.
+    /// </summary>
+    [Test]
+    [TestCase("BountyMouse", "MobMouse", 5, 0, 0, 0, null, true, 2400)]
+    [TestCase("BountyMouse", "MobMouse", 5, 3, 0, 0, null, true, 2430)]
+    [TestCase("BountyMouse", "MobMouse", 5, 0, 2, 0, null, true, 2420)]
+    [TestCase("BountyMouse", "MobMouse", 0, 0, 6, 0, null, true, 2410)]
+    [TestCase("BountyCarp", "MobCarp", 1, 1, 0, 0, null, true, 12700)]
+    [TestCase("BountyMouse", "MobMouse", 4, 0, 0, 0, null, false, null)]
+    [TestCase("BountyMouse", "MobMouse", 5, 0, 0, 1, null, false, null)]
+    [TestCase("BountyMouse", "MobMouse", 5, 1, 0, 0, "MobHamster", false, null)]
+    [TestCase(null, "MobMouse", 5, 1, 0, 0, null, false, null)]
+    public async Task ExtraDeadMobsAreSold(
+        string? bounty,
+        string mob,
+        int needed,
+        int extra,
+        int inBag,
+        int alive,
+        string? foreign,
+        bool canSell,
+        int? price)
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var map = await pair.CreateTestMap();
+        var cargo = server.System<CargoSystem>();
+        var pricing = server.System<PricingSystem>();
+        var containers = server.System<SharedContainerSystem>();
+        var mobState = server.System<MobStateSystem>();
+
+        await server.WaitAssertion(() =>
+        {
+            var crate = entMan.SpawnEntity(Crate, map.GridCoords);
+            var station = entMan.SpawnEntity(null, map.MapCoords);
+
+            if (bounty != null)
+            {
+                var database = entMan.AddComponent<StationCargoBountyDatabaseComponent>(station);
+                database.Bounties.Clear();
+                Assert.That(cargo.TryAddBounty(station, bounty, database));
+
+                var label = entMan.SpawnEntity("PaperCargoBountyManifest", map.GridCoords);
+                cargo.SetupBountyLabel(label, station, database.Bounties.Single());
+                Assert.That(containers.Insert(label, containers.GetContainer(crate, LabelSystem.ContainerName)));
+            }
+
+            // The live ones are put in last, the first ones are counted.
+            for (var i = 0; i < needed + extra; i++)
+                Put(mob, crate, CrateContainer, MobState.Dead);
+
+            if (inBag > 0)
+            {
+                var bag = entMan.SpawnEntity(Bag, map.GridCoords);
+                Assert.That(containers.Insert(bag, containers.GetContainer(crate, CrateContainer)));
+                for (var i = 0; i < inBag; i++)
+                    Put(mob, bag, BagContainer, MobState.Dead);
+            }
+
+            for (var i = 0; i < alive; i++)
+                Put(mob, crate, CrateContainer, MobState.Alive);
+
+            if (foreign != null)
+                Put(foreign, crate, CrateContainer, MobState.Dead);
+
+            Assert.That(cargo.CanSell(crate, entMan.GetComponent<TransformComponent>(crate)), Is.EqualTo(canSell));
+
+            if (price != null)
+                Assert.That(pricing.GetPrice(crate), Is.EqualTo(price.Value).Within(0.01));
+
+            entMan.DeleteEntity(crate);
+            entMan.DeleteEntity(station);
+        });
+
+        await pair.CleanReturnAsync();
+
+        void Put(string proto, EntityUid holder, string container, MobState state)
+        {
+            var uid = entMan.SpawnEntity(proto, map.GridCoords);
+            mobState.ChangeMobState(uid, state);
+            Assert.That(containers.Insert(uid, containers.GetContainer(holder, container)));
+        }
+    }
+}

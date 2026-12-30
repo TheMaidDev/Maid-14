@@ -61,6 +61,14 @@ public sealed partial class CargoBountyPrototype : IPrototype
     /// </summary>
     [DataField]
     public SpriteSpecifier? Sprite;
+
+    // MAID BEGIN extra bounty mobs
+    /// <summary>
+    /// Whether dead mobs that fit the bounty but exceed the needed amount are sold together with it.
+    /// </summary>
+    [DataField]
+    public bool SellExtraMobs;
+    // MAID END extra bounty mobs
 }
 
 [DataDefinition, Serializable, NetSerializable]
