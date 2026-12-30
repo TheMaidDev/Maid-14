@@ -1,5 +1,5 @@
 ent-Lantern = светильник
     .desc = Благословенный свет указывает путь.
-ent-LanternFlash = { ent-Lantern }
+ent-LanternFlash = сверхъяркий светильник
     .suffix = Вспышка
-    .desc = { ent-Lantern.desc }
+    .desc = Ослепительно.

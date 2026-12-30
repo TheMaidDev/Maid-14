@@ -1,8 +1,8 @@
-ent-TapeRecorder = магнитофон
-    .desc = Всё, что вы скажете в это устройство, может и будет использовано против вас в суде космического права.
-ent-TapeRecorderFilled = { ent-TapeRecorder }
+ent-TapeRecorder = Мысль
+    .desc = Удивительное устройство, способное улавливать ваши мысли и записывать их на старые кассеты.
+ent-TapeRecorderFilled = Мысль
     .suffix = Записанный
-    .desc = { ent-TapeRecorder.desc }
+    .desc = Удивительное устройство, способное улавливать ваши мысли и записывать их на старые кассеты.
 ent-CassetteTape = кассетная лента
     .desc = Магнитная лента, способная хранить до двух минут записи с каждой стороны.
 ent-CassetteTapeInterview = { ent-CassetteTape }

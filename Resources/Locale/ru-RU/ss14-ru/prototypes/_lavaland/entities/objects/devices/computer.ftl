@@ -1,2 +1,2 @@
-ent-LavalandShuttleConsoleCircuitboard = консоль управления шахтёрским шаттлом (консольная плата)
+ent-LavalandShuttleConsoleCircuitboard = консоль управления шахтёрским шаттлом (машинная плата)
     .desc = Консольная плата для консоли управления шахтёрским шаттлом.
