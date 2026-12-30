@@ -1,0 +1,115 @@
+# Help links to the pages disabled in disabled_pages.partial.yml.
+
+- type: !PartialOnly job
+  id: SecurityOfficer
+  guides:
+  - !Remove CorporateJudo
+
+- type: !PartialOnly antag
+  id: CosmicAntagCultist
+  guides: !Remove
+
+- type: !PartialOnly antag
+  id: Shadowling
+  guides: !Remove
+
+- type: !PartialOnly antag
+  id: Heretic
+  guides: !Remove
+
+- type: !PartialOnly antag
+  id: Ghoul
+  guides: !Remove
+
+- type: !PartialOnly antag
+  id: Blob
+  guides: !Remove
+
+- type: !PartialOnly antag
+  id: Devil
+  guides: !Remove
+
+- type: !PartialOnly antag
+  id: Slasher
+  guides: !Remove
+
+- type: !PartialOnly antag
+  id: CorporateAgent
+  guides: !Remove
+
+- type: !PartialOnly entity
+  id: MonumentCosmicCultBase
+  components:
+  - type: GuideHelp
+    guides:
+    - !Remove CosmicCult
+
+- type: !PartialOnly entity
+  id: AntiMindControlDevice
+  components:
+  - type: GuideHelp
+    guides:
+    - !Remove Shadowlings
+
+- type: !PartialOnly entity
+  id: BaseBlob
+  components:
+  - type: GuideHelp
+    guides:
+    - !Remove Blob
+
+- type: !PartialOnly entity
+  id: MobBlobPod
+  components:
+  - type: GuideHelp
+    guides:
+    - !Remove Blob
+
+- type: !PartialOnly entity
+  id: MobBlobBlobbernaut
+  components:
+  - type: GuideHelp
+    guides:
+    - !Remove Blob
+
+- type: !PartialOnly entity
+  id: ClothingBeltCorporateJudo
+  components:
+  - type: GuideHelp
+    guides:
+    - !Remove CorporateJudo
+
+- type: !PartialOnly entity
+  id: GuidebookCodexUmbra
+  components:
+  - type: GuideHelp
+    guides:
+    - !Remove DevilClauses
+
+- type: !PartialOnly entity
+  id: BSOManual
+  components:
+  - type: GuideHelp
+    guides:
+    - !Remove DragonKungFu
+
+- type: !PartialOnly entity
+  id: HellRipScroll
+  components:
+  - type: GuideHelp
+    guides:
+    - !Remove HellRip
+
+- type: !PartialOnly entity
+  id: ComputerAtmosMonitoring
+  components:
+  - type: GuideHelp
+    guides:
+    - !Remove AtmosphericNetworkMonitor
+
+- type: !PartialOnly entity
+  id: GasPipeSensor
+  components:
+  - type: GuideHelp
+    guides:
+    - !Remove AtmosphericNetworkMonitor
