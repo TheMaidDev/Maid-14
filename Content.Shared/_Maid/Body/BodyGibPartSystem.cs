@@ -1,3 +1,5 @@
+using System.Linq;
+using Content.Shared._Shitmed.Medical.Surgery.Traumas.Systems;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Systems;
 using Content.Shared.Actions.Components;
@@ -8,6 +10,7 @@ namespace Content.Shared._Maid.Body;
 public sealed class BodyGibPartSystem : EntitySystem
 {
     [Dependency] private readonly WoundSystem _wounds = default!;
+    [Dependency] private readonly TraumaSystem _traumas = default!;
 
     public override void Initialize()
     {
@@ -34,6 +37,13 @@ public sealed class BodyGibPartSystem : EntitySystem
 
         // A detached part that is still mangled gets destroyed on its next wound update:
         // mend the kept part so the skull with the player's mind survives the death of its body.
+        // Traumas like broken bones keep their wounds from healing, so they go first.
+        foreach (var wound in _wounds.GetWoundableWounds(ent, woundable).ToList())
+        {
+            foreach (var trauma in _traumas.GetAllWoundTraumas(wound).ToList())
+                _traumas.RemoveTrauma(trauma);
+        }
+
         _wounds.ForceHealWoundsOnWoundable(ent, out _, component: woundable);
     }
 
