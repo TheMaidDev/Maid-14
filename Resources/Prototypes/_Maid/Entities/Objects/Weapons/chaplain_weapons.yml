@@ -111,7 +111,7 @@
     slots:
     - back
   - type: MaidCrit
-    critChance: 20
+    critChance: 0.2
     critMultiplier: 2.5
     critType: Slash
   - type: Item

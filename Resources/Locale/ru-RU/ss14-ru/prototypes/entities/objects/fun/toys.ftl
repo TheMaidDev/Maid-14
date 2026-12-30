@@ -125,7 +125,8 @@ ent-WhoopieCushion = подушка-пердушка
 ent-PlasticBanana = банан
     .desc = Пластиковый банан.
     .suffix = Пластик
-ent-CrazyGlue = тюбик сумасшедшего клея
+# MAID WD name (was: тюбик сумасшедшего клея)
+ent-CrazyGlue = сумасшедший клей
     .desc = Бутылка сумасшедшего клея производства компании Honk! Co.
 ent-PlushieMoth = плюшевая моль
     .desc = Милый и пушистый плюшевая моль. Развлекайтесь, бз!

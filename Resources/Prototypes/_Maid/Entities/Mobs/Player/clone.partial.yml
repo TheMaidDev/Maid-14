@@ -1,0 +1,8 @@
+# ForeignerTrait gives a new translator whenever it is added to an entity.
+# It is copied by ForeignerCloningSystem instead, which skips clones made without belongings (cloning pod).
+- type: !PartialOnly cloningSettings
+  id: BaseClone
+  components:
+  - !Remove ForeignerTrait
+  eventComponents:
+  - ForeignerTrait

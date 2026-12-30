@@ -56,8 +56,12 @@ public sealed class CatEmoteSpamCountermeasureSystem : EntitySystem
     {
         base.Initialize();
 
+        // MAID BEGIN disable emote spam smite
+        /*
         SubscribeLocalEvent<SpeechComponent, EmoteEvent>(OnEmoteEvent);
         SubscribeLocalEvent<SpeechComponent, EmoteSoundPitchShiftEvent>(OnGetPitchShiftEvent);
+        */
+        // MAID END disable emote spam smite
     }
 
     private void OnGetPitchShiftEvent(Entity<SpeechComponent> ent, ref EmoteSoundPitchShiftEvent ev)
@@ -71,6 +75,8 @@ public sealed class CatEmoteSpamCountermeasureSystem : EntitySystem
         return _meowTracker.TryGetValue(entity, out var count) ? count : 0;
     }
 
+    // MAID BEGIN disable emote spam smite
+    /*
     public override void Update(float frameTime)
     {
         _timeSinceLastClear += frameTime;
@@ -88,6 +94,8 @@ public sealed class CatEmoteSpamCountermeasureSystem : EntitySystem
             _timeSinceLastRefresh = 0f;
         }
     }
+    */
+    // MAID END disable emote spam smite
 
     private void OnEmoteEvent(Entity<SpeechComponent> ent, ref EmoteEvent args)
     {

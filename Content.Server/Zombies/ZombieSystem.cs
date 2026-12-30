@@ -154,6 +154,7 @@ namespace Content.Server.Zombies
 
             // Goob Edit - Prevent Zombies Speaking/Understanding Languages
             SubscribeLocalEvent<ZombieComponent, DetermineEntityLanguagesEvent>(OnLanguageApply);
+            SubscribeLocalEvent<ZombieComponent, ComponentStartup>(OnStartup); // MAID zombies understand common
             SubscribeLocalEvent<ZombieComponent, ComponentShutdown>(OnShutdown);
         }
 

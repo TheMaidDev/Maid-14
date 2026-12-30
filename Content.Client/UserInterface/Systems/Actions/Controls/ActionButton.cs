@@ -168,9 +168,17 @@ public sealed class ActionButton : Control, IEntityControl
         });
         Cooldown = new CooldownGraphic {Visible = false};
 
+        // MAID BEGIN old action slots
+        // The slot frame is drawn over the big icon, as in the old build: icons look darker.
+        /*
         AddChild(Button);
         AddChild(_bigActionIcon);
         AddChild(_bigItemSpriteView);
+        */
+        AddChild(_bigActionIcon);
+        AddChild(_bigItemSpriteView);
+        AddChild(Button);
+        // MAID END old action slots
         AddChild(HighlightRect);
         AddChild(Label);
         AddChild(Cooldown);
@@ -189,9 +197,22 @@ public sealed class ActionButton : Control, IEntityControl
     protected override void OnThemeUpdated()
     {
         base.OnThemeUpdated();
-        _buttonBackgroundTexture = Theme.ResolveTexture("SlotBackground");
+        _buttonBackgroundTexture = ResolveSlotBackground(); // MAID old action slots
         Label.FontColorOverride = Theme.ResolveColorOrSpecified("whiteText");
     }
+
+    // MAID BEGIN old action slots
+    /// <summary>
+    /// The default theme uses the slot frame from the old build; other themes keep their own.
+    /// </summary>
+    private Texture ResolveSlotBackground()
+    {
+        if (Theme.ID == "SS14DefaultTheme")
+            return Theme.ResolveTexture("/Textures/_Maid/Interface/Default/SlotBackground.png");
+
+        return Theme.ResolveTexture("SlotBackground");
+    }
+    // MAID END old action slots
 
     private void OnPressed(GUIBoundKeyEventArgs args)
     {
@@ -332,7 +353,7 @@ public sealed class ActionButton : Control, IEntityControl
         }
         else
         {
-            _buttonBackgroundTexture = Theme.ResolveTexture("SlotBackground");
+            _buttonBackgroundTexture = ResolveSlotBackground(); // MAID old action slots
         }
 
         SetActionIcon(icon != null ? _spriteSys.Frame0(icon) : null);

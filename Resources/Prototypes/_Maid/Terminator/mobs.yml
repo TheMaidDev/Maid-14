@@ -82,6 +82,13 @@
     damage:
       types:
         Blunt: 0.1
+  # A machine under the flesh: it has no lungs (TerminatorFlesh has no organs) and does not need to breathe.
+  - type: BreathingImmunity
+  # Only a thin layer of flesh: a third of the blood of a human (300), so its gib leaves a small puddle.
+  # It still bleeds, but losing blood never harms it (no bloodloss damage or dizziness): a machine underneath.
+  - type: Bloodstream
+    bloodMaxVolume: 100
+    bloodlossThreshold: 0
   - type: Stamina
     decay: 6
     cooldown: 1
@@ -108,6 +115,9 @@
   - type: SpawnOnGib
     prototype: MobTerminatorEndoskeleton
     transferMind: true
+  # An arriving shuttle kills it outright: no endoskeleton, only the skull (a trophy without a mind) and its items.
+  - type: SpawnOnShuttleSmash
+    prototype: HeadTerminator
   - type: MobThresholds
     thresholds:
       0: Alive
@@ -181,9 +191,10 @@
   - type: AutoImplant
     implants:
     - TerminatorSelfExplodeImplant
+  # Speed, toughness 200 and no explosion on destruction: like the old build (ss14-core, June 2024).
   - type: MovementSpeedModifier
-    baseWalkSpeed: 2.0
-    baseSprintSpeed: 3.2
+    baseWalkSpeed: 1.5
+    baseSprintSpeed: 3.0
   - type: Sprite
     drawdepth: Mobs
     layers:
@@ -204,27 +215,31 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      100: Dead
+      200: Dead
   - type: Repairable
     doAfterDelay: 15
     allowSelfRepair: false
+  # An arriving shuttle deletes it: leave the skull, like when it is destroyed.
+  - type: SpawnOnShuttleSmash
+    prototype: HeadTerminator
   - type: TypingIndicator
     proto: robot
   - type: Speech
     speechSounds: Pai
   - type: Damageable
     damageModifierSet: TerminatorCybernetic
+  # A small blast when it is destroyed, the same as its self-destruct implant: it hurts bystanders but cannot gib anyone.
   - type: Explosive
-    explosionType: Minibomb
-    totalIntensity: 20
+    explosionType: MicroBomb
+    totalIntensity: 10
     intensitySlope: 5
-    maxIntensity: 10
+    maxIntensity: 3
     canCreateVacuum: false
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 100
+        damage: 200
       behaviors:
       - !type:ExplodeBehavior
       - !type:PlaySoundBehavior

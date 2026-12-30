@@ -83,6 +83,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Numerics;
 using Content.Server._Maid.FasterThanLight.Components;
+using Content.Server._Maid.Shuttles; // MAID terminator shuttle smash
 using Content.Server._Maid.TradeShuttleConsole;
 using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Events;
@@ -1144,10 +1145,22 @@ public sealed partial class ShuttleSystem
                     continue;
                 }
 
+                // MAID BEGIN terminator shuttle smash
+                // Lets the smashed mob leave something behind or change how it dies (terminators drop their skull).
+                var smashEv = new ShuttleSmashEvent(uid);
+                RaiseLocalEvent(ent, ref smashEv);
+                // MAID END terminator shuttle smash
+
                 if (_bodyQuery.TryGetComponent(ent, out var mob))
                 {
                     _logger.Add(LogType.Gib, LogImpact.Extreme, $"{ToPrettyString(ent):player} got gibbed by the shuttle" +
                                                                 $" {ToPrettyString(uid)} arriving from FTL at {xform.Coordinates:coordinates}");
+                    // MAID BEGIN shuttle smash items
+                    // The body is still floating in space under the arrived shuttle: put it on the shuttle first,
+                    // so its items, body parts and blood land on the shuttle floor instead of out of reach under the hull.
+                    _transform.AttachToGridOrMap(ent, childXform);
+                    // MAID END shuttle smash items
+
                     var gibs = _bobby.GibBody(ent, body: mob);
                     _immuneEnts.UnionWith(gibs);
                     continue;

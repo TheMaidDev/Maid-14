@@ -1,0 +1,41 @@
+- type: entity
+  name: dagger of thirst
+  parent: [ BaseItem, BaseSyndicateContraband ]
+  id: BloodSuckerDagger
+  components:
+  - type: Sharp
+  - type: Sprite
+    sprite: _Maid/Objects/Weapons/Melee/blood_dagger.rsi
+    state: icon
+  - type: MeleeWeapon
+    wideAnimationRotation: 135
+    attackRate: 1.5
+    damage:
+      types:
+        Slash: 10.5
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Item
+    size: Normal
+    sprite: _Maid/Objects/Weapons/Melee/blood_dagger.rsi
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - back
+  - type: BloodDagger
+
+- type: listing
+  id: UplinkBloodDagger
+  name: uplink-blood-dagger-name
+  description: uplink-blood-dagger-desc
+  icon: { sprite: /Textures/_Maid/Objects/Weapons/Melee/blood_dagger.rsi, state: icon }
+  productEntity: BloodSuckerDagger
+  cost:
+    Telecrystal: 6
+  categories:
+  - UplinkWeaponry
+  conditions:
+  - !type:StoreWhitelistCondition
+    blacklist:
+      tags:
+      - NukeOpsUplink
