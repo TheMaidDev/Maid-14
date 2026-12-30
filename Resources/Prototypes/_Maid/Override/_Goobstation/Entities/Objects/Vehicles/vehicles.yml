@@ -6,3 +6,21 @@
       path: /Audio/_Maid/Override/Effects/buckle.ogg
     unbuckleSound:
       path: /Audio/_Maid/Override/Effects/unbuckle.ogg
+
+- type: !PartialOnly entity
+  id: VehicleATV
+  components:
+  - type: UnpoweredFlashlight
+  - type: PointLight
+    enabled: false
+    lightMask: ConeSingle
+    autoRot: true
+    radius: 3.5
+    softness: 2
+
+# Without syncing only the driver sees the headlight.
+- type: !PartialOnly entity
+  id: VehicleJanicart
+  components:
+  - type: PointLight
+    netsync: true
