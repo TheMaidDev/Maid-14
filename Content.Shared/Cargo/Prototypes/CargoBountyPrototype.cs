@@ -64,7 +64,7 @@ public sealed partial class CargoBountyPrototype : IPrototype
 
     // MAID BEGIN extra bounty mobs
     /// <summary>
-    /// Whether dead mobs that fit the bounty but exceed the needed amount are sold together with it.
+    /// Whether dead mobs that fit the bounty but exceed the needed amount leave together with it, for no extra pay.
     /// </summary>
     [DataField]
     public bool SellExtraMobs;

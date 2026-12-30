@@ -21,19 +21,19 @@ public sealed class CargoBountyMobsTest
     private const string BagContainer = "storagebase";
 
     /// <summary>
-    /// Dead mobs above the needed amount leave with a completed bounty and are paid for, everything else still blocks the crate.
+    /// Dead mobs above the needed amount leave with a completed bounty for no extra pay, everything else still blocks the crate.
     /// </summary>
     [Test]
     [TestCase("BountyMouse", "MobMouse", 5, 0, 0, 0, null, true, 2400)]
-    [TestCase("BountyMouse", "MobMouse", 5, 3, 0, 0, null, true, 2430)]
-    [TestCase("BountyMouse", "MobMouse", 5, 0, 2, 0, null, true, 2420)]
-    [TestCase("BountyMouse", "MobMouse", 0, 0, 6, 0, null, true, 2410)]
-    [TestCase("BountyCarp", "MobCarp", 1, 1, 0, 0, null, true, 12700)]
+    [TestCase("BountyMouse", "MobMouse", 5, 3, 0, 0, null, true, 2400)]
+    [TestCase("BountyMouse", "MobMouse", 5, 0, 2, 0, null, true, 2400)]
+    [TestCase("BountyMouse", "MobMouse", 0, 0, 6, 0, null, true, 2400)]
+    [TestCase("BountyCarp", "MobCarp", 1, 1, 0, 0, null, true, 12500)]
     [TestCase("BountyMouse", "MobMouse", 4, 0, 0, 0, null, false, null)]
     [TestCase("BountyMouse", "MobMouse", 5, 0, 0, 1, null, false, null)]
     [TestCase("BountyMouse", "MobMouse", 5, 1, 0, 0, "MobHamster", false, null)]
     [TestCase(null, "MobMouse", 5, 1, 0, 0, null, false, null)]
-    public async Task ExtraDeadMobsAreSold(
+    public async Task ExtraDeadMobsDoNotBlockBounty(
         string? bounty,
         string mob,
         int needed,

@@ -245,7 +245,6 @@ public sealed partial class CargoSystem
 
         component.Calculating = true;
         args.Price = bountyPrototype.Reward - _pricing.GetPrice(container.Owner);
-        args.Price += GetExtraBountyMobsPrice(container.Owner, bountyPrototype); // MAID extra bounty mobs
         component.Calculating = false;
     }
 
