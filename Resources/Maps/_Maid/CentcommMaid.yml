@@ -41262,7 +41262,7 @@ entities:
       pos: -0.5,3.5
       parent: 1668
     - type: WarpPoint
-      location: ЦентКом
+      location: Centcomm
 - proto: WaterCooler
   entities:
   - uid: 5318

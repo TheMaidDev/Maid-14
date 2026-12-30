@@ -13209,7 +13209,7 @@ entities:
       pos: 12.5,1.5
       parent: 1
     - type: WarpPoint
-      location: Лаваленд
+      location: lavaland
 - proto: WaterCooler
   entities:
   - uid: 2065

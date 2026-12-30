@@ -165666,84 +165666,84 @@ entities:
       pos: -0.5,-7.5
       parent: 2
     - type: WarpPoint
-      location: Мостик
+      location: bridge
   - uid: 25531
     components:
     - type: Transform
       pos: 66.5,-23.5
       parent: 2
     - type: WarpPoint
-      location: Научный отдел
+      location: science
   - uid: 25532
     components:
     - type: Transform
       pos: 30.5,-20.5
       parent: 2
     - type: WarpPoint
-      location: Медицинский отсек
+      location: medbay
   - uid: 25533
     components:
     - type: Transform
       pos: 4.5,-56.5
       parent: 2
     - type: WarpPoint
-      location: Инженерный отдел
+      location: engineering
   - uid: 25534
     components:
     - type: Transform
       pos: -26.5,-24.5
       parent: 2
     - type: WarpPoint
-      location: Отдел поставок
+      location: cargo
   - uid: 25535
     components:
     - type: Transform
       pos: 5.5,27.5
       parent: 2
     - type: WarpPoint
-      location: Служба безопасности
+      location: security
   - uid: 25536
     components:
     - type: Transform
       pos: -49.5,18.5
       parent: 2
     - type: WarpPoint
-      location: Северо-запад станции
+      location: port bow
   - uid: 25537
     components:
     - type: Transform
       pos: -33.5,-63.5
       parent: 2
     - type: WarpPoint
-      location: Юго-запад станции
+      location: port quarter
   - uid: 25538
     components:
     - type: Transform
       pos: 67.5,11.5
       parent: 2
     - type: WarpPoint
-      location: Северо-восток станции
+      location: starboard bow
   - uid: 25539
     components:
     - type: Transform
       pos: 76.5,-62.5
       parent: 2
     - type: WarpPoint
-      location: Юго-восток станции
+      location: starboard quarter
   - uid: 25540
     components:
     - type: Transform
       pos: -64.5,-4.5
       parent: 2
     - type: WarpPoint
-      location: Прибытие
+      location: arrivals
   - uid: 25541
     components:
     - type: Transform
       pos: 79.5,-11.5
       parent: 2
     - type: WarpPoint
-      location: Отбытие
+      location: departure
 - proto: WaterCooler
   entities:
   - uid: 25542

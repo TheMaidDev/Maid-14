@@ -167350,84 +167350,84 @@ entities:
       pos: -15.5,18.5
       parent: 2
     - type: WarpPoint
-      location: Церковь
+      location: Chapel
   - uid: 25889
     components:
     - type: Transform
       pos: -40.5,27.5
       parent: 2
     - type: WarpPoint
-      location: Хранилище ВКД
+      location: EVA Room
   - uid: 25890
     components:
     - type: Transform
       pos: -22.5,-12.5
       parent: 2
     - type: WarpPoint
-      location: Столовая
+      location: Cafeteria
   - uid: 25891
     components:
     - type: Transform
       pos: 39.5,-8.5
       parent: 2
     - type: WarpPoint
-      location: Служба безопасности
+      location: Security
   - uid: 25892
     components:
     - type: Transform
       pos: 7.5,15.5
       parent: 2
     - type: WarpPoint
-      location: Атмосферный отсек
+      location: Atmos
   - uid: 25893
     components:
     - type: Transform
       pos: 44.5,27.5
       parent: 2
     - type: WarpPoint
-      location: Отдел поставок
+      location: Cargo
   - uid: 25894
     components:
     - type: Transform
       pos: 19.5,65.5
       parent: 2
     - type: WarpPoint
-      location: Научный отдел
+      location: Science
   - uid: 25895
     components:
     - type: Transform
       pos: -19.5,44.5
       parent: 2
     - type: WarpPoint
-      location: Инженерный отдел
+      location: Engineering
   - uid: 25896
     components:
     - type: Transform
       pos: 7.5,-35.5
       parent: 2
     - type: WarpPoint
-      location: Дормитории
+      location: Dorms
   - uid: 25897
     components:
     - type: Transform
       pos: -26.5,-29.5
       parent: 2
     - type: WarpPoint
-      location: Медицинский отсек
+      location: Medbay
   - uid: 25898
     components:
     - type: Transform
       pos: 7.5,-11.5
       parent: 2
     - type: WarpPoint
-      location: Мостик
+      location: Bridge
   - uid: 25899
     components:
     - type: Transform
       pos: 51.5,-42.5
       parent: 2
     - type: WarpPoint
-      location: Пермабриг
+      location: Permabrig
   - uid: 25900
     components:
     - type: MetaData
@@ -167436,21 +167436,21 @@ entities:
       pos: 20.5,-92.5
       parent: 2
     - type: WarpPoint
-      location: ИИ
+      location: AI
   - uid: 25901
     components:
     - type: Transform
       pos: 79.5,3.5
       parent: 2
     - type: WarpPoint
-      location: Прибытие
+      location: Arrivals
   - uid: 25902
     components:
     - type: Transform
       pos: -58.5,41.5
       parent: 2
     - type: WarpPoint
-      location: Отбытие
+      location: Evac
 - proto: WaterCooler
   entities:
   - uid: 25903
