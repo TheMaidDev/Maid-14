@@ -1,0 +1,199 @@
+# Sale prices of things that the WD build did not have, by the price of the same kind of thing there
+
+- type: !PartialOnly entity
+  id: KoboldCube
+  components:
+  - type: StaticPrice
+    price: 20
+
+- type: !PartialOnly entity
+  id: CowCube
+  components:
+  - type: StaticPrice
+    price: 20
+
+- type: !PartialOnly entity
+  id: GoatCube
+  components:
+  - type: StaticPrice
+    price: 20
+
+- type: !PartialOnly entity
+  id: MothroachCube
+  components:
+  - type: StaticPrice
+    price: 20
+
+- type: !PartialOnly entity
+  id: MouseCube
+  components:
+  - type: StaticPrice
+    price: 20
+
+- type: !PartialOnly entity
+  id: CockroachCube
+  components:
+  - type: StaticPrice
+    price: 20
+
+- type: !PartialOnly entity
+  id: SpaceCarpCube
+  components:
+  - type: StaticPrice
+    price: 20
+
+- type: !PartialOnly entity
+  id: SpaceTickCube
+  components:
+  - type: StaticPrice
+    price: 20
+
+- type: !PartialOnly entity
+  id: AbominationCube
+  components:
+  - type: StaticPrice
+    price: 20
+
+- type: !PartialOnly entity
+  id: SlimeCube
+  components:
+  - type: StaticPrice
+    price: 20
+
+- type: !PartialOnly entity
+  id: OrganXenomorphBrain
+  components:
+  - type: StaticPrice
+    price: 20
+
+- type: !PartialOnly entity
+  id: OrganXenomorphEyes
+  components:
+  - type: StaticPrice
+    price: 20
+
+- type: !PartialOnly entity
+  id: OrganXenomorphLiver
+  components:
+  - type: StaticPrice
+    price: 20
+
+- type: !PartialOnly entity
+  id: OrganXenomorphAcidGland
+  components:
+  - type: StaticPrice
+    price: 20
+
+- type: !PartialOnly entity
+  id: OrganXenomorphNeurotoxinGland
+  components:
+  - type: StaticPrice
+    price: 20
+
+- type: !PartialOnly entity
+  id: OrganXenomorphEggSack
+  components:
+  - type: StaticPrice
+    price: 20
+
+- type: !PartialOnly entity
+  id: OrganXenomorphResinSpinner
+  components:
+  - type: StaticPrice
+    price: 20
+
+- type: !PartialOnly entity
+  id: OrganXenomorphHiveNode
+  components:
+  - type: StaticPrice
+    price: 20
+
+- type: !PartialOnly entity
+  id: OrganXenomorphPlasmaVessel
+  components:
+  - type: StaticPrice
+    price: 20
+
+- type: !PartialOnly entity
+  id: OrganIPCEyes
+  components:
+  - type: StaticPrice
+    price: 20
+
+- type: !PartialOnly entity
+  id: OrganIPCPump
+  components:
+  - type: StaticPrice
+    price: 20
+
+- type: !PartialOnly entity
+  id: BasicCyberneticLungs
+  components:
+  - type: StaticPrice
+    price: 20
+
+- type: !PartialOnly entity
+  id: UpgradedCyberneticLungs
+  components:
+  - type: StaticPrice
+    price: 20
+
+- type: !PartialOnly entity
+  id: BaseBrandedLighter
+  components:
+  - type: StaticPrice
+    price: 10
+
+- type: !PartialOnly entity
+  id: FlippoLighter
+  components:
+  - type: StaticPrice
+    price: 10
+
+- type: !PartialOnly entity
+  id: FlippoLighterBlueshield
+  components:
+  - type: StaticPrice
+    price: 10
+
+- type: !PartialOnly entity
+  id: Tourniquet
+  components:
+  - type: StaticPrice
+    price: 10
+
+- type: !PartialOnly entity
+  id: SyringeCase
+  components:
+  - type: StaticPrice
+    price: 15
+
+- type: !PartialOnly entity
+  id: SnapPopBox
+  components:
+  - type: StaticPrice
+    price: 10
+
+- type: !PartialOnly entity
+  id: MedicalPatchBasic
+  components:
+  - type: StaticPrice
+    price: 5
+
+- type: !PartialOnly entity
+  id: MedicalPatchPrefilledBase
+  components:
+  - type: StaticPrice
+    price: 5
+
+- type: !PartialOnly entity
+  id: MeleeHammer
+  components:
+  - type: StaticPrice
+    price: 22
+
+- type: !PartialOnly entity
+  id: WeaponLauncherShinano
+  components:
+  - type: StaticPrice
+    price: 500
