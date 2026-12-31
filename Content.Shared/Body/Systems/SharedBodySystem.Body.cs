@@ -33,6 +33,7 @@
 
 using System.Linq;
 using System.Numerics;
+using Content.Shared._Maid.Body; // MAID skeleton skull
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Organ;
 using Content.Shared.Body.Part;
@@ -422,6 +423,15 @@ public partial class SharedBodySystem
 
         if (!Resolve(bodyId, ref body, logMissing: false))
             return gibs;
+
+        // MAID BEGIN skeleton skull
+        // Some bodies always fall apart the same way, whatever gibbed them (skeletons keep their skull).
+        if (TryComp<BodyGibSettingsComponent>(bodyId, out var gibSettings))
+        {
+            gib = gibSettings.GibType;
+            contents = gibSettings.GibContents;
+        }
+        // MAID END skeleton skull
 
         if (TryGetRootPart(bodyId, out var root) && TryComp(root.Value.Owner, out GibbableComponent? gibbable)) // ShitMed - TryGet
             gibSoundOverride ??= gibbable.GibSound;

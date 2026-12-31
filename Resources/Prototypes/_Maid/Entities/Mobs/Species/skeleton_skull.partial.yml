@@ -1,0 +1,7 @@
+# A skeleton falls apart the same way whatever gibs it (its death threshold, an arriving shuttle, an admin smite):
+# parts are dropped intact instead of destroyed, contents stay inside. BodyGibPart on the bones (all but the
+# skull) then removes them, so only the skull (with the player's mind) and the skeleton's items are left.
+- type: !PartialOnly entity
+  id: BaseMobSkeletonPerson
+  components:
+  - type: BodyGibSettings

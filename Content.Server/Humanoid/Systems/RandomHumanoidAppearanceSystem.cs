@@ -38,6 +38,8 @@ public sealed class RandomHumanoidAppearanceSystem : EntitySystem
         //If we have a specified hair style, change it to this
         if(component.Hair != null)
             profile = profile.WithCharacterAppearance(profile.Appearance.WithHairStyleName(component.Hair));
+        if (component.FacialHair != null) // MAID closet skeleton hairless
+            profile = profile.WithCharacterAppearance(profile.Appearance.WithFacialHairStyleName(component.FacialHair)); // MAID closet skeleton hairless
 
         _humanoid.LoadProfile(uid, profile, humanoid);
 

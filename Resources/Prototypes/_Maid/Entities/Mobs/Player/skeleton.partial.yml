@@ -1,0 +1,7 @@
+# Closet skeletons always spawn bald and shaved; other skeletons keep their random or chosen hair.
+- type: !PartialOnly entity
+  id: MobSkeletonCloset
+  components:
+  - type: RandomHumanoidAppearance
+    hair: HairBald
+    facialHair: FacialHairShaved
