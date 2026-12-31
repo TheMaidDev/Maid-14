@@ -1,0 +1,13 @@
+- type: !PartialOnly entity
+  id: BulletCaselessRifle
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 20
+      armorPenetration: !Remove
+
+- type: !PartialOnly listing
+  id: UplinkMagazinePistolCaselessRifleSAPHE
+  categories:
+  - !Remove UplinkAmmo
