@@ -253,11 +253,16 @@ namespace Content.Client.Cargo.UI
                 return;
 
             Requests.DisposeAllChildren();
+            Orders.DisposeAllChildren(); // MAID wd cargo delivery
 
             foreach (var order in orders)
             {
+                // MAID BEGIN wd cargo delivery
+                /*
                 if (order.Approved)
                     continue;
+                */
+                // MAID END wd cargo delivery
 
                 var product = _protoManager.Index<EntityPrototype>(order.ProductId); // Goobstation
                 var productName = product.Name; // Goobstation
@@ -333,9 +338,30 @@ namespace Content.Client.Cargo.UI
                 // TODO: Disable based on access.
                 row.SetApproveVisible(orderConsole.Mode != CargoOrderConsoleMode.SendToPrimary);
                 row.Approve.OnPressed += (args) => OnOrderApproved?.Invoke(row); // { OnOrderApproved?.Invoke(args); }; // MAID old cargo UI
+                // MAID BEGIN wd cargo delivery
+                /*
                 Requests.AddChild(row);
+                */
+                if (order.Approved)
+                {
+                    row.SetApproveVisible(false);
+                    row.Cancel.Visible = false;
+                    Orders.AddChild(row);
+                }
+                else
+                {
+                    Requests.AddChild(row);
+                }
+                // MAID END wd cargo delivery
             }
         }
+
+        // MAID BEGIN wd cargo delivery
+        public void UpdateCargoCapacity(int count, int capacity)
+        {
+            ShuttleCapacityLabel.Text = $"{count}/{capacity}";
+        }
+        // MAID END wd cargo delivery
 
         // MAID BEGIN old cargo ui
         /*

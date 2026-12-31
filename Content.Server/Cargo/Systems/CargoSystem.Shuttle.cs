@@ -54,7 +54,7 @@ public sealed partial class CargoSystem
 
     private void InitializeShuttle()
     {
-        SubscribeLocalEvent<TradeStationComponent, GridSplitEvent>(OnTradeSplit);
+        // SubscribeLocalEvent<TradeStationComponent, GridSplitEvent>(OnTradeSplit); // MAID wd cargo delivery
 
         SubscribeLocalEvent<CargoPalletConsoleComponent, CargoPalletSellMessage>(OnPalletSale);
         SubscribeLocalEvent<CargoPalletConsoleComponent, CargoPalletAppraiseMessage>(OnPalletAppraise);
@@ -100,6 +100,8 @@ public sealed partial class CargoSystem
 
     #endregion
 
+    // MAID BEGIN wd cargo delivery
+    /*
     private void OnTradeSplit(EntityUid uid, TradeStationComponent component, ref GridSplitEvent args)
     {
         // If the trade station gets bombed it's still a trade station.
@@ -108,6 +110,8 @@ public sealed partial class CargoSystem
             EnsureComp<TradeStationComponent>(gridUid);
         }
     }
+    */
+    // MAID END wd cargo delivery
 
     #region Shuttle
     /// GetCargoPallets(gridUid, BuySellType.Sell) to return only Sell pads

@@ -350,6 +350,10 @@ public sealed partial class TradeShuttleConsoleSystem : EntitySystem
 
     private void OnFTLStarted(Entity<TradeShuttleComponent> ent, ref FTLStartedEvent args)
     {
+        // The goods were sold on arrival, the approved orders are loaded for the way back.
+        if (TryComp<TradeMapComponent>(args.FromMapUid, out var tradeMap))
+            _cargoSystem.LoadApprovedOrders(ent, tradeMap.AttachedStation);
+
         if (ent.Comp.Console is { } console)
             ResetUIState(console);
     }
@@ -445,7 +449,6 @@ public sealed partial class TradeShuttleConsoleSystem : EntitySystem
     private void OnFTLOntoTrade(Entity<TradeShuttleComponent> ent)
     {
         SellSoldThings(ent);
-        FillBoughtThings(ent);
 
         if (ent.Comp.Console is { } console)
             ResetUIState(console);

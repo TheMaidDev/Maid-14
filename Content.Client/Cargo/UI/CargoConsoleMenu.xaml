@@ -98,15 +98,15 @@ SPDX-License-Identifier: MIT
                         <!-- Requests are added here by code -->
                     </BoxContainer>
 
-                    <!--
+                    <!-- MAID BEGIN wd cargo delivery -->
                     <Label Text="{Loc 'cargo-console-menu-orders-label'}" />
                     <BoxContainer Name="Orders"
                                   Orientation="Vertical"
                                   StyleClasses="transparentItemList"
                                   VerticalExpand="True">
-
+                        <!-- Approved orders are added here by code -->
                     </BoxContainer>
-                    -->
+                    <!-- MAID END wd cargo delivery -->
 
                 </BoxContainer>
             </ScrollContainer>

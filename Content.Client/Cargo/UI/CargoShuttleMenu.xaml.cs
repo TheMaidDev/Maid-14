@@ -41,6 +41,15 @@ namespace Content.Client.Cargo.UI
             ShuttleNameLabel.Text = name;
         }
 
+        // MAID BEGIN wd cargo delivery
+        public void SetShuttleStatus(bool atStation)
+        {
+            ShuttleStatusLabel.Text = Loc.GetString(atStation
+                ? "cargo-shuttle-console-shuttle-status-arrived"
+                : "cargo-console-menu-shuttle-status-away-text");
+        }
+        // MAID END wd cargo delivery
+
         public void SetOrders(SpriteSystem sprites, IPrototypeManager protoManager, List<CargoOrderData> orders)
         {
             Orders.DisposeAllChildren();
@@ -61,6 +70,7 @@ namespace Content.Client.Cargo.UI
                              "cargo-console-menu-populate-orders-cargo-order-row-product-name-text",
                              ("productName", productName),
                              ("orderAmount", order.OrderQuantity - order.NumDispatched),
+                             ("orderPrice", order.Price * (order.OrderQuantity - order.NumDispatched)), // MAID wd cargo delivery
                              ("orderRequester", order.Requester),
                              ("accountColor", account.Color),
                              ("account", Loc.GetString(account.Code)))

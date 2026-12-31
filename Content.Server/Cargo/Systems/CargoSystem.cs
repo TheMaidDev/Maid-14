@@ -135,10 +135,10 @@ public sealed partial class CargoSystem : SharedCargoSystem
     private EntityQuery<TransformComponent> _xformQuery;
     private EntityQuery<CargoSellBlacklistComponent> _blacklistQuery;
     private EntityQuery<MobStateComponent> _mobQuery;
-    private EntityQuery<TradeStationComponent> _tradeQuery;
+    // private EntityQuery<TradeStationComponent> _tradeQuery; // MAID wd cargo delivery
 
     private HashSet<EntityUid> _setEnts = new();
-    private List<EntityUid> _listEnts = new();
+    // private List<EntityUid> _listEnts = new(); // MAID wd cargo delivery
     private List<(EntityUid, CargoPalletComponent, TransformComponent)> _pads = new();
 
     public override void Initialize()
@@ -148,13 +148,14 @@ public sealed partial class CargoSystem : SharedCargoSystem
         _xformQuery = GetEntityQuery<TransformComponent>();
         _blacklistQuery = GetEntityQuery<CargoSellBlacklistComponent>();
         _mobQuery = GetEntityQuery<MobStateComponent>();
-        _tradeQuery = GetEntityQuery<TradeStationComponent>();
+        // _tradeQuery = GetEntityQuery<TradeStationComponent>(); // MAID wd cargo delivery
 
         InitializeConsole();
         InitializeShuttle();
         InitializeTelepad();
         InitializeBounty();
         InitializeFunds();
+        InitializeDelivery(); // MAID wd cargo delivery
     }
 
     public override void Update(float frameTime)

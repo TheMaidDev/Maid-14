@@ -946,8 +946,8 @@ AirlockMaintCommonLocked: AirlockMaintLocked
 AirlockMaintIntLocked: AirlockMaintLocked
 
 # 2025-04-26
-ComputerCargoShuttle: ComputerShuttleCargo
-CargoShuttleComputerCircuitboard: CargoShuttleConsoleCircuitboard
+# ComputerCargoShuttle: ComputerShuttleCargo # MAID wd cargo delivery
+# CargoShuttleComputerCircuitboard: CargoShuttleConsoleCircuitboard # MAID wd cargo delivery
 
 # 2025-05-09 Goobstation
 ClothingBackpackCentcom: ClothingBackpackCentcomm

@@ -18,13 +18,17 @@ public sealed class CargoShuttleConsoleBoundUserInterfaceState : BoundUserInterf
     /// </summary>
     public List<CargoOrderData> Orders;
 
+    public bool AtStation; // MAID wd cargo delivery
+
     public CargoShuttleConsoleBoundUserInterfaceState(
         string accountName,
         string shuttleName,
-        List<CargoOrderData> orders)
+        List<CargoOrderData> orders,
+        bool atStation) // MAID wd cargo delivery
     {
         AccountName = accountName;
         ShuttleName = shuttleName;
         Orders = orders;
+        AtStation = atStation; // MAID wd cargo delivery
     }
 }

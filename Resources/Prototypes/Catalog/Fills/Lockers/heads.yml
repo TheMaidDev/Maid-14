@@ -154,7 +154,7 @@
     children:
     - id: BoxFolderQmClipboard
     - id: CargoRequestComputerCircuitboard
-    #    - id: CargoShuttleComputerCircuitboard
+    - id: CargoShuttleComputerCircuitboard # MAID wd cargo delivery
     - id: CargoShuttleConsoleCircuitboard
     - id: SalvageShuttleConsoleCircuitboard
     - id: CargoBountyComputerCircuitboard

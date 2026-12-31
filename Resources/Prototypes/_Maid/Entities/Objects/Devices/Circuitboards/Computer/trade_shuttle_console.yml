@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseComputerCircuitboard
   id: TradeShuttleConsoleCircuitboard
-  name: trade shuttle console board
-  description: A computer printed circuit board for a trade shuttle console.
+  name: cargo shuttle dispatch console board
+  description: A computer printed circuit board for a cargo shuttle dispatch console.
   components:
   - type: Sprite
     state: cpu_supply
