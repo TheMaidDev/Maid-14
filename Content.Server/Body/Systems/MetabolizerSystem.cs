@@ -245,6 +245,10 @@ namespace Content.Server.Body.Systems
                     mostToRemove = FixedPoint2.Clamp(rate, 0, quantity);
 
                     float scale = (float) mostToRemove / (float) rate;
+                    // MAID BEGIN gas effect strength
+                    if (entry.IgnoreOrganRate)
+                        scale = (float) mostToRemove / (float) entry.MetabolismRate;
+                    // MAID END gas effect strength
 
                     // if it's possible for them to be dead, and they are,
                     // then we shouldn't process any effects, but should probably

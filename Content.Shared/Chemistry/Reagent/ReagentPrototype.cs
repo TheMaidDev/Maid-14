@@ -375,6 +375,16 @@ namespace Content.Shared.Chemistry.Reagent
         [DataField("metabolismRate")]
         public FixedPoint2 MetabolismRate = FixedPoint2.New(0.5f);
 
+        // MAID BEGIN gas effect strength
+        /// <summary>
+        ///     Ignores the rate modifier of the organ when scaling the effects.
+        ///     Lungs metabolize a whole breath at once at 100x the rate, which makes effects of a gas 100 times weaker.
+        /// </summary>
+        [JsonPropertyName("ignoreOrganRate")]
+        [DataField]
+        public bool IgnoreOrganRate;
+        // MAID END gas effect strength
+
         /// <summary>
         ///     A list of effects to apply when these reagents are metabolized.
         /// </summary>
