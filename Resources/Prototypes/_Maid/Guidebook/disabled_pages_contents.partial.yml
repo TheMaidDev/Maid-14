@@ -1,0 +1,47 @@
+# Contents entries of the pages disabled in disabled_pages.partial.yml.
+
+- type: !PartialOnly guideEntry
+  id: Antagonists
+  children:
+  - !Remove CorporateAgents
+  - !Remove Heretics
+  - !Remove Blob
+  - !Remove CosmicCult
+  - !Remove Thieves
+  - !Remove Bingle
+  - !Remove Devil
+  - !Remove Shadowlings
+  - !Remove SlaughterDemon
+  - !Remove Slasher
+
+- type: !PartialOnly guideEntry
+  id: DeviceMonitoringAndControl
+  children:
+  - !Remove AtmosphericNetworkMonitor
+
+- type: !PartialOnly guideEntry
+  id: References
+  children:
+  - !Remove Enchanting
+
+- type: !PartialOnly guideEntry
+  id: Species
+  children:
+  - !Remove Gingerbread
+  - !Remove Vox
+  - !Remove Vulpkanin
+  - !Remove Rodentia
+  - !Remove Yowie
+  - !Remove Resomi
+  - !Remove Oni
+  - !Remove Tajaran
+  - !Remove Chitinid
+  - !Remove Feroxi
+  - !Remove Shadowkin
+
+- type: !PartialOnly guideEntry
+  id: MartialArts
+  children:
+  - !Remove CorporateJudo
+  - !Remove DragonKungFu
+  - !Remove HellRip

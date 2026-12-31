@@ -1,0 +1,5 @@
+- type: !PartialOnly entity
+  id: BaseBorgChassisNotIonStormable
+  components:
+  - type: PointLight
+    radius: 5.5
