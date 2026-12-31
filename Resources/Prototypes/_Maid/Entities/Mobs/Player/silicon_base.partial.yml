@@ -1,0 +1,6 @@
+# IPCs get the silicon death phrase: the default one is blacklisted for silicons, so they had none.
+- type: !PartialOnly entity
+  id: PlayerSiliconHumanoidBase
+  components:
+  - type: Deathgasp
+    prototype: SiliconDeathgasp

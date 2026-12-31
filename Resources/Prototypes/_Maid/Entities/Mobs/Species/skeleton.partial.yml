@@ -1,0 +1,6 @@
+# Skeletons show no death phrase: they fall apart into bones on death.
+- type: !PartialOnly entity
+  id: BaseMobSkeletonPerson
+  components:
+  - type: Deathgasp
+    prototype: MaidSilentDeathgasp

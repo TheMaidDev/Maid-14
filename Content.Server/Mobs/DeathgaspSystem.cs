@@ -34,18 +34,28 @@ public sealed class DeathgaspSystem: EntitySystem
             || args.NewMobState != MobState.Dead)
             return;
 
+        // MAID BEGIN death phrases
+        // Bodies that are already dead when they appear (e.g. salvage corpses) get their state on startup: stay silent.
+        if (LifeStage(uid) < EntityLifeStage.MapInitialized)
+            return;
+
+        // A real death is narration, not speech: it shows even for muted mobs, like in the old build.
+        Deathgasp(uid, component, ignoreMute: true);
+        /*
         Deathgasp(uid, component);
+        */
+        // MAID END death phrases
     }
 
     /// <summary>
     ///     Causes an entity to perform their deathgasp emote, if they have one.
     /// </summary>
-    public bool Deathgasp(EntityUid uid, DeathgaspComponent? component = null)
+    public bool Deathgasp(EntityUid uid, DeathgaspComponent? component = null, bool ignoreMute = false) // MAID death phrases
     {
         if (!Resolve(uid, ref component, false))
             return false;
 
-        if (HasComp<MutedComponent>(uid))
+        if (!ignoreMute && HasComp<MutedComponent>(uid)) // MAID death phrases
             return false;
 
         _chat.TryEmoteWithChat(uid, component.Prototype, ignoreActionBlocker: true);
