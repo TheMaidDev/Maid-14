@@ -9,3 +9,8 @@
 - type: !PartialOnly cargoProduct
   id: ArmoryPistol
   cost: 5200
+
+- type: !PartialOnly cargoProduct
+  id: ArmoryLaser
+  icon:
+    sprite: Objects/Weapons/Guns/Battery/laser_retro.rsi
