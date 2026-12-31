@@ -1,0 +1,23 @@
+- type: !PartialOnly entity
+  id: ClothingBackpackClown
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Back/Backpacks/clown.rsi
+
+- type: !PartialOnly entity
+  id: ClothingBackpackEngineering
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Back/Backpacks/engineering.rsi
+
+- type: !PartialOnly entity
+  id: ClothingBackpackChemistry
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Back/Backpacks/chemistry.rsi
+
+- type: !PartialOnly entity
+  id: ClothingBackpackCluwne
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Back/Backpacks/cluwne.rsi

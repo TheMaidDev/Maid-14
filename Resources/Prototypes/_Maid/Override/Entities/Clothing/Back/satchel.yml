@@ -1,0 +1,17 @@
+- type: !PartialOnly entity
+  id: ClothingBackpackSatchelClown
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Back/Satchels/clown.rsi
+
+- type: !PartialOnly entity
+  id: ClothingBackpackSatchelMime
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Back/Satchels/mime.rsi
+
+- type: !PartialOnly entity
+  id: ClothingBackpackSatchelGenetics
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Back/Satchels/genetics.rsi
