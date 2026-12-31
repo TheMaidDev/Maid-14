@@ -1,0 +1,14 @@
+- type: !PartialOnly entity
+  id: ClothingHeadHelmetHardsuitPirateCap
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Head/Hardsuits/piratecaptainhelm.rsi
+  - type: Clothing
+    sprite: _Maid/Clothing/Head/Hardsuits/piratecaptainhelm.rsi
+
+- type: !PartialOnly entity
+  id: ClothingHeadHelmetCBURN
+  components:
+  - type: Clothing
+    clothingVisuals:
+      head-vox: !Remove

@@ -1,0 +1,7 @@
+- type: !PartialOnly entity
+  id: ClothingHeadHelmetVoidParamed
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Head/Helmets/paramedhelm.rsi
+  - type: Clothing
+    sprite: _Maid/Clothing/Head/Helmets/paramedhelm.rsi
