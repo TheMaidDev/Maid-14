@@ -326,3 +326,11 @@ figurines-hamlet-5 = Pip!
 figurines-hamlet-6 = Fwiep!
 figurines-hamlet-7 = Heep!
 figurines-hamlet-8 = NOT THE MICROWAVE!
+
+# Maid
+
+figurines-SM-1 = Warning! Crystal hyperstructure integrity faltering! Integrity: 98.7%!
+figurines-SM-2 = DANGER! Crystal hyperstructure integrity reaching critical levels! Integrity: 94.2%!
+figurines-SM-3 = CRYSTAL DELAMINATION IMMINENT! The crystal has reached critical integrity failure! Emergency causality destabilization field has been engaged.
+figurines-SM-4 = CRYSTAL DELAMINATION IMMINENT! Harmonic frequency limits exceeded, casualty destabilization field could not be engaged!
+figurines-SM-5 = Estimated time before delamination: 20 seconds.

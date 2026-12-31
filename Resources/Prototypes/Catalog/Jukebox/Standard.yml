@@ -52,8 +52,8 @@
   path:
     path: /Audio/Ambience/starlight.ogg # Goobstation
 
-- type: jukebox
-  id: sunset
-  name: PigeonBeans - Sunset
-  path:
-    path: /Audio/Jukebox/sunset.ogg
+# - type: jukebox # Maid changes
+#   id: sunset
+#   name: PigeonBeans - Sunset
+#   path:
+#     path: /Audio/Jukebox/sunset.ogg

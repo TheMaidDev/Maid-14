@@ -193,10 +193,10 @@
       chanceMultipliers:
         Aerial: 0.7
     outgoing:
-      powerModifiers:
-        Aerial: -0.2
-      chanceMultipliers:
-        Aerial: 0.5
+       powerModifiers:
+         Aerial: -0.2
+       chanceMultipliers:
+         Aerial: 0.5
 
 - type: entity
   parent: [ClothingMaskGas, BaseSecurityContraband]
@@ -361,6 +361,7 @@
       Steel: 50
       Plastic: 50
   # Goobstation
+    # MAID BEGIN
   - type: DiseaseProtection
     # full protection if both people are wearing it
     incoming:
@@ -373,6 +374,7 @@
         Aerial: -0.6
       chanceMultipliers:
         Aerial: 0.5
+  # MAID END
 
 - type: entity
   parent: ClothingMaskBreathMedical
@@ -406,10 +408,10 @@
       chanceMultipliers:
         Aerial: 0.5
     outgoing:
-      powerModifiers:
-        Aerial: -0.35
-      chanceMultipliers:
-        Aerial: 0.5
+       powerModifiers:
+         Aerial: -0.35
+       chanceMultipliers:
+         Aerial: 0.5
 
 - type: entity
   parent: ClothingMaskPullableBase
@@ -574,14 +576,14 @@
     # really strong protection
     incoming:
       powerModifiers:
-        Aerial: -0.6
+       Aerial: -0.6
       chanceMultipliers:
         Aerial: 0.4
     outgoing:
-      powerModifiers:
-        Aerial: -0.6
-      chanceMultipliers:
-        Aerial: 0.4
+        powerModifiers:
+          Aerial: -0.6
+        chanceMultipliers:
+          Aerial: 0.4
 
 - type: entity
   parent: ClothingMaskBase
@@ -636,10 +638,10 @@
       chanceMultipliers:
         Aerial: 0.2
     outgoing:
-      powerModifiers:
-        Aerial: -0.2
-      chanceMultipliers:
-        Aerial: 0.8
+       powerModifiers:
+         Aerial: -0.2
+       chanceMultipliers:
+         Aerial: 0.8
 
 - type: entity
   parent: ClothingMaskClownBase
@@ -784,10 +786,10 @@
       chanceMultipliers:
         Aerial: 0
     outgoing:
-      powerModifiers:
-        Aerial: -1
-      chanceMultipliers:
-        Aerial: 0
+       powerModifiers:
+         Aerial: -1
+       chanceMultipliers:
+         Aerial: 0
 
 - type: entity
   parent: ClothingMaskBase

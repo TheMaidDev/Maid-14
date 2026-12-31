@@ -1,0 +1,14 @@
+- type: !PartialOnly entity
+  id: ClothingOuterBioGeneral
+  components:
+  - type: DiseaseProtection
+    incoming:
+      powerModifiers:
+        Aerial: 0
+      chanceMultipliers:
+        Aerial: 0.3
+    outgoing:
+       powerModifiers:
+         Aerial: 0
+       chanceMultipliers:
+         Aerial: 0.3

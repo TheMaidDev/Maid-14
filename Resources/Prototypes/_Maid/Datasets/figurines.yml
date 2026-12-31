@@ -1,0 +1,5 @@
+- type: localizedDataset
+  id: FigurinesSM
+  values:
+    prefix: figurines-SM-
+    count: 5

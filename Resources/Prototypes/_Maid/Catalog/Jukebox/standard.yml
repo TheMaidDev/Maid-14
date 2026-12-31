@@ -35,11 +35,11 @@
   path:
     path: /Audio/_Maid/White/Music/Lobby/Songs/AllThatICanSee.ogg
 
-- type: jukebox
-  id: Delirium
-  name: "Stellardrone - Delirium"
-  path:
-    path: /Audio/_Maid/White/Music/Lobby/Music/delirium.ogg
+# - type: jukebox # Maid changes
+#   id: Delirium
+#   name: "Stellardrone - Delirium"
+#   path:
+#     path: /Audio/_Maid/White/Music/Lobby/Music/delirium.ogg
 
 - type: jukebox
   id: MagicFly
@@ -53,11 +53,11 @@
   path:
     path: /Audio/_Maid/White/Music/crokett_39_s_theme.ogg
 
-- type: jukebox
-  id: Guts
-  name: "Susumu Hirasawa - Guts"
-  path:
-    path: /Audio/_Maid/White/Music/guts.ogg
+# - type: jukebox # Maid changes
+#   id: Guts
+#   name: "Susumu Hirasawa - Guts"
+#   path:
+#     path: /Audio/_Maid/White/Music/guts.ogg
 
 - type: jukebox
   id: VoyageNeverEnding

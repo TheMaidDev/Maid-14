@@ -103,11 +103,11 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-- type: jukebox
-  id: skubstep
-  name: Finket - Skubstep
-  path:
-    path: /Audio/Lobby/skubstep.ogg
+# - type: jukebox # Maid changes
+#   id: skubstep
+#   name: Finket - Skubstep
+#   path:
+#     path: /Audio/Lobby/skubstep.ogg
 
 - type: jukebox
   id: sneeds
@@ -115,17 +115,17 @@
   path:
     path: /Audio/Lobby/sneedsfeedandseed.ogg
 
-- type: jukebox
-  id: clownwmv
-  name: Admiral Hippie - Clown.wmv
-  path:
-    path: /Audio/Lobby/clownwmv.ogg
+# - type: jukebox # Maid changes
+#   id: clownwmv
+#   name: Admiral Hippie - Clown.wmv
+#   path:
+#     path: /Audio/Lobby/clownwmv.ogg
 
-- type: jukebox
-  id: clownalwayswins
-  name: NИTRODE - Clown Always Wins
-  path:
-    path: /Audio/Lobby/clownalwayswins.ogg
+# - type: jukebox # Maid changes
+#   id: clownalwayswins
+#   name: NИTRODE - Clown Always Wins
+#   path:
+#     path: /Audio/Lobby/clownalwayswins.ogg
 
 - type: jukebox
   id: horn
@@ -145,35 +145,35 @@
   path:
     path: /Audio/Lobby/dawsonschristian.ogg
 
-- type: jukebox
-  id: skubstub
-  name: DJ B1G YAPPA - SKUBSTUB
-  path:
-    path: /Audio/Lobby/skubstub.ogg
+# - type: jukebox # Maid changes
+#   id: skubstub
+#   name: DJ B1G YAPPA - SKUBSTUB
+#   path:
+#     path: /Audio/Lobby/skubstub.ogg
 
-- type: jukebox
-  id: violet
-  name: Mrjajkes - Violet
-  path:
-    path: /Audio/_Goobstation/Announcements/violet.ogg
+# - type: jukebox # Maid changes
+#   id: violet
+#   name: Mrjajkes - Violet
+#   path:
+#     path: /Audio/_Goobstation/Announcements/violet.ogg
 
-- type: jukebox
-  id: redsun
-  name: Red Sun in the Sky
-  path:
-    path: /Audio/Lobby/redsun.ogg
+# - type: jukebox # Maid changes
+#   id: redsun
+#   name: Red Sun in the Sky
+#   path:
+#     path: /Audio/Lobby/redsun.ogg
 
-- type: jukebox
-  id: chollima
-  name: Pochonbo Electronic Ensemble - Chollima on the Wing
-  path:
-    path: /Audio/Lobby/chollima.ogg
+# - type: jukebox # Maid changes
+#   id: chollima
+#   name: Pochonbo Electronic Ensemble - Chollima on the Wing
+#   path:
+#     path: /Audio/Lobby/chollima.ogg
 
-- type: jukebox
-  id: blatantly_nuclear
-  name: mrjajkes - Blatantly Nuclear
-  path:
-    path: /Audio/StationEvents/blatantly_nuclear.ogg
+# - type: jukebox # Maid changes
+#   id: blatantly_nuclear
+#   name: mrjajkes - Blatantly Nuclear
+#   path:
+#     path: /Audio/StationEvents/blatantly_nuclear.ogg
 
 - type: jukebox
   id: countdown
@@ -181,11 +181,11 @@
   path:
     path: /Audio/StationEvents/countdown.ogg
 
-- type: jukebox
-  id: last_call
-  name: Mrjajkes - Last Call
-  path:
-    path: /Audio/StationEvents/last_call.ogg
+# - type: jukebox # Maid changes
+#   id: last_call
+#   name: Mrjajkes - Last Call
+#   path:
+#     path: /Audio/StationEvents/last_call.ogg
 
 - type: jukebox
   id: running_out
@@ -193,17 +193,17 @@
   path:
     path: /Audio/StationEvents/running_out.ogg
 
-- type: jukebox
-  id: sound_station_14
-  name: Donchan - Sound Station 14
-  path:
-    path: /Audio/StationEvents/sound_station_14.ogg
+# - type: jukebox # Maid changes
+#   id: sound_station_14
+#   name: Donchan - Sound Station 14
+#   path:
+#     path: /Audio/StationEvents/sound_station_14.ogg
 
-- type: jukebox
-  id: tansume
-  name: Moranbong Band - Tansume
-  path:
-    path: /Audio/StationEvents/tansume.ogg
+# - type: jukebox # Maid changes
+#   id: tansume
+#   name: Moranbong Band - Tansume
+#   path:
+#     path: /Audio/StationEvents/tansume.ogg
 
 - type: jukebox
   id: absconditus
@@ -271,11 +271,11 @@
   path:
     path: /Audio/Lobby/atomicamnesiammx.ogg
 
-- type: jukebox
-  id: weh-flap
-  name: Enrico - Weh-Flap
-  path:
-    path: /Audio/Lobby/weh-flap.ogg
+# - type: jukebox # Maid changes
+#   id: weh-flap
+#   name: Enrico - Weh-Flap
+#   path:
+#     path: /Audio/Lobby/weh-flap.ogg
 
 - type: jukebox
   id: the_future_soon
@@ -307,11 +307,11 @@
 #  path:
 #    path: /Audio/_Goobstation/Music/Asgore_runs_over_dess_short.ogg
 
-- type: jukebox
-  id: the_final_battle
-  name: Bobik-music - The Final Battle
-  path:
-    path: /Audio/_Goobstation/Music/Colonial_Marines_The_Final_Battle.ogg
+# - type: jukebox # Maid changes
+#   id: the_final_battle
+#   name: Bobik-music - The Final Battle
+#   path:
+#     path: /Audio/_Goobstation/Music/Colonial_Marines_The_Final_Battle.ogg
 
 - type: jukebox
   id: graytide

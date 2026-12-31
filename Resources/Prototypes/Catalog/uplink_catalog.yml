@@ -2560,15 +2560,17 @@
   categories:
   - UplinkPointless
 
-- type: listing
-  id: UplinkSmugglerSatchel
-  name: uplink-smuggler-satchel-name
-  description: uplink-smuggler-satchel-desc
-  productEntity: ClothingBackpackSatchelSmugglerUnanchored
-  cost:
-    Telecrystal: 2 # Goobstation - MAID uplink price rebalance
-  categories:
-  - UplinkDeception
+# Maid start
+# - type: listing
+#   id: UplinkSmugglerSatchel
+#   name: uplink-smuggler-satchel-name
+#   description: uplink-smuggler-satchel-desc
+#   productEntity: ClothingBackpackSatchelSmugglerUnanchored
+#   cost:
+#     Telecrystal: 2 # Goobstation - MAID uplink price rebalance
+#   categories:
+#   - UplinkDeception
+# Maid end
 
 - type: listing
   id: UplinkAcolyteArmor

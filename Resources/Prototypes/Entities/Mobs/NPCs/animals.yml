@@ -1365,7 +1365,7 @@
     reagentId: MilkGoat
     quantityPerUpdate: 25
     growthDelay: 20
-  - type: ExaminableHunger
+  # - type: ExaminableHunger # Maid
   - type: Wooly
   - type: Edible
     destroyOnEmpty: false
