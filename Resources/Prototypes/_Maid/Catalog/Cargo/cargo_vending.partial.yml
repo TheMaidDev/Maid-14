@@ -12,7 +12,7 @@
 
 - type: !PartialOnly cargoProduct
   id: CrateVendingMachineRestockMedical
-  cost: 2400
+  cost: 2500
 
 - type: !PartialOnly cargoProduct
   id: CrateVendingMachineRestockPTech
