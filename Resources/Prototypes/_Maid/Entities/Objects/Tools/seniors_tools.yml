@@ -145,6 +145,10 @@
   name: improved welder
   description: An oversized welding tool that burns hotter and holds more fuel than anything in the toolbox.
   components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponFlamethrowerGraph
+    node: other-welder
   - type: StaticPrice
     price: 700
   - type: SolutionContainerManager

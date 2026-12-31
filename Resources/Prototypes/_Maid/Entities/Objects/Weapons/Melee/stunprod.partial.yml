@@ -1,0 +1,33 @@
+# Works from a power cell inserted into it, as in the old build, instead of an unremovable battery.
+- type: !PartialOnly entity
+  id: Stunprod
+  components:
+  - !Remove type: Stunbaton
+  - !Remove type: Battery
+  - type: Prod
+  - type: Sprite
+    layers: !Clear
+    - state: stunprod_nocell
+      map: [ "enum.ProdVisuals.Layer" ]
+  - type: ItemToggle
+    predictable: false
+  - type: GenericVisualizer
+    visuals: !Clear
+      enum.ProdVisuals.State:
+        enum.ProdVisuals.Layer:
+          NoCell: { state: stunprod_nocell }
+          Off: { state: stunprod_off }
+          On: { state: stunprod_on }
+  - type: PowerCellSlot
+    cellSlotId: cell_slot
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        name: power-cell-slot-component-slot-name-default
+  - type: ContainerContainer
+    containers:
+      cell_slot: !type:ContainerSlot
+  - type: Construction
+    deconstructionTarget: cuffs
+    graph: StunprodGraph
+    node: stunprod

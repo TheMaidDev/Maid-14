@@ -1,0 +1,33 @@
+- type: entity
+  parent: ToySword
+  id: ToySwordDouble
+  name: double toy sword
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Melee/e_sword_double.rsi
+    layers:
+    - state: e_sword_double
+    - state: e_sword_double_blade
+      color: "#FFFFFF"
+      visible: false
+      shader: unshaded
+      map: [ "blade" ]
+  - type: Item
+    size: Small
+    sprite: Objects/Weapons/Melee/e_sword_double-inhands.rsi
+  # Glows only while held in both hands, the same way as the real one.
+  - type: ItemToggle
+    predictable: false
+    onUse: false
+    onActivate: false
+  - type: ItemToggleSize
+    activatedSize: Huge
+  - type: Wieldable
+    wieldSound: null
+  - type: FlipOnHit
+  - type: Tag
+    tags: []
+  - type: Construction
+    deconstructionTarget: null
+    graph: ToyDoubleSwordGraph
+    node: desword

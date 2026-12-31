@@ -1,0 +1,4 @@
+- files: ["door_lock.ogg", "door_locked.ogg", "door_unlock.ogg", "form_hit.ogg", "form_pickup.ogg", "form_press.ogg", "key_drop.ogg", "key_pickup.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Ported from White Dream (frosty-dev/ss14-core)"
+  source: "https://github.com/frosty-dev/ss14-core"

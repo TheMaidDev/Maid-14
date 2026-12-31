@@ -1,0 +1,98 @@
+- type: constructionGraph
+  id: StunprodMenuGraph
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: msstunprod
+      steps:
+      - material: MetalRod
+        amount: 1
+      - material: Cable
+        amount: 15
+      - tag: Igniter
+        name: construction-graph-tag-igniter
+        icon:
+          sprite: Objects/Devices/igniter.rsi
+          state: icon
+      - tag: CapacitorStockPart
+        name: construction-graph-tag-capacitor
+        icon:
+          sprite: Objects/Misc/stock_parts.rsi
+          state: capacitor
+        doAfter: 20
+  - node: msstunprod
+    entity: Stunprod
+
+- type: constructionGraph
+  id: WebUnderwear
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: socks
+      steps:
+      - material: WebSilk
+        amount: 2
+        doAfter: 2
+    - to: panties
+      steps:
+      - material: WebSilk
+        amount: 2
+        doAfter: 2
+  - node: socks
+    entity: ClothingUnderwearSocksWeb
+  - node: panties
+    entity: ClothingUnderwearBottomWebLower
+
+- type: constructionGraph
+  id: KeyGraph
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: key
+      steps:
+      - material: Steel
+        amount: 1
+        doAfter: 2
+  - node: key
+    entity: KeyMetal
+
+- type: constructionGraph
+  id: KeyFormGraph
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: form
+      steps:
+      - material: Plastic
+        amount: 1
+        doAfter: 2
+  - node: form
+    entity: KeyForm
+
+- type: constructionGraph
+  id: PoppyBouquet
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: bouquet
+      steps:
+      - &flower
+        tag: Flower
+        name: construction-graph-tag-flower
+        icon:
+          sprite: Objects/Specific/Hydroponics/poppy.rsi
+          state: produce
+      - *flower
+      - *flower
+      - *flower
+      - *flower
+      - material: Cotton
+        amount: 1
+        doAfter: 10
+  - node: bouquet
+    entity: PoppyBouquet

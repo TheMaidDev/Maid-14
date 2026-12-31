@@ -1,0 +1,14 @@
+ent-WeaponFlamethrower = flamethrower
+    .desc = Perfect for burning biohazards.
+ent-WeaponFlamethrowerUnfinished = flamethrower part
+    .desc = An unfinished flamethrower.
+ent-ProjectileFlamethrower = flame
+    .desc = { "" }
+ent-WeaponPoweredCrossbow = powered crossbow
+    .desc = A dangerous thing, a scary thing.
+ent-WeaponPoweredCrossbowUnfinished = crossbow part
+    .desc = An unfinished crossbow.
+ent-Snatcherprod = snatcherprod
+    .desc = Sparks with the desire for thievery and malice.
+ent-ProdUnfinished = wired rod
+    .desc = A rod with wires.

@@ -1,0 +1,45 @@
+- type: construction
+  id: ClothingUnderwearSocksWeb
+  graph: WebUnderwear
+  startNode: start
+  targetNode: socks
+  category: construction-category-clothing
+  entityWhitelist:
+    tags:
+    - SpiderCraft
+  objectType: Item
+
+- type: construction
+  id: ClothingUnderwearBottomWebLower
+  graph: WebUnderwear
+  startNode: start
+  targetNode: panties
+  category: construction-category-clothing
+  entityWhitelist:
+    tags:
+    - SpiderCraft
+  objectType: Item
+
+- type: construction
+  id: KeyMetal
+  graph: KeyGraph
+  startNode: start
+  targetNode: key
+  category: construction-category-tools
+  objectType: Item
+
+- type: construction
+  id: KeyForm
+  graph: KeyFormGraph
+  startNode: start
+  targetNode: form
+  category: construction-category-tools
+  objectType: Item
+
+- type: construction
+  id: PoppyBouquet
+  graph: PoppyBouquet
+  startNode: start
+  targetNode: bouquet
+  category: construction-category-misc
+  objectType: Item

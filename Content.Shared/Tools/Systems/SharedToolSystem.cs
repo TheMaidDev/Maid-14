@@ -358,6 +358,7 @@ public abstract partial class SharedToolSystem : EntitySystem
         // check if the target allows using the tool
         if (target != null && target != tool)
         {
+            beforeAttempt.OnTarget = true; // MAID hidden crafts: a welder that is being worked on does not have to be lit
             RaiseLocalEvent(target.Value, beforeAttempt);
         }
 

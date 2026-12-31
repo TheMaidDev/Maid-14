@@ -54,6 +54,7 @@ using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.Doors.Systems;
 using Content.Shared.Doors.Components; // Goob - Check for Door Bolt
+using Content.Shared._Maid.Keyhole; // MAID hidden crafts
 
 namespace Content.Shared.RCD.Systems;
 
@@ -618,6 +619,16 @@ public sealed class RCDSystem : EntitySystem
 
                 return false;
             }
+
+            // MAID BEGIN hidden crafts: a door locked with a key cannot be taken apart
+            if (TryComp<KeyholeComponent>(target, out var keyhole) && keyhole.Locked)
+            {
+                if (popMsgs)
+                    _popup.PopupClient(Loc.GetString("construction-examine-condition-door-locked"), uid, user);
+
+                return false;
+            }
+            // MAID END hidden crafts
 
         }
         return true;

@@ -120,6 +120,7 @@ using System.Linq;
 using System.Numerics;
 using Content.Goobstation.Common.CCVar;
 using Content.Goobstation.Common.Projectiles; // Goobstation
+using Content.Shared._Maid.Weapons; // MAID crossbow
 using Content.Shared.Atmos.Components;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Cargo.Systems;
@@ -518,7 +519,12 @@ public sealed partial class GunSystem : SharedGunSystem
         {
             RemoveShootable(uid);
             // TODO: Someone can probably yeet this a billion miles so need to pre-validate input somewhere up the call stack.
-            ThrowingSystem.TryThrow(uid, mapDirection, gun.ProjectileSpeedModified, user);
+            // MAID BEGIN crossbow
+            // ThrowingSystem.TryThrow(uid, mapDirection, gun.ProjectileSpeedModified, user);
+            var throwEv = new GunThrowAmmoEvent(uid, user, mapDirection);
+            RaiseLocalEvent(gunUid, ref throwEv);
+            ThrowingSystem.TryThrow(uid, throwEv.Direction, gun.ProjectileSpeedModified, user);
+            // MAID END crossbow
             return;
         }
 

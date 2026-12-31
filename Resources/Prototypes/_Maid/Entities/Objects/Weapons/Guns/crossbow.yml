@@ -1,0 +1,90 @@
+- type: entity
+  parent: BaseItem
+  id: WeaponPoweredCrossbow
+  name: powered crossbow
+  description: A dangerous thing, a scary thing.
+  components:
+  - type: Sprite
+    sprite: _Maid/Objects/Weapons/crossbow.rsi
+    layers:
+    - state: base
+      map: [ "enum.CrossbowVisuals.Layer" ]
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - Back
+    - SuitStorage
+  - type: Item
+    size: Huge
+    sprite: _Maid/Objects/Weapons/crossbow.rsi
+  - type: Gun
+    projectileSpeed: 35
+    fireRate: 0.5
+    soundGunshot:
+      path: /Audio/Weapons/click.ogg
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+      - RodMetal1
+    capacity: 1
+    soundInsert:
+      path: /Audio/Weapons/Guns/MagIn/revolver_magin.ogg
+  - type: Crossbow
+    # Half of the damage it had in the old build.
+    damage:
+      types:
+        Piercing: 7.5
+    poweredDamage:
+      types:
+        Heat: 10
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+      cell_slot: !type:ContainerSlot
+      crystal_slot: !type:ContainerSlot
+  - type: PowerCellSlot
+    cellSlotId: cell_slot
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        name: power-cell-slot-component-slot-name-default
+      crystal_slot:
+        name: crossbow-slot-crystal
+        swap: false
+        whitelist:
+          tags:
+          - Telecrystal
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.CrossbowVisuals.State:
+        enum.CrossbowVisuals.Layer:
+          Base: { state: base }
+          Loaded: { state: loaded }
+          Drawn: { state: drawn }
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponPoweredCrossbowGraph
+    node: crossbow
+
+- type: entity
+  parent: BaseItem
+  id: WeaponPoweredCrossbowUnfinished
+  name: crossbow part
+  description: An unfinished crossbow.
+  components:
+  - type: Sprite
+    sprite: _Maid/Objects/Weapons/crossbow.rsi
+    state: base
+  - type: Item
+    size: Huge
+    sprite: _Maid/Objects/Weapons/crossbow.rsi
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - Back
+    - SuitStorage
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponPoweredCrossbowGraph
+    node: unfinished

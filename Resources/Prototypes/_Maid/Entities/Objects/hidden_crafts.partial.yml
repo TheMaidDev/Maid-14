@@ -1,0 +1,141 @@
+# Items that start or finish the crafts from Recipes/Crafting/Graphs/hidden_crafts.yml.
+
+- type: !PartialOnly entity
+  id: Welder
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponFlamethrowerGraph
+    node: welder
+
+- type: !PartialOnly entity
+  id: Cowelder
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponFlamethrowerGraph
+    node: other-welder
+
+- type: !PartialOnly entity
+  id: WelderIndustrial
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponFlamethrowerGraph
+    node: other-welder
+
+- type: !PartialOnly entity
+  id: WelderExperimental
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponFlamethrowerGraph
+    node: other-welder
+
+- type: !PartialOnly entity
+  id: WelderMini
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponFlamethrowerGraph
+    node: other-welder
+
+- type: !PartialOnly entity
+  id: RefuelingWelder
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponFlamethrowerGraph
+    node: other-welder
+
+- type: !PartialOnly entity
+  id: WelderAbductor
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponFlamethrowerGraph
+    node: other-welder
+
+- type: !PartialOnly entity
+  id: RifleStock
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponPoweredCrossbowGraph
+    node: stock
+
+- type: !PartialOnly entity
+  id: Cablecuffs
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: StunprodGraph
+    node: cuffs
+
+- type: !PartialOnly entity
+  id: SawAdvanced
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: ChainsawGraph
+    node: circular
+
+- type: !PartialOnly entity
+  id: Chainsaw
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: ChainsawGraph
+    node: chainsaw
+
+- type: !PartialOnly entity
+  id: KitchenKnife
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: SwordGraph
+    node: knife
+
+- type: !PartialOnly entity
+  id: CombatKnife
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: SwordGraph
+    node: knife
+
+- type: !PartialOnly entity
+  id: Machete
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: SwordGraph
+    node: machete
+
+- type: !PartialOnly entity
+  id: Claymore
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: SwordGraph
+    node: sword
+
+- type: !PartialOnly entity
+  id: ToySword
+  components:
+  - type: Tag
+    tags:
+    - ToySword
+  - type: Construction
+    deconstructionTarget: null
+    graph: ToyDoubleSwordGraph
+    node: esword
+
+# Only plasma is suitable for the flamethrower.
+- type: !PartialOnly entity
+  id: PlasmaTank
+  components:
+  - type: Tag
+    tags:
+    - GasTank
+    - TankPlasma

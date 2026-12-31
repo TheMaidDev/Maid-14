@@ -32,6 +32,11 @@ public abstract partial class SharedToolSystem
 
         SubscribeLocalEvent<WelderComponent, ToolUseAttemptEvent>((uid, comp, ev) =>
         {
+            // MAID BEGIN hidden crafts: a welder that is being worked on does not have to be lit
+            if (ev.OnTarget)
+                return;
+            // MAID END hidden crafts
+
             CanCancelWelderUse((uid, comp), ev.User, ev.Fuel, ev);
         });
         SubscribeLocalEvent<WelderComponent, DoAfterAttemptEvent<ToolDoAfterEvent>>((uid, comp, ev) =>

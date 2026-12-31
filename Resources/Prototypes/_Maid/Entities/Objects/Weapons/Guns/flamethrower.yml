@@ -1,0 +1,119 @@
+- type: entity
+  parent: Welder
+  id: WeaponFlamethrower
+  name: flamethrower
+  description: Perfect for burning biohazards.
+  components:
+  - type: Sprite
+    sprite: _Maid/Objects/Weapons/flamethrower.rsi
+    layers:
+    - state: icon
+    - state: tank
+      map: [ "tank" ]
+      visible: false
+    - state: flame
+      visible: false
+      shader: unshaded
+      map: [ "enum.ToggleableVisuals.Layer" ]
+  - type: Item
+    size: Large
+    sprite: _Maid/Objects/Weapons/flamethrower.rsi
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - Back
+    - SuitStorage
+  - type: Tag
+    tags:
+    - WeldingTool
+  - type: Gun
+    cameraRecoilScalar: 0
+    fireRate: 2
+    projectileSpeed: 25
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/water_spray.ogg
+  - type: GasAmmoProvider
+    prototype: ProjectileFlamethrower
+    # A filled tank had nine times more plasma in the old build, so a shot takes nine times less of it here.
+    # The flame itself and four shots per tank stay the same.
+    gasUsage: 0.5208333
+    gasMultiplier: 9
+  - type: ItemMapper
+    containerWhitelist: [ gas_tank ]
+    mapLayers:
+      tank:
+        whitelist:
+          tags:
+          - TankPlasma
+  - type: ItemSlots
+    slots:
+      gas_tank:
+        name: flamethrower-slot-tank
+        whitelist:
+          tags:
+          - TankPlasma
+        insertSound:
+          path: /Audio/Weapons/click.ogg
+          params:
+            volume: -3
+  - type: ContainerContainer
+    containers:
+      gas_tank: !type:ContainerSlot
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponFlamethrowerGraph
+    node: flamethrower
+
+- type: entity
+  parent: BaseItem
+  id: WeaponFlamethrowerUnfinished
+  name: flamethrower part
+  description: An unfinished flamethrower.
+  components:
+  - type: Sprite
+    sprite: _Maid/Objects/Weapons/flamethrower.rsi
+    state: no-igniter
+  - type: Item
+    size: Large
+    sprite: _Maid/Objects/Weapons/flamethrower.rsi
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - Back
+    - SuitStorage
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponFlamethrowerGraph
+    node: no-igniter
+
+- type: entity
+  id: ProjectileFlamethrower
+  categories: [ HideSpawnMenu ]
+  name: flame
+  components:
+  - type: GasProjectile
+    gasPerTile: 0.9375
+  - type: Projectile
+    damage:
+      types:
+        Structural: 0
+  - type: TimedDespawn
+    lifetime: 0.2
+  - type: Physics
+    bodyType: Dynamic
+    linearDamping: 0
+    angularDamping: 0
+  - type: Fixtures
+    fixtures:
+      projectile:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.1,-0.1,0.1,0.1"
+        hard: false
+        mask:
+        - Impassable
+        - BulletImpassable
+  - type: IgnitionSource
+    temperature: 2000
+  - type: Ammo
+    muzzleFlash: null
