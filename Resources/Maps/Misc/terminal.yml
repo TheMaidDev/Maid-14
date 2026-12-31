@@ -9556,7 +9556,7 @@ entities:
       pos: -0.5,1.5
       parent: 818
     - type: WarpPoint
-      location: Terminal
+      location: Терминал
     # - type: Godmode
 - proto: Windoor
   entities:
