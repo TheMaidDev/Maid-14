@@ -1,0 +1,32 @@
+- type: !PartialOnly entity
+  id: MobBat
+  components:
+  - type: MobThresholds
+    thresholds: !Clear
+      0: Alive
+      50: Critical
+      100: Dead
+
+- type: !PartialOnly entity
+  id: MobBee
+  components:
+  - type: MobThresholds
+    thresholds: !Clear
+      0: Alive
+      10: Dead
+
+- type: !PartialOnly entity
+  id: MobGiantSpider
+  components:
+  - type: MobThresholds
+    thresholds: !Clear
+      0: Alive
+      150: Dead
+
+- type: !PartialOnly entity
+  id: MobGiantSpiderAngry
+  components:
+  - type: MobThresholds
+    thresholds: !Clear
+      0: Alive
+      150: Dead

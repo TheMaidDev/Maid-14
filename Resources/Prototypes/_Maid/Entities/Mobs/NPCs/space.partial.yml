@@ -1,0 +1,23 @@
+- type: !PartialOnly entity
+  id: MobBearSpace
+  components:
+  - type: MobThresholds
+    thresholds: !Clear
+      0: Alive
+      150: Dead
+
+- type: !PartialOnly entity
+  id: MobKangarooSpace
+  components:
+  - type: MobThresholds
+    thresholds: !Clear
+      0: Alive
+      150: Dead
+
+- type: !PartialOnly entity
+  id: MobSpiderSpace
+  components:
+  - type: MobThresholds
+    thresholds: !Clear
+      0: Alive
+      130: Dead
