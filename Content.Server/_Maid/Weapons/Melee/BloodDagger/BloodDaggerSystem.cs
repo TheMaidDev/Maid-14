@@ -4,6 +4,8 @@ using Content.Server.Popups;
 using Content.Shared._Maid.Weapons.Melee.BloodDagger;
 using Content.Shared._Shitmed.Damage;
 using Content.Shared._Shitmed.Targeting;
+using Content.Shared.Body.Components;
+using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Damage;
 using Content.Shared.Examine;
 using Content.Shared.Mobs.Components;
@@ -24,6 +26,7 @@ public sealed class BloodDaggerSystem : EntitySystem
     [Dependency] private readonly DamageableSystem _damageable = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
     [Dependency] private readonly PopupSystem _popup = default!;
+    [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
 
     public override void Initialize()
     {
@@ -31,6 +34,7 @@ public sealed class BloodDaggerSystem : EntitySystem
 
         SubscribeLocalEvent<BloodDaggerComponent, ExaminedEvent>(OnExamined);
         SubscribeLocalEvent<BloodDaggerComponent, MeleeHitEvent>(OnMeleeHit);
+        SubscribeLocalEvent<BloodstreamComponent, AttackedEvent>(OnAttacked);
     }
 
     private void OnExamined(Entity<BloodDaggerComponent> ent, ref ExaminedEvent args)
@@ -42,6 +46,8 @@ public sealed class BloodDaggerSystem : EntitySystem
     {
         if (!args.IsHit)
             return;
+
+        ent.Comp.Drains.Clear();
 
         foreach (var target in args.HitEntities)
         {
@@ -57,20 +63,35 @@ public sealed class BloodDaggerSystem : EntitySystem
 
             args.BonusDamage = new DamageSpecifier(_proto.Index(ent.Comp.CritType), bonus);
 
-            _bloodstream.TryModifyBloodLevel(target, -drain);
-            _bloodstream.TryModifyBloodLevel(args.User, drain);
-            _damageable.TryChangeDamage(args.User,
-                new DamageSpecifier(_proto.Index(ent.Comp.HealGroup), -drain * ent.Comp.HealPerDrain),
-                ignoreResistances: true,
-                interruptsDoAfters: false,
-                targetPart: TargetBodyPart.All,
-                splitDamage: SplitDamageBehavior.SplitEnsureAll);
+            // The hit can still be blocked, so the blood is drained in OnAttacked
+            ent.Comp.Drains[target] = drain;
 
             _popup.PopupEntity(Loc.GetString("blood-dagger-crit", ("damage", bonus.ToString())),
                 args.User,
                 args.User,
                 PopupType.MediumCaution);
         }
+    }
+
+    private void OnAttacked(Entity<BloodstreamComponent> ent, ref AttackedEvent args)
+    {
+        if (!TryComp<BloodDaggerComponent>(args.Used, out var dagger)
+            || !dagger.Drains.Remove(ent, out var drain)
+            || !_solution.TryGetSolution(ent.Owner, ent.Comp.BloodSolutionName, out _, out var blood))
+            return;
+
+        drain = FixedPoint2.Min(drain, blood.Volume);
+        if (drain <= FixedPoint2.Zero)
+            return;
+
+        _bloodstream.TryModifyBloodLevel(ent.AsNullable(), -drain);
+        _bloodstream.TryModifyBloodLevel(args.User, drain);
+        _damageable.TryChangeDamage(args.User,
+            new DamageSpecifier(_proto.Index(dagger.HealGroup), -drain * dagger.HealPerDrain),
+            ignoreResistances: true,
+            interruptsDoAfters: false,
+            targetPart: TargetBodyPart.All,
+            splitDamage: SplitDamageBehavior.SplitEnsureAll);
     }
 
     private bool RollCrit(BloodDaggerComponent comp)
