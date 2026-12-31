@@ -1,0 +1,4 @@
+- type: !PartialOnly weightedRandomEntity
+  id: SalvageRewardCommon
+  weights:
+    CrateFunATV: 0.25

@@ -1,0 +1,46 @@
+# The parts are listed directly: a spawner marker inside a crate drops its item on the floor next to it.
+
+- type: !PartialOnly entity
+  id: CratePartsT3
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:GroupSelector
+        rolls: 5
+        children:
+        - id: SuperCapacitorStockPart
+        - id: PicoManipulatorStockPart
+        - id: SuperMatterBinStockPart
+
+- type: !PartialOnly entity
+  id: CratePartsT3T4
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:GroupSelector
+        rolls: 5
+        children:
+        - !type:GroupSelector
+          weight: 95
+          children:
+          - id: SuperCapacitorStockPart
+          - id: PicoManipulatorStockPart
+          - id: SuperMatterBinStockPart
+        - !type:GroupSelector
+          weight: 5
+          children:
+          - id: QuadraticCapacitorStockPart
+          - id: FemtoManipulatorStockPart
+          - id: BluespaceMatterBinStockPart
+
+- type: !PartialOnly entity
+  id: CratePartsT4
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:GroupSelector
+        rolls: 5
+        children:
+        - id: QuadraticCapacitorStockPart
+        - id: FemtoManipulatorStockPart
+        - id: BluespaceMatterBinStockPart
