@@ -1,0 +1,17 @@
+# Pulse weapon modes fire flying bolts
+
+- type: !PartialOnly selectableAmmo
+  id: Pulse
+  protoId: BulletTrailPulse
+
+- type: !PartialOnly selectableAmmo
+  id: HeavyPulse
+  protoId: BulletTrailPulseHeavy
+
+- type: !PartialOnly selectableAmmo
+  id: LightPulse
+  protoId: BulletTrailPulseLight
+
+- type: !PartialOnly selectableAmmo
+  id: StunPulse
+  protoId: BulletTrailPulseStun

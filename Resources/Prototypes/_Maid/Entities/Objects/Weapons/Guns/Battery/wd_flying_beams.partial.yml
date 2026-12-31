@@ -1,0 +1,25 @@
+# Laser weapons that fire flying bolts instead of instant beams, as on WD
+
+- type: !PartialOnly entity
+  id: WeaponPulseCarbine
+  components:
+  - !Remove type: HitscanBatteryAmmoProvider
+  - type: ProjectileBatteryAmmoProvider
+    proto: BulletTrailPulse
+    fireCost: 200
+
+- type: !PartialOnly entity
+  id: WeaponPulseRifle
+  components:
+  - !Remove type: HitscanBatteryAmmoProvider
+  - type: ProjectileBatteryAmmoProvider
+    proto: BulletTrailPulseHeavy
+    fireCost: 100
+
+- type: !PartialOnly entity
+  id: WeaponAntiqueLaser
+  components:
+  - !Remove type: HitscanBatteryAmmoProvider
+  - type: ProjectileBatteryAmmoProvider
+    proto: BulletTrailLaser
+    fireCost: 100

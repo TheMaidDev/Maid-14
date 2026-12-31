@@ -77,7 +77,7 @@
   - type: CartridgeAmmo
     proto: ShinanoBulletGrenadeFlash
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Ammunition/Explosives/explosives.rsi
+    sprite: _Maid/Objects/Weapons/Guns/Ammunition/Explosives/explosives.rsi
     layers:
     - state: blast
       map: ["enum.AmmoVisualLayers.Base"]
@@ -94,7 +94,7 @@
   - type: CartridgeAmmo
     proto: ShinanoBulletGrenadeSmoke
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Ammunition/Explosives/explosives.rsi
+    sprite: _Maid/Objects/Weapons/Guns/Ammunition/Explosives/explosives.rsi
     layers:
     - state: blast
       map: ["enum.AmmoVisualLayers.Base"]
@@ -111,7 +111,7 @@
   - type: CartridgeAmmo
     proto: ShinanoBulletGrenadeStinger
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Ammunition/Explosives/explosives.rsi
+    sprite: _Maid/Objects/Weapons/Guns/Ammunition/Explosives/explosives.rsi
     layers:
     - state: blast
       map: ["enum.AmmoVisualLayers.Base"]
@@ -128,7 +128,7 @@
   - type: CartridgeAmmo
     proto: ShinanoBulletGrenadeBeanbag
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Ammunition/Explosives/explosives.rsi
+    sprite: _Maid/Objects/Weapons/Guns/Ammunition/Explosives/explosives.rsi
     layers:
     - state: blast
       map: ["enum.AmmoVisualLayers.Base"]
