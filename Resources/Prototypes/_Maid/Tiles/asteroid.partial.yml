@@ -1,0 +1,83 @@
+- type: !PartialOnly tile
+  id: FloorAsteroidSandBorderless
+  sprite: /Textures/_Maid/Tiles/Asteroid/asteroid_coarse_sand.png
+  placementVariants: !Clear
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+
+- type: !PartialOnly tile
+  id: FloorAsteroidSand
+  edgeSprites: !Remove
+
+- type: !PartialOnly tile
+  id: FloorAsteroidSandDugBorderless
+  sprite: /Textures/_Maid/Tiles/Asteroid/asteroid_coarse_sand_dug.png
+
+- type: !PartialOnly tile
+  id: FloorAsteroidSandDug
+  edgeSprites: !Remove
+
+- type: !PartialOnly tile
+  id: FloorAsteroidSandUnvariantizedBorderless
+  sprite: /Textures/_Maid/Tiles/Asteroid/asteroid_coarse_sand0.png
+
+- type: !PartialOnly tile
+  id: FloorAsteroidSandUnvariantized
+  edgeSprites: !Remove
+
+# Fake sand keeps its look
+- type: !PartialOnly tile
+  id: FloorAstroAsteroidSandBorderless
+  sprite: /Textures/_Maid/Tiles/Asteroid/asteroid.png
+  placementVariants:
+  - 0.8
+  - 0.0166
+  - 0.0166
+  - 0.0166
+  - 0.0166
+  - 0.0166
+  - 0.0166
+  - 0.0166
+  - 0.0166
+  - 0.0166
+  - 0.0166
+  - 0.0116
+  - 0.0116
+
+- type: !PartialOnly tile
+  id: FloorAstroAsteroidSand
+  sprite: /Textures/_Maid/Tiles/Asteroid/asteroid.png
+  placementVariants:
+  - 0.8
+  - 0.0166
+  - 0.0166
+  - 0.0166
+  - 0.0166
+  - 0.0166
+  - 0.0166
+  - 0.0166
+  - 0.0166
+  - 0.0166
+  - 0.0166
+  - 0.0116
+  - 0.0116
+  edgeSprites:
+    SouthEast: /Textures/_Maid/Tiles/Asteroid/asteroid_single_edge.png
+    NorthEast: /Textures/_Maid/Tiles/Asteroid/asteroid_single_edge.png
+    NorthWest: /Textures/_Maid/Tiles/Asteroid/asteroid_single_edge.png
+    SouthWest: /Textures/_Maid/Tiles/Asteroid/asteroid_single_edge.png
+    South: /Textures/_Maid/Tiles/Asteroid/asteroid_double_edge.png
+    East: /Textures/_Maid/Tiles/Asteroid/asteroid_double_edge.png
+    North: /Textures/_Maid/Tiles/Asteroid/asteroid_double_edge.png
+    West: /Textures/_Maid/Tiles/Asteroid/asteroid_double_edge.png

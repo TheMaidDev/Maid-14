@@ -1,0 +1,171 @@
+- type: !PartialOnly entity
+  id: AsteroidRock
+  components:
+  - !Remove type: SmoothEdge
+  - type: IconSmooth
+    mode: Corners
+    base: rock_
+  - type: Icon
+    sprite: _Maid/Structures/Walls/asteroid_rock.rsi
+    state: full
+  - type: Sprite
+    sprite: _Maid/Structures/Walls/asteroid_rock.rsi
+    layers: !Clear
+    - state: full
+
+# The rock corners cover the prototype layers, so ores are drawn above them by IconSmoothOverlay
+- type: !PartialOnly entity
+  id: AsteroidRockCoal
+  components:
+  - type: Sprite
+    layers: !Remove
+  - type: IconSmoothOverlay
+    layers:
+    - sprite: Structures/Walls/rock.rsi
+      state: rock_coal
+      map: [ "enum.MiningScannerVisualLayers.Overlay" ]
+      visible: false
+
+- type: !PartialOnly entity
+  id: AsteroidRockGold
+  components:
+  - type: Sprite
+    layers: !Remove
+  - type: IconSmoothOverlay
+    layers:
+    - sprite: Structures/Walls/rock.rsi
+      state: rock_gold
+      map: [ "enum.MiningScannerVisualLayers.Overlay" ]
+      visible: false
+
+- type: !PartialOnly entity
+  id: AsteroidRockDiamond
+  components:
+  - type: Sprite
+    layers: !Remove
+  - type: IconSmoothOverlay
+    layers:
+    - sprite: Structures/Walls/rock.rsi
+      state: rock_diamond
+      map: [ "enum.MiningScannerVisualLayers.Overlay" ]
+      visible: false
+
+- type: !PartialOnly entity
+  id: AsteroidRockPlasma
+  components:
+  - type: Sprite
+    layers: !Remove
+  - type: IconSmoothOverlay
+    layers:
+    - sprite: Structures/Walls/rock.rsi
+      state: rock_phoron
+      map: [ "enum.MiningScannerVisualLayers.Overlay" ]
+      visible: false
+
+- type: !PartialOnly entity
+  id: AsteroidRockQuartz
+  components:
+  - type: Sprite
+    layers: !Remove
+  - type: IconSmoothOverlay
+    layers:
+    - sprite: Structures/Walls/rock.rsi
+      state: rock_quartz
+      map: [ "enum.MiningScannerVisualLayers.Overlay" ]
+      visible: false
+
+- type: !PartialOnly entity
+  id: AsteroidRockQuartzCrab
+  components:
+  - type: Sprite
+    layers: !Remove
+  - type: IconSmoothOverlay
+    layers:
+    - sprite: Structures/Walls/rock.rsi
+      state: rock_quartz
+      map: [ "enum.MiningScannerVisualLayers.Overlay" ]
+      visible: false
+
+- type: !PartialOnly entity
+  id: AsteroidRockSilver
+  components:
+  - type: Sprite
+    layers: !Remove
+  - type: IconSmoothOverlay
+    layers:
+    - sprite: Structures/Walls/rock.rsi
+      state: rock_silver
+      map: [ "enum.MiningScannerVisualLayers.Overlay" ]
+      visible: false
+
+- type: !PartialOnly entity
+  id: AsteroidRockTin
+  components:
+  - type: Sprite
+    layers: !Remove
+  - type: IconSmoothOverlay
+    layers:
+    - sprite: Structures/Walls/rock.rsi
+      state: rock_tin
+      map: [ "enum.MiningScannerVisualLayers.Overlay" ]
+      visible: false
+
+- type: !PartialOnly entity
+  id: AsteroidRockUranium
+  components:
+  - type: Sprite
+    layers: !Remove
+  - type: IconSmoothOverlay
+    layers:
+    - sprite: Structures/Walls/rock.rsi
+      state: rock_uranium
+      map: [ "enum.MiningScannerVisualLayers.Overlay" ]
+      visible: false
+
+- type: !PartialOnly entity
+  id: AsteroidRockBananium
+  components:
+  - type: Sprite
+    layers: !Remove
+  - type: IconSmoothOverlay
+    layers:
+    - sprite: Structures/Walls/rock.rsi
+      state: rock_bananium
+      map: [ "enum.MiningScannerVisualLayers.Overlay" ]
+      visible: false
+
+- type: !PartialOnly entity
+  id: AsteroidRockSalt
+  components:
+  - type: Sprite
+    layers: !Remove
+  - type: IconSmoothOverlay
+    layers:
+    - sprite: Structures/Walls/rock.rsi
+      state: rock_salt
+      map: [ "enum.MiningScannerVisualLayers.Overlay" ]
+      visible: false
+
+- type: !PartialOnly entity
+  id: AsteroidRockArtifactFragment
+  components:
+  - type: Sprite
+    layers: !Remove
+  - type: IconSmoothOverlay
+    layers:
+    - sprite: Structures/Walls/rock.rsi
+      state: rock_artifact_fragment
+      map: [ "enum.MiningScannerVisualLayers.Overlay" ]
+      visible: false
+
+- type: !PartialOnly entity
+  id: AsteroidRockGibtonite
+  components:
+  - type: Sprite
+    layers: !Remove
+  - type: IconSmoothOverlay
+    layers:
+    - sprite: Structures/Walls/rock.rsi
+      state: gibtonite_inactive
+      map: [ "enum.MiningScannerVisualLayers.Overlay", "gib" ]
+      visible: false

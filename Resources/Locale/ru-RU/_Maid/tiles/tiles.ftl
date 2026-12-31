@@ -8,3 +8,4 @@ tiles-wood = деревянный пол
 tiles-wood2 = деревянный узорчатый пол
 tiles-wood3 = деревянный сломанный пол
 tiles-wood-large = деревянный большой пол
+tiles-asteroid-floor = пол астероида

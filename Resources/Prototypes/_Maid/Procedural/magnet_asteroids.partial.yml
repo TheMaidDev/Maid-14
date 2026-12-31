@@ -1,0 +1,79 @@
+- type: !PartialOnly biomeTemplate
+  id: Asteroid
+  layers:
+  - !CombineIndex:2 entities: !Clear
+    - WallRock
+
+- type: !PartialOnly dungeonConfig
+  id: BlobAsteroid
+  layers:
+  - !CombineIndex:2 replacement: WallRock
+    entity: WallRockGibtonite
+
+- type: !PartialOnly dungeonConfig
+  id: ClusterAsteroid
+  layers:
+  - !CombineIndex:2 replacement: WallRock
+    entity: WallRockGibtonite
+
+- type: !PartialOnly dungeonConfig
+  id: SpindlyAsteroid
+  layers:
+  - !CombineIndex:2 replacement: WallRock
+    entity: WallRockGibtonite
+
+- type: !PartialOnly dungeonConfig
+  id: SwissCheeseAsteroid
+  layers:
+  - !CombineIndex:2 replacement: WallRock
+    entity: WallRockGibtonite
+
+- type: !PartialOnly oreDunGen
+  id: OreIron
+  replacement: WallRock
+  entity: WallRockTin
+
+- type: !PartialOnly oreDunGen
+  id: OreQuartz
+  replacement: WallRock
+  entity: WallRockQuartz
+
+- type: !PartialOnly oreDunGen
+  id: OreCoal
+  replacement: WallRock
+  entity: WallRockCoal
+
+- type: !PartialOnly oreDunGen
+  id: OreSalt
+  replacement: WallRock
+  entity: WallRockSalt
+
+- type: !PartialOnly oreDunGen
+  id: OreGold
+  replacement: WallRock
+  entity: WallRockGold
+
+- type: !PartialOnly oreDunGen
+  id: OreSilver
+  replacement: WallRock
+  entity: WallRockSilver
+
+- type: !PartialOnly oreDunGen
+  id: OrePlasma
+  replacement: WallRock
+  entity: WallRockPlasma
+
+- type: !PartialOnly oreDunGen
+  id: OreUranium
+  replacement: WallRock
+  entity: WallRockUranium
+
+- type: !PartialOnly oreDunGen
+  id: OreBananium
+  replacement: WallRock
+  entity: WallRockBananium
+
+- type: !PartialOnly oreDunGen
+  id: OreArtifactFragment
+  replacement: WallRock
+  entity: WallRockArtifactFragment

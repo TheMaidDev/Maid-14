@@ -16,7 +16,7 @@ nullspace: []
 tilemap:
   0: Space
   1: FloorArcadeBlue
-  7: FloorAsteroidSand
+  7: FloorAsteroidSandOlive
   12: FloorAstroGrass
   14: FloorBar
   17: FloorBlueCircuit
