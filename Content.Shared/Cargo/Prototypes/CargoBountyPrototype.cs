@@ -61,14 +61,6 @@ public sealed partial class CargoBountyPrototype : IPrototype
     /// </summary>
     [DataField]
     public SpriteSpecifier? Sprite;
-
-    // MAID BEGIN extra bounty mobs
-    /// <summary>
-    /// Whether dead mobs that fit the bounty but exceed the needed amount leave together with it, for no extra pay.
-    /// </summary>
-    [DataField]
-    public bool SellExtraMobs;
-    // MAID END extra bounty mobs
 }
 
 [DataDefinition, Serializable, NetSerializable]
@@ -99,4 +91,13 @@ public readonly partial record struct CargoBountyItemEntry()
     /// </summary>
     [DataField]
     public LocId Name { get; init; } = string.Empty;
+
+    // MAID BEGIN dead bounty mobs
+    /// <summary>
+    /// Whether only dead mobs satisfy the entry.
+    /// The dead ones above <see cref="Amount"/> leave together with the bounty, for no extra pay.
+    /// </summary>
+    [DataField]
+    public bool DeadOnly { get; init; }
+    // MAID END dead bounty mobs
 }

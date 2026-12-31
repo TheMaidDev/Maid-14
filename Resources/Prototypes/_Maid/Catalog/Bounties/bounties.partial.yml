@@ -1,7 +1,9 @@
 - type: !PartialOnly cargoBounty
   id: BountyCarp
-  sellExtraMobs: true
+  entries:
+  - !CombineIndex:0 deadOnly: true
 
 - type: !PartialOnly cargoBounty
   id: BountyMouse
-  sellExtraMobs: true
+  entries:
+  - !CombineIndex:0 deadOnly: true
