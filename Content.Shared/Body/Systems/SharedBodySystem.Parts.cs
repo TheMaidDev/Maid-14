@@ -98,6 +98,8 @@ using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
+using Content.Shared._Maid.Body; // MAID crawl without legs
+
 // Shitmed Change Start
 using Content.Shared._Shitmed.Body.Components;
 using Content.Shared._Shitmed.BodyEffects;
@@ -353,6 +355,10 @@ public partial class SharedBodySystem
         bodyEnt.Comp.LegEntities.Add(legEnt);
         UpdateMovementSpeed(bodyEnt);
         Dirty(bodyEnt, bodyEnt.Comp);
+        // MAID BEGIN crawl without legs
+        var limbsEv = new BodyLimbsChangedEvent(false);
+        RaiseLocalEvent(bodyEnt, ref limbsEv);
+        // MAID END crawl without legs
     }
 
     private void RemoveLeg(Entity<BodyPartComponent> legEnt, Entity<BodyComponent?> bodyEnt)
@@ -367,6 +373,10 @@ public partial class SharedBodySystem
         UpdateMovementSpeed(bodyEnt);
         Dirty(bodyEnt, bodyEnt.Comp);
         Standing.Down(bodyEnt);
+        // MAID BEGIN crawl without legs
+        var limbsEv = new BodyLimbsChangedEvent(true);
+        RaiseLocalEvent(bodyEnt, ref limbsEv);
+        // MAID END crawl without legs
     }
 
     /// <summary>
