@@ -48,6 +48,14 @@
 - type: latheRecipePack
   id: EmagAutolatheDynamic
   recipes:
+  - CartridgePistolHighVelocity
+  - CartridgeMagnumHighVelocity
+  - CartridgeLightRifleHighVelocity
+  - CartridgeRifleHighVelocity
+  - MagazineBoxPistolHighVelocity
+  - MagazineBoxMagnumHighVelocity
+  - MagazineBoxLightRifleHighVelocity
+  - MagazineBoxRifleHighVelocity
   - CartridgeLightRifleIncendiary
   - CartridgeMagnumIncendiary
   - CartridgePistolIncendiary
