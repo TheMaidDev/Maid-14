@@ -56,7 +56,9 @@ public sealed class BankCartridgeSystem : EntitySystem
 
     private void LinkAccount(Entity<BankCartridgeComponent> ent, BankAccountLinkMessage args)
     {
-        if (!_bankAccount.TryGetAccount(args.AccountId, out var account) || args.Pin != account.Pin)
+        if (!_bankAccount.TryGetAccount(args.AccountId, out var account)
+            || args.Pin != account.Pin
+            || account.BudgetStation != null)
         {
             ent.Comp.AccountLinkResult = Loc.GetString("bank-program-ui-link-error");
             return;
