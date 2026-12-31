@@ -1,0 +1,6 @@
+- type: !PartialOnly entity
+  id: RHostileMobSpawner
+  components:
+  - type: RandomSpawner
+    prototypes:
+    - !Remove MobCarpRainbow

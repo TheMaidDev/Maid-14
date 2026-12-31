@@ -1,0 +1,108 @@
+# Xenos of the old build that the ancient ones do not have. Their health and damage follow the ancient xenos of a similar rank.
+- type: entity
+  parent: CMBaseXeno
+  id: MobXenoPraetorian
+  name: Praetorian
+  description: They mostly come at night. Mostly.
+  components:
+  - type: Sprite
+    sprite: _Maid/Mobs/Xenos/praetorian.rsi
+    offset: 0,0.4
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: running
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: running
+      Critical:
+        Base: crit
+      Dead:
+        Base: dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      200: Critical
+      250: Dead
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    soundHit:
+      collection: AlienClaw
+    animation: WeaponArcBite
+    damage:
+      types:
+        Slash: 10
+        Structural: 20
+  - type: CombatPower
+    factor: 1.8
+
+- type: entity
+  parent: CMBaseXeno
+  id: MobXenoSpitter
+  name: Spitter
+  description: They mostly come at night. Mostly.
+  components:
+  - type: Sprite
+    sprite: _Maid/Mobs/Xenos/spitter.rsi
+    offset: 0,0.3
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: running
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: running
+      Critical:
+        Base: crit
+      Dead:
+        Base: dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      150: Critical
+      250: Dead
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    soundHit:
+      collection: AlienClaw
+    animation: WeaponArcBite
+    damage:
+      types:
+        Slash: 8
+        Structural: 10
+  - type: CombatPower
+    factor: 1.4
+
+- type: entity
+  parent: CMBaseXeno
+  id: MobXenoRunner
+  name: Runner
+  description: They mostly come at night. Mostly.
+  components:
+  - type: Sprite
+    sprite: _Maid/Mobs/Xenos/runner.rsi
+    offset: 0,0.6
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: running
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: running
+      Critical:
+        Base: crit
+      Dead:
+        Base: dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.7
+    baseSprintSpeed: 6
+
+- type: entity
+  parent: MobXenoRunner
+  id: MobXenoRouny
+  name: Rouny
+  components:
+  - type: Sprite
+    sprite: _Maid/Mobs/Xenos/rouny.rsi
