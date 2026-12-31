@@ -1,0 +1,14 @@
+- type: !PartialOnly entity
+  id: CrateArmoryLaser
+  description: Contains three lethal, high-energy laser guns. Requires Armory access to open.
+  components:
+  - type: StorageFill
+    contents:
+    - !CombineIndex:0 id: WeaponLaserGun
+
+- type: !PartialOnly entity
+  id: CrateArmoryShotgun
+  components:
+  - type: StorageFill
+    contents:
+    - !CombineIndex:1 amount: 3

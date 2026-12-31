@@ -1,0 +1,7 @@
+- type: !PartialOnly entity
+  id: CrateMaterialPlasteel
+  description: 90 sheets of plasteel.
+  components:
+  - type: StorageFill
+    contents:
+    - !CombineIndex:0 amount: 3
