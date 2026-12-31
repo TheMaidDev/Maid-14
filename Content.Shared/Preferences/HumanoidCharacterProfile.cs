@@ -79,7 +79,7 @@ namespace Content.Shared.Preferences
     [Serializable, NetSerializable]
     public sealed partial class HumanoidCharacterProfile : ICharacterProfile
     {
-        private static readonly Regex RestrictedNameRegex = new(@"[^A-Za-z0-9А-Яа-я '\-]");
+        private static readonly Regex RestrictedNameRegex = new(@"[^A-Za-z0-9А-Яа-яЁё '\-]"); // MAID allow Ё, it is outside of the А-я range
         private static readonly Regex ICNameCaseRegex = new(@"^(?<word>\w)|\b(?<word>\w)(?=\w*$)");
 
         /// <summary>
