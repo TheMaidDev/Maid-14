@@ -1,0 +1,73 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Head of Personnel's Hardsuit
+- type: entity
+  parent: [ ClothingOuterHardsuitBase, BaseCommandContraband ]
+  id: ClothingOuterHardsuitHOP
+  name: head of personnel's hardsuit
+  description: A special suit that protects against hazardous, low pressure environments. Has an additional layer of light armor.
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/OuterClothing/Hardsuits/hop.rsi
+  - type: Clothing
+    sprite: _Maid/Clothing/OuterClothing/Hardsuits/hop.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.45
+    lowPressureMultiplier: 1000
+  - type: ExplosionResistance
+    damageCoefficient: 0.8
+  - type: Armor
+    modifiers:
+      coefficients: # about the average of the other command hardsuits
+        Blunt: 0.75
+        Slash: 0.8
+        Piercing: 0.8
+        Heat: 0.55
+        Radiation: 0.9
+        Caustic: 0.8
+  - type: ClothingSpeedModifier
+    walkModifier: 0.9
+    sprintModifier: 0.9
+  - type: HeldSpeedModifier
+  - type: ToggleableClothing
+    clothingPrototypes:
+      head: ClothingHeadHelmetHardsuitHOP
+
+# Head of Personnel's Hardsuit Helmet
+- type: entity
+  parent: ClothingHeadHardsuitBase
+  id: ClothingHeadHelmetHardsuitHOP
+  name: head of personnel's hardsuit helmet
+  description: Lightweight hardsuit helmet that doesn't restrict your head movements. Belongs to the HoP.
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Head/Hardsuits/hop.rsi
+  - type: Clothing
+    sprite: _Maid/Clothing/Head/Hardsuits/hop.rsi
+
+# Inspector's Hardsuit, admin spawn only
+- type: entity
+  parent: ClothingOuterHardsuitHOP
+  id: ClothingOuterHardsuitInspector
+  name: inspector's hardsuit
+  description: A special suit that protects against hazardous, low pressure environments. Has an additional layer of armor. Smells like paper.
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/OuterClothing/Hardsuits/inspector.rsi
+  - type: Clothing
+    sprite: _Maid/Clothing/OuterClothing/Hardsuits/inspector.rsi
+  - type: ToggleableClothing
+    clothingPrototypes:
+      head: ClothingHeadHelmetHardsuitInspector
+
+# Inspector's Hardsuit Helmet
+- type: entity
+  parent: ClothingHeadHelmetHardsuitHOP
+  id: ClothingHeadHelmetHardsuitInspector
+  name: inspector's hardsuit helmet
+  description: Lightweight hardsuit helmet that doesn't restrict your head movements. Belongs to the inspector.
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Head/Hardsuits/inspector.rsi
+  - type: Clothing
+    sprite: _Maid/Clothing/Head/Hardsuits/inspector.rsi
