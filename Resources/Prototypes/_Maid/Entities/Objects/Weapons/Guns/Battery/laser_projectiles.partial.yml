@@ -1,0 +1,11 @@
+- type: !PartialOnly entity
+  id: WeaponLaserCarbinePractice
+  components:
+  - type: ProjectileBatteryAmmoProvider
+    proto: BulletTrailLaserPractice
+
+- type: !PartialOnly entity
+  id: WeaponXrayCannon
+  components:
+  - type: ProjectileBatteryAmmoProvider
+    proto: XrayLaserProjectile

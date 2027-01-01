@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# MAID security headset without the command channel
+- type: !PartialOnly vendingMachineInventory
+  id: DetDrobeInventory
+  startingInventory:
+    ClothingHeadsetAltSecurity: !Remove
+    ClothingHeadsetAltSecurityRegular: 2

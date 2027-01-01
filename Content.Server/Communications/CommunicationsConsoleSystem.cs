@@ -110,7 +110,7 @@ namespace Content.Server.Communications
             // On console init, set cooldown
             SubscribeLocalEvent<CommunicationsConsoleComponent, MapInitEvent>(OnCommunicationsConsoleMapInit);
 
-            SubscribeLocalEvent<CommunicationsConsoleComponent, GotEmaggedEvent>(OnEmagged); // Goobstation
+            // SubscribeLocalEvent<CommunicationsConsoleComponent, GotEmaggedEvent>(OnEmagged); // Goobstation // MAID the emag no longer turns on the Honk alert level: WD had no such thing
         }
 
         public override void Update(float frameTime)

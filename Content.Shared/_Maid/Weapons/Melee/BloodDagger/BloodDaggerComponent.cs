@@ -1,3 +1,4 @@
+using Content.Goobstation.Maths.FixedPoint;
 using Content.Shared.Damage.Prototypes;
 using Robust.Shared.Prototypes;
 
@@ -51,4 +52,10 @@ public sealed partial class BloodDaggerComponent : Component
     /// </summary>
     [ViewVariables(VVAccess.ReadWrite)]
     public int Misses;
+
+    /// <summary>
+    /// How much blood the last crit takes from each victim, if the hit isn't blocked.
+    /// </summary>
+    [ViewVariables]
+    public Dictionary<EntityUid, FixedPoint2> Drains = new();
 }
