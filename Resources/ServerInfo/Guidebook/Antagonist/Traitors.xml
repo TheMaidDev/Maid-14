@@ -86,7 +86,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   Цель может находиться в его офисе или при нём. Возможно, придётся убить того, у кого она находится, если вы не можете у него это стащить.
 
   Некоторые вещи, которые вам могут поручить:
-  - Украсть [color=yellow]у Капитана[/color] его [bold]ID-карту[/bold], [bold]антикварный лазерный пистолет[/bold], [bold]джетпак[/bold] или [bold]диск ядерной авторизации[/bold].
+  - Украсть [color=yellow]у Капитана[/color] его [bold]ID карту[/bold], [bold]антикварный лазерный пистолет[/bold], [bold]джетпак[/bold] или [bold]диск ядерной авторизации[/bold].
   <Box>
     <GuideEntityEmbed Entity="CaptainIDCard" Caption=""/>
     <GuideEntityEmbed Entity="WeaponAntiqueLaser" Caption=""/>
