@@ -1,0 +1,48 @@
+# Department order in menus as in WD (July 2024). CentralCommand and Silicon were not separate there:
+# CentralCommand goes first, Silicon between Science and Cargo.
+- type: !PartialOnly department
+  id: CentralCommand
+  weight: 220
+  roles:
+  - Inspector
+
+- type: !PartialOnly department
+  id: Command
+  weight: 200
+
+- type: !PartialOnly department
+  id: Security
+  weight: 180
+
+- type: !PartialOnly department
+  id: Lawyer
+  weight: 160
+  buttonStyle: ButtonColorJusticeDepartment
+
+- type: !PartialOnly department
+  id: Medical
+  weight: 140
+
+- type: !PartialOnly department
+  id: Engineering
+  weight: 120
+
+- type: !PartialOnly department
+  id: Science
+  weight: 100
+
+- type: !PartialOnly department
+  id: Silicon
+  weight: 90
+
+- type: !PartialOnly department
+  id: Cargo
+  weight: 80
+
+- type: !PartialOnly department
+  id: Civilian
+  weight: 60
+
+- type: !PartialOnly department
+  id: Specific
+  weight: 0

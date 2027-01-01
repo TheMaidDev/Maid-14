@@ -2165,7 +2165,8 @@ namespace Content.Client.Stylesheets
                 Element<PanelContainer>()
                     .Class(StyleClassInset)
                     .Prop(PanelContainer.StylePropertyPanel, insetBack),
-            }).ToList());
+            // }).ToList()); // Maid edit
+            }).Concat(Content.Client._Maid.Stylesheets.DepartmentButtonStyles.GetRules()).ToList()); // Maid edit: department colors in every button state
         }
     }
 }
