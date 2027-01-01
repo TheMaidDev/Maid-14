@@ -68,7 +68,14 @@ public sealed class MaidCVars
     ///     and the choice saved under the old name is dropped.
     /// </remarks>
     public static readonly CVarDef<int> DetailedExamineStyle =
-        CVarDef.Create("maid.examine_chat_style", (int)DetailedExamineType.Partial, CVar.ARCHIVE | CVar.REPLICATED | CVar.CLIENT);
+        CVarDef.Create("maid.examine_chat_style", (int)DetailedExamineType.None, CVar.ARCHIVE | CVar.REPLICATED | CVar.CLIENT);
+
+    /// <summary>
+    ///     With the "None" examine style, write examined characters and the answer to a click on the body figure to chat
+    ///     the way White Dream did. The other styles always write everything.
+    /// </summary>
+    public static readonly CVarDef<bool> ExamineChatCharacters =
+        CVarDef.Create("maid.examine_chat_characters", true, CVar.ARCHIVE | CVar.REPLICATED | CVar.CLIENT);
 
     /// <summary>
     ///     Do generate Ert map on round start or not

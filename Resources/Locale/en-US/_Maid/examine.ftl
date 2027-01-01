@@ -17,5 +17,5 @@ maid-examine-slot-belt = { $item } on the belt.
 maid-examine-slot-shoes = { $item } on the feet.
 maid-examine-slot-suitstorage = { $item } on the shoulder.
 
-maid-examine-hands = { CAPITALIZE(SUBJECT($user)) } { CONJUGATE-BE($user) } holding { $item }.
+maid-examine-hands = { CAPITALIZE(SUBJECT($user)) } { CONJUGATE-BE($user) } holding { INDEFINITE($item) } { $item }.
 maid-examine-hands-empty = { CAPITALIZE(SUBJECT($user)) } { CONJUGATE-BE($user) } not holding anything.

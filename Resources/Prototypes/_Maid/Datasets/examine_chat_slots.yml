@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Slots written when a character is examined, in the order of the lines (White Dream order).
+# Each one needs a maid-examine-slot-<slot> text.
+- type: dataset
+  id: MaidExamineChatSlots
+  values:
+  - head
+  - eyes
+  - mask
+  - neck
+  - ears
+  - jumpsuit
+  - outerClothing
+  - back
+  - gloves
+  - belt
+  - shoes
+  - suitstorage

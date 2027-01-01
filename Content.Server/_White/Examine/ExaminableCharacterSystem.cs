@@ -159,7 +159,6 @@ public sealed class ExaminableCharacterSystem : EntitySystem
         }
 
         var examineType = _netConfigManager.GetClientCVar(actorComponent.PlayerSession.Channel, MaidCVars.DetailedExamineStyle);
-        if (examineType == (int)DetailedExamineType.Partial) return; // MAID see _Maid/Examine/CharacterExamineSystem
         if (examineType != (int)DetailedExamineType.None)
         {
             if (examineType == (int)DetailedExamineType.Fancy)

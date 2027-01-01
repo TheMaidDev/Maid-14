@@ -139,15 +139,15 @@ public sealed partial class MiscTab : Control
         // WD EDIT END
 
         //Maid edit start
-        Control.AddOptionDropDown(
+        var examineStyle = Control.AddOptionDropDown(
             MaidCVars.DetailedExamineStyle,
             DropDownDetailedExamineType,
             [
                 new ((int)DetailedExamineType.None, Loc.GetString("ui-options-detailed-examine-style-none")),
-                new ((int)DetailedExamineType.Partial, Loc.GetString("ui-options-detailed-examine-style-partial")),
                 new ((int)DetailedExamineType.Legacy, Loc.GetString("ui-options-detailed-examine-style-legacy")),
                 new ((int)DetailedExamineType.Fancy, Loc.GetString("ui-options-detailed-examine-style-fancy"))
             ]);
+        InitializeExamineChatCharacters(examineStyle);
         //Maid edit end
 
         Control.AddOptionCheckBox(CVars.DiscordEnabled, DiscordRich);
