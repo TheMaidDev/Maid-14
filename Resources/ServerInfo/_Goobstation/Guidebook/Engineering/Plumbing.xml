@@ -6,15 +6,15 @@
 <GuideEntityEmbed Entity="BaseGasCondenser"/>
 </Box>
 
-Modern technology allows space creatures like you and I to automate the movement of liquids.
+Современные технологии позволяют таким космическим существам, как мы с вами, автоматизировать перемещение жидкостей.
 
-Research and build a liquid pump and some automation upgrade kits.
-You can upgrade certain liquid handling machines like ChemMasters and industrial reagent grinders.
-Link the pump to the Plumbing Input/Output ports and it will start pumping.
+Исследуйте и постройте жидкостный насос.
+Некоторые устройства, например ХимМастеры и промышленные измельчители реагентов, поддерживают автоматизацию сразу, дополнительные детали для этого не нужны.
+Подключите насос к входному/выходному порту трубопровода, и он начнёт перекачивать жидкость.
 
-Pumps can only transfer between 2 machines, but you can click them to assign a filter. Only that filtered reagent will be moved by the pump.
-Use multiple pumps for advanced stuff.
+Насосы могут перекачивать жидкость только между двумя устройствами, но по ним можно щёлкнуть, чтобы задать фильтр. Насос будет перемещать только отфильтрованный реагент.
+Используйте несколько насосов для более сложных задач.
 
-Because it's just multitool based you don't need to build any pipes or anything, just link pumps to machines and watch the liquids move!
+Поскольку всё это работает через мультитул, вам не нужно строить никакие трубы — просто подключите насосы к устройствам и смотрите, как потекут жидкости!
 
 </Document>

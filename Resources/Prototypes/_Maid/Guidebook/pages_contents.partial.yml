@@ -1,0 +1,47 @@
+# Contents entries of the pages from pages.yml.
+
+- type: !PartialOnly guideEntry
+  id: Forensics
+  children:
+  - DNA
+
+- type: !PartialOnly guideEntry
+  id: Networking
+  children:
+  - NetworkConfigurator
+
+- type: !PartialOnly guideEntry
+  id: Science
+  children:
+  - MachineUpgrading
+  - StationAiGuide
+
+- type: !PartialOnly guideEntry
+  id: Cargo
+  children:
+  - MaterialSiloGuide
+
+- type: !PartialOnly guideEntry
+  id: Salvage
+  children:
+  - Lavaland
+  - Expeditions
+
+- type: !PartialOnly guideEntry
+  id: Medical
+  children:
+  - Injuries
+
+- type: !PartialOnly guideEntry
+  id: Command
+  children:
+  - AlertLevels
+  - LongRangeFax
+
+- type: !PartialOnly guideEntry
+  id: SS14
+  children:
+  - Economy
+  - Mood
+  - Languages
+  - CrewServices

@@ -1,0 +1,13 @@
+guide-entry-dna = ДНК
+guide-entry-networkconfigurator = Сетевой конфигуратор
+guide-entry-lavaland = Лаваленд
+guide-entry-expeditions = Экспедиции
+guide-entry-economy = Деньги и банк
+guide-entry-mood = Настроение
+guide-entry-injuries = Травмы и первая помощь
+guide-entry-languages = Языки
+guide-entry-alert-levels = Уровни угрозы и ОБР
+guide-entry-station-ai = ИИ станции
+guide-entry-crew-services = Связь, датчики и криосон
+guide-entry-fax = Факс
+guide-entry-material-silo = Сило

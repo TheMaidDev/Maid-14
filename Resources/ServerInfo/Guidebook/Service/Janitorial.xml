@@ -31,12 +31,13 @@ SPDX-License-Identifier: MIT
 ## Дополнительное оборудование
 <Box>
 <GuideEntityEmbed Entity="WetFloorSign"/>
-<GuideEntityEmbed Entity="Holoprojector" Caption="holosign projector"/>
+<GuideEntityEmbed Entity="Holoprojector"/>
 <GuideEntityEmbed Entity="LightReplacer"/>
 <GuideEntityEmbed Entity="WireBrush"/>
 </Box>
 <Box>
-<GuideEntityEmbed Entity="AdvMopItem" Caption="Advanced mop, ask in R&D"/>
+<GuideEntityEmbed Entity="AdvMopItem"/>
+<GuideEntityEmbed Entity="VehicleJanicart"/>
 </Box>
 
 ## Сбор и ликвидация жидкостей

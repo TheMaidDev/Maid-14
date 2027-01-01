@@ -58,6 +58,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   Это снижает скорость и помогает избегать [color=cyan]скольжения[/color] и падений на скользких поверхностях, таких как банановые кожуры или пролитые жидкости.
   \n[italic]Примечание: режим ходьбы можно переключить на [bolditalic]фиксированный[/bolditalic] в меню управления.[/italic]
 
+  Нажмите [color=yellow][bold][keybind="ToggleKnockdown"][/bold][/color], чтобы [color=cyan]лечь[/color] и ползти или встать обратно.
+
   ### Космические прогулки
   В условиях [color=#EB2D3A]невесомости[/color] вы всё равно сможете двигаться — с уменьшенным трением — если находитесь рядом с любой конструкцией.
 
@@ -72,6 +74,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   - Следите за активной рукой при взаимодействии с миром, чтобы не использовать предметы случайно.
 
   [bold]Перетаскиванием предметы передавать нельзя.[/bold]
+  Чтобы [color=cyan]передать[/color] предмет из активной руки другому игроку, нажмите [color=yellow][bold][keybind="OfferItem"][/bold][/color], а затем кликните по нему. Он получит предмет, когда согласится его взять.
 
   ### Броски и кидки
   Используйте [color=yellow][bold][keybind="Drop"][/bold][/color], чтобы [color=cyan]выбросить[/color] (или положить) предмет из руки в пределах досягаемости.
@@ -84,6 +87,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   - Чтобы [color=cyan]отпустить[/color], нажмите [color=yellow][bold][keybind="ReleasePulledObject"][/bold][/color] или потяните тот же объект снова.
 
   Вы также можете использовать [color=yellow][bold][keybind="Drop"][/bold][/color], чтобы отпустить тянемые объекты из активной руки.
+
+  Если схватили вас самих, нажмите [color=yellow][bold][keybind="ResistGrab"][/bold][/color], чтобы [color=cyan]вырваться[/color].
 
   ## Взаимодействия
   В игре есть [bold]шесть[/bold] типов контекстных взаимодействий, доступных через разные методы.
@@ -144,6 +149,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
   Если кликнуть [color=yellow][bold][keybind="UIRightClick"/][/bold][/color] по куче предметов, откроется [color=cyan]меню сущностей[/color], показывающее все перекрывающиеся объекты, с которыми можно взаимодействовать.
 
+  ### Язык
+  Нажмите [color=yellow][bold][keybind="OpenLanguageMenu"][/bold][/color], чтобы выбрать, на каком [textlink="языке" link="Languages"] говорит ваш персонаж.
+
   ### Осмотр
   Если вы сомневаетесь в любой сущности, будь то объект или моб, [color=cyan]осмотрите[/color] её с помощью [color=yellow][bold][keybind="ExamineEntity"][/bold][/color].
   Также можно осмотреть предметы, перечисленные в меню сущности.
@@ -181,6 +189,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   Сохранённые позиции можно просмотреть, [color=yellow][bold]наводя курсор[/bold][/color] на предметы.
 
   ## Камера
+  С винтовкой с прицелом в руках нажмите [color=yellow][bold][keybind="LookUp"][/bold][/color], чтобы [color=cyan]присмотреться[/color] вдаль в сторону курсора.
+
   [color=cyan]Приближайте/отдаляйте[/color] камеру с помощью [color=yellow][bold][keybind="ZoomIn"][/bold][/color] и [color=yellow][bold][keybind="ZoomOut"][/bold][/color] и сбрасывайте с [color=yellow][bold][keybind="ResetZoom"][/bold][/color].  
   \n[color=cyan]Поворачивайте[/color] с помощью [color=yellow][bold][keybind="CameraRotateLeft"][/bold][/color] и [color=yellow][bold][keybind="CameraRotateRight"][/bold][/color] и сбрасывайте с [color=yellow][bold][keybind="CameraReset"][/bold][/color].  
   \n[italic]Примечание: карты обычно рассчитаны на стандартное вращение камеры.[/italic]

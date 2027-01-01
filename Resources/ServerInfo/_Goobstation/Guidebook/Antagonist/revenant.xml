@@ -1,51 +1,51 @@
 <Document>
-  # Revenant
+  # Ревенант
 
-  A Revenant is a telekinetically controlled corpse used by the Harbinger to temporarily gain a physical body. This is your peak form, a short burst of overwhelming power that lets you turn the station into a disaster zone.
+  Ревенант — это труп, управляемый телекинетически, с помощью которого Предвестник временно обретает физическое тело. Это ваша пиковая форма — короткий всплеск всесокрушающей мощи, который позволяет превратить станцию в зону бедствия.
 
-  Once you possess a corpse, you lose access to your usual wraith powers and instead gain a limited but much more destructive arsenal. You regenerate WP faster, but your health constantly drains and cannot be healed. When your time runs out, the body collapses into smoke and your spirit returns to the void.
+  Как только вы вселяетесь в труп, вы теряете доступ к своим обычным способностям рейфа и взамен получаете ограниченный, но куда более разрушительный арсенал. ОР восстанавливается быстрее, но здоровье постоянно убывает и не поддаётся лечению. Когда время истекает, тело рассыпается дымом, а ваш дух возвращается в бездну.
 
-  Revenants are visually distinct, surrounded by a dark, swirling aura. When one appears, the station knows something terrible has happened.
+  Ревенантов легко узнать по тёмной, клубящейся вокруг них ауре. Когда кто-то из них появляется, станция понимает: случилось что-то ужасное.
 
-  ## Push
+  ## Толчок
 
-  - Shoves the targeted victim or object away with telekinetic force.
-  - Deals damage if the target hits a wall or another object.
-  - Useful for knocking enemies into hazards or clearing space in tight areas.
+  - Отталкивает выбранную жертву или объект телекинетической силой.
+  - Наносит урон, если цель врезается в стену или другой объект.
+  - Полезно, чтобы отбросить врагов в опасные зоны или расчистить пространство в тесных местах.
 
-  ## Mass Command
+  ## Массовая команда
 
-  - Launches every nearby loose object toward a target at once. It's basically the base command action, but on steroids.
-  - Devastating in cluttered rooms like cargo or chemistry. The more sharp objects nearby, the better.
+  - Разом запускает в цель все незакреплённые предметы поблизости.
+  - Разрушительно в захламлённых помещениях вроде карго или химической лаборатории. Чем больше острых предметов поблизости, тем лучше.
 
-  ## Shockwave
+  ## Ударная волна
 
-  - Releases a massive blast of telekinetic energy that knocks everyone down, shatters windows, and rips plating off floors and walls.
-  - Can be used to disable entire rooms, breach areas, or make quick escapes.
+  - Высвобождает мощный взрыв телекинетической энергии, который сбивает всех с ног, разбивает окна и срывает обшивку с пола и стен.
+  - Можно использовать, чтобы вывести из строя целые помещения, пробить переборки или быстро сбежать.
 
-  ## Touch of Evil
+  ## Касание зла
 
-  - Temporarily supercharges your physical attacks.
-  - Your punches deal enormous damage and send targets flying across the room.
+  - Временно значительно усиливает ваши физические атаки.
+  - Ваши удары наносят колоссальный урон и отправляют цели в полёт через всю комнату.
 
-  ## Crush
+  ## Сокрушение
 
-  - Focuses your full telekinetic might on a single target, slowly pulverizing them.
-  - Deals immense brute damage over time until the target explodes into gibs.
-  - The effect ends if you lose line of sight or are interrupted.
-  - Is extremely expensive to use, so make sure you don't waste it.
+  - Направляет всю вашу телекинетическую мощь на одну цель, медленно перемалывая её в порошок.
+  - Со временем наносит колоссальный физический урон, пока цель не разорвёт на куски.
+  - Эффект прекращается, если вы теряете цель из виду или вас прерывают.
+  - Крайне дорого в использовании, так что не тратьте его впустую.
 
-  ### General Tips
+  ### Общие советы
 
-  Revenant form is temporary, make every second count. You’re not here to survive; you’re here to devastate.
+  Форма ревенанта временна — используйте каждую секунду с толком. Вы здесь не для того, чтобы выживать, а для того, чтобы сеять разрушение.
 
-  Use Shockwave first to scatter and disarm the crew, then pick off survivors with Touch of Evil or Crush.
+  Сначала используйте Ударную волну, чтобы рассеять и обезоружить экипаж, а затем добивайте выживших Касанием зла или Сокрушением.
 
-  Push and Mass Command can both be used to clear barricades or fling objects at fleeing crew.
+  Толчок и Массовую команду можно использовать как для расчистки баррикад, так и для того, чтобы швырять предметы в убегающих членов экипажа.
 
-  Though the revenant has access to terrifying skills, the vessel is still mortal. Don't expect to just tank a bunch of bullets for no reason and make it out alive.
+  Хотя ревенанту доступны ужасающие способности, его сосуд всё ещё смертен. Не рассчитывайте просто переть под пули без всякой причины и выжить.
 
-  Remember: once you die, you return to your wraith form. Don’t waste time trying to retreat, just go ham.
+  Помните: как только вы умираете, вы возвращаетесь в форму рейфа. Не тратьте время на попытки отступить — просто идите вразнос.
 
-  [textlink="Back to Harbinger of the Void" link="Harbinger"]
+  [textlink="Назад к Предвестнику Бездны" link="Harbinger"]
 </Document>

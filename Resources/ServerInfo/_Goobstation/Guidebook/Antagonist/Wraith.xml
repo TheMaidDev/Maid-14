@@ -1,106 +1,100 @@
 <Document>
-  # Wraith
+  # Рейф
   <Box>
     <GuideEntityEmbed Entity="MobWraith" Caption=""/>
   </Box>
-  Where most other antagonist roles exist to make you afraid of some maniac with a fire extinguisher coming to get you,
-  the Wraith exists to make you afraid of the station itself.
+  В то время как большинство других ролей антагонистов существуют для того, чтобы вы боялись какого-нибудь маньяка с огнетушителем, который идёт вас убивать,
+  Рейф существует для того, чтобы вы боялись самой станции.
 
-  Given enough time and corpses (and given that they almost always appear with other antagonists, there will be corpses), they can progress from an inconvenience to a terrifying juggernaut of murder.
+  Если у него будет достаточно времени и трупов (а поскольку рейфы почти всегда появляются вместе с другими антагонистами, трупы точно найдутся), он может превратиться из мелкой неприятности в кошмарную машину убийства.
 
-  They have their downsides, though, and a clever chef with some salt can be far more dangerous to a wraith than an army of supercops armed to the teeth.
+  Впрочем, есть у него и слабые места: сообразительный повар с щепоткой соли может представлять для рейфа куда большую опасность, чем целая армия вооружённых до зубов суперполицейских.
 
-  ## So I've been reborn as a Wraith, now what?
+  ## Итак, я переродился рейфом, что дальше?
 
-  First and foremost, wraiths are ghosts. They cannot be seen by the living unless manifested, they can hear everything on the station, they can talk to and see normal ghosts, fly through walls, all of it.
-  They can use their powers while incorporeal as well, and are effectively invulnerable in this state.
+  Прежде всего, рейфы — это призраки. Живые не видят их, пока они не материализуются; они слышат всё, что происходит на станции, могут видеть обычных призраков и говорить с ними, пролетать сквозь стены — словом, всё как полагается призракам.
+  Свои способности рейф может использовать и в бестелесной форме, оставаясь при этом практически неуязвимым.
 
-  When wraiths use the Haunt ability, they manifest in a physical form for about minute, able to be injured and even killed.
+  Когда рейф использует способность Преследование, он материализуется на 30 секунд, становясь уязвимым для ранений и даже смерти.
 
-  If killed while manifested, though, a wraith isn't necessarily dead. Wraiths can survive being banished from physical form once - the second time kills them for good.
-  Moreover, there's strings attached: when banished, they lose all of their built-up WP and, far more cripplingly, any WP regeneration bonuses from Absorb Corpse. The consolation prize is that Absorb Corpse's cooldown is reset as well.
+  Впрочем, если рейфа убить в материализованном состоянии, это ещё не конец: он способен один раз пережить изгнание из физической формы — а вот во второй раз оно убивает его окончательно.
+  Правда, просто так это не проходит: при изгнании рейф теряет все накопленные ОР и, что куда болезненнее, все бонусы к восстановлению ОР, полученные от Поглощения трупов. Единственное утешение — перезарядка Поглощения трупа при этом тоже сбрасывается.
 
-  Wraiths can also move items by pulling them around.
+  Также рейфы могут перемещать предметы, перетаскивая их за собой.
 
-  ## Wraith Points
+  ## Очки Рейфа
 
-  Wraith abilities work off the creatively named Wraith Points, or WP, a resource that passively increases over time. The rate of regeneration can be permanently increased by absorbing corpses, or temporarily increased by using Haunt near a crowd or possessing a Revenant.
-  There's no upper limit to banked points or regeneration rate, but banishment resets both.
+  Способности рейфа работают на хитроумно названных Очках Рейфа, или ОР — ресурсе, который пассивно накапливается со временем. Скорость его восстановления можно навсегда увеличить, поглощая трупы, или временно — используя Преследование рядом с толпой или вселяясь в Ревенанта.
+  У запаса очков и скорости их восстановления нет верхнего предела, но изгнание сбрасывает и то, и другое.
 
-  ### Ok, that's good and all, but how do I work this thing?
+  ### Всё это, конечно, прекрасно, но как этим пользоваться?
 
-  At the beginning, you are fairly weak. Not necessarily in the literal sense, but without WP (Wraith Points!),
-  you are incapable of using most of your skills to cause actual harm. Your two most important abilities are:
+  Поначалу вы довольно слабы. Не обязательно в буквальном смысле, но без ОР (Очков Рейфа!)
+  вы не сможете использовать большинство своих способностей, чтобы причинить реальный вред. Две ваши самые важные способности:
 
-  ### Haunt
+  ### Преследование
 
-  - Makes you corporeal, allowing others to see you. While this does leave you vulnerable to being attacked, it also increases the rate at which you gain WP based on the number of witnesses to your spooky presence.
-  - Some actions may only be used while corporeal, so this is your way of doing that.
+  - Делает вас материальным, позволяя другим видеть вас. Это, конечно, делает вас уязвимым для атак, но зато увеличивает скорость получения ОР в зависимости от того, сколько свидетелей наблюдает ваше жуткое появление.
+  - Некоторые действия можно использовать только в материальной форме, так что это ваш способ её принять.
 
-  ### Absorb Corpse
+  ### Поглотить труп
 
-  - Consumes a corpse (so long as they aren't rotting), giving you some extra WP regeneration permanently, as well as a nice chunk of WP in the process.
-  - Once this action is used, it will rot the target and create some nasty black smoke, so it isn't exactly subtle.
-  - Be warned! If you attempt to absorb a corpse that has at least 25 units of Formaldehyde inside it, while the chemical will be removed in the process, you will be left severely harmed! Avoid targetting corpses inside the morgue that may have been injected with this embalming chemical.
+  - Поглощает труп (пока тот не начал гнить), навсегда увеличивая скорость восстановления ОР.
+  - После использования этого действия вокруг поднимется мерзкий дым — так что скрытным этот процесс точно не назовёшь.
+  - Будьте осторожны! Если вы попытаетесь поглотить труп, в котором содержится хотя бы 25 единиц формальдегида, химикат из него уберётся, но вы получите серьёзные повреждения! Старайтесь не трогать трупы в морге — в них вполне могли вколоть этот бальзамирующий состав.
 
-  These are your bread and butter. Once you absorb enough corpses, you will be allowed to...
+  Это ваш основной хлеб. Поглотив достаточно трупов, вы сможете...
 
-  ## Evolve
+  ## Эволюция
 
-  Past the basic wraith form, three unique paths are available in the form of an ability in its original power set. Each has their own ability set granted on top of the base wraith's, allowing for different styles of gameplay. The different forms also have their own weaknesses to go along with their individual strengths.
+  Помимо базовой формы рейфа, вам доступны два уникальных пути эволюции, открываемые с помощью способности из вашего базового набора сил. У каждого пути есть собственный набор способностей, дополняющий способности обычного рейфа, что позволяет играть в разных стилях. Впрочем, наряду со своими сильными сторонами, у разных форм есть и собственные слабости.
 
-  ### Be careful around these...
-    [color=red]Salt![/color]
-  - If you walk over salt, you will lose [color=red]all of your skills, and be made corporeal in the process against your will.[/color] This usually is a death sentence for your average Wraith, so always keep an eye out for any lines of salt or ore rocks lying around!
-  - Salt can be hidden under objects, or even inside doorways.
+  ### Будьте осторожны с этим...
+    [color=red]Соль![/color]
+  - Если вы наступите на соль, то потеряете [color=red]все свои способности и будете насильно материализованы.[/color] Для среднестатистического рейфа это обычно равносильно смертному приговору, так что всегда следите за линиями соли и просто рассыпанной солью!
+  - Соль можно спрятать под предметами или даже в дверных проёмах.
 
-    [color=red]That pesky chaplain![/color]
-  - The chaplain is immune to most of your actions. In some cases, attempting to interact with them may even end up harming you, instead!
-  - However, the chaplain is not immortal. You can still find ways to kill him indirectly. His corpse will be quite delicious, I promise you that...
+    [color=red]Этот несносный священник![/color]
+  - Священник невосприимчив к большинству ваших действий. В некоторых случаях попытка воздействовать на него может даже навредить вам самим!
+  - Впрочем, священник не бессмертен. Вы всё ещё можете найти способ убить его косвенно. Обещаю, его труп придётся вам по вкусу...
 
-  ## Fighting a Wraith
+  ## Борьба с рейфом
 
 
-  The Wraith may seem powerful at first, but once you know their weakness, it is quite easy to deal with them.
+  На первый взгляд рейф может показаться могущественным, но стоит узнать его слабости — и справиться с ним становится совсем не сложно.
 
-  - Use salt! [bold]You can make salt lines with salt shakers and salt packets[/bold]! Leave salt spread all over areas of interest for the Wraith.
-  - Get rid of corpses! Without corpses to absorb, the Wraith cannot evolve, which will significantly decrease the amount of harm it can cause. Gib corpses, recycle them, space them. Anything works, so long as there is nothing left to absorb.
-  - Formaldehyde! It is a chemical used to prevent rotting in corpses. It can be bought in cargo or easily synthesized in the Chemistry lab. Injecting a corpse with more than 25 units of Formaldehyde will cause the body to be tainted if the Wraith ever tries to absorb it, hurting them in the process.
-  - Spirit Candles. Although rare, they can be used to reveal wraith in a 12x12 tile area. [bold]If you activate them once Wraith appears, you can make them corporeal![/bold]. Craft one by placing a candle on a skull.
+  - Используйте соль! [bold]Линии соли можно создавать с помощью солонок и пакетиков соли[/bold]! Рассыпьте соль по всем местам, которые могут заинтересовать рейфа.
+  - Избавляйтесь от трупов! Без трупов, которые можно поглотить, рейф не сможет эволюционировать, что значительно снизит наносимый им вред. Разрывайте трупы на куски, перерабатывайте их, выбрасывайте в космос — подойдёт что угодно, лишь бы поглощать было нечего.
+  - Формальдегид! Это химикат, предотвращающий разложение трупов. Его можно заказать через карго или легко синтезировать в химической лаборатории. Введя трупу более 25 единиц формальдегида, вы сделаете его заражённым: если рейф попытается его поглотить, он получит повреждения.
+  - Спиритические свечи. Встречаются редко, но позволяют обнаружить рейфа в области 12x12 тайлов. [bold]Если активировать свечу в момент появления рейфа, можно принудительно материализовать его![/bold] Чтобы изготовить её, поставьте свечу на череп.
 
-  ## Plaguebringer
+  ## Чумоносец
 
-  [textlink="Learn about the Plaguebringer." link="Plaguebringer"]
+  [textlink="Узнать о Чумоносце." link="Plaguebringer"]
 
-  ## Harbinger of the Void
+  ## Предвестник Бездны
 
-  [textlink="Learn about the Harbinger of the Void." link="Harbinger"]
+  [textlink="Узнать о Предвестнике Бездны." link="Harbinger"]
 
-  ## Trickster
+  # Как стать самым жутким из призраков
 
-  [textlink="Learn about the Trickster." link="Trickster"]
+  ## Эффективное использование базовых способностей
 
-  # Being the Ghost with the Most (Evil)
+  - Вы не можете использовать Разложение на киборге, чтобы снять с него законы, как и не можете использовать его на раме киборга, чтобы собранный из неё киборг остался без законов.
+    Разложение позволяет взламывать технику подобно емагу, не рискуя быть замеченным за этим занятием — отличное подспорье для подготовки ловушек и засад.
+  - Преследование может дать вам кучу ОР, если использовать его в большой толпе, но та же толпа легко прикончит вас, пока вы наиболее уязвимы.
+  - Пугание может показаться безобидной способностью, но при смекалистом применении оно способно как спасти вашу шкуру, так и устроить массовый хаос в критический момент.
+  - На складе токсинов попробуйте использовать Овладеть предметом на огнетушителе, чтобы пробить им баллон с плазмой. Затем выберите в Пугании опцию «Погасить свет»: лампы рядом лопнут и подожгут горючее вокруг.
+  - Служба безопасности недавно конфисковала у кого-то оружие? Вскройте сейф с контрабандой с помощью опции «Открывать двери, шкафы, ящики» из Пугания.
 
-  ## Making the Most of Base Abilities
+  ## В целом
+  [bold]Вы не неуязвимы[/bold], как бы иногда ни казалось обратное. Один нервный член экипажа с оружием и солонкой в руках может легко вас прикончить.
 
-  - You can't use Decay on a Cyborg to remove its laws, nor can you use it on a cyborg frame to make the borg it's built from have no laws.
-    With Decay you are able to emag stuff without the usual risk of being seen by others, and that can be extremely helpful for setting up traps and ambushes.
-  - Haunt can give you a ton of WP when used in a large crowd, but a large crowd is also in prime position to wreck you when you're at your most vulnerable.
-  - Whenever someone has a gun drawn, use Command to knock them down, immediately use Possess Object on the gun, and shoot them with it.
-  - Is the chaplain pissing you off? Command and Mass Command may not work on them when you click them directly, but if they're stunned, standing still, or distracted by animated objects, targeting the floor under them works just as well.
-  - Spook may seem harmless, but some cunning applications can save your ass or cause mass chaos in a clutch.
-  - Try using Possess Object on the fire extinguisher in Toxins Storage, bashing open a plasma tank. Then, use Spook to flip lights and cause a fire.
-  - Has Security recently confiscated some guns/weapons? Pop open the contraband safe with the Open doors, lockers, crates option from Spook.
+  Рейфы никогда не появляются в одиночку, так что для начала стоит залечь на дно и присмотреться к другим антагонистам. Подбирайте трупы, которые они неизбежно будут оставлять за собой, чтобы увеличить восстановление ОР, или попробуйте договориться с ними с помощью Шёпота. Рейф, которому кто-то регулярно поставляет трупы, может стать очень, очень страшной угрозой, но учтите: некоторые антагонисты могут решить, что вы их убьёте, и сами выдадут вас экипажу.
 
-  ## In General
-  [bold]You are not invincible[/bold], no matter how much it may seem like it sometimes. It only takes one twitchy crew member with a weapon and a salt shaker to ruin you.
+  Планируйте худший сценарий заранее. Возможно, не стоит поглощать каждый найденный труп — на случай, если вас изгонят, — но и оставлять трупы непоглощёнными тоже рискованно: экипаж может что-то заподозрить и начать сразу же выбрасывать в космос, разрывать на куски или иным способом избавляться от тел.
 
-  Wraiths don't appear alone, so try to lay low for a little while and look for the other antagonists. Scavenge the corpses they'll inevitably leave in their wake for more WP regeneration, or try to strike deals with them with Whisper. A wraith with someone to feed it a steady stream of corpses can get very, very scary, but be warned that some antagonists might not trust you to not murder them and raise the alarm on you.
-
-  Plan for things going terribly. You may not want to absorb every corpse you find just in case you get banished, but you may not want to leave any corpses undrained either in case the crew gets wise and starts spacing/gibbing/reclaiming corpses immediately.
-
-You're not that great at outright killing people without isolating someone or being lucky. Be a scavenger; try to make a bad situation worse for someone already pretty fucked up rather than try to kill a healthy person. The crew will amaze you with how many ways they can kill themselves.
+У вас не так уж хорошо получается убивать людей напрямую, если только жертва не осталась совсем одна или вам не улыбнулась удача. Будьте падальщиком: старайтесь усугубить и без того скверное положение того, кому уже и так не повезло, а не убивать здорового члена экипажа. Экипаж ещё удивит вас тем, сколькими способами он умеет убивать себя сам.
 
 
 </Document>

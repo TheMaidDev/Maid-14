@@ -1,0 +1,69 @@
+- type: guideEntry
+  id: DNA
+  name: guide-entry-dna
+  text: "/ServerInfo/_Maid/Guidebook/Security/DNA.xml"
+
+- type: guideEntry
+  id: NetworkConfigurator
+  name: guide-entry-networkconfigurator
+  text: "/ServerInfo/_Maid/Guidebook/Engineering/NetworkConfigurator.xml"
+
+- type: guideEntry
+  id: MachineUpgrading
+  name: guide-entry-machine-upgrading
+  text: "/ServerInfo/_Maid/Guidebook/Science/MachineUpgrading.xml"
+
+- type: guideEntry
+  id: Lavaland
+  name: guide-entry-lavaland
+  text: "/ServerInfo/_Maid/Guidebook/Cargo/Lavaland.xml"
+
+- type: guideEntry
+  id: Expeditions
+  name: guide-entry-expeditions
+  text: "/ServerInfo/_Maid/Guidebook/Cargo/Expeditions.xml"
+
+- type: guideEntry
+  id: Economy
+  name: guide-entry-economy
+  text: "/ServerInfo/_Maid/Guidebook/Economy.xml"
+
+- type: guideEntry
+  id: Mood
+  name: guide-entry-mood
+  text: "/ServerInfo/_Maid/Guidebook/Mood.xml"
+
+- type: guideEntry
+  id: Injuries
+  name: guide-entry-injuries
+  text: "/ServerInfo/_Maid/Guidebook/Medical/Injuries.xml"
+
+- type: guideEntry
+  id: Languages
+  name: guide-entry-languages
+  text: "/ServerInfo/_Maid/Guidebook/Languages.xml"
+
+- type: guideEntry
+  id: AlertLevels
+  name: guide-entry-alert-levels
+  text: "/ServerInfo/_Maid/Guidebook/Command/AlertLevels.xml"
+
+- type: guideEntry
+  id: StationAiGuide
+  name: guide-entry-station-ai
+  text: "/ServerInfo/_Maid/Guidebook/Science/StationAi.xml"
+
+- type: guideEntry
+  id: CrewServices
+  name: guide-entry-crew-services
+  text: "/ServerInfo/_Maid/Guidebook/CrewServices.xml"
+
+- type: guideEntry
+  id: LongRangeFax
+  name: guide-entry-fax
+  text: "/ServerInfo/_Maid/Guidebook/Fax.xml"
+
+- type: guideEntry
+  id: MaterialSiloGuide
+  name: guide-entry-material-silo
+  text: "/ServerInfo/_Maid/Guidebook/Cargo/MaterialSilo.xml"

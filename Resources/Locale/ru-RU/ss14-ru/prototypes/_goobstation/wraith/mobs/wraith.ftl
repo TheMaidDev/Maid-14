@@ -1,5 +1,5 @@
 
-ent-MobWraith = Ревенант
+ent-MobWraith = Рейф
     .desc = ОЧЕНЬ страшный призрак.
 
 ent-MobWraithHarbinger = Предвестник Бездны

@@ -840,7 +840,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </ColorBox>
     <ColorBox>
       <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
-        Заменяет вашу шляпу мага на несъемную медицинскую повязку на глазу, которая по-прежнему позволяет вам произносить заклинания, не снимая мантии. Для всех заклинаний требуются специальные заклинания. После произнесения заклинания немного заживает.
+        Заменяет вашу шляпу волшебника на несъемную медицинскую повязку на глазу, которая по-прежнему позволяет вам произносить заклинания, не снимая мантии. Для всех заклинаний требуются специальные заклинания. После произнесения заклинания немного заживает.
       </Box>
     </ColorBox>
     <ColorBox>
@@ -1210,7 +1210,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </ColorBox>
     <ColorBox>
       <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
-        Tile Movement
+        Привязка к плиткам
       </Box>
     </ColorBox>
     <ColorBox>
@@ -1220,7 +1220,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </ColorBox>
     <ColorBox Color="#2e422e">
       <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
-        No
+        Нет
       </Box>
     </ColorBox>
     <ColorBox>
@@ -1230,7 +1230,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </ColorBox>
     <ColorBox>
       <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
-        Toggles tile movement for the target.
+        Включает или отключает у цели движение строго по плиткам.
       </Box>
     </ColorBox>
     <ColorBox>

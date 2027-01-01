@@ -7,6 +7,10 @@ SPDX-License-Identifier: MIT
 
 <Document>
 # Разметка письма
+<Box>
+<GuideEntityEmbed Entity="Paper"/>
+<GuideEntityEmbed Entity="Pen"/>
+</Box>
 
 Используя ручку, можно писать на бумаге или в книгах. Nanotrasen обеспечивает каждого запасной ручкой в ПДА.
 

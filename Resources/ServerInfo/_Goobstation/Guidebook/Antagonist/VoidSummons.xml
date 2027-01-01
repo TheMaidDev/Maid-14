@@ -1,92 +1,91 @@
 <Document>
-  # Void Summons
+  # Призывы Бездны
 
-  Void summons are special minions summoned by the Wraith with skills that can put even robust crewmembers to shame. Fighting one alone is generally never recommended.
-  While not entirely meant for being killing machines by themselves, together with the Wraith and their lesser minions, a void summon can easily become a major pain in the neck.
+  Призывы Бездны — особые миньоны, призываемые рейфом, с умениями, способными посрамить даже самых стойких членов экипажа. Сражаться с одним из них в одиночку обычно крайне не рекомендуется.
+  Хотя сами по себе они задуманы не как полноценные машины убийства, вместе с рейфом и его менее значимыми миньонами призыв Бездны легко может стать серьёзной головной болью.
 
-  # Skeleton Commander
+  # Командир скелетов
   <Box>
     <GuideEntityEmbed Entity="MobSkeletonCommander" Caption=""/>
   </Box>
 
-  The tanky backbone of your army, skeleton commanders can hold the line and boost nearby minions.
+  Прочный костяк вашей армии — командиры скелетов способны держать линию обороны и усиливать миньонов поблизости.
 
-  ## Skills
+  ## Способности
 
-  Don't expect to do much yourself to the crewmembers. You actions mostly rely on sending others to do the work for you.
+  Не рассчитывайте, что сможете многое сделать с членами экипажа сами. Ваши действия в основном сводятся к тому, чтобы отправлять других делать работу за вас.
 
-  ### Rally
+  ### Сбор
 
-  - Buffs all surrounding allied critters, giving them a temporary boost in combat.
+  - Усиливает всех союзных существ поблизости, временно повышая их боевые качества.
 
-  Best used when multiple summons are grouped together to maximize your army’s impact.
+  Лучше всего использовать, когда несколько призывов собраны вместе — это усилит эффект от вашей армии.
 
-  ### Summon Lesser Skeleton
+  ### Призвать малого скелета
 
-  - Spawns in a singular lesser skeleton to help you in whatever you are doing. The skeleton is mindless, and should generally be used right before a scuffle.
-  - The lesser skeleton does not have a lot of health, but they can cause a lot of damage while rallied.
+  - Призывает одного малого скелета, который поможет вам в любом деле. Скелет безмозглый, и его, как правило, стоит призывать прямо перед стычкой.
+  - У малого скелета немного здоровья, но под действием Сбора он способен наносить большой урон.
 
-  # Tentacle Fiend
+  # Щупальцевый изверг
   <Box>
     <GuideEntityEmbed Entity="MobVoidSpiker" Caption=""/>
   </Box>
 
-  Fast, ranged, and unpredictable. These fiends excel at controlling space and abducting targets to secure an easy kill for the Wraith.
-  Their meelee attacks, while extremely weak damage wise, quickly cause the target to be knocked out.
+  Быстрые, дальнобойные и непредсказуемые. Эти изверги отлично контролируют пространство и похищают цели, обеспечивая рейфу лёгкие убийства.
+  Их атаки в ближнем бою наносят крайне слабый урон, но быстро отправляют цель в нокаут.
 
-  ## Skills
+  ## Способности
 
-  You have the perfect set of tools for kidnapping. 
+  У вас есть идеальный набор инструментов для похищений.
 
-  ### Tentacle Hook
+  ### Щупальце-крюк
 
-  - Launch a tentacle at a target and drag them toward the fiend.
-  - While the target can try and run from the hook, it will always, inevitable, drag them into the fiend.
+  - Выбрасывает щупальце в цель и притягивает её к извергу.
+  - Цель может попытаться убежать от крюка, но он всё равно неизбежно затянет её к извергу.
 
-  ### Shuffle
+  ### Сжатие
 
-  - Compress your body to slip through doors, cancel stuns, and escape attacks.
-  - Prevents using other skills during the usage of this skill, so is generally only meant for evading rather than for engaging.
+  - Сжимает ваше тело, позволяя проскользнуть сквозь двери, снять оглушение и уйти от атак.
+  - Не позволяет использовать другие способности во время применения, так что подходит в основном для бегства, а не для атаки.
 
-  ### Lash
+  ### Кровавая расправа
 
-  - Stun a target, cause them to bleed, and do considerable damage.
-  - Best used together with the tentacle hook. As soon as the target is within reach, lash them, and abduct them into maints, never to be seen again.
+  - Сбивает цель с ног и вызывает у неё сильнейшее кровотечение.
+  - Лучше всего использовать вместе со Щупальцем-крюком. Как только цель окажется в пределах досягаемости, примените на ней Кровавую расправу и утащите её в техтоннели — больше её никто не увидит.
 
-  # Void Hound
+  # Бездонный гончий
   <Box>
     <GuideEntityEmbed Entity="MobVoidHound" Caption=""/>
   </Box>
 
-  Stealthy, fast, and deadly in close quarters. Void hounds are ideal for hit-and-run attacks and disruption.
-  The only minion from the Wraith capable of sprinting.
+  Скрытные, быстрые и смертоносные в ближнем бою. Бездонные гончие идеально подходят для внезапных атак и диверсий.
 
-  ## Skills
+  ## Способности
 
-  Your actions are centered around catching people by surprise. 
+  Ваши действия сосредоточены на том, чтобы заставать людей врасплох.
 
-  ### Cloak
+  ### Невидимость
 
-  - Become partially invisible and difficult to detect.
-  - Doesn't last for very long, but is good for sneaking up on targets.
-  - Can be used for retreating into the shadows as well.
+  - Становится частично невидимым и трудным для обнаружения.
+  - Длится не очень долго, но хорошо подходит для того, чтобы подкрасться к цели.
+  - Также может использоваться для отступления в тень.
 
-  ### Rush Down
+  ### Натиск
 
-  - Leap forward, knocking down the first person in your path and stunning in a large radius around where you land.
-  - Has a lenghthy cooldown, so use it to secure kills or to escape dire situations.
+  - Совершает прыжок вперёд, сбивая с ног первого, кто окажется на пути, и оглушая всех в большом радиусе от места приземления.
+  - Имеет долгую перезарядку, так что используйте его, чтобы добить цель или выбраться из безвыходной ситуации.
 
-  ### General Tips
+  ### Общие советы
 
-  Skeleton commanders are capable of soaking a lot of shots, but their rallying action is quite invaluable for the other minions. Choose wisely whether you wish to tank for them, or to stay behind buffing them from the backline.
+  Командиры скелетов способны выдержать немало выстрелов, но их способность Сбор поистине бесценна для остальных миньонов. Тщательно выбирайте, хотите ли вы танковать за них или держаться позади, усиливая их из тыла.
 
-  Tentacle fiends excel at picking off targets from afar and killing them while they are incapable of fighting back. Once the deed is done, call over the Wraith to absorb the corpse, and rinse and repeat.
+  Щупальцевые изверги отлично расправляются с целями издалека, убивая их, пока те не способны дать отпор. Как только дело сделано, позовите рейфа поглотить труп — и повторяйте снова и снова.
 
-  Void hounds are your mobile assassins, but not very tanky. While your stun is extremely potent, it can leave you right in the lion's den if unprepared.
+  Бездонные гончие — ваши мобильные убийцы, но не слишком живучие. Хотя ваше оглушение очень мощное, без подготовки оно может завести вас прямиком в логово льва.
 
-  Always consider positioning and timing. Summons can be fragile and die quickly if left unsupported.
+  Всегда учитывайте позиционирование и момент применения. Призывы хрупки и быстро погибают, если остаются без поддержки.
 
-  The Wraith should aim to combine minions with portals to maintain constant pressure and cause death en masse.
+  Рейфу стоит стремиться сочетать миньонов с порталами, чтобы поддерживать постоянное давление и сеять массовую смерть.
 
-  [textlink="Back to Harbinger of the Void" link="Harbinger"]
+  [textlink="Назад к Предвестнику Бездны" link="Harbinger"]
 </Document>

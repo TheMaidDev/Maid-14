@@ -37,6 +37,17 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 - Кровопотеря: Дексалин (Осмотрите пациента, если он бледен, ему все еще нужна кровь или железо).
 - Кровотечение: Транексамовая кислота и марлевая повязка (Кровотечение можно также прижечь ожогом).
 
+<Box>
+<GuideReagentEmbed Reagent="Bicaridine"/>
+<GuideReagentEmbed Reagent="Dermaline"/>
+<GuideReagentEmbed Reagent="Dylovene"/>
+<GuideReagentEmbed Reagent="Hyronalin"/>
+<GuideReagentEmbed Reagent="Arithrazine"/>
+<GuideReagentEmbed Reagent="Dexalin"/>
+<GuideReagentEmbed Reagent="Inaprovaline"/>
+<GuideReagentEmbed Reagent="TranexamicAcid"/>
+</Box>
+
 На многих станциях хранятся аптечки, и у всех медиков есть некоторое оборудование в стартовом поясе.
 
 <Box>

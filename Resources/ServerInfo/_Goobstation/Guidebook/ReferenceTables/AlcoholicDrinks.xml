@@ -1,8 +1,8 @@
 <Document>
 
-# Alcoholic Drinks
+# Алкогольные напитки
 
-Drink too many of these and you're likely to end up in medbay.\nNot like that's ever stopped anyone!
+Если выпить слишком много этого, скорее всего, окажетесь в медотсеке.\nНо это ещё никого не останавливало!
 
 <GuideReagentGroupEmbed Group="AlcoholicDrinks"/>
 

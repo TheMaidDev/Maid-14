@@ -1,0 +1,10 @@
+# The Trickster evolution is not available in Maid.
+
+- type: !PartialOnly guideEntry
+  id: Trickster
+  abstract: true
+
+- type: !PartialOnly guideEntry
+  id: Wraith
+  children:
+  - !Remove Trickster

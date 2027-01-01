@@ -1,95 +1,86 @@
 <Document>
-## Playing as a Xenomorph
+## Игра за ксеноморфа
 
 <Box>
   <GuideEntityEmbed Entity="ResinWeedNode" Caption=""/>
 </Box>
 
-  ### Initial Spawn and Survival
+  ### Начало игры и выживание
 
-  When you spawn as a xenomorph, you will always begin as a Larva.
-  Larvae are extremely vulnerable, and your sole objective is to survive long enough to evolve.
-  Use your hivemind language by pressing L (or language keybind) to communicate with other xenos.
+  Когда вы появляетесь в игре в роли ксеноморфа, вы всегда начинаете личинкой.
+  Личинки крайне уязвимы, и ваша единственная задача — продержаться достаточно долго, чтобы эволюционировать.
+  Общайтесь с другими ксеноморфами через Разум Улья: начните сообщение в чате с +к (или +z).
 
-  If you spawn alone, finding safety is critical.
-  You can hide under tables and crawl through vents (alt+click) to escape danger.
-  Being space-proof also means you can wait safely on the station's exterior.
-  Once you have survived long enough on plasma weeds, you can evolve into an adult caste.
+  Если вы появились в одиночестве, крайне важно как можно скорее найти безопасное место.
+  Вы можете прятаться под столами и залезать в вентиляцию (Alt+ЛКМ), чтобы спастись от опасности.
+  Невосприимчивость к вакууму также означает, что вы можете спокойно переждать снаружи станции.
+  Продержавшись достаточно долго, вы сможете эволюционировать во взрослую касту.
 
-  ### Resources and Abilities
+  ### Ресурсы и способности
 
-  Once you evolve, plasma becomes your primary resource.
-  You generate it over time and can spend it to plant weeds.
-  Weeds create resin floors that significantly boost your plasma regeneration, so begin planting them immediately to establish territory and accelerate your power.
-  Adult xenomorphs share several powerful abilities:
-  - Corrosive Acid: A spit that slowly melts walls, doors, and other structures.
-  Use it to break into secure areas and reshape the station.
-  - Neurotoxin Spit: A ranged attack that stuns your target.
-  Ready the ability, then click your target to fire.
+  После эволюции плазма становится вашим главным ресурсом.
+  Она постепенно накапливается, и вы можете тратить её, чтобы сажать траву.
+  Трава создаёт смоляной пол, значительно ускоряющий регенерацию плазмы, так что начинайте сажать её сразу же, чтобы застолбить территорию и быстрее набрать силу.
+  У взрослых ксеноморфов есть несколько мощных способностей:
+  - Плевок нейротоксином (есть у плевальщика, преторианца и королевы): дальнобойная атака, оглушающая цель.
+  Включите боевой режим и стреляйте по цели правой кнопкой мыши. Каждый плевок тратит 55 единиц плазмы.
 
-  - Innate Abilities: All adults have night vision, can see humans through walls, and can pry open airlocks.
+  - Врождённые способности: у всех взрослых особей есть тепловое видение, они видят людей сквозь стены и могут взламывать шлюзы.
 
-  ### The First Xeno: Becoming the Queen
+  ### Первый ксеноморф: как стать королевой
 
-  If you are the first and only xenomorph, [bold]it is absolutely essential that you evolve into a Drone.[/bold]
+  Если вы первый и единственный ксеноморф, [bold]вам совершенно необходимо эволюционировать в дрона.[/bold]
 
-  - Your entire goal is to become a Queen as quickly as possible.
-  This requires evolving from Drone to Praetorian, and then to Queen.
-  Find a secure, hidden location before you evolve, as Praetorians and Queens lose the ability to crawl through vents.
-  As the Queen, your main role is to build a nest and lay eggs.
-  - Find a Nest: Choose a defensible, out-of-the-way location with room to expand.
-  - Secure the Area: Destroy cameras and consider depressurizing the area to make it hostile for human intruders.
-  - Lay Eggs Constantly: Your plasma should be almost exclusively used for laying eggs to grow your hive.
+  - Ваша главная цель — как можно быстрее стать королевой.
+  Для этого нужно эволюционировать из дрона в преторианца, а затем в королеву.
+  Перед эволюцией найдите безопасное, скрытое место, поскольку преторианцы и королевы теряют способность передвигаться через вентиляцию.
+  Став королевой, вы в первую очередь должны строить гнездо и откладывать яйца.
+  - Найдите место для гнезда: выберите защищённое, укромное место с пространством для расширения.
+  - Обезопасьте территорию: уничтожьте камеры и подумайте о том, чтобы разгерметизировать помещение — это сделает его враждебным для незваных людей.
+  - Постоянно откладывайте яйца: почти всю плазму стоит тратить именно на это, чтобы ваш улей рос.
 
-  [bold]Click a fully grown egg to open it.[/bold]
-  Once you have facehuggers, you can begin hunting.
-  Monkeys are easy, defenseless targets.
-  For human targets, a thrown facehugger can be an instant incapacitation, but be aware that Medbay can surgically remove the larva.
-  Prioritize your own survival above all; if the Queen dies without a successor, the hive is finished.
-  In a direct fight, your tail swing is a powerful stun, but it has a long cooldown.
-  You are slow and vulnerable to ranged attackers, but deadly in melee.
+  [bold]Щёлкните по полностью созревшему яйцу, чтобы раскрыть его.[/bold]
+  Как только у вас появятся лицехваты, можно начинать охоту.
+  Обезьяны — лёгкая, беззащитная добыча.
+  Против людей брошенный лицехват может мгновенно вывести цель из строя, но помните, что в медотсеке личинку могут удалить хирургическим путём.
+  Превыше всего цените собственную жизнь: если королева погибнет, не оставив преемника, улью придёт конец.
+  В прямом бою удар хвостом — мощное оглушение, но у него долгая перезарядка.
+  Вы медлительны и уязвимы для противников с дальнобойным оружием, но смертельно опасны в ближнем бою.
 
-  ### The Hunter: Aggressive Offense
+  ### Охотник: агрессивный натиск
 
-  If a hive already has a Queen, the Hunter is an excellent choice for an offensive role.
-  Your high speed and ability to ventcrawl make you perfect for navigating the station.
-  The Hunter's signature ability is the pounce, a long-range leap that heavily stuns a target on impact.
-  Be cautious of shields, which will stun you instead.
-  Your main tactic is to carry facehuggers from the nest, pounce on an isolated crewmember, apply the facehugger, and drag them away.
-  Remember to sabotage the station by destroying machines and ripping open airlocks as you move.
+  Если в улье уже есть королева, охотник — отличный выбор для атакующей роли.
+  Высокая скорость и способность передвигаться через вентиляцию делают вас идеальным для перемещения по станции.
+  Фирменная способность охотника — прыжок, дальний рывок, сильно оглушающий цель при попадании.
+  Остерегайтесь стен и закреплённых предметов: врезавшись в них, вы оглушите самого себя.
+  Если идти шагом, охотник становится почти невидимым, но это тратит плазму.
+  Ваша основная тактика — приносить лицехватов из гнезда, прыжком атаковать изолированного члена экипажа, надевать на него лицехвата и утаскивать прочь.
+  Не забывайте вредить станции по пути: ломайте механизмы и взламывайте шлюзы.
 
-  ### The Sentinel: Defensive Guardian
+  ### Плевальщик: защитник гнезда
 
-  The Sentinel is the hive's dedicated defender.
-  Your primary role is to guard the nest, protect the Queen, and watch over captured hosts.
-  While slower than a Hunter, you are tougher and have larger plasma reserves that recharge faster, allowing for more frequent use of Neurotoxin Spit and Corrosive Acid.
-  The Sentinel's key ability is partial invisibility.
-  By staying still, you can blend into the resin-covered floors of your nest, making you perfect for ambushing intruders.
+  Плевальщик — штатный защитник улья.
+  Ваша главная роль — охранять гнездо, защищать королеву и присматривать за пленёнными носителями.
+  Вы медленнее охотника, зато крепче и обладаете большим запасом плазмы, который восстанавливается быстрее, что позволяет чаще применять плевок нейротоксином.
 
-  ### The Drone: Hive Architect
+  ### Дрон: архитектор улья
 
-  With a Queen already established, the Drone functions as the hive's architect.
-  You can construct several key structures to fortify your nest:
+  Когда в улье уже есть королева, дрон выполняет роль его архитектора.
+  Вы можете возводить несколько ключевых сооружений для укрепления гнезда:
 
 <Box>
 <GuideEntityEmbed Entity="WallResin" Caption=""/>
 </Box>
 
-  - Resin Walls: Standard walls to block paths and create chokepoints.
-
-<Box>
-<GuideEntityEmbed Entity="ResinMembrane" Caption=""/>
-</Box>
-
-  - Resin Membranes: Durable windows that allow sight in and out of the nest.
+  - Смоляные стены: обычные стены, перекрывающие проходы и создающие узкие места для обороны.
 
 <Box>
 <GuideEntityEmbed Entity="ResinNest" Caption=""/>
 </Box>
 
-  - Resin Nests: Beds used to secure captured hosts while their larva gestates.
-  While not a primary combatant, you must be ready to defend the Queen.
+  - Смоляные гнёзда: ложа, в которых удерживают пленённых носителей, пока в них созревает личинка.
+  Хотя вы не основной боец, будьте готовы защищать королеву.
 
-  Crucially, if the Queen dies, a Drone must evolve to replace her.
-  If you are the last surviving Drone, your priority is to escape, find a safe place, and begin the evolution process to save the hive.
+  Важно: если королева погибнет, один из дронов должен эволюционировать, чтобы занять её место.
+  Если вы остались последним выжившим дроном, ваш приоритет — сбежать, найти безопасное место и начать эволюцию, чтобы спасти улей.
 </Document>
