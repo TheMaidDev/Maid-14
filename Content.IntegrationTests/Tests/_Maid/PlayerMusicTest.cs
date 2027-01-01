@@ -148,6 +148,16 @@ public sealed class PlayerMusicTest
             Assert.That(boomboxComp.SongId, Is.EqualTo(songId));
         });
 
+        // The pool can hand this pair to the next test without restarting the round:
+        // take the boombox and the cassette away, so the song does not stay on the server.
+        await server.WaitPost(() =>
+        {
+            sEntMan.DeleteEntity(boombox);
+            if (sEntMan.EntityExists(cassette))
+                sEntMan.DeleteEntity(cassette);
+        });
+        await pair.RunTicksSync(5);
+
         await pair.CleanReturnAsync();
     }
 
@@ -220,6 +230,10 @@ public sealed class PlayerMusicTest
         var sRes = server.ResolveDependency<IResourceManager>();
         var sSys = server.System<PlayerMusicServerSystem>();
         var cSys = client.System<PlayerMusicClientSystem>();
+
+        // Songs of earlier tests on this pair may still be stored: only new ones count
+        var songsBefore = 0;
+        await server.WaitPost(() => songsBefore = ((ICollection) GetField(sSys, "_songs")!).Count);
 
         byte[] songBytes = [];
         byte[] stereoBytes = [];
@@ -315,7 +329,7 @@ public sealed class PlayerMusicTest
                 "oversized, stereo and disabled uploads must be denied");
 
             var songs = (ICollection) GetField(sSys, "_songs")!;
-            Assert.That(songs.Count, Is.EqualTo(0), "no song data must be stored");
+            Assert.That(songs.Count, Is.EqualTo(songsBefore), "no new song data must be stored");
             Assert.That(GetField(sSys, "_pendingBytes"), Is.EqualTo(0L), "no half-finished upload must keep memory");
             Assert.That(((ICollection) GetField(sSys, "_pending")!).Count, Is.EqualTo(0));
         });
