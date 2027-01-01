@@ -21,7 +21,6 @@ namespace Content.Server.Speech.EntitySystems
 {
     public sealed class StutteringSystem : SharedStutteringSystem
     {
-        [Dependency] private readonly Content.Shared.StatusEffectNew.StatusEffectsSystem _statusEffectsSystem = default!;
         [Dependency] private readonly IRobustRandom _random = default!;
 
         // Regex of characters to stutter.
@@ -41,7 +40,12 @@ namespace Content.Server.Speech.EntitySystems
             if (Terminating(uid))
                 return;
 
-            _statusEffectsSystem.TryAddStatusEffect(uid, StutterKey.Id, out _, time); //todo goobstation migrate stutter.
+            // MAID BEGIN timed stuttering
+            if (refresh)
+                TimedEffects.TryUpdateStatusEffectDuration(uid, TimedStutter, time);
+            else
+                TimedEffects.TryAddStatusEffectDuration(uid, TimedStutter, time);
+            // MAID END timed stuttering
         }
 
         private void OnAccent(EntityUid uid, StutteringAccentComponent component, AccentGetEvent args)
