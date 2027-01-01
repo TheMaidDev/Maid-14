@@ -54,7 +54,7 @@ ent-TechDiskComputerCircuitboard = терминал технологически
 ent-CrewMonitoringComputerCircuitboard = консоль мониторинга экипажа (машинная плата)
     .desc = Консольная плата для консоли мониторинга экипажа.
 ent-IDComputerCircuitboard = консоль ID карт (машинная плата)
-    .desc = Консольная плата для консоли ID-карт.
+    .desc = Консольная плата для консоли ID карт.
 ent-BodyScannerComputerCircuitboard = сканер тела (машинная плата)
     .desc = Консольная плата для консоли сканера тела.
 # Maid
