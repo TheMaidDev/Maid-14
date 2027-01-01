@@ -1,0 +1,10 @@
+# The larger radius made up for the engine fading small lights too fast. LegacyLightOverlay fixes that, so the old numbers are back.
+- type: !PartialOnly entity
+  id: !type:CreateVariants
+    values:
+    - ArcadeBase
+    - SpaceVillainArcade
+  components:
+  - type: PointLight
+    radius: 1.5
+    energy: 1.6

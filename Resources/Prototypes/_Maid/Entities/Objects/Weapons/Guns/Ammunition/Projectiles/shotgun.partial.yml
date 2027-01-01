@@ -1,0 +1,10 @@
+# Too bright for the general light correction (LegacyLightOverlay) to match how it used to look, so fitted by hand.
+# A light with its own falloff is skipped by it.
+- type: !PartialOnly entity
+  id: PelletShotgunFlare
+  components:
+  - type: PointLight
+    radius: 16.749
+    energy: 43.783
+    falloff: 111.235
+    curveFactor: 0.157

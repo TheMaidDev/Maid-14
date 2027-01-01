@@ -1,0 +1,84 @@
+# The larger radius made up for the engine fading small lights too fast. LegacyLightOverlay fixes that, so the old numbers are back.
+- type: !PartialOnly entity
+  id: VendingMachine
+  components:
+  - type: PointLight
+    radius: 1.5
+    energy: 1
+
+- type: !PartialOnly entity
+  id: !type:CreateVariants
+    values:
+    - VendingMachineCart
+    - VendingMachineCoffee
+  components:
+  - type: PointLight
+    radius: 1.5
+    energy: 1.3
+
+- type: !PartialOnly entity
+  id: !type:CreateVariants
+    values:
+    - VendingMachineCentDrobe
+    - VendingMachineChang
+    - VendingMachineChapel
+    - VendingMachineChefvend
+    - VendingMachineCola
+    - VendingMachineColaBlack
+    - VendingMachineColaRed
+    - VendingMachineDinnerware
+    - VendingMachineDiscount
+    - VendingMachineDonut
+    - VendingMachineDrGibb
+    - VendingMachineEngivend
+    - VendingMachineFitness
+    - VendingMachineGames
+    - VendingMachineHappyHonk
+    - VendingMachineHotfood
+    - VendingMachineMagivend
+    - VendingMachineMedical
+    - VendingMachineNutri
+    - VendingMachinePwrGame
+    - VendingMachineRobotics
+    - VendingMachineSalvage
+    - VendingMachineSeedsUnlocked
+    - VendingMachineShamblersJuice
+    - VendingMachineSnack
+    - VendingMachineSnackBlue
+    - VendingMachineSnackGreen
+    - VendingMachineSnackOrange
+    - VendingMachineSnackTeal
+    - VendingMachineSoda
+    - VendingMachineSodaRed
+    - VendingMachineSolsnack
+    - VendingMachineSovietSoda
+    - VendingMachineSpaceUp
+    - VendingMachineStarkist
+    - VendingMachineSustenance
+    - VendingMachineSweetToof
+    - VendingMachineTheater
+    - VendingMachineVendomat
+    - VendingMachineWallMedical
+    - VendingMachineWeeb
+    - VendingMachineYouTool
+  components:
+  - type: PointLight
+    radius: 1.5
+    energy: 1.6
+
+- type: !PartialOnly entity
+  id: !type:CreateVariants
+    values:
+    - VendingMachineClothing
+    - VendingMachineWinter
+  components:
+  - type: PointLight
+    radius: 1.8
+    energy: 1.6
+
+- type: !PartialOnly entity
+  id: VendingMachineSec
+  components:
+  - type: PointLight
+    radius: 1.5
+    energy: 1.2

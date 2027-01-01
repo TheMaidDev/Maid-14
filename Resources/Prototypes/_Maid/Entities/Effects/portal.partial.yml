@@ -1,0 +1,9 @@
+# Numbers from before the engine changed how lights fade, LegacyLightOverlay brings the old fading back.
+- type: !PartialOnly entity
+  id: !type:CreateVariants
+    values:
+    - PortalBlue
+    - PortalRed
+  components:
+  - type: PointLight
+    energy: 3
