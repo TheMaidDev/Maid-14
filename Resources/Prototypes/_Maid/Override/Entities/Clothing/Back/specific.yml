@@ -1,0 +1,7 @@
+- type: !PartialOnly entity
+  id: ClothingBackpackWaterTank
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Back/Backpacks/waterbackpack.rsi
+  - type: Clothing
+    sprite: _Maid/Clothing/Back/Backpacks/waterbackpack.rsi

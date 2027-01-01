@@ -1,0 +1,35 @@
+- type: !PartialOnly entity
+  id: ClothingBackpackDuffelClown
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Back/Duffels/clown.rsi
+
+- type: !PartialOnly entity
+  id: ClothingBackpackDuffelGenetics
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Back/Duffels/genetics.rsi
+
+- type: !PartialOnly entity
+  id: ClothingBackpackDuffelSalvage
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Back/Duffels/salvage.rsi
+
+- type: !PartialOnly entity
+  id: ClothingBackpackDuffelSyndicate
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Back/Duffels/syndicate.rsi
+
+- type: !PartialOnly entity
+  id: ClothingBackpackDuffelSyndicateAmmo
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Back/Duffels/syndicate.rsi
+
+- type: !PartialOnly entity
+  id: ClothingBackpackDuffelSyndicateMedical
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Back/Duffels/syndicate.rsi
