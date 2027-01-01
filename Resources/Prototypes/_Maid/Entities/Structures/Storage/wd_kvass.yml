@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Kvass from White Dream (30.11.2023): a glass, a tank and a full tank (sold in cargo).
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkKvassGlass
+  suffix: kvass
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: Kvass
+          Quantity: 30
+  - type: Icon
+    sprite: Objects/Consumable/Drinks/kvass.rsi
+    state: icon
+
+- type: entity
+  id: KvassTank
+  parent: StorageTank
+  name: kvass tank
+  description: A cool refreshing drink with a taste of socialism.
+  suffix: Empty
+  components:
+  - type: Sprite
+    sprite: _Maid/Structures/Storage/kvass.rsi
+    state: kvass
+
+- type: entity
+  parent: KvassTank
+  id: KvassTankFull
+  suffix: Full
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      tank:
+        reagents:
+        - ReagentId: Kvass
+          Quantity: 1500

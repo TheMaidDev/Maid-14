@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Cargo products from White Dream (30.11.2023) that Maid did not have.
+
+- type: cargoProduct
+  id: FoodCrateKvassTank
+  icon:
+    sprite: _Maid/Structures/Storage/kvass.rsi
+    state: kvass
+  product: KvassTankFull
+  cost: 2000
+  category: cargoproduct-category-name-food
+  group: market
