@@ -158,8 +158,11 @@ public sealed class PlayerMusicSystem : EntitySystem
         _limitFailed.Clear();
         _incoming.Clear();
         _outgoing.Clear();
+
+        // Only emptied, never disposed: the resource manager has no way to remove a root, so it keeps asking this one.
+        // Roots are matched by the beginning of the path, so files of "/PlayerMusic10" are looked up in "/PlayerMusic1" too,
+        // and a disposed root would throw there and break every song after enough reconnects.
         _contentRoot.Clear();
-        _contentRoot.Dispose();
     }
 
     /// <summary>

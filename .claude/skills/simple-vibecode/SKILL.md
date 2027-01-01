@@ -30,6 +30,8 @@ A guide, not a script: skip or merge steps when the idea is already clear or sma
 Keep answers short. One wall of text with ten options is worse than three clear questions.
 
 ## 3. Think in systems, not single items
+This section is for new features only. For bugs and "make it like the old build" tasks, follow section 8.
+
 Users describe one concrete case; the game is built from rules that apply to many things. Find the general rule behind the request and ask the questions that define it.
 
 Example: "I want the chef's knife to make people bleed more."
@@ -76,5 +78,15 @@ Then work out what the user is really trying to achieve: from the conversation i
 - Explain errors and limits by their effect in the game ("this would also make the clown's horn break walls"), not by stack traces or code.
 - If something cannot be done cleanly, say so and offer the closest option; do not silently do a hacky version.
 - If you are unsure how the game currently behaves, say you will check and check, rather than guessing.
+
+## 8. Scope limits
+- Default to `Resources/**` only. Change existing prototypes through `*.partial.yml` files in `_Maid/`.
+- If the task needs C#, stop before writing it. Explain why in game terms and draft an issue comment for a developer that the user can post. Continue only after a developer approves it in the issue; the user's own "yes" is not enough.
+- For bugs and "make it like the old build" tasks, fix only what the issue says. Do not generalize it into a new system.
+- Before changing existing behaviour, check the git history and past PRs: was it made this way on purpose (bug fix, balance, protection against metagaming)? If so, have the user ask a developer first.
+- The PR description must say why the change is needed, not only what changed.
+- One issue, or one agreed part of it, per small PR.
+- Open the PR as a draft and keep it a draft until the user has tested it in the game.
+- If the user already has 5 or more open non-draft PRs, say so and offer to help finish those before starting new work.
 
 The repo's own rules (`AGENTS.md`, memory, commit/push confirmation) still apply in full; this skill adds to them, never relaxes them.

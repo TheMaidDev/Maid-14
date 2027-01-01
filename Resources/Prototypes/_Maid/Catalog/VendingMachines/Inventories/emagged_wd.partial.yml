@@ -1,0 +1,142 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# MAID emagged vending machine stock as in WD (30.11.2023).
+# Items that also sit in the contraband stock stay there on purpose.
+
+# fire suit back in the regular stock, as in WD
+- type: !PartialOnly vendingMachineInventory
+  id: AtmosDrobeInventory
+  startingInventory:
+    ClothingOuterSuitAtmosFire: 1
+    ClothingHeadHelmetAtmosFire: 1
+  emaggedInventory:
+    ClothingOuterSuitAtmosFire: !Remove
+    ClothingHeadHelmetAtmosFire: !Remove
+
+- type: !PartialOnly vendingMachineInventory
+  id: PietyVendInventory
+  emaggedInventory:
+    ClothingNeckScarfStripedBlack: 3
+
+- type: !PartialOnly vendingMachineInventory
+  id: ChefvendInventory
+  emaggedInventory:
+    WeaponCroissant: !Remove
+    WeaponBaguette: !Remove
+
+- type: !PartialOnly vendingMachineInventory
+  id: ChemVendInventory
+  emaggedInventory:
+    ChemistryBottleToxin: 1
+    VestineChemistryVial: !Remove
+
+- type: !PartialOnly vendingMachineInventory
+  id: CigaretteMachineInventory
+  emaggedInventory:
+    CigPackSyndicate: 2
+    CybersunFlippo: !Remove
+
+- type: !PartialOnly vendingMachineInventory
+  id: HotDrinksMachineInventory
+  emaggedInventory:
+    DrinkNothing: 2
+
+- type: !PartialOnly vendingMachineInventory
+  id: RobustSoftdrinksInventory
+  emaggedInventory:
+    DrinkChangelingStingCan: 2
+
+- type: !PartialOnly vendingMachineInventory
+  id: SodaInventory
+  emaggedInventory:
+    DrinkChangelingStingCan: 3
+
+- type: !PartialOnly vendingMachineInventory
+  id: SpaceUpInventory
+  emaggedInventory:
+    DrinkChangelingStingCan: 2
+
+- type: !PartialOnly vendingMachineInventory
+  id: StarkistInventory
+  emaggedInventory:
+    DrinkChangelingStingCan: 2
+
+- type: !PartialOnly vendingMachineInventory
+  id: DetDrobeInventory
+  emaggedInventory:
+    CameraBug: !Remove
+
+- type: !PartialOnly vendingMachineInventory
+  id: DinnerwareInventory
+  emaggedInventory:
+    ThrowingKnife: !Remove
+
+- type: !PartialOnly vendingMachineInventory
+  id: GoodCleanFunInventory
+  emaggedInventory:
+    BalloonSyn: 3
+    CardBoxSyndicate: !Remove
+
+- type: !PartialOnly vendingMachineInventory
+  id: HappyHonkDispenserInventory
+  emaggedInventory:
+    HappyHonkCluwne: 3
+    HappyHonkNukie: 3
+
+- type: !PartialOnly vendingMachineInventory
+  id: JaniDrobeInventory
+  emaggedInventory:
+    ClothingUniformJumpskirtJanimaidmini: 2
+    SlipocalypseClusterSoap: !Remove
+
+# stimpack instead of the WD ephedrine syringe
+- type: !PartialOnly vendingMachineInventory
+  id: NanoMedPlusInventory
+  emaggedInventory:
+    StimpackMini: 1
+    SyringeMicroplastics: !Remove
+
+- type: !PartialOnly vendingMachineInventory
+  id: SecTechInventory
+  emaggedInventory:
+    ExGrenade: 1
+    Truncheon: 1
+    SarinGasGrenade: !Remove
+    WeaponFlareGunSecurity: !Remove
+
+- type: !PartialOnly vendingMachineInventory
+  id: MegaSeedServitorInventory
+  emaggedInventory:
+    FlyAmanitaSeeds: 1
+    RealCapfruitSeeds: !Remove
+
+- type: !PartialOnly vendingMachineInventory
+  id: SustenanceInventory
+  emaggedInventory:
+    KitchenKnife: 2
+    SpaceMedipen: 3
+
+- type: !PartialOnly vendingMachineInventory
+  id: SyndieDrobeInventory
+  emaggedInventory:
+    ClothingUniformJumpskirtTacticalMaid: 5
+    ClothingHeadHatTacticalMaidHeadband: 5
+    ClothingHandsTacticalMaidGloves: 5
+
+- type: !PartialOnly vendingMachineInventory
+  id: AutoDrobeInventory
+  emaggedInventory:
+    ClothingOuterPonchoClassicRobust: !Remove
+    ClothingHeadHatCowboyBrownRobust: !Remove
+
+- type: !PartialOnly vendingMachineInventory
+  id: WinterDrobeInventory
+  emaggedInventory:
+    ClothingNeckScarfStripedSyndieGreen: 3
+    ClothingNeckScarfStripedSyndieRed: 3
+    ClothingNeckScarfStripedCentcom: 3
+
+- type: !PartialOnly vendingMachineInventory
+  id: YouToolInventory
+  emaggedInventory:
+    ClothingHandsGlovesExplosiveShock: !Remove

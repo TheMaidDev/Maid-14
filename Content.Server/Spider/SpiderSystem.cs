@@ -8,6 +8,7 @@ using Content.Server.Popups;
 using Content.Shared.Spider;
 using Content.Shared.Maps;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.Physics; // MAID spider web limit
 using Robust.Server.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
@@ -86,7 +87,7 @@ public sealed class SpiderSystem : SharedSpiderSystem
         var result = false;
 
         // Spawn web in center
-        if (!IsTileBlockedByWeb(coords))
+        if (!IsTileBlockedByWeb(coords, ent.Comp.MaxWebsPerTile)) // MAID spider web limit
         {
             Spawn(ent.Comp.WebPrototype, coords);
             result = true;
@@ -98,7 +99,7 @@ public sealed class SpiderSystem : SharedSpiderSystem
             var direction = (DirectionFlag)(1 << i);
             var outerSpawnCoordinates = coords.Offset(direction.AsDir().ToVec());
 
-            if (IsTileBlockedByWeb(outerSpawnCoordinates))
+            if (IsTileBlockedByWeb(outerSpawnCoordinates, ent.Comp.MaxWebsPerTile)) // MAID spider web limit
                 continue;
 
             Spawn(ent.Comp.WebPrototype, outerSpawnCoordinates);
@@ -108,6 +109,8 @@ public sealed class SpiderSystem : SharedSpiderSystem
         return result;
     }
 
+    // MAID BEGIN spider web limit
+    /*
     private bool IsTileBlockedByWeb(EntityCoordinates coords)
     {
         _webs.Clear();
@@ -119,4 +122,27 @@ public sealed class SpiderSystem : SharedSpiderSystem
         }
         return false;
     }
+    */
+    private bool IsTileBlockedByWeb(EntityCoordinates coords, int maxWebs)
+    {
+        if (!_turf.TryGetTileRef(coords, out var tile))
+            return true;
+
+        // Don't spawn webs inside walls/windows.
+        if (_turf.IsTileBlocked(tile.Value, CollisionGroup.Impassable))
+            return true;
+
+        // Webs have non-hard fixtures, so the lookup has to include sensors to see them.
+        _webs.Clear();
+        _turf.GetEntitiesInTile(coords, _webs, LookupFlags.Static | LookupFlags.Sundries | LookupFlags.Sensors);
+
+        var count = 0;
+        foreach (var entity in _webs)
+        {
+            if (HasComp<SpiderWebObjectComponent>(entity) && ++count >= maxWebs)
+                return true;
+        }
+        return false;
+    }
+    // MAID END spider web limit
 }

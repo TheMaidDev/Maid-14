@@ -2,8 +2,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using Content.Goobstation.Maths.FixedPoint;
+using Content.Server._Maid.Other.MeleeBlock;
 using Content.Server._Maid.RoundEndWeapons;
+using Content.Server.Body.Systems;
 using Content.Shared._Maid.Weapons.Melee.BloodDagger;
+using Content.Shared.Body.Components;
+using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.CombatMode;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
@@ -227,6 +231,93 @@ public sealed class RoundEndWeaponsTest
         });
 
         await pair.CleanReturnAsync();
+    }
+
+    /// <summary>
+    /// The dagger heals only by the blood it has really drained, so bloodless targets and blocked hits give nothing.
+    /// </summary>
+    [Test]
+    public async Task BloodDaggerHealsOnlyByDrainedBlood([Values] bool wide)
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var map = await pair.CreateTestMap();
+
+        await server.WaitAssertion(() =>
+        {
+            var full = GetHealing("MobHuman");
+            Assert.That(full, Is.GreaterThan(FixedPoint2.Zero));
+
+            var almostEmpty = GetHealing("MobHuman", blood: 2);
+            Assert.That(almostEmpty, Is.GreaterThan(FixedPoint2.Zero));
+            Assert.That(almostEmpty, Is.LessThan(full / 2));
+
+            Assert.That(GetHealing("MobHuman", blood: 0), Is.EqualTo(FixedPoint2.Zero));
+            Assert.That(GetHealing("MobIPC", blood: 0), Is.EqualTo(FixedPoint2.Zero));
+            Assert.That(GetHealing("MobHuman", block: true), Is.EqualTo(FixedPoint2.Zero));
+        });
+
+        await pair.CleanReturnAsync();
+
+        FixedPoint2 GetHealing(string targetId, int? blood = null, bool block = false)
+        {
+            var hands = server.System<SharedHandsSystem>();
+            var melee = server.System<SharedMeleeWeaponSystem>();
+
+            var attacker = entMan.SpawnEntity("MobHuman", map.MapCoords);
+            var dagger = entMan.SpawnEntity("BloodSuckerDagger", map.MapCoords);
+            hands.TryPickupAnyHand(attacker, dagger);
+            server.System<SharedCombatModeSystem>().SetInCombatMode(attacker, true);
+            server.System<DamageableSystem>().TryChangeDamage(attacker,
+                new DamageSpecifier(server.ProtoMan.Index<DamageGroupPrototype>("Brute"), 60),
+                true);
+
+            var comp = entMan.GetComponent<BloodDaggerComponent>(dagger);
+            comp.CritChance = 1f;
+            comp.MinDrain = 10;
+            comp.MaxDrain = 10;
+
+            var target = entMan.SpawnEntity(targetId, map.MapCoords);
+            if (blood != null)
+                server.System<BloodstreamSystem>().TryModifyBloodLevel(target, blood.Value - GetBlood(target));
+
+            if (block)
+            {
+                var staff = entMan.SpawnEntity("HolyStaff", map.MapCoords);
+                entMan.GetComponent<MeleeBlockComponent>(staff).BlockChance = 1f;
+                Assert.That(hands.TryPickupAnyHand(target, staff));
+            }
+
+            var bloodBefore = GetBlood(target);
+            if (blood != null)
+                Assert.That(bloodBefore, Is.EqualTo(FixedPoint2.New(blood.Value)));
+
+            var damageBefore = entMan.GetComponent<DamageableComponent>(attacker).TotalDamage;
+            var weapon = entMan.GetComponent<MeleeWeaponComponent>(dagger);
+            weapon.NextAttack = TimeSpan.Zero;
+            Assert.That(wide
+                ? melee.AttemptHeavyAttack(attacker, dagger, weapon, [target], entMan.GetComponent<TransformComponent>(target).Coordinates)
+                : melee.AttemptLightAttack(attacker, dagger, weapon, target));
+
+            // Without this the dagger could give no healing just because it has missed
+            Assert.That(GetDamage(entMan, target, "Slash") > 0, Is.Not.EqualTo(block));
+            if (block)
+                Assert.That(GetBlood(target), Is.EqualTo(bloodBefore));
+
+            var healing = damageBefore - entMan.GetComponent<DamageableComponent>(attacker).TotalDamage;
+            entMan.DeleteEntity(target);
+            entMan.DeleteEntity(attacker);
+            return healing;
+        }
+
+        FixedPoint2 GetBlood(EntityUid uid)
+        {
+            return entMan.TryGetComponent<BloodstreamComponent>(uid, out var bloodstream)
+                   && server.System<SharedSolutionContainerSystem>().TryGetSolution(uid, bloodstream.BloodSolutionName, out _, out var solution)
+                ? solution.Volume
+                : FixedPoint2.Zero;
+        }
     }
 
     private static FixedPoint2 GetDamage(IEntityManager entMan, EntityUid uid, string type)

@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: latheRecipe
+  id: ClothingHandsGlovesMagnetic
+  result: ClothingHandsGlovesMagnetic
+  categories:
+  - Clothing
+  completetime: 3
+  materials:
+    Cloth: 200
+    Steel: 100
+    Plastic: 50
+
+- type: latheRecipe
+  id: ClothingHandsGlovesMagneticAdvanced
+  result: ClothingHandsGlovesMagneticAdvanced
+  categories:
+  - Clothing
+  completetime: 3
+  materials:
+    Cloth: 200
+    Steel: 100
+    Plastic: 50
+    Silver: 50

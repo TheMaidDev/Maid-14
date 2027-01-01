@@ -1,0 +1,129 @@
+# Guide pages of content that is not available in Maid.
+
+- type: !PartialOnly guideEntry
+  id: AtmosphericNetworkMonitor
+  abstract: true
+
+- type: !PartialOnly guideEntry
+  id: Bingle
+  abstract: true
+
+- type: !PartialOnly guideEntry
+  id: Blob
+  abstract: true
+
+- type: !PartialOnly guideEntry
+  id: Chitinid
+  abstract: true
+
+- type: !PartialOnly guideEntry
+  id: Conditions
+  abstract: true
+
+- type: !PartialOnly guideEntry
+  id: CorporateAgents
+  abstract: true
+
+- type: !PartialOnly guideEntry
+  id: CorporateJudo
+  abstract: true
+
+- type: !PartialOnly guideEntry
+  id: CosmicCult
+  abstract: true
+
+- type: !PartialOnly guideEntry
+  id: CosmicCultDeconversion
+  abstract: true
+
+- type: !PartialOnly guideEntry
+  id: CosmicCultInfluences
+  abstract: true
+
+- type: !PartialOnly guideEntry
+  id: CosmicCultMonument
+  abstract: true
+
+- type: !PartialOnly guideEntry
+  id: Devil
+  abstract: true
+
+- type: !PartialOnly guideEntry
+  id: DevilClauses
+  abstract: true
+
+- type: !PartialOnly guideEntry
+  id: DragonKungFu
+  abstract: true
+
+- type: !PartialOnly guideEntry
+  id: Enchanting
+  abstract: true
+
+- type: !PartialOnly guideEntry
+  id: Feroxi
+  abstract: true
+
+- type: !PartialOnly guideEntry
+  id: Gingerbread
+  abstract: true
+
+- type: !PartialOnly guideEntry
+  id: HellRip
+  abstract: true
+
+- type: !PartialOnly guideEntry
+  id: Heretics
+  abstract: true
+
+- type: !PartialOnly guideEntry
+  id: NRPRuleset
+  abstract: true
+
+- type: !PartialOnly guideEntry
+  id: Oni
+  abstract: true
+
+- type: !PartialOnly guideEntry
+  id: Resomi
+  abstract: true
+
+- type: !PartialOnly guideEntry
+  id: Rodentia
+  abstract: true
+
+- type: !PartialOnly guideEntry
+  id: Shadowkin
+  abstract: true
+
+- type: !PartialOnly guideEntry
+  id: Shadowlings
+  abstract: true
+
+- type: !PartialOnly guideEntry
+  id: Slasher
+  abstract: true
+
+- type: !PartialOnly guideEntry
+  id: SlaughterDemon
+  abstract: true
+
+- type: !PartialOnly guideEntry
+  id: Tajaran
+  abstract: true
+
+- type: !PartialOnly guideEntry
+  id: Thieves
+  abstract: true
+
+- type: !PartialOnly guideEntry
+  id: Vox
+  abstract: true
+
+- type: !PartialOnly guideEntry
+  id: Vulpkanin
+  abstract: true
+
+- type: !PartialOnly guideEntry
+  id: Yowie
+  abstract: true

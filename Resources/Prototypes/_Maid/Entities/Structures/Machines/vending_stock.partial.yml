@@ -1,0 +1,68 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Vending machines start the round fully stocked, as in WD (30.11.2023).
+- type: !PartialOnly entity
+  id: VendingMachineCoffee
+  components:
+  - type: VendingMachine
+    initialStockQuality: 1
+
+- type: !PartialOnly entity
+  id: VendingMachineCola
+  components:
+  - type: VendingMachine
+    initialStockQuality: 1
+
+- type: !PartialOnly entity
+  id: VendingMachineShamblersJuice
+  components:
+  - type: VendingMachine
+    initialStockQuality: 1
+
+- type: !PartialOnly entity
+  id: VendingMachinePwrGame
+  components:
+  - type: VendingMachine
+    initialStockQuality: 1
+
+- type: !PartialOnly entity
+  id: VendingMachineDrGibb
+  components:
+  - type: VendingMachine
+    initialStockQuality: 1
+
+- type: !PartialOnly entity
+  id: VendingMachineSmite
+  components:
+  - type: VendingMachine
+    initialStockQuality: 1
+
+- type: !PartialOnly entity
+  id: VendingMachineDiscount
+  components:
+  - type: VendingMachine
+    initialStockQuality: 1
+
+- type: !PartialOnly entity
+  id: VendingMachineSnack
+  components:
+  - type: VendingMachine
+    initialStockQuality: 1
+
+- type: !PartialOnly entity
+  id: VendingMachineSovietSoda
+  components:
+  - type: VendingMachine
+    initialStockQuality: 1
+
+- type: !PartialOnly entity
+  id: VendingMachineChang
+  components:
+  - type: VendingMachine
+    initialStockQuality: 1
+
+- type: !PartialOnly entity
+  id: VendingMachineDonut
+  components:
+  - type: VendingMachine
+    initialStockQuality: 1
