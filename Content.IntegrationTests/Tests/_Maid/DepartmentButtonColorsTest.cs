@@ -16,6 +16,13 @@ namespace Content.IntegrationTests.Tests._Maid;
 [TestFixture]
 public sealed class DepartmentButtonColorsTest
 {
+    // As in WD (July 2024); CentralCommand and Silicon were not separate there.
+    private static readonly string[] DepartmentOrder =
+    [
+        "CentralCommand", "Command", "Security", "Lawyer", "Medical", "Engineering", "Science", "Silicon", "Cargo",
+        "Civilian", "Specific",
+    ];
+
     /// <summary>
     /// Without a job the mind of the Inspector ghost role has no department, and the ghost menu shows it as unknown.
     /// </summary>
@@ -39,7 +46,8 @@ public sealed class DepartmentButtonColorsTest
     }
 
     /// <summary>
-    /// Every department button of the ghost menu has the color of its department, the lawyer has the justice color.
+    /// Every department button of the ghost menu has the color of its department, the lawyer has the justice color,
+    /// the departments go in the WD order.
     /// </summary>
     [Test]
     public async Task GhostMenuIsColored()
@@ -68,8 +76,11 @@ public sealed class DepartmentButtonColorsTest
             var buttons = GetButtons(window).ToList();
             var departments = protoMan.EnumeratePrototypes<DepartmentPrototype>().ToList();
 
+            var order = buttons.Select(b => b.Text).Where(t => t == "Wizard" || protoMan.HasIndex<DepartmentPrototype>(t!)).ToList();
+
             Assert.Multiple(() =>
             {
+                Assert.That(order, Is.EqualTo(DepartmentOrder.Prepend("Wizard")));
                 Assert.That(protoMan.Index<DepartmentPrototype>("Lawyer").ButtonStyle, Is.EqualTo(DepartmentButtonStyles.Justice));
                 Assert.That(protoMan.Index<DepartmentPrototype>("CentralCommand").ButtonStyle, Is.EqualTo("ButtonColorCommandDepartment"));
 
