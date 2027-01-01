@@ -21,7 +21,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
   РИТЭГ всегда вырабатывают [color=orange][protodata="GeneratorRTG" comp="PowerSupplier" member="MaxSupply" format="N0"/] W[/color] мощности и должны быть подключены к [color=orange]ВВ сети[/color] [textlink="network" link="VoltageNetworks"] для работы.
 
-  Однако получить их можно только через находки при экспедиции. Если кто-то принесёт их, не забудьте поблагодарить!
+  Однако купить или построить их нельзя: их находят в экспедициях, на обломках и в руинах. Если кто-то принесёт их, не забудьте поблагодарить!
 
   ## Повреждение РИТЭГ
   <Box>

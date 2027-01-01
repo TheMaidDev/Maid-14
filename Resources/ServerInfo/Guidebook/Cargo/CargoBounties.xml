@@ -10,7 +10,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 <Document>
   # Запросы Отдела Снабжения
-  Хотя [textlink="Отдел Снабжения" link="Cargo"] может зарабатывать [color=cyan]спесосы[/color], продавая почти что угодно, больше спесосов можно получить, выполняя [color=cyan]запросы[/color], найденные через Компьютер Запросов Снабжения.
+  Хотя [textlink="Отдел Снабжения" link="Cargo"] может зарабатывать [color=cyan]кредиты[/color], продавая почти что угодно, больше кредитов можно получить, выполняя [color=cyan]запросы[/color], найденные через Компьютер Запросов Снабжения.
 
   ## Начало выполнения запроса
 
@@ -44,12 +44,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <Box>
     <GuideEntityEmbed Entity="PaperCargoBountyManifest"/>
     <GuideEntityEmbed Entity="CrateGenericSteel"/>
-    <GuideEntityEmbed Entity="CargoPalletSell"/>
+    <GuideEntityEmbed Entity="CargoPallet"/>
   </Box>
 
   Подтвердив выполнение запроса, следуйте тем же шагам, что и при обычной продаже.
 
-  Просто доставьте ящик на [color=cyan]Торговую Станцию[/color], продайте его, и готово!
+  Просто поставьте ящик на поддон грузового шаттла, отправьте шаттл в [color=cyan]торговую зону[/color], и готово!
 
   Когда вы вернётесь, на месте выполненного должен появиться новый запрос.
 </Document>
