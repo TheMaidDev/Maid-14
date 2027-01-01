@@ -62,6 +62,14 @@ public sealed partial class MindContainerComponent : Component
     [DataField, AutoNetworkedField]
     public EntityUid? Mind { get; set; }
 
+    // MAID BEGIN ghost teleport menu
+    /// <summary>
+    ///     The mind that controlled this mob before it left. Can be deleted.
+    /// </summary>
+    [ViewVariables]
+    public EntityUid? LastMind { get; set; }
+    // MAID END
+
     /// <summary>
     ///     True if we have a mind, false otherwise.
     /// </summary>

@@ -1,0 +1,47 @@
+- type: !PartialOnly antag
+  id: Wizard
+  globalAntagonist: globalAntagonistWizard
+
+- type: !PartialOnly antag
+  id: Nukeops
+  globalAntagonist: globalAntagonistNukeops
+
+- type: !PartialOnly antag
+  id: NukeopsMedic
+  globalAntagonist: globalAntagonistNukeops
+
+- type: !PartialOnly antag
+  id: NukeopsCommander
+  globalAntagonist: globalAntagonistNukeops
+
+- type: !PartialOnly antag
+  id: SpaceNinja
+  globalAntagonist: globalAntagonistNinja
+
+- type: !PartialOnly antag
+  id: Zombie
+  globalAntagonist: globalAntagonistZombie
+
+- type: !PartialOnly antag
+  id: Dragon
+  globalAntagonist: globalAntagonistDragon
+
+- type: !PartialOnly antag
+  id: Xenomorph
+  globalAntagonist: globalAntagonistXenomorph
+
+- type: !PartialOnly antag
+  id: LoneAbductorAntag
+  globalAntagonist: globalAntagonistAbductor
+
+- type: !PartialOnly antag
+  id: AbductorAgentAntag
+  globalAntagonist: globalAntagonistAbductor
+
+- type: !PartialOnly antag
+  id: AbductorScientistAntag
+  globalAntagonist: globalAntagonistAbductor
+
+- type: !PartialOnly antag
+  id: Pirate
+  globalAntagonist: globalAntagonistPirate

@@ -1,0 +1,89 @@
+- type: !PartialOnly entity
+  id: NukeDisk
+  components:
+  - type: WarpPoint
+    location: Диск ядерной аутентификации
+
+- type: !PartialOnly entity
+  id: NuclearBomb
+  components:
+  - type: WarpPoint
+    location: Ядерная бомба
+
+- type: !PartialOnly entity
+  id: PowerSink
+  components:
+  - type: WarpPoint
+    location: Поглотитель энергии
+
+- type: !PartialOnly entity
+  id: ImmovableRod
+  components:
+  - type: WarpPoint
+    location: Неподвижный жезл
+
+- type: !PartialOnly entity
+  id: Singularity
+  components:
+  - type: WarpPoint
+    location: Сингулярность
+
+- type: !PartialOnly entity
+  id: TeslaEnergyBall
+  components:
+  - type: WarpPoint
+    location: Шар теслы
+
+- type: !PartialOnly entity
+  id: Supermatter
+  components:
+  - type: WarpPoint
+    location: Суперматерия
+
+- type: !PartialOnly entity
+  id: CoreBlobTile
+  components:
+  - type: WarpPoint
+    location: Ядро блоба
+
+- type: !PartialOnly entity
+  id: BinglePit
+  components:
+  - type: WarpPoint
+    location: Яма бинглов
+
+- type: !PartialOnly entity
+  id: MothershipCore
+  components:
+  - type: WarpPoint
+    location: Ядро материнского корабля
+
+- type: !PartialOnly entity
+  id: MobNarsie
+  components:
+  - type: WarpPoint
+    location: Нар'Си
+
+- type: !PartialOnly entity
+  id: MobRatvar
+  components:
+  - type: WarpPoint
+    location: Ратвар
+
+- type: !PartialOnly entity
+  id: MobCosmicGod
+  components:
+  - type: WarpPoint
+    location: Неизвестное
+
+- type: !PartialOnly entity
+  id: MonumentCosmicCultBase
+  components:
+  - type: WarpPoint
+    location: Монумент
+
+- type: !PartialOnly entity
+  id: MobStarGazer
+  components:
+  - type: WarpPoint
+    location: Звездочёт

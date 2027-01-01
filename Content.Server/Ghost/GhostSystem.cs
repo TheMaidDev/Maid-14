@@ -148,7 +148,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.Ghost
 {
-    public sealed class GhostSystem : SharedGhostSystem
+    public sealed partial class GhostSystem : SharedGhostSystem // MAID partial: the ghost teleport menu is in _Maid/Ghost/GhostSystem.TeleportMenu.cs
     {
         [Dependency] private readonly SharedActionsSystem _actions = default!;
         [Dependency] private readonly IAdminLogManager _adminLog = default!;
@@ -177,15 +177,8 @@ namespace Content.Server.Ghost
         [Dependency] private readonly NameModifierSystem _nameMod = default!;
         [Dependency] private readonly GhostVisibilitySystem _ghostVisibility = default!;
         [Dependency] private readonly SharedBodySystem _bodySystem = default!; // Shitmed Change
-        [Dependency] private readonly SharedRoleSystem _roles = default!; //Maid edit
         private EntityQuery<GhostComponent> _ghostQuery;
         private EntityQuery<PhysicsComponent> _physicsQuery;
-
-        //Maid edit start
-        private static readonly ProtoId<DepartmentPrototype> SpecificDepartment = "Specific";
-        private static readonly ProtoId<AntagonistPrototype> UnknownAntagonist = "globalAntagonistUnknown";
-        private const int PlayerAntagonistWeight = -1;
-        //Maid edit end
 
         private static readonly ProtoId<TagPrototype> AllowGhostShownByEventTag = "AllowGhostShownByEvent";
         private static readonly ProtoId<DamageTypePrototype> AsphyxiationDamageType = "Asphyxiation";
@@ -482,130 +475,6 @@ namespace Content.Server.Ghost
             if (_physicsQuery.TryComp(uid, out var physics))
                 _physics.SetLinearVelocity(uid, Vector2.Zero, body: physics);
         }
-
-        //Maid edit start
-        private List<GhostWarpPlace> GetLocationWarps()
-        {
-            var warps = new List<GhostWarpPlace>();
-            var allQuery = AllEntityQuery<WarpPointComponent>();
-
-            while (allQuery.MoveNext(out var uid, out var warp))
-            {
-                warps.Add(new GhostWarpPlace(GetNetEntity(uid), warp.Location ?? Name(uid), Description(uid)));
-            }
-
-            return warps;
-        }
-
-        private void GetPlayerAndAntagonistWarps(
-            EntityUid except,
-            out List<GhostWarpPlayer> players,
-            out List<GhostWarpGlobalAntagonist> antagonists)
-        {
-            players = new List<GhostWarpPlayer>();
-            antagonists = new List<GhostWarpGlobalAntagonist>();
-
-            var listed = new HashSet<EntityUid>();
-
-            var query = AllEntityQuery<MindContainerComponent, MetaDataComponent>();
-            while (query.MoveNext(out var uid, out var mindContainer, out var meta))
-            {
-                if (uid == except)
-                    continue;
-
-                if (TryComp<AdminInvisibilityComponent>(uid, out var adminInvisibility) && adminInvisibility.Invisible) // MAID admin invisibility
-                    continue;
-
-                var mind = mindContainer.Mind;
-                var isDead = _mobState.IsDead(uid);
-
-                if (!isDead && TryGetAntagRole(mind, out var antagRole))
-                {
-                    listed.Add(uid);
-                    antagonists.Add(new GhostWarpGlobalAntagonist(
-                        GetNetEntity(uid),
-                        meta.EntityName,
-                        Loc.GetString(antagRole.Name),
-                        Loc.TryGetString(antagRole.Objective, out var objective) ? objective : Loc.GetString(antagRole.Name),
-                        PlayerAntagonistWeight));
-                    continue;
-                }
-
-                if (!HasComp<HumanoidAppearanceComponent>(uid) && !_ghostQuery.HasComp(uid))
-                    continue;
-
-                listed.Add(uid);
-
-                var departmentId = SpecificDepartment.Id;
-                var jobName = Loc.GetString("ghost-teleport-menu-unknown-job");
-
-                if (_jobs.MindTryGetJob(mind, out var jobPrototype))
-                {
-                    jobName = Loc.GetString(jobPrototype.Name);
-
-                    if (_jobs.TryGetDepartment(jobPrototype.ID, out var department))
-                        departmentId = department.ID;
-                }
-
-                var isLeft = mind != null
-                             && !isDead
-                             && TryComp<SSDIndicatorComponent>(uid, out var indicator)
-                             && indicator.IsSSD;
-
-                players.Add(new GhostWarpPlayer(
-                    GetNetEntity(uid),
-                    meta.EntityName,
-                    jobName,
-                    departmentId,
-                    _ghostQuery.HasComp(uid),
-                    isLeft,
-                    isDead,
-                    _mobState.IsAlive(uid)));
-            }
-
-            var antagMobs = AllEntityQuery<GlobalAntagonistComponent, MetaDataComponent>();
-            while (antagMobs.MoveNext(out var uid, out var antagonist, out var meta))
-            {
-                if (uid == except || listed.Contains(uid) || !_mobState.IsAlive(uid))
-                    continue;
-
-                if (!_prototypeManager.TryIndex(antagonist.AntagonistPrototype ?? UnknownAntagonist, out var proto)
-                    && !_prototypeManager.TryIndex(UnknownAntagonist, out proto))
-                {
-                    continue;
-                }
-
-                if (proto == null)
-                    continue;
-
-                antagonists.Add(new GhostWarpGlobalAntagonist(
-                    GetNetEntity(uid),
-                    meta.EntityName,
-                    Loc.GetString(proto.Name),
-                    Loc.GetString(proto.Description),
-                    proto.Weight));
-            }
-        }
-
-        private bool TryGetAntagRole(EntityUid? mind, [NotNullWhen(true)] out AntagPrototype? antag)
-        {
-            antag = null;
-
-            if (mind == null)
-                return false;
-
-            foreach (var role in _roles.MindGetAllRoleInfo(mind.Value))
-            {
-                if (!role.Antagonist)
-                    continue;
-
-                if (_prototypeManager.TryIndex<AntagPrototype>(role.Prototype, out antag))
-                    return true;
-            }
-
-            return false;
-        }
-        //Maid edit end
 
         #endregion
 

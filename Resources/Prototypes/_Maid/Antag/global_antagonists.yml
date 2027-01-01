@@ -1,32 +1,116 @@
 - type: antagonist
+  id: globalAntagonistWizard
+  name: global-antagonist-wizard-name
+  description: global-antagonist-wizard-description
+  weight: 0
+
+- type: antagonist
+  id: globalAntagonistNukeops
+  name: global-antagonist-nukeops-name
+  description: global-antagonist-nukeops-description
+  weight: 1
+
+- type: antagonist
+  id: globalAntagonistLoneops
+  name: global-antagonist-loneops-name
+  description: global-antagonist-loneops-description
+  weight: 2
+
+- type: antagonist
+  id: globalAntagonistNinja
+  name: global-antagonist-ninja-name
+  description: global-antagonist-ninja-description
+  weight: 3
+
+- type: antagonist
+  id: globalAntagonistAbductor
+  name: global-antagonist-abductor-name
+  description: global-antagonist-abductor-description
+  weight: 4
+
+- type: antagonist
+  id: globalAntagonistPirate
+  name: global-antagonist-pirate-name
+  description: global-antagonist-pirate-description
+  weight: 5
+
+- type: antagonist
+  id: globalAntagonistZombie
+  name: global-antagonist-zombie-name
+  description: global-antagonist-zombie-description
+  weight: 6
+
+- type: antagonist
   id: globalAntagonistDragon
   name: global-antagonist-dragon-name
   description: global-antagonist-dragon-description
-  weight: 0
+  weight: 7
+
+- type: antagonist
+  id: globalAntagonistRevenant
+  name: global-antagonist-revenant-name
+  description: global-antagonist-revenant-description
+  weight: 8
 
 - type: antagonist
   id: globalAntagonistSlime
   name: global-antagonist-slime-name
   description: global-antagonist-slime-description
-  weight: 1
+  weight: 9
 
 - type: antagonist
   id: globalAntagonistSpider
   name: global-antagonist-spider-name
   description: global-antagonist-spider-description
-  weight: 2
+  weight: 10
 
 - type: antagonist
   id: globalAntagonistSpiderClown
   name: global-antagonist-spider-clown-name
   description: global-antagonist-spider-clown-description
-  weight: 3
+  weight: 11
 
 - type: antagonist
   id: globalAntagonistRats
   name: global-antagonist-rats-name
   description: global-antagonist-rats-description
-  weight: 4
+  weight: 12
+
+- type: antagonist
+  id: globalAntagonistPlagueRat
+  name: global-antagonist-plague-rat-name
+  description: global-antagonist-plague-rat-description
+  weight: 13
+
+- type: antagonist
+  id: globalAntagonistXenomorph
+  name: roles-antag-xenomorph-name
+  description: roles-antag-xenomorph-objective
+  weight: 14
+
+- type: antagonist
+  id: globalAntagonistSyndiCat
+  name: ghost-role-information-SyndiCat-name
+  description: global-antagonist-syndicat-description
+  weight: 15
+
+- type: antagonist
+  id: globalAntagonistCarp
+  name: global-antagonist-carp-name
+  description: global-antagonist-carp-description
+  weight: 16
+
+- type: antagonist
+  id: globalAntagonistFlesh
+  name: global-antagonist-flesh-name
+  description: global-antagonist-flesh-description
+  weight: 17
+
+- type: antagonist
+  id: globalAntagonistLuminous
+  name: global-antagonist-luminous-name
+  description: global-antagonist-luminous-description
+  weight: 18
 
 - type: antagonist
   id: globalAntagonistUnknown

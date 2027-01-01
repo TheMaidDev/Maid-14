@@ -1,0 +1,15 @@
+- type: !PartialOnly entity
+  id: MobSiliconBase
+  components:
+  - type: GhostMenuSilicon
+
+- type: !PartialOnly entity
+  id: Drone
+  components:
+  - type: GhostMenuSilicon
+
+- type: !PartialOnly entity
+  id: StationAiBrain
+  components:
+  - type: GhostMenuSilicon
+    job: StationAi
