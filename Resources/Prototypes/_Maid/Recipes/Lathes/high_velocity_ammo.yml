@@ -1,0 +1,59 @@
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: CartridgePistolHighVelocity
+  result: CartridgePistolHighVelocity
+  completetime: 2
+  materials:
+    Steel: 20
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: CartridgeMagnumHighVelocity
+  result: CartridgeMagnumHighVelocity
+  completetime: 2
+  materials:
+    Steel: 40
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: CartridgeLightRifleHighVelocity
+  result: CartridgeLightRifleHighVelocity
+  completetime: 2
+  materials:
+    Steel: 40
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: CartridgeRifleHighVelocity
+  result: CartridgeRifleHighVelocity
+  completetime: 2
+  materials:
+    Steel: 30
+
+- type: latheRecipe
+  parent: BaseAmmoBoxRecipe
+  id: MagazineBoxPistolHighVelocity
+  result: MagazineBoxPistolHighVelocity
+  materials:
+    Steel: 1250
+
+- type: latheRecipe
+  parent: BaseAmmoBoxRecipe
+  id: MagazineBoxMagnumHighVelocity
+  result: MagazineBoxMagnumHighVelocity
+  materials:
+    Steel: 490
+
+- type: latheRecipe
+  parent: BaseAmmoBoxRecipe
+  id: MagazineBoxLightRifleHighVelocity
+  result: MagazineBoxLightRifleHighVelocity
+  materials:
+    Steel: 2460
+
+- type: latheRecipe
+  parent: BaseAmmoBoxRecipe
+  id: MagazineBoxRifleHighVelocity
+  result: MagazineBoxRifleHighVelocity
+  materials:
+    Steel: 1540

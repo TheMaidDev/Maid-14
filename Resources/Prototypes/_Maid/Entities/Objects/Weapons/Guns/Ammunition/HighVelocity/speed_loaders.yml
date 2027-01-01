@@ -1,0 +1,39 @@
+- type: entity
+  parent: BaseSpeedLoaderMagnum
+  id: SpeedLoaderMagnumHighVelocity
+  name: speed loader (.45 magnum high-velocity)
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgeMagnumHighVelocity
+  - type: Sprite
+    sprite: _Maid/Objects/Weapons/Guns/Ammunition/HighVelocity/magnum_speed_loader.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: high-velocity-6
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: high-velocity
+    steps: 7
+    zeroVisible: false
+  - type: Appearance
+
+- type: entity
+  parent: BaseSpeedLoaderPistol
+  id: SpeedLoaderPistolHighVelocity
+  name: speed loader (.35 auto high-velocity)
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgePistolHighVelocity
+  - type: Sprite
+    sprite: _Maid/Objects/Weapons/Guns/Ammunition/HighVelocity/pistol_speed_loader.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: high-velocity-6
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: high-velocity
+    steps: 7
+    zeroVisible: false
+  - type: Appearance

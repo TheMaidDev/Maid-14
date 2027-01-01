@@ -1,0 +1,180 @@
+- type: entity
+  parent: BaseMagazinePistolCaselessRifle
+  id: MagazinePistolCaselessRifleHighVelocity
+  name: pistol magazine (.25 caseless high-velocity)
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgeCaselessRifleHighVelocity
+  - type: Sprite
+    sprite: _Maid/Objects/Weapons/Guns/Ammunition/HighVelocity/caseless_pistol_mag.rsi
+    layers:
+    - state: high_velocity
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 6
+    zeroVisible: false
+  - type: Appearance
+
+- type: entity
+  parent: BaseMagazineCaselessRifle
+  id: MagazineCaselessRifleHighVelocity
+  name: magazine (.25 caseless high-velocity)
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgeCaselessRifleHighVelocity
+  - type: Sprite
+    sprite: _Maid/Objects/Weapons/Guns/Ammunition/HighVelocity/caseless_rifle_mag.rsi
+    layers:
+    - state: high_velocity
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+
+- type: entity
+  parent: BaseMagazineCaselessRifleShort
+  id: MagazineCaselessRifleShortHighVelocity
+  name: short magazine (.25 caseless high-velocity)
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgeCaselessRifleHighVelocity
+    capacity: 20
+  - type: Sprite
+    sprite: _Maid/Objects/Weapons/Guns/Ammunition/HighVelocity/caseless_rifle_mag_short.rsi
+    layers:
+    - state: high_velocity
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+
+- type: entity
+  parent: BaseMagazineLightRifle
+  id: MagazineLightRifleHighVelocity
+  name: magazine (.30 rifle high-velocity)
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgeLightRifleHighVelocity
+  - type: Sprite
+    sprite: _Maid/Objects/Weapons/Guns/Ammunition/HighVelocity/light_rifle_mag.rsi
+    layers:
+    - state: high_velocity
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+
+- type: entity
+  parent: BaseMagazineMagnumSubMachineGun
+  id: MagazineMagnumSubMachineGunHighVelocity
+  name: Vector magazine (.45 magnum high-velocity)
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgeMagnumHighVelocity
+  - type: Sprite
+    sprite: _Maid/Objects/Weapons/Guns/Ammunition/HighVelocity/magnum_smg_mag.rsi
+    layers:
+    - state: high_velocity
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+
+- type: entity
+  parent: BaseMagazinePistol
+  id: MagazinePistolHighVelocity
+  name: pistol magazine (.35 auto high-velocity)
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgePistolHighVelocity
+  - type: Sprite
+    sprite: _Maid/Objects/Weapons/Guns/Ammunition/HighVelocity/pistol_mag.rsi
+    layers:
+    - state: high_velocity
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 5
+    zeroVisible: false
+  - type: Appearance
+
+- type: entity
+  parent: BaseMagazinePistolHighCapacity
+  id: MagazinePistolHighCapacityHighVelocity
+  name: machine pistol magazine (.35 auto high-velocity)
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgePistolHighVelocity
+  - type: Sprite
+    sprite: _Maid/Objects/Weapons/Guns/Ammunition/HighVelocity/pistol_high_capacity_mag.rsi
+    layers:
+    - state: high_velocity
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 6
+    zeroVisible: false
+  - type: Appearance
+
+- type: entity
+  parent: BaseMagazinePistolSubMachineGun
+  id: MagazinePistolSubMachineGunHighVelocity
+  name: SMG magazine (.35 auto high-velocity)
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgePistolHighVelocity
+  - type: Sprite
+    sprite: _Maid/Objects/Weapons/Guns/Ammunition/HighVelocity/smg_mag.rsi
+    layers:
+    - state: high_velocity
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 6
+    zeroVisible: false
+  - type: Appearance
+
+- type: entity
+  parent: BaseMagazineRifle
+  id: MagazineRifleHighVelocity
+  name: magazine (.20 rifle high-velocity)
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgeRifleHighVelocity
+  - type: Sprite
+    sprite: _Maid/Objects/Weapons/Guns/Ammunition/HighVelocity/rifle_mag.rsi
+    layers:
+    - state: high_velocity
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance

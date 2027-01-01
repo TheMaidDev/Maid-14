@@ -1,0 +1,65 @@
+- type: entity
+  abstract: true
+  parent: BaseBullet
+  id: BaseBulletHighVelocity
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 17
+
+- type: entity
+  parent: BaseBulletHighVelocity
+  id: BulletCaselessRifleHighVelocity
+  name: bullet (.25 caseless high-velocity)
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 25
+
+- type: entity
+  parent: BaseBulletHighVelocity
+  id: BulletLightRifleHighVelocity
+  name: bullet (.30 rifle high-velocity)
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 19
+    ignoreResistances: true
+
+- type: entity
+  parent: BaseBulletHighVelocity
+  id: BulletMagnumHighVelocity
+  name: bullet (.45 magnum high-velocity)
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 40
+
+- type: entity
+  parent: BaseBulletHighVelocity
+  id: BulletPistolHighVelocity
+  name: bullet (.35 auto high-velocity)
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 19
+
+- type: entity
+  parent: BaseBulletHighVelocity
+  id: BulletRifleHighVelocity
+  name: bullet (.20 rifle high-velocity)
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 21

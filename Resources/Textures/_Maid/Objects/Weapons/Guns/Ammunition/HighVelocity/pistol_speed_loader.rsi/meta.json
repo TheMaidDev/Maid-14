@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from and modified https://github.com/discordia-space/CEV-Eris/raw/aed9cbddbf9039dae1e4f02bab592248b0539431/icons/obj/ammo_speed.dmi",
+  "states": [
+    {
+      "name": "base"
+    },
+    {
+      "name": "high-velocity-1"
+    },
+    {
+      "name": "high-velocity-2"
+    },
+    {
+      "name": "high-velocity-3"
+    },
+    {
+      "name": "high-velocity-4"
+    },
+    {
+      "name": "high-velocity-5"
+    },
+    {
+      "name": "high-velocity-6"
+    }
+  ]
+}

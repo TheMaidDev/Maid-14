@@ -1,0 +1,8 @@
+- type: !PartialOnly vendingMachineInventory
+  id: AmmoVendInventory
+  startingInventory:
+    MagazineBoxCaselessRifleHighVelocity: 3
+    MagazineBoxLightRifleHighVelocity: 3
+    MagazineBoxMagnumHighVelocity: 3
+    MagazineBoxPistolHighVelocity: 3
+    MagazineBoxRifleHighVelocity: 3

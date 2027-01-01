@@ -13,8 +13,9 @@ public sealed class EmaggedLatheTest : InteractionTest
     /// The full emagged stock, research included, is the WD one.
     /// </summary>
     [Test]
-    [TestCase("Autolathe", 55, "CartridgePistol", "Stunbaton")]
-    [TestCase("AutolatheHyperConvection", 55, "CartridgePistol", "Stunbaton")]
+    [TestCase("Autolathe", 63, "CartridgePistol", "Stunbaton")]
+    [TestCase("Autolathe", 63, "MagazineBoxPistolHighVelocity", "Stunbaton")]
+    [TestCase("AutolatheHyperConvection", 63, "CartridgePistol", "Stunbaton")]
     [TestCase("Protolathe", 22, "ClothingHandsGlovesMagnetic", "WeaponEnergyRifle")]
     [TestCase("ProtolatheHyperConvection", 22, "ClothingHandsGlovesMagnetic", "WeaponEnergyRifle")]
     [TestCase("SecurityTechFab", 8, "CartridgeAntiMateriel", "MagazineHighCaliber")]
