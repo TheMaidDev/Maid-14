@@ -1,7 +1,7 @@
 ent-BaseHandheldStationMap = портативная карта станции
     .desc = Отображает схему текущей станции.
-ent-HandheldStationMap = { ent-BaseHandheldStationMap }
-    .desc = { ent-BaseHandheldStationMap.desc }
+ent-HandheldStationMap = карта станции
+    .desc = Отображает показания текущей станции.
     .suffix = Ручной, Заряжен
 ent-HandheldStationMapEmpty = { ent-HandheldStationMap }
     .suffix = Ручной, Пустой

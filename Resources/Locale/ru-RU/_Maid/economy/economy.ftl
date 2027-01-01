@@ -23,9 +23,9 @@ bank-program-ui-account-owner-text = Владелец аккаунта: { $owner
 bank-program-ui-link-error = [color=red]Ошибка привязки аккаунта.[/color]
 bank-program-ui-link-success = [color=green]Аккаунт успешно привязан.[/color]
 bank-program-ui-link-program = Аккаунт будет привязан к приложению.
-bank-program-ui-link-id-card = Аккаунт будет привязан к ID-карте.
-bank-program-ui-link-no-id-card = [color=red]ID-карта отсутствует.[/color]
-bank-program-ui-link-id-card-linked = [color=red]К ID-карте уже привязан аккаунт: { $account }[/color]
+bank-program-ui-link-id-card = Аккаунт будет привязан к ID карте.
+bank-program-ui-link-no-id-card = [color=red]ID карта отсутствует.[/color]
+bank-program-ui-link-id-card-linked = [color=red]К ID карте уже привязан аккаунт: { $account }[/color]
 
 eftpos-ui-title = Терминал безналичной оплаты
 eftpos-ui-amount-text = Сумма кредитов:

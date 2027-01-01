@@ -11,13 +11,13 @@ ent-TeslaCoilCircuitboard = катушка теслы (машинная плат
 ent-RadiationCollectorCircuitboard = коллектор радиации (машинная плата)
     .desc = { ent-BaseMachineCircuitboard.desc }
 
-ent-ERTTechFabCircuitboard = плата техфаба ERT
+ent-ERTTechFabCircuitboard = техфаб ОБР (машинная плата)
     .desc = Печатная плата для техфаба ERT.
 
-ent-EnergyChemDispenserMachineCircuitboard = плата энергетического химического диспенсера
+ent-EnergyChemDispenserMachineCircuitboard = энергетический химический диспенсер (машинная плата)
     .desc = Печатная плата для энергетического химического диспенсера.
 
-ent-PlumbingPumpCircuitboard = плата жидкостного насоса
+ent-PlumbingPumpCircuitboard = жидкостный насос (машинная плата)
 
-ent-TelecomTransmitterCircuitboard = плата ретранслятора связи
+ent-TelecomTransmitterCircuitboard = ретранслятор связи (машинная плата)
     .desc = Печатная плата для ретранслятора связи.

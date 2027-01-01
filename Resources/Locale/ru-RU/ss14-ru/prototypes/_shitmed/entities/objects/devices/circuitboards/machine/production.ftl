@@ -1,7 +1,7 @@
-ent-AutodocCircuitboard = машинная плата автодока
+ent-AutodocCircuitboard = автодок (машинная плата)
     .desc = Машинная плата для автодока.
-ent-AutodocSyndieCircuitboard = { ent-AutodocCircuitboard }
+ent-AutodocSyndieCircuitboard = автодок (машинная плата)
     .suffix = Синдикат
     .desc = { ent-AutodocCircuitboard.desc }
-ent-OperatingTableCircuitboard = машинная плата операционного стола
+ent-OperatingTableCircuitboard = операционный стол (машинная плата)
     .desc = Машинная плата для операционного стола.

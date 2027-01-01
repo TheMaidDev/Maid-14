@@ -8,8 +8,8 @@ ent-HecuPDA = ПДА HECU
     .desc = Пахнет порохом.
 ent-BlueshieldPDA = ПДА синего щита
     .desc = На лицевой стороне выгравирован серебряный щит Синего щита.
-ent-DeathsquadPDA = ПДА эксадрона смерти
-    .desc = Рвите и метайте всех и вся, пока все не будет готово.
+ent-DeathsquadPDA = ПДА эскадрона смерти
+    .desc = Окрашен серостью бюрократии.
 ent-NanotrasenRepresentativePDA = ПДА представителя Нанотрейзен
     .desc = Дьявол кроется в деталях.
 ent-TrainerPDA = ПДА наставника
@@ -18,15 +18,15 @@ ent-NavyCaptainPDA = ПДА капитана ВКС
     .desc = Дьявол кроется в деталях.
 ent-NavyOfficerPDA = ПДА офицера ЦК
     .desc = { ent-NavyCaptainPDA.desc }
-ent-SpecialOperationsOfficerPDA = ПДА офицера специальных операций.
+ent-SpecialOperationsOfficerPDA = ПДА офицера специальных операций
     .desc = { ent-NavyCaptainPDA.desc }
-ent-DiplomatPDA = ПДА дипломата.
+ent-DiplomatPDA = ПДА дипломата
     .desc = { ent-NavyCaptainPDA.desc }
-ent-InspectorPDA = ПДА ревизора.
-    .desc = { ent-NavyCaptainPDA.desc }
+ent-InspectorPDA = ПДА инспектора
+    .desc = Пахнет документами.
 ent-SyndiPDANukie = ПДА синдиката
     .desc = Ладно, пришло время стать продуктивным рабоч... о, круто, я плохой парень, пришло время убивать всех!
-ent-HighCommandPDA = ПДА офицера Синдиката
+ent-HighCommandPDA = ПДА офицера синдиката
     .desc = Обычный ПДА синдиката, украшенный позолоченными символами. Его владелец явно занимает более высокое положение.
 
 ent-CommandMaidIDCard = ID карта командной горничной
@@ -36,7 +36,7 @@ ent-CommandMaidPDA = ПДА командной горничной
     .desc = Пахнет отбеливателем.
 
 
-ent-PartyMakerIDCard = ID-карта организатора вечеринок
+ent-PartyMakerIDCard = ID карта организатора вечеринок
     .desc = Карта, необходимая для доступа в различные зоны на станции.
 
 ent-PartyMakerPDA = ПДА организатора вечеринок

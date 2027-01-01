@@ -1,2 +1,2 @@
-ent-VehicleKeySkeletonMotorcycle = ключи от мотоцикла-скелета
-    .desc = Прекрасный набор ключей, украшенный черепом.
+ent-VehicleKeySkeletonMotorcycle = ключ от скелетонского мотоцикла
+    .desc = Красивая связка ключей, украшенная черепом.
