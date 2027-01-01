@@ -17,5 +17,5 @@ signal-port-description-trade-shuttle-source = При подключении н�
 signal-port-name-trade-shuttle-sink = Приёмник торгового шаттла
 signal-port-description-trade-shuttle-sink = Принимает команды БСС от консоли торгового шаттла.
 
-ent-TradeShuttleConsoleCircuitboard = консоль управления торговым шаттлом (консольная плата)
+ent-TradeShuttleConsoleCircuitboard = консоль управления торговым шаттлом (машинная плата)
     .desc = Консольная плата для консоли управления торговым шаттлом.

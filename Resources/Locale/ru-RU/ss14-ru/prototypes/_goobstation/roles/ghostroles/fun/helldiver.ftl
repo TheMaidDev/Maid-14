@@ -1,3 +1,3 @@
-ent-ClothingBeltMercWebbingHelldiverFilled = { ent-ClothingBeltMercWebbing }
+ent-ClothingBeltMercWebbingHelldiverFilled = разгрузка наёмника
     .suffix = Хеллдайвер, Заполненный
-    .desc = { ent-ClothingBeltMercWebbing.desc }
+    .desc = Идеально подходит для хранения всего, от боеприпасов до оружия и предметов первой необходимости.

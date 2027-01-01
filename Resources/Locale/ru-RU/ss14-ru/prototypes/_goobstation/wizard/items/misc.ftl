@@ -15,8 +15,8 @@ ent-DrinkMugwortTeaGlass = { ent-DrinkGlass }
 
 ent-EverfullMug = неиссякающая кружка
     .desc = Зачарованная кружка, которая автоматически наполняется омнизином.
-ent-WizardIDCard = ID-карта ассистента
+ent-WizardIDCard = ID карта ассистента
     .suffix = Маг
-    .desc = { ent-AgentIDCard.desc }
+    .desc = Карта, необходимая для доступа в различные области станции.
 ent-CrowbarWizard = { ent-BaseCrowbar }
     .desc = Компактный многофункциональный инструмент для взламывания дверей и разрушения станций.

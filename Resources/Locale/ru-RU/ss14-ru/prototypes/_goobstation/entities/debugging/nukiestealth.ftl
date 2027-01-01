@@ -1,4 +1,4 @@
-ent-ClothingOuterHardsuitSyndieStealthDebug = стелс скафандр Синдиката
+ent-ClothingOuterHardsuitSyndieStealthDebug = стелс скафандр синдиката
     .desc = Скафандр с пластины для стелс-операций, однако защита не работает во время движения! Для активации стелса нужен шлем.
     .suffix = ОТЛАДКА, НЕ КАРТИРОВАТЬ, стелс
 ent-ClothingHeadHelmetHardsuitSyndieStealthDebug = шлем стелс скафандра Синдиката
