@@ -6,7 +6,7 @@
   - type: StorageFill
     contents:
     - id: MagazinePistolCaselessRifleHighVelocity
-      amount: 6
+      amount: 4
 
 - type: entity
   parent: BoxMagazine
@@ -16,7 +16,7 @@
   - type: StorageFill
     contents:
     - id: MagazineLightRifleHighVelocity
-      amount: 6
+      amount: 4
 
 - type: entity
   parent: BoxMagazine
@@ -36,7 +36,7 @@
   - type: StorageFill
     contents:
     - id: MagazinePistolHighVelocity
-      amount: 6
+      amount: 4
 
 - type: entity
   parent: BoxMagazine
@@ -46,7 +46,7 @@
   - type: StorageFill
     contents:
     - id: MagazinePistolHighCapacityHighVelocity
-      amount: 6
+      amount: 4
 
 - type: entity
   parent: BoxMagazine
@@ -66,4 +66,4 @@
   - type: StorageFill
     contents:
     - id: MagazineRifleHighVelocity
-      amount: 6
+      amount: 4
