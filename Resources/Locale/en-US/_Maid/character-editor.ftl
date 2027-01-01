@@ -1,0 +1,14 @@
+maid-profile-clown-name = Clown name:
+maid-profile-mime-name = Mime name:
+maid-profile-borg-name = Cyborg name:
+maid-profile-body = Body type:
+maid-profile-pronouns = Pronouns:
+maid-profile-uniform = Clothing:
+maid-profile-bag = Bag:
+maid-profile-none = Unavailable
+maid-profile-gear-hint = Loadout for { $job }
+maid-profile-jumpsuit = Jumpsuit
+maid-profile-jumpskirt = Jumpskirt
+maid-profile-backpack = Backpack
+maid-profile-satchel = Satchel
+maid-profile-duffel = Duffel bag

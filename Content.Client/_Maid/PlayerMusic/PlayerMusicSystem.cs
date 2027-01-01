@@ -106,7 +106,7 @@ public sealed class PlayerMusicSystem : EntitySystem
     {
         base.Initialize();
 
-        _prefix = ResPath.Root / $"PlayerMusic{_shareIdx++}";
+        _prefix = ResPath.Root / $"PlayerMusic{_shareIdx++}/";
         _res.AddRoot(_prefix, _contentRoot);
 
         _cfg.OnValueChanged(PlayerMusicCVars.Volume, OnVolumeChanged, true);

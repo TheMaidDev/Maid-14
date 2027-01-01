@@ -153,7 +153,7 @@ namespace Content.Client.Construction.UI
 
                 button.AddChild(box);
                 button.ToolTip = prototype.Description;
-                button.AddStyleClass(ListContainer.StyleClassListContainerButton);
+                button.AddStyleClass("MaidRecipe"); // MAID archived recipe list
             };
 
             SearchBar.OnTextChanged += _ =>

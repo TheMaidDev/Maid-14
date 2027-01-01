@@ -22,8 +22,8 @@ public sealed partial class PlaytimeStatsWindow : FancyWindow
 {
     [Dependency] private readonly JobRequirementsManager _jobRequirementsManager = default!;
     private ISawmill _sawmill = Logger.GetSawmill("PlaytimeStatsWindow");
-    private readonly Color _altColor = Color.FromHex("#2a2a2a");
-    private readonly Color _defaultColor = Color.FromHex("#303030");
+    private readonly Color _altColor = Color.FromHex("#292B38"); // MAID table rows
+    private readonly Color _defaultColor = Color.FromHex("#2F2F3B"); // MAID table rows
     private bool _useAltColor;
 
     public PlaytimeStatsWindow()

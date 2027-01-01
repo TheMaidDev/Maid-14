@@ -40,7 +40,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                             </BoxContainer>
                             <PanelContainer HorizontalExpand="True">
                                 <PanelContainer.PanelOverride>
-                                    <gfx:StyleBoxFlat BackgroundColor="#202020"/>
+                                    <gfx:StyleBoxFlat BackgroundColor="#212723"/> <!-- MAID match air alarm -->
                                 </PanelContainer.PanelOverride>
                                 <BoxContainer HorizontalExpand="True" Orientation="Horizontal">
                                     <Label Name="TemperatureLabel" Text="???" HorizontalAlignment="Center" HorizontalExpand="True" FontColorOverride="#a9a9a9" Margin="0 2 0 0" SetHeight="24"></Label>
@@ -62,7 +62,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                         <BoxContainer HorizontalExpand="True" VerticalExpand="True" Orientation="Vertical">
                             <PanelContainer HorizontalExpand="True">
                                 <PanelContainer.PanelOverride>
-                                    <gfx:StyleBoxFlat BackgroundColor="#202020"/>
+                                    <gfx:StyleBoxFlat BackgroundColor="#212723"/> <!-- MAID match air alarm -->
                                 </PanelContainer.PanelOverride>
 
                                 <!-- Gas entries added via C# code -->

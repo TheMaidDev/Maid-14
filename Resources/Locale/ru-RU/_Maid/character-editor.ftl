@@ -1,0 +1,14 @@
+maid-profile-clown-name = Имя клоуна:
+maid-profile-mime-name = Имя мима:
+maid-profile-borg-name = Имя киборга:
+maid-profile-body = Тип тела:
+maid-profile-pronouns = Местоимение:
+maid-profile-uniform = Одежда:
+maid-profile-bag = Сумка:
+maid-profile-none = Нет выбора
+maid-profile-gear-hint = Снаряжение для должности «{ $job }»
+maid-profile-jumpsuit = Комбинезон
+maid-profile-jumpskirt = Юбка
+maid-profile-backpack = Рюкзак
+maid-profile-satchel = Сумка
+maid-profile-duffel = Вещмешок

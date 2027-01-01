@@ -214,7 +214,7 @@ namespace Content.Client.Lobby.UI
 
         // CCvar.
         private int _maxNameLength;
-        private bool _allowFlavorText;
+        // private bool _allowFlavorText; // MAID live description setting
         private bool _heightSlidersEnabled; // Maid
 
         private FlavorText.FlavorText? _flavorText;
@@ -298,7 +298,7 @@ namespace Content.Client.Lobby.UI
             _sprite = _entManager.System<SpriteSystem>();
 
             _maxNameLength = _cfgManager.GetCVar(CCVars.MaxNameLength);
-            _allowFlavorText = _cfgManager.GetCVar(CCVars.FlavorText);
+            // _allowFlavorText = _cfgManager.GetCVar(CCVars.FlavorText); // MAID live description setting
             _cfgManager.OnValueChanged(MaidCVars.HeightSliders, OnHeightSlidersChanged, true); // Maid
 
             ImportButton.OnPressed += args =>
@@ -334,6 +334,7 @@ namespace Content.Client.Lobby.UI
             #region Left
 
             #region Name
+            InitializeArchivedControls(); // MAID archived profile controls
 
             NameEdit.OnTextChanged += args => { SetName(args.Text); };
             NameEdit.IsValid = args => args.Length <= _maxNameLength;
@@ -679,7 +680,7 @@ namespace Content.Client.Lobby.UI
         /// </summary>
         public void RefreshFlavorText()
         {
-            if (_allowFlavorText)
+            if (_cfgManager.GetCVar(CCVars.FlavorText)) // MAID live description setting
             {
                 if (_flavorText != null)
                     return;
@@ -688,6 +689,7 @@ namespace Content.Client.Lobby.UI
                 TabContainer.AddChild(_flavorText);
                 TabContainer.SetTabTitle(TabContainer.ChildCount - 1, Loc.GetString("humanoid-profile-editor-flavortext-tab"));
                 _flavorTextEdit = _flavorText.CFlavorTextInput;
+                UpdateFlavorTextEdit(); // MAID live description setting
 
                 _flavorText.OnFlavorTextChanged += OnFlavorTextChange;
             }
@@ -986,8 +988,11 @@ namespace Content.Client.Lobby.UI
             if (Profile == null || !_prototypeManager.HasIndex(Profile.Species))
                 return;
 
+            RefreshGear(); // MAID archived profile controls
             PreviewDummy = _controller.LoadProfileEntity(Profile, JobOverride, ShowClothes.Pressed);
             SpriteView.SetEntity(PreviewDummy);
+            SideSpriteView.OverrideDirection = Direction.East; // MAID classic profile layout
+            SideSpriteView.SetEntity(PreviewDummy); // MAID classic profile layout
             _entManager.System<MetaDataSystem>().SetEntityName(PreviewDummy, Profile.Name);
 
             // Check and set the dirty flag to enable the save/reset buttons as appropriate.
@@ -1144,7 +1149,7 @@ namespace Content.Client.Lobby.UI
 
                     category.AddChild(new PanelContainer
                     {
-                        PanelOverride = new StyleBoxFlat { BackgroundColor = Color.FromHex("#414141") },
+                        PanelOverride = new StyleBoxFlat { BackgroundColor = Color.FromHex("#464966") }, // MAID archived category
                         Children =
                         {
                             new Label
@@ -1298,6 +1303,7 @@ namespace Content.Client.Lobby.UI
             {
                 roleLoadout.EntityName = name;
                 Profile = Profile.WithLoadout(roleLoadout);
+                RefreshRoleNames(); // MAID archived profile controls
                 SetDirty();
             };
 
@@ -1532,6 +1538,14 @@ namespace Content.Client.Lobby.UI
             // In case there's species restrictions for loadouts
             RefreshLoadouts();
             UpdateSexControls(); // update sex for new species
+            // MAID BEGIN keep the profile and its valid voices in sync with the displayed sex
+            if (Profile != null && Profile.Sex != (Sex) SexButton.SelectedId)
+            {
+                Profile = Profile.WithSex((Sex) SexButton.SelectedId);
+                Markings.SetSex(Profile.Sex);
+                UpdateTTSVoicesControls();
+            }
+            // MAID END
             UpdateSpeciesGuidebookIcon();
             UpdateBodyTypes(); // WD EDIT
             ReloadPreview();
@@ -1636,6 +1650,7 @@ namespace Content.Client.Lobby.UI
         private void UpdateNameEdit()
         {
             NameEdit.Text = Profile?.Name ?? "";
+            RefreshRoleNames(); // MAID archived profile controls
         }
 
         private void UpdateFlavorTextEdit()
@@ -1964,6 +1979,7 @@ namespace Content.Client.Lobby.UI
             // SpriteViewE.InvalidateMeasure();
             // SpriteViewW.InvalidateMeasure();
             SpriteView.InvalidateMeasure();
+            SideSpriteView.InvalidateMeasure(); // MAID classic profile layout
         }
         // end Goobstation: port EE height/width sliders # Maid
 

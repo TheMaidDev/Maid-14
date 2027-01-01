@@ -26,11 +26,11 @@ public sealed class MenuButton : ContainerButton
     public const string StyleClassRedTopButton = "topButtonLabel";
 
     //Maid edit start
-    private static readonly Color ColorNormal = Color.FromHex("#6a6a6a");
-    private static readonly Color ColorRedNormal = Color.FromHex("#640000");
-    private static readonly Color ColorHovered = Color.FromHex("#646464");
-    private static readonly Color ColorRedHovered = Color.FromHex("#960000");
-    private static readonly Color ColorPressed = Color.FromHex("#464646");
+    private static readonly Color ColorNormal = Color.FromHex("#878F9B"); // MAID archived menu buttons
+    private static readonly Color ColorRedNormal = Color.FromHex("#AC4D5B"); // MAID archived menu buttons
+    private static readonly Color ColorHovered = Color.FromHex("#FFFFFF"); // MAID archived menu buttons
+    private static readonly Color ColorRedHovered = Color.FromHex("#FFFFFF"); // MAID archived menu buttons
+    private static readonly Color ColorPressed = Color.FromHex("#788C9B"); // MAID archived menu buttons
     //Maid edit end
 
     //Maid edit start

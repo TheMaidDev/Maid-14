@@ -101,8 +101,8 @@ public sealed partial class PlayerTab : Control
 
     private const string ArrowUp = "↑";
     private const string ArrowDown = "↓";
-    private readonly Color _altColor = Color.FromHex("#2a2a2a");
-    private readonly Color _defaultColor = Color.FromHex("#303030");
+    private readonly Color _altColor = Color.FromHex("#292B38"); // MAID archived admin rows
+    private readonly Color _defaultColor = Color.FromHex("#2F2F3B"); // MAID archived admin rows
     private readonly AdminSystem _adminSystem;
     private IReadOnlyList<PlayerInfo> _players = new List<PlayerInfo>();
 

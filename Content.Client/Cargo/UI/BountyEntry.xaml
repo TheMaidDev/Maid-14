@@ -12,7 +12,7 @@ SPDX-License-Identifier: MIT
               Margin="10 10 10 0"
               HorizontalExpand="True"
               Visible="True">
-    <PanelContainer StyleClasses="AngleRect" ModulateSelfOverride="#202020" HorizontalExpand="True">
+    <PanelContainer StyleClasses="AngleRect" ModulateSelfOverride="#25252A" HorizontalExpand="True"> <!-- MAID cargo background -->
         <BoxContainer Orientation="Vertical"
                       HorizontalExpand="True">
             <BoxContainer Orientation="Horizontal">

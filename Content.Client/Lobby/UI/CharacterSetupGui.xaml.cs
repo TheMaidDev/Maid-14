@@ -42,7 +42,7 @@ namespace Content.Client.Lobby.UI
             RobustXamlLoader.Load(this);
             IoCManager.InjectDependencies(this);
 
-            var panelTex = _resourceCache.GetTexture("/Textures/Interface/Nano/button.svg.96dpi.png");
+            var panelTex = _resourceCache.GetTexture("/Textures/_Maid/Interface/Nano/button.svg.96dpi.png"); // MAID archived interface textures
             var back = new StyleBoxTexture
             {
                 Texture = panelTex,
@@ -64,6 +64,11 @@ namespace Content.Client.Lobby.UI
                 args.Event.Handle();
             };
 
+            // MAID BEGIN archived character setup
+            profileEditor.SaveButton.Orphan();
+            profileEditor.SaveButton.AddStyleClass("ButtonBig");
+            ProfileSaveSlot.AddChild(profileEditor.SaveButton);
+            // MAID END archived character setup
             CharEditor.AddChild(profileEditor);
             RulesButton.OnPressed += _ => new RulesAndInfoWindow().Open();
 

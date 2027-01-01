@@ -14,7 +14,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
     VerticalAlignment="Bottom"
     HorizontalAlignment="Center">
-    <PanelContainer Name="Panel">
+    <PanelContainer Name="Panel" ModulateSelfOverride="#FFFFFFE6"> <!-- MAID archived opacity -->
         <PanelContainer.PanelOverride>
             <graphics:StyleBoxTexture
                 PatchMarginBottom="4"

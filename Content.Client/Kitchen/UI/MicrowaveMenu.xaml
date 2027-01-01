@@ -54,6 +54,10 @@ SPDX-License-Identifier: MIT
                         VerticalExpand="True"
                         ModulateSelfOverride="#FF0000"
                         MinSize="100 128">
+                        <!-- MAID archived timer -->
+                        <PanelContainer.PanelOverride>
+                            <gfx:StyleBoxFlat BackgroundColor="#00000080" />
+                        </PanelContainer.PanelOverride>
                         <BoxContainer Orientation="Vertical">
                             <Label
                                 Name="CookTimeInfoLabel"
@@ -118,7 +122,7 @@ SPDX-License-Identifier: MIT
     </BoxContainer>
     <PanelContainer Name="DisableCookingPanelOverlay" MouseFilter="Stop">
         <PanelContainer.PanelOverride>
-            <gfx:StyleBoxFlat BackgroundColor="#1B1B1E66" />
+            <gfx:StyleBoxFlat BackgroundColor="#00000099" /> <!-- MAID archived overlay -->
         </PanelContainer.PanelOverride>
     </PanelContainer>
 </controls:FancyWindow>

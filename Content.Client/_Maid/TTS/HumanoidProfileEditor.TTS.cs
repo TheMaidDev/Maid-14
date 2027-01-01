@@ -35,7 +35,7 @@ public sealed partial class HumanoidProfileEditor
 
         VoiceButton.Clear();
 
-        var firstVoiceChoiceId = 1;
+        var firstVoiceChoiceId = -1;
         for (var i = 0; i < _voiceList.Count; i++)
         {
             var voice = _voiceList[i];
@@ -45,13 +45,13 @@ public sealed partial class HumanoidProfileEditor
             var name = Loc.GetString(voice.Name);
             VoiceButton.AddItem(name, i);
 
-            if (firstVoiceChoiceId == 1)
+            if (firstVoiceChoiceId == -1)
                 firstVoiceChoiceId = i;
         }
 
         var voiceChoiceId = _voiceList.FindIndex(x => x.ID == Profile.Voice);
         if (!VoiceButton.TrySelectId(voiceChoiceId) &&
-            VoiceButton.TrySelectId(firstVoiceChoiceId))
+            firstVoiceChoiceId >= 0 && VoiceButton.TrySelectId(firstVoiceChoiceId))
         {
             SetVoice(_voiceList[firstVoiceChoiceId].ID);
         }

@@ -1,0 +1,15 @@
+- type: !PartialOnly palette
+  id: ChatNames
+  colors:
+    ploink: "#c996bd"
+    ourple: "#ae95cb"
+    us-navy: "#929dca"
+    yet-another-blue: "#91b0c8"
+    cyan: "#93bbc7"
+    fake-color: "#94c7b0"
+    green: "#96c799"
+    you-wish-you-were-green: "#a9c696"
+    piss: "#bec592"
+    orange: "#c7b394"
+    the-orange-she-tells-you-not-to-worry-about: "#c7a694"
+    red: "#c99595"

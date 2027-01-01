@@ -19,7 +19,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <PanelContainer>
                     <!-- Begin custom background for TextEdit -->
                     <PanelContainer.PanelOverride>
-                        <gfx:StyleBoxFlat BackgroundColor="#353535"/>
+                        <gfx:StyleBoxFlat BackgroundColor="#363646"/> <!-- MAID filter background -->
                     </PanelContainer.PanelOverride>
                     <!-- End custom background -->
                     <TextEdit Name="HighlightEdit" MinHeight="150" Margin="5 5"/>

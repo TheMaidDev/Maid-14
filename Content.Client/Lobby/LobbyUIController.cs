@@ -582,6 +582,13 @@ public sealed class LobbyUIController : UIController, IOnStateEntered<LobbyState
             if (_prototypeManager.HasIndex<RoleLoadoutPrototype>(LoadoutSystem.GetJobPrototype(job.ID)))
             {
                 var loadout = humanoid.GetLoadoutOrDefault(LoadoutSystem.GetJobPrototype(job.ID), _playerManager.LocalSession, humanoid.Species, EntityManager, _prototypeManager);
+                // MAID BEGIN preview the valid gear for the current species without modifying saved choices
+                if (_playerManager.LocalSession is { } session)
+                {
+                    loadout = loadout.Clone();
+                    loadout.EnsureValid(humanoid, session, IoCManager.Instance!);
+                }
+                // MAID END
                 GiveDummyLoadout(dummyEnt, loadout);
             }
         }

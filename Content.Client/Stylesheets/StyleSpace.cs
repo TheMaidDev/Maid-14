@@ -26,10 +26,10 @@ namespace Content.Client.Stylesheets
     {
         public static readonly Color SpaceRed = Color.FromHex("#9b2236");
 
-        public static readonly Color ButtonColorDefault = Color.FromHex("#414141");
-        public static readonly Color ButtonColorHovered = Color.FromHex("#5d5d5d");
+        public static readonly Color ButtonColorDefault = Color.FromHex("#464966"); // MAID legacy palette
+        public static readonly Color ButtonColorHovered = Color.FromHex("#575B7F"); // MAID legacy palette
         public static readonly Color ButtonColorPressed = Color.FromHex("#3e6c45");
-        public static readonly Color ButtonColorDisabled = Color.FromHex("#323232");
+        public static readonly Color ButtonColorDisabled = Color.FromHex("#30313C"); // MAID legacy palette
 
         public static readonly Color ButtonColorCautionDefault = Color.FromHex("#ab3232");
         public static readonly Color ButtonColorCautionHovered = Color.FromHex("#cf2f2f");
