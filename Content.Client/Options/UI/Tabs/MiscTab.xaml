@@ -26,6 +26,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <ui:OptionDropDown Name="DropDownHudLayout" Title="{Loc 'ui-options-hud-layout'}" />
                 <ui:OptionDropDown Name="DropDownEmotesMenuType" Title="{Loc 'ui-options-emotes-menu'}"/> <!-- WD EDIT -->
                 <ui:OptionDropDown Name="DropDownDetailedExamineType" Title="{Loc 'ui-options-detailed-examine'}"></ui:OptionDropDown> <!-- Maid edit -->
+                <CheckBox Name="ExamineChatCharactersCheckBox" Text="{Loc 'ui-options-examine-chat-characters'}" /> <!-- Maid edit -->
                 <Label Text="{Loc 'ui-options-general-discord'}"
                        StyleClasses="LabelKeyText"/>
                 <CheckBox Name="DiscordRich" Text="{Loc 'ui-options-discordrich'}" />

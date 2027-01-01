@@ -30,7 +30,7 @@ public sealed class ExaminableCharacterSystem : EntitySystem
 
     public override void Initialize()
     {
-        SubscribeLocalEvent<ExaminableCharacterComponent, ExaminedEvent>(HandleExamine);
+        // SubscribeLocalEvent<ExaminableCharacterComponent, ExaminedEvent>(HandleExamine); // MAID see _Maid/Examine/CharacterExamineSystem
         SubscribeLocalEvent<MetaDataComponent, ExamineCompletedEvent>(HandleExamine);
     }
 

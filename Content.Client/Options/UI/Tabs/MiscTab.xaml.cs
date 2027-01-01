@@ -147,6 +147,7 @@ public sealed partial class MiscTab : Control
                 new ((int)DetailedExamineType.Legacy, Loc.GetString("ui-options-detailed-examine-style-legacy")),
                 new ((int)DetailedExamineType.Fancy, Loc.GetString("ui-options-detailed-examine-style-fancy"))
             ]);
+        InitializeExamineChatCharacters();
         //Maid edit end
 
         Control.AddOptionCheckBox(CVars.DiscordEnabled, DiscordRich);
