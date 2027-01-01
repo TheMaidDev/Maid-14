@@ -45,6 +45,12 @@ public sealed partial class SpiderComponent : Component
     /// </summary>
     [DataField]
     public TimeSpan? NextWebSpawn;
+
+    // MAID BEGIN spider web limit
+    /// Maximum number of webs allowed on a single tile.
+    [DataField]
+    public int MaxWebsPerTile = 5;
+    // MAID END spider web limit
 }
 
 public sealed partial class SpiderWebActionEvent : InstantActionEvent { }
