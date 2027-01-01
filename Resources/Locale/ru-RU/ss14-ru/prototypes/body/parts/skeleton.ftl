@@ -1,6 +1,6 @@
 ent-PartSkeletonBase = часть тела скелета
     .desc = { ent-BasePartInorganic.desc }
-ent-ChestSkeleton = грудь скелета
+ent-ChestSkeleton = туловище скелета
     .desc = { ent-PartSkeletonBase.desc }
 ent-GroinSkeleton = пах скелета
     .desc = { ent-PartSkeletonBase.desc }
