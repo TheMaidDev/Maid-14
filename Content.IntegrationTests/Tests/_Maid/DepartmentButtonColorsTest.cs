@@ -1,10 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using Content.Client._Maid.Stylesheets;
-using Content.Client.Access.UI;
 using Content.Client.Stylesheets;
 using Content.Client.UserInterface.Systems.Ghost.Controls;
-using Content.Shared.Access.Components;
 using Content.Shared.Ghost;
 using Content.Shared.Roles;
 using Robust.Client.UserInterface;
@@ -18,22 +16,6 @@ namespace Content.IntegrationTests.Tests._Maid;
 [TestFixture]
 public sealed class DepartmentButtonColorsTest
 {
-    // In the order of the old build.
-    private static readonly (string Department, string Style)[] DepartmentStyles =
-    [
-        ("CentralCommand", DepartmentButtonStyles.Command),
-        ("Command", DepartmentButtonStyles.Command),
-        ("Security", DepartmentButtonStyles.Security),
-        ("Lawyer", DepartmentButtonStyles.Justice),
-        ("Medical", DepartmentButtonStyles.Medical),
-        ("Engineering", DepartmentButtonStyles.Engineering),
-        ("Science", DepartmentButtonStyles.Science),
-        ("Silicon", DepartmentButtonStyles.Silicon),
-        ("Cargo", DepartmentButtonStyles.Cargo),
-        ("Civilian", DepartmentButtonStyles.Civilian),
-        ("Specific", DepartmentButtonStyles.Specific),
-    ];
-
     /// <summary>
     /// Without a job the mind of the Inspector ghost role has no department, and the ghost menu shows it as unknown.
     /// </summary>
@@ -56,6 +38,9 @@ public sealed class DepartmentButtonColorsTest
         await pair.CleanReturnAsync();
     }
 
+    /// <summary>
+    /// Every department button of the ghost menu has the color of its department, the lawyer has the justice color.
+    /// </summary>
     [Test]
     public async Task GhostMenuIsColored()
     {
@@ -80,17 +65,24 @@ public sealed class DepartmentButtonColorsTest
 
         await client.WaitAssertion(() =>
         {
-            var buttons = GetButtons(window).Where(b => b.Text == "Wizard" || protoMan.HasIndex<DepartmentPrototype>(b.Text!)).ToList();
-            var expected = DepartmentStyles.Prepend(("Wizard", DepartmentButtonStyles.Antagonist)).ToList();
+            var buttons = GetButtons(window).ToList();
+            var departments = protoMan.EnumeratePrototypes<DepartmentPrototype>().ToList();
 
             Assert.Multiple(() =>
             {
-                Assert.That(buttons.Select(b => b.Text), Is.EqualTo(expected.Select(e => e.Item1)));
+                Assert.That(protoMan.Index<DepartmentPrototype>("Lawyer").ButtonStyle, Is.EqualTo(DepartmentButtonStyles.Justice));
+                Assert.That(protoMan.Index<DepartmentPrototype>("CentralCommand").ButtonStyle, Is.EqualTo("ButtonColorCommandDepartment"));
 
-                foreach (var (button, (department, style)) in buttons.Zip(expected))
+                foreach (var department in departments)
                 {
-                    Assert.That(button.ActualModulateSelf, Is.EqualTo(DepartmentButtonStyles.Colors[style]), department);
+                    var button = buttons.SingleOrDefault(b => b.Text == department.ID);
+                    Assert.That(button, Is.Not.Null, department.ID);
+                    Assert.That(DepartmentButtonStyles.Colors, Does.ContainKey(department.ButtonStyle), department.ID);
+                    Assert.That(button!.ActualModulateSelf, Is.EqualTo(DepartmentButtonStyles.Colors[department.ButtonStyle]), department.ID);
                 }
+
+                var wizard = buttons.Single(b => b.Text == "Wizard");
+                Assert.That(wizard.ActualModulateSelf, Is.EqualTo(DepartmentButtonStyles.Colors["ButtonColorAntagonistDepartment"]));
             });
 
             window.Close();
@@ -99,73 +91,8 @@ public sealed class DepartmentButtonColorsTest
         await pair.CleanReturnAsync();
     }
 
-    [Test]
-    public async Task IdConsoleIsColored()
-    {
-        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true });
-        var client = pair.Client;
-        var ui = client.ResolveDependency<IUserInterfaceManager>();
-        var protoMan = client.ResolveDependency<IPrototypeManager>();
-        var accesses = new IdCardConsoleComponent().AccessLevels;
-        AccessLevelControl control = default!;
-
-        await client.WaitPost(() =>
-        {
-            control = new AccessLevelControl();
-            control.PopulateWithDepartmentColors(accesses, protoMan);
-            ui.StateRoot.AddChild(control);
-        });
-
-        await client.WaitRunTicks(5);
-
-        await client.WaitAssertion(() =>
-        {
-            Assert.Multiple(() =>
-            {
-                Assert.That(control.ButtonsList.Keys, Is.EquivalentTo(accesses));
-
-                // Command, security, medical, engineering, science, cargo and service.
-                Assert.That(control.Columns, Is.EqualTo(7));
-                Assert.That(control.Children.Select(column => column.ChildCount), Is.EqualTo(new[] { 8, 5, 3, 4, 2, 2, 7 }));
-                // The columns fit into the default game window.
-                Assert.That(control.DesiredSize.X, Is.InRange(300, 1250));
-
-                control.Filter(control.ButtonsList["Brig"].Text!);
-                Assert.That(control.ButtonsList.Where(b => b.Value.Visible).Select(b => b.Key.Id), Is.EqualTo(new[] { "Brig" }));
-                Assert.That(control.Children.Count(column => column.Visible), Is.EqualTo(1));
-
-                control.Filter(string.Empty);
-                Assert.That(control.ButtonsList.Values.All(b => b.Visible) && control.Children.All(column => column.Visible));
-
-                foreach (var (access, button) in control.ButtonsList)
-                {
-                    Assert.That(IsColored(button.ActualModulateSelf), $"{access} is gray");
-                }
-
-                foreach (var (access, style) in new[]
-                         {
-                             ("Captain", DepartmentButtonStyles.Command),
-                             ("Quartermaster", DepartmentButtonStyles.Command),
-                             ("Security", DepartmentButtonStyles.Security),
-                             ("Chemistry", DepartmentButtonStyles.Medical),
-                             ("Atmospherics", DepartmentButtonStyles.Engineering),
-                             ("Research", DepartmentButtonStyles.Science),
-                             ("Cargo", DepartmentButtonStyles.Cargo),
-                             ("Kitchen", DepartmentButtonStyles.Civilian),
-                         })
-                {
-                    Assert.That(control.ButtonsList[access].ActualModulateSelf, Is.EqualTo(DepartmentButtonStyles.Colors[style]), access);
-                }
-            });
-
-            control.Orphan();
-        });
-
-        await pair.CleanReturnAsync();
-    }
-
     /// <summary>
-    /// The console blocks its buttons without a card and presses those the card has: they must not turn gray.
+    /// A pressed or blocked department button keeps its color instead of turning gray.
     /// </summary>
     [Test]
     public async Task ColorStaysInEveryState()
@@ -208,7 +135,7 @@ public sealed class DepartmentButtonColorsTest
                     Assert.That(pressed.ActualModulateSelf, Is.Not.EqualTo(StyleNano.ButtonColorPressed), style);
                     Assert.That(disabled.ActualModulateSelf, Is.Not.EqualTo(StyleNano.ButtonColorDisabled), style);
 
-                    if (style != DepartmentButtonStyles.Specific)
+                    if (style != "ButtonColorSpecificDepartment")
                         Assert.That(colors.All(IsColored), $"{style} is gray in one of its states");
                 }
             });

@@ -59,6 +59,7 @@ namespace Content.Client.Access.UI
         private readonly List<string> _jobPrototypeIds = new();
 
         //Maid edit start
+        private const int AccessColumnCount = 5;
         private const int JobIconColumnCount = 10;
 
         [Dependency] private readonly IEntitySystemManager _entitySystem = default!;
@@ -101,8 +102,6 @@ namespace Content.Client.Access.UI
             };
             JobTitleSaveButton.OnPressed += _ => SubmitData();
             // Goobstation Start
-            // Maid edit start: accesses are in department columns, so the search hides buttons instead of moving them
-            /*
             SearchLineEdit.OnTextChanged += args =>
             {
                 var query = args.Text.Trim();
@@ -120,9 +119,6 @@ namespace Content.Client.Access.UI
                     if (id.Id.Contains(query, StringComparison.CurrentCultureIgnoreCase))
                         containerChild.AddChild(button);
             };
-            */
-            SearchLineEdit.OnTextChanged += args => _accessButtons.Filter(args.Text.Trim());
-            // Maid edit end
             // Goobstation End
 
             var jobs = _prototypeManager.EnumeratePrototypes<JobPrototype>().ToList();
@@ -142,6 +138,7 @@ namespace Content.Client.Access.UI
             JobPresetOptionButton.OnItemSelected += SelectJobPreset;
             //Maid edit start
             _spriteSystem = _entitySystem.GetEntitySystem<SpriteSystem>();
+            _accessButtons.Columns = AccessColumnCount;
             _accessButtons.PopulateWithDepartmentColors(accessLevels, prototypeManager);
             PopulateJobIcons();
             //Maid edit end

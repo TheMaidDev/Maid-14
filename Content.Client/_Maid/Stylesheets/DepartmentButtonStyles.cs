@@ -6,35 +6,27 @@ using static Robust.Client.UserInterface.StylesheetHelpers;
 namespace Content.Client._Maid.Stylesheets;
 
 /// <summary>
-/// Buttons in the colors of the departments: the ghost teleport menu and the ID card console.
+/// Department colors of the ghost teleport menu buttons in every button state.
 /// </summary>
+/// <remarks>
+/// StyleNano colors these buttons only in their normal state, so a hovered or pressed button turned gray.
+/// </remarks>
 public static class DepartmentButtonStyles
 {
-    public const string Command = "ButtonColorCommandDepartment";
-    public const string Security = "ButtonColorSecurityDepartment";
     public const string Justice = "ButtonColorJusticeDepartment";
-    public const string Medical = "ButtonColorMedicalDepartment";
-    public const string Engineering = "ButtonColorEngineeringDepartment";
-    public const string Science = "ButtonColorScienceDepartment";
-    public const string Silicon = "ButtonColorSiliconDepartment";
-    public const string Cargo = "ButtonColorCargoDepartment";
-    public const string Civilian = "ButtonColorCivilianDepartment";
-    public const string Specific = "ButtonColorSpecificDepartment";
-    public const string Antagonist = "ButtonColorAntagonistDepartment";
 
     public static readonly Dictionary<string, Color> Colors = new()
     {
-        [Command] = Color.FromHex("#436BAD"),
-        [Security] = Color.FromHex("#BF5454"),
+        ["ButtonColorCommandDepartment"] = StyleNano.ButtonColorCommandDepartment,
+        ["ButtonColorSecurityDepartment"] = StyleNano.ButtonColorSecurityDepartment,
         [Justice] = Color.FromHex("#8E3D3D"),
-        [Medical] = Color.FromHex("#4494C8"),
-        [Engineering] = Color.FromHex("#FDA55E"),
-        [Science] = Color.FromHex("#984EB4"),
-        [Silicon] = Color.FromHex("#2FB5A5"),
-        [Cargo] = Color.FromHex("#9E6A34"),
-        [Civilian] = Color.FromHex("#40A166"),
-        [Specific] = Color.FromHex("#969696"),
-        [Antagonist] = Color.FromHex("#7F4141"),
+        ["ButtonColorMedicalDepartment"] = StyleNano.ButtonColorMedicalDepartment,
+        ["ButtonColorEngineeringDepartment"] = StyleNano.ButtonColorEngineeringDepartment,
+        ["ButtonColorScienceDepartment"] = StyleNano.ButtonColorScienceDepartment,
+        ["ButtonColorCargoDepartment"] = StyleNano.ButtonColorCargoDepartment,
+        ["ButtonColorCivilianDepartment"] = StyleNano.ButtonColorCivilianDepartment,
+        ["ButtonColorSpecificDepartment"] = StyleNano.ButtonColorSpecificDepartment,
+        ["ButtonColorAntagonistDepartment"] = StyleNano.ButtonColorAntagonistDepartment,
     };
 
     /// <summary>

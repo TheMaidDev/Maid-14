@@ -6,7 +6,3 @@
 - type: !PartialOnly department
   id: Lawyer
   buttonStyle: ButtonColorJusticeDepartment
-
-- type: !PartialOnly department
-  id: Silicon
-  buttonStyle: ButtonColorSiliconDepartment
