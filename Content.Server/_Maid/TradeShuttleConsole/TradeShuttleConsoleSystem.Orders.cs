@@ -153,7 +153,7 @@ public sealed partial class TradeShuttleConsoleSystem
         }
     }
 
-    private bool CanSell(EntityUid uid, TransformComponent xform)
+    private bool CanSell(EntityUid uid, TransformComponent xform, HashSet<EntityUid>? bountyMobs = null)
     {
         if (_mobQuery.HasComponent(uid))
         {
@@ -161,6 +161,7 @@ public sealed partial class TradeShuttleConsoleSystem
         }
 
         var complete = _cargoSystem.IsBountyComplete(uid, out var bountyEntities);
+        bountyMobs = _cargoSystem.GetBountyMobs(uid) ?? bountyMobs;
 
         // Recursively check for mobs at any point.
         var children = xform.ChildEnumerator;
@@ -169,7 +170,10 @@ public sealed partial class TradeShuttleConsoleSystem
             if (complete && bountyEntities.Contains(child))
                 continue;
 
-            if (!CanSell(child, transformQuery.GetComponent(child)))
+            if (bountyMobs != null && bountyMobs.Contains(child))
+                continue;
+
+            if (!CanSell(child, transformQuery.GetComponent(child), bountyMobs))
                 return false;
         }
 

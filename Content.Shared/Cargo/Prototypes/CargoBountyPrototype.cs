@@ -91,4 +91,13 @@ public readonly partial record struct CargoBountyItemEntry()
     /// </summary>
     [DataField]
     public LocId Name { get; init; } = string.Empty;
+
+    // MAID BEGIN dead bounty mobs
+    /// <summary>
+    /// Whether only dead mobs satisfy the entry.
+    /// The dead ones above <see cref="Amount"/> leave together with the bounty, for no extra pay.
+    /// </summary>
+    [DataField]
+    public bool DeadOnly { get; init; }
+    // MAID END dead bounty mobs
 }

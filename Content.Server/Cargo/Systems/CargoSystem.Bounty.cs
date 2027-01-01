@@ -406,6 +406,11 @@ public sealed partial class CargoSystem
         if (entry.Blacklist != null && _whitelistSys.IsValid(entry.Blacklist, entity))
             return false;
 
+        // MAID BEGIN dead bounty mobs
+        if (entry.DeadOnly && !IsDeadBountyMob(entity))
+            return false;
+        // MAID END dead bounty mobs
+
         return true;
     }
 

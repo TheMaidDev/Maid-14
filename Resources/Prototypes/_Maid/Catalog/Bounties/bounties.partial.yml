@@ -1,0 +1,9 @@
+- type: !PartialOnly cargoBounty
+  id: BountyCarp
+  entries:
+  - !CombineIndex:0 deadOnly: true
+
+- type: !PartialOnly cargoBounty
+  id: BountyMouse
+  entries:
+  - !CombineIndex:0 deadOnly: true
