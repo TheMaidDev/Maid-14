@@ -1,0 +1,13 @@
+# Beams of laser weapons as on WD
+
+- type: !PartialOnly entity
+  id: WeaponLaserCannon
+  components:
+  - type: ProjectileBatteryAmmoProvider
+    proto: BulletTrailLaserHeavy
+
+- type: !PartialOnly entity
+  id: WeaponPulsePistol
+  components:
+  - type: ProjectileBatteryAmmoProvider
+    proto: BulletTrailPulse

@@ -1,0 +1,82 @@
+# Looks of rounds and spent casings as on WD
+
+- type: !PartialOnly entity
+  id: ShellTranquilizer
+  components:
+  - type: Sprite
+    layers:
+    - !CombineIndex:0 state: practice
+  - type: SpentAmmoVisuals
+    state: practice
+
+- type: !PartialOnly entity
+  id: GrenadeBaton
+  components:
+  - type: SpentAmmoVisuals
+    suffix: false
+
+- type: !PartialOnly entity
+  id: GrenadeBlast
+  components:
+  - type: SpentAmmoVisuals
+    suffix: false
+
+- type: !PartialOnly entity
+  id: GrenadeFlash
+  components:
+  - type: SpentAmmoVisuals
+    suffix: false
+
+- type: !PartialOnly entity
+  id: GrenadeFrag
+  components:
+  - type: SpentAmmoVisuals
+    suffix: false
+
+- type: !PartialOnly entity
+  id: GrenadeEMP
+  components:
+  - type: SpentAmmoVisuals
+    suffix: false
+
+- type: !PartialOnly entity
+  id: GrenadeBeanbagShotgun
+  components:
+  - type: SpentAmmoVisuals
+    suffix: false
+
+- type: !PartialOnly entity
+  id: GrenadeBirdshot
+  components:
+  - type: SpentAmmoVisuals
+    suffix: false
+
+- type: !PartialOnly entity
+  id: GrenadeSlug
+  components:
+  - type: SpentAmmoVisuals
+    suffix: false
+
+- type: !PartialOnly entity
+  id: Grenade00Buckshot
+  components:
+  - type: SpentAmmoVisuals
+    suffix: false
+
+- type: !PartialOnly entity
+  id: Grenade0000Buckshot
+  components:
+  - type: SpentAmmoVisuals
+    suffix: false
+
+- type: !PartialOnly entity
+  id: GrenadeMPAPERS
+  components:
+  - type: SpentAmmoVisuals
+    suffix: false
+
+- type: !PartialOnly entity
+  id: GrenadeTeargas
+  components:
+  - type: SpentAmmoVisuals
+    suffix: false
