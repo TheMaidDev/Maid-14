@@ -104,10 +104,10 @@ namespace Content.Client.CriminalRecords;
 [GenerateTypedNameReferences]
 public sealed partial class CriminalRecordsConsoleWindow : FancyWindow
 {
-    private readonly IPlayerManager _player;
+    // private readonly IPlayerManager _player; // MAID server-side login
     private readonly IPrototypeManager _proto;
     private readonly IRobustRandom _random;
-    private readonly AccessReaderSystem _accessReader;
+    // private readonly AccessReaderSystem _accessReader; // MAID server-side login
     [Dependency] private readonly IEntityManager _entManager = default!;
     private readonly SpriteSystem _spriteSystem;
 
@@ -135,15 +135,15 @@ public sealed partial class CriminalRecordsConsoleWindow : FancyWindow
 
     private SecurityStatus _currentCrewListFilter;
 
-    public CriminalRecordsConsoleWindow(EntityUid console, uint maxLength, IPlayerManager playerManager, IPrototypeManager prototypeManager, IRobustRandom robustRandom, AccessReaderSystem accessReader)
+    public CriminalRecordsConsoleWindow(EntityUid console, uint maxLength, IPrototypeManager prototypeManager, IRobustRandom robustRandom) // MAID server-side login
     {
         RobustXamlLoader.Load(this);
 
         Console = console;
-        _player = playerManager;
+        // _player = playerManager; // MAID server-side login
         _proto = prototypeManager;
         _random = robustRandom;
-        _accessReader = accessReader;
+        // _accessReader = accessReader; // MAID server-side login
         IoCManager.InjectDependencies(this);
         _spriteSystem = _entManager.System<SpriteSystem>();
 
@@ -152,6 +152,7 @@ public sealed partial class CriminalRecordsConsoleWindow : FancyWindow
 
         _currentCrewListFilter = SecurityStatus.None;
 
+        LogoutButton.OnPressed += _ => Close(); // MAID return the ID via BUI close
         OpenCentered();
 
         foreach (var item in Enum.GetValues<StationRecordFilterType>())
@@ -264,8 +265,11 @@ public sealed partial class CriminalRecordsConsoleWindow : FancyWindow
         PersonContainer.Visible = selected;
         RecordUnselected.Visible = !selected;
 
-        _access = _player.LocalSession?.AttachedEntity is {} player
-            && _accessReader.IsAllowed(player, Console);
+        // MAID BEGIN only the server-authorized operator receives this message
+        LoginPanel.Visible = false;
+        RecordsPanel.Visible = true;
+        _access = true;
+        // MAID END
 
         // hide access-required editing parts when no access
         var editing = _access && selected;
