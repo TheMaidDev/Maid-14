@@ -1,2 +1,2 @@
-ent-BulletCaselessRifleSAPHE = пуля (9.5 мм SAP-HE)
+ent-BulletCaselessRifleSAPHE = пуля (.25 безгильзовая бронебойная)
     .desc = { ent-BaseBulletTrigger.desc }

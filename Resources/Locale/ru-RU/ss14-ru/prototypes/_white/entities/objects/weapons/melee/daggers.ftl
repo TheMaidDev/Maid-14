@@ -1,2 +1,2 @@
-ent-BetrayalKnife = нож предателя
-    .desc = Смотри в оба!
+ent-BetrayalKnife = предательский нож
+    .desc = Берегите спину.

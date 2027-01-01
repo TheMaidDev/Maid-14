@@ -1,10 +1,10 @@
-ent-GrenadeBeanbagShotgun = 40мм резина
+ent-GrenadeBeanbagShotgun = 40мм травматическая дробь
     .desc = { ent-BaseGrenade.desc }
 ent-GrenadeBirdshot = 40мм дробь для птиц
     .desc = Для охоты на инопланетных птиц необычного размера.
-ent-GrenadeSlug = 40мм картечь
+ent-GrenadeSlug = 40мм пуля
     .desc = Для охоты на инопланетную дичь размером с гору.
-ent-Grenade00Buckshot = 40мм 00-Дробь
+ent-Grenade00Buckshot = 40мм 00-дробь
     .desc = Для охоты на инопланетных животных размером с дом.
-ent-Grenade0000Buckshot = 40мм 0000-Дробь
+ent-Grenade0000Buckshot = 40мм 0000-дробь
     .desc = Для охоты на инопланетных животных размером с десантный корабль.
