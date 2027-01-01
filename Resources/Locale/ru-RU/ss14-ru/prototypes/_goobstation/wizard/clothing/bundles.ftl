@@ -1,7 +1,7 @@
 ent-ClothingBackpackWizardClownBundle = { ent-ClothingBackpackClown }
     .suffix = Набор Клоун-Мага
     .desc = { ent-ClothingBackpackClown.desc }
-ent-ClothingBackpackWizardMimeBundle = { ent-ClothingBackpackMime }
+ent-ClothingBackpackWizardMimeBundle = мимический рюкзак
     .suffix = Набор Мим-Мага
     .desc = { ent-ClothingBackpackMime.desc }
 ent-ClothingBackpackOblivionEnforcerBundle = { ent-ClothingBackpack }

@@ -1,10 +1,10 @@
-ent-ClothingEyesNightVisionGoggles = прибор ночного видения
-    .desc = Теперь вы можете видеть в темноте!
-ent-ClothingEyesNightVisionGogglesSyndie = прибор ночного видения синдиката
-    .desc = Высокотехнологичные прибор ночного видения с медицинской анализирующей технологией.
-ent-ClothingEyesNightVisionGogglesNukie = { ent-ClothingEyesNightVisionGogglesSyndie }
+ent-ClothingEyesNightVisionGoggles = ПНВ
+    .desc = Теперь ты видишь во тьме!
+ent-ClothingEyesNightVisionGogglesSyndie = ПНВ синдиката
+    .desc = Теперь ты видишь во тьме!
+ent-ClothingEyesNightVisionGogglesNukie = ПНВ синдиката
     .suffix = Ядерные оперативники
-    .desc = { ent-ClothingEyesNightVisionGogglesSyndie.desc }
+    .desc = Теперь ты видишь во тьме!
 ent-ClothingEyesThermalVisionGoggles = прибор теплового видения
     .desc = Теперь вы можете видеть всех!
 ent-ClothingEyesThermalVisionGogglesSyndie = прибор теплового видения

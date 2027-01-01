@@ -44,5 +44,5 @@ ent-TowelColorNT = полотенце марки Нанотрейзен
     .desc = { ent-BaseTowel.desc }
 ent-TowelColorCentcom = полотенце Центком
     .desc = { ent-BaseTowel.desc }
-ent-TowelColorSyndicate = полотенце Синдиката
+ent-TowelColorSyndicate = полотенце синдиката
     .desc = { ent-BaseTowel.desc }
