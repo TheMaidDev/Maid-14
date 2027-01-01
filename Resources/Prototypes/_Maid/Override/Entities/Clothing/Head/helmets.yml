@@ -1,0 +1,7 @@
+- type: !PartialOnly entity
+  id: ClothingHeadHelmetSpaceNinja
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Head/Helmets/spaceninja.rsi
+  - type: Clothing
+    sprite: _Maid/Clothing/Head/Helmets/spaceninja.rsi

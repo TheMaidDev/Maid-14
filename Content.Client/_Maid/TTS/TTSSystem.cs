@@ -54,8 +54,11 @@ public sealed class TTSSystem : EntitySystem
     {
         base.Shutdown();
         _cfg.UnsubValueChanged(MaidCVars.TTSVolume, OnTtsVolumeChanged);
+
+        // Only emptied, never disposed: the resource manager has no way to remove a root, so it keeps asking this one.
+        // Roots are matched by the beginning of the path, so files of "/TTS10" are looked up in "/TTS1" too,
+        // and a disposed root would throw there and mute every voice after enough reconnects.
         _contentRoot.Clear();
-        _contentRoot.Dispose();
     }
 
     public void RequestGlobalTTS(VoiceRequestType text, string voiceId)

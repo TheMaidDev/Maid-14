@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: ClothingBackpackSatchel
+  id: ClothingBackpackSatchelInspector
+  name: inspector's leather satchel
+  description: A stylish leather bag made from the skin of those who failed to do their job. It's best not to even try to find out what's inside.
+  components:
+  - type: Sprite
+    sprite: _Maid/Clothing/Back/Satchels/inspector.rsi

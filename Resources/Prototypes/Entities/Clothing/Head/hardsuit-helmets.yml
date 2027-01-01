@@ -1206,9 +1206,9 @@
   components:
   - type: BreathMask
   - type: Sprite
-    sprite: _Maid/Clothing/Head/Hardsuits/clown.rsi #Maid
+    sprite: Clothing/Head/Hardsuits/clown.rsi
   - type: Clothing
-    sprite: _Maid/Clothing/Head/Hardsuits/clown.rsi #Maid
+    sprite: Clothing/Head/Hardsuits/clown.rsi
     equipSound: /Audio/Mecha/mechmove03.ogg
     unequipSound: /Audio/Effects/Emotes/parp1.ogg
   - type: Armor

@@ -72,6 +72,8 @@
   abstract: true
   components:
     - type: StationBankAccount
+      increasePerSecond: 1 # MAID wd cargo income
+      incomeDelay: 10 # MAID wd cargo income
     - type: StationCargoOrderDatabase
       orders:
         Cargo: [ ]

@@ -1488,9 +1488,9 @@
   description: A custom-made clown hardsuit. # Goob edit
   components:
   - type: Sprite
-    sprite: _Maid/Clothing/OuterClothing/Hardsuits/clown.rsi
+    sprite: Clothing/OuterClothing/Hardsuits/clown.rsi
   - type: Clothing
-    sprite: _Maid/Clothing/OuterClothing/Hardsuits/clown.rsi
+    sprite: Clothing/OuterClothing/Hardsuits/clown.rsi
   - type: PressureProtection
     highPressureMultiplier: 0.5
     lowPressureMultiplier: 1000
