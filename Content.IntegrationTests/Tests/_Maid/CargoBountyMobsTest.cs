@@ -125,4 +125,60 @@ public sealed class CargoBountyMobsTest
             Assert.That(containers.Insert(uid, containers.GetContainer(holder, container)));
         }
     }
+
+    /// <summary>
+    /// Two labels printed for one bounty: only the crate that gets the reward takes the extra dead mice,
+    /// the other one would be paid for them at their own price.
+    /// </summary>
+    [Test]
+    public async Task SecondCrateOfOneBountyTakesNoExtraMobs()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var map = await pair.CreateTestMap();
+        var cargo = server.System<CargoSystem>();
+        var pricing = server.System<PricingSystem>();
+        var containers = server.System<SharedContainerSystem>();
+        var mobState = server.System<MobStateSystem>();
+
+        await server.WaitAssertion(() =>
+        {
+            var station = entMan.SpawnEntity(null, map.MapCoords);
+            var database = entMan.AddComponent<StationCargoBountyDatabaseComponent>(station);
+            database.Bounties.Clear();
+            Assert.That(cargo.TryAddBounty(station, "BountyMouse", database));
+            var bounty = database.Bounties.Single();
+
+            var first = MakeCrate();
+            var second = MakeCrate();
+
+            Assert.That(cargo.CanSell(first, entMan.GetComponent<TransformComponent>(first)));
+            Assert.That(pricing.GetPrice(first), Is.EqualTo(2400).Within(0.01));
+            Assert.That(cargo.CanSell(second, entMan.GetComponent<TransformComponent>(second)), Is.False);
+
+            entMan.DeleteEntity(first);
+            entMan.DeleteEntity(second);
+            entMan.DeleteEntity(station);
+
+            EntityUid MakeCrate()
+            {
+                var crate = entMan.SpawnEntity(Crate, map.GridCoords);
+                var label = entMan.SpawnEntity("PaperCargoBountyManifest", map.GridCoords);
+                cargo.SetupBountyLabel(label, station, bounty);
+                Assert.That(containers.Insert(label, containers.GetContainer(crate, LabelSystem.ContainerName)));
+
+                for (var i = 0; i < 6; i++)
+                {
+                    var mouse = entMan.SpawnEntity("MobMouse", map.GridCoords);
+                    mobState.ChangeMobState(mouse, MobState.Dead);
+                    Assert.That(containers.Insert(mouse, containers.GetContainer(crate, CrateContainer)));
+                }
+
+                return crate;
+            }
+        });
+
+        await pair.CleanReturnAsync();
+    }
 }
