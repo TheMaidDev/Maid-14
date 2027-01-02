@@ -1,4 +1,4 @@
-- type: !PartialOnly soundCollection
+- type: soundCollection
   id: RevolutionaryConversion
-  files: !Clear
+  files:
   - /Audio/_Maid/Override/White/Revolution/reva_start.ogg

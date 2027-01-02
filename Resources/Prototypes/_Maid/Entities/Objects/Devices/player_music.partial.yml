@@ -1,0 +1,6 @@
+- type: !PartialOnly entity
+  id: MaidBlankCassette
+  components:
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/_Maid/Override/White/Jukebox/Tapes/tape_fall.ogg
