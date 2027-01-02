@@ -6,8 +6,6 @@ https://github.com/frosty-dev/white/tree/87a3ddb4ae2873dbe1bb263eb8abdf9ef1672df
 The archive paths and source credits below identify provenance only.
 
 Announcements/bloblarm.ogg <- Resources/Audio/Announcements/bloblarm.ogg
-Announcements/ert_no.ogg <- Resources/Audio/Announcements/ert_no.ogg (Basia, archive Announcements/license.txt)
-Announcements/ert_yes.ogg <- Resources/Audio/Announcements/ert_yes.ogg (Basia, archive Announcements/license.txt)
 Effects/glass_knock.ogg <- Resources/Audio/Effects/glass_knock.ogg (attenuated intro in Maid-14)
 Override/Effects/bang.ogg <- Resources/Audio/Effects/bang.ogg
 Override/Effects/buckle.ogg <- Resources/Audio/Effects/buckle.ogg
