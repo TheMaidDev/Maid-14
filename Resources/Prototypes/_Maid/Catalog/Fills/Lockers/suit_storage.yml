@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entityTable
+  id: FillHeadOfPersonnelHardsuit
+  table: !type:AllSelector
+    children:
+    - id: ClothingOuterHardsuitHOP
+    - id: ClothingMaskBreath
+    - id: OxygenTankFilled
+    - id: NitrogenTankFilled
+    - id: ToyIan
+
+- type: entity
+  id: SuitStorageHOP
+  parent: SuitStorageBase
+  suffix: Head of Personnel
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:NestedSelector
+        tableId: FillHeadOfPersonnelHardsuit
+  - type: AccessReader
+    access: [ [ "HeadOfPersonnel" ] ]
