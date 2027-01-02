@@ -4,6 +4,10 @@
   - type: GasTank
     ruptureSound:
       path: /Audio/_Maid/Override/Effects/spray.ogg
+    disconnectSound:
+      path: /Audio/_Maid/Override/Effects/internals.ogg
+      params:
+        volume: 5
     connectSound:
       path: /Audio/_Maid/Override/Effects/internals.ogg
       params:

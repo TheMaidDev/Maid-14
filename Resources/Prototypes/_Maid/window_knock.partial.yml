@@ -1,0 +1,21 @@
+# Derived from /Audio/Effects/glass_knock.ogg. Attenuate the bright attack only on hand knocks.
+- type: !PartialOnly entity
+  id: Window
+  components:
+  - type: InteractionPopup
+    interactSuccessSound:
+      path: /Audio/_Maid/Effects/glass_knock.ogg
+
+- type: !PartialOnly entity
+  id: WindowDirectional
+  components:
+  - type: InteractionPopup
+    interactSuccessSound:
+      path: /Audio/_Maid/Effects/glass_knock.ogg
+
+- type: !PartialOnly entity
+  id: PlastitaniumWindowBase
+  components:
+  - type: InteractionPopup
+    interactSuccessSound:
+      path: /Audio/_Maid/Effects/glass_knock.ogg

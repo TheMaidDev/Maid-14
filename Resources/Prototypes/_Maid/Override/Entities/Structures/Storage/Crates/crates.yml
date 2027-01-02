@@ -1,0 +1,27 @@
+- type: !PartialOnly entity
+  id: CrateLivestock
+  components:
+  - type: Destructible
+    thresholds:
+    - !CombineIndex:0 behaviors:
+      - !CombineIndex:0 sound: /Audio/_Maid/Override/Effects/woodhit.ogg
+
+- type: !PartialOnly entity
+  id: CrateCoffin
+  components:
+  - type: Destructible
+    thresholds:
+    - !CombineIndex:0 behaviors:
+      - !CombineIndex:0 sound: /Audio/_Maid/Override/Effects/woodhit.ogg
+    - !CombineIndex:1 behaviors:
+      - !CombineIndex:0 sound: /Audio/_Maid/Override/Effects/woodhit.ogg
+
+- type: !PartialOnly entity
+  id: CrateWoodenGrave
+  components:
+  - type: Destructible
+    thresholds:
+    - !CombineIndex:0 behaviors:
+      - !CombineIndex:0 sound: /Audio/_Maid/Override/Effects/woodhit.ogg
+    - !CombineIndex:1 behaviors:
+      - !CombineIndex:0 sound: /Audio/_Maid/Override/Effects/woodhit.ogg

@@ -1,0 +1,4 @@
+- type: !PartialOnly soundCollection
+  id: NukeMusic
+  files:
+  - /Audio/_Maid/StationEvents/countdown.ogg

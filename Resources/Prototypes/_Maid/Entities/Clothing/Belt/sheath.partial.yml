@@ -1,0 +1,8 @@
+- type: !PartialOnly entity
+  id: ClothingBeltSheath
+  components:
+  - type: ItemSlots
+    slots:
+      item:
+        insertSound: /Audio/_Maid/Override/White/Items/equip/sabre_hide.ogg
+        ejectSound: /Audio/_Maid/Override/White/Items/equip/sabre_equip.ogg

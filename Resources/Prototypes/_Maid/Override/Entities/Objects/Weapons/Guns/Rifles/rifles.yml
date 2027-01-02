@@ -1,0 +1,6 @@
+- type: !PartialOnly entity
+  id: WeaponRifleAk
+  components:
+  - type: Gun
+    soundGunshot:
+      path: /Audio/_Maid/Override/Weapons/Guns/Gunshots/ak.ogg

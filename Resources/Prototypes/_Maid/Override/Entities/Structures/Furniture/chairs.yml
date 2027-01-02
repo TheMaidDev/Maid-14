@@ -31,3 +31,13 @@
       path: /Audio/_Maid/Override/Effects/buckle.ogg
     unbuckleSound:
       path: /Audio/_Maid/Override/Effects/unbuckle.ogg
+
+- type: !PartialOnly entity
+  id: ChairWood
+  components:
+  - type: Destructible
+    thresholds:
+    - !CombineIndex:0 behaviors:
+      - !CombineIndex:0 sound: /Audio/_Maid/Override/Effects/woodhit.ogg
+    - !CombineIndex:1 behaviors:
+      - !CombineIndex:1 sound: /Audio/_Maid/Override/Effects/woodhit.ogg

@@ -1,0 +1,8 @@
+- type: !PartialOnly entity
+  id: BaseComputer
+  components:
+  - type: EmitSoundOnUIOpen
+    sound:
+      collection: Keyboard
+      params:
+        pitch: 1

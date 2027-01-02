@@ -1,0 +1,5 @@
+- type: !PartialOnly entity
+  id: WeaponSniperHristov
+  components:
+  - type: BallisticAmmoProvider
+    soundInsert: /Audio/_Maid/Override/White/Gun/insert.ogg

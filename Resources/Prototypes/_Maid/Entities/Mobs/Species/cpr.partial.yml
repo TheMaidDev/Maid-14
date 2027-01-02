@@ -1,0 +1,13 @@
+- type: !PartialOnly entity
+  id: BaseMobSpeciesOrganic
+  components:
+  - type: CPRTraining
+    cPRSound:
+      path: /Audio/_Maid/Override/Legacy/CPR.ogg
+
+- type: !PartialOnly entity
+  id: BaseMobVox
+  components:
+  - type: CPRTraining
+    cPRSound:
+      path: /Audio/_Maid/Override/Legacy/CPR.ogg

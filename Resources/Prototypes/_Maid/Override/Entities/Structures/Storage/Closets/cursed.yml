@@ -7,5 +7,3 @@
   - type: CursedEntityStorage
     cursedSound:
       path: /Audio/_Maid/Override/Effects/teleport_departure.ogg
-      params:
-        variation: 0.125
