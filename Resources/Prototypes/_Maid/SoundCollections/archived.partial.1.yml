@@ -57,13 +57,6 @@
   - /Audio/_Maid/Override/White/Voice/Felinid/cat_purr1.ogg
 
 - type: !PartialOnly soundCollection
-  id: FelinidScreams
-  files: !Clear
-  - /Audio/_Maid/Override/White/Voice/Felinid/cat_scream1.ogg
-  - /Audio/Nyanotrasen/Voice/Felinid/cat_scream2.ogg
-  - /Audio/Nyanotrasen/Voice/Felinid/cat_scream3.ogg
-
-- type: !PartialOnly soundCollection
   id: GlassBreak
   files: !Clear
   - /Audio/_Maid/Override/Effects/glass_break1.ogg
@@ -216,27 +209,6 @@
   - /Audio/_Maid/Override/Items/desk_bell_ring.ogg
   - /Audio/Items/ring.ogg
   - /Audio/Machines/ding.ogg
-
-- type: !PartialOnly soundCollection
-  id: HarpyScreams
-  files: !Clear
-  - /Audio/_Maid/Override/White/Voice/Felinid/cat_scream1.ogg
-  - /Audio/Nyanotrasen/Voice/Felinid/cat_scream2.ogg
-  - /Audio/Nyanotrasen/Voice/Felinid/cat_scream3.ogg
-  - /Audio/Animals/monkey_scream.ogg
-  - /Audio/Voice/Human/malescream_1.ogg
-  - /Audio/Voice/Human/malescream_2.ogg
-  - /Audio/Voice/Human/malescream_3.ogg
-  - /Audio/Voice/Human/malescream_4.ogg
-  - /Audio/Voice/Human/malescream_5.ogg
-  - /Audio/Voice/Human/malescream_6.ogg
-  - /Audio/Voice/Human/femalescream_1.ogg
-  - /Audio/Voice/Human/femalescream_2.ogg
-  - /Audio/Voice/Human/femalescream_3.ogg
-  - /Audio/Voice/Human/femalescream_4.ogg
-  - /Audio/Voice/Human/femalescream_5.ogg
-  - /Audio/Voice/Skeleton/skeleton_scream.ogg
-  - /Audio/Voice/Reptilian/reptilian_scream.ogg
 
 - type: !PartialOnly soundCollection
   id: HarpySqueak
