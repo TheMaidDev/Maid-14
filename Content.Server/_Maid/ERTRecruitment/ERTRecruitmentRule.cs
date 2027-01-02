@@ -154,13 +154,13 @@ public sealed class ERTRecruitmentRule : StationEventSystem<ERTRecruitmentRuleCo
     public void AcceptERT(EntityUid targetStation)
     {
         _chatSystem.DispatchStationAnnouncement(targetStation, Loc.GetString("ert-accept-message"),
-           colorOverride: Color.Gold/*, announcementSound: ERTRecruitmentRuleComponent.ERTYes*/);
+            announcementSound: ERTRecruitmentRuleComponent.ERTYes, colorOverride: Color.Gold);
     }
 
     public void DeclineERT(EntityUid targetStation)
     {
         _chatSystem.DispatchStationAnnouncement(targetStation, Loc.GetString("ert-deny-message"),
-            colorOverride: Color.Gold/*, announcementSound: ERTRecruitmentRuleComponent.ERTNo*/);
+            announcementSound: ERTRecruitmentRuleComponent.ERTNo, colorOverride: Color.Gold);
     }
 
     private Entity<ERTMapComponent?>? SpawnOutpostMap()

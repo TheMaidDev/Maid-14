@@ -22,3 +22,8 @@
   id: PowerOn
   files:
   - /Audio/_Maid/Announcements/power_on.ogg # Maid
+
+- type: soundCollection # MAID revolution briefing audio
+  id: RevolutionaryConversion # MAID revolution briefing audio
+  files: # MAID revolution briefing audio
+  - /Audio/_Goobstation/Ambience/Antag/rev_start.ogg # MAID revolution briefing audio

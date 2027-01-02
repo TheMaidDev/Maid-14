@@ -4,4 +4,4 @@
   - type: AntagSelection
     definitions:
     - !CombineIndex:0 briefing:
-       sound: /Audio/_Maid/Override/White/Revolution/reva_start.ogg
+        sound: /Audio/_Maid/Override/White/Revolution/reva_start.ogg
